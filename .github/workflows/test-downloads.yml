@@ -1,0 +1,104 @@
+name: Test Data Source Downloads
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test-downloads:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Test downloads and generate results.md
+        run: |
+          python3 - << 'PY_EOF'
+          import datetime
+          import subprocess
+
+          SITES = [
+              "www2.census.gov",
+              "lehd.ces.census.gov",
+              "data.cityofsacramento.org",
+              "services5.arcgis.com",
+              "download.geofabrik.de",
+              "overpass-api.de",
+              "www.bls.gov",
+              "apps.sacrt.com",
+          ]
+
+          now_utc = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
+          rows = []
+
+          for host in SITES:
+              url = f"https://{host}/"
+              cmd = [
+                  "curl",
+                  "-sS",
+                  "-L",
+                  "--connect-timeout", "10",
+                  "--max-time", "25",
+                  "-A", "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+                  "-o", "/tmp/test_body",
+                  "-w", "%{http_code}|%{size_download}|%{time_total}",
+                  url,
+              ]
+              proc = subprocess.run(cmd, capture_output=True, text=True)
+              parts = proc.stdout.strip().split("|")
+              http_code = parts[0] if len(parts) >= 1 and parts[0] else "000"
+              size_bytes = parts[1] if len(parts) >= 2 and parts[1] else "0"
+              elapsed = parts[2] if len(parts) >= 3 and parts[2] else "0"
+
+              try:
+                  code_int = int(http_code)
+              except ValueError:
+                  code_int = 0
+              try:
+                  bytes_int = int(size_bytes)
+              except ValueError:
+                  bytes_int = 0
+
+              if proc.returncode == 0 and 200 <= code_int < 300 and bytes_int > 0:
+                  worked = "Yes"
+                  notes = "Downloaded OK"
+              elif proc.returncode == 0:
+                  worked = "No"
+                  notes = f"HTTP {http_code}"
+              else:
+                  worked = "No"
+                  err = proc.stderr.strip().splitlines()[-1] if proc.stderr.strip() else f"curl exit {proc.returncode}"
+                  notes = err.replace("|", "/")[:80]
+
+              rows.append(f"| `{host}` | {worked} | {http_code} | {bytes_int:,} | {float(elapsed):.2f}s | {notes} |")
+
+          lines = [
+              "# Download Test Results",
+              "",
+              f"Last run: {now_utc}",
+              "",
+              "| Site | Worked | HTTP Code | Bytes Downloaded | Time | Notes |",
+              "| --- | --- | --- | --- | --- | --- |",
+              *rows,
+              "",
+          ]
+
+          with open("results.md", "w", encoding="utf-8") as f:
+              f.write("\n".join(lines))
+
+          print("\n".join(lines))
+          PY_EOF
+
+      - name: Commit and push results.md
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add results.md
+          if git diff --cached --quiet; then
+            echo "No changes to results.md"
+          else
+            git commit -m "Update download test results"
+            git push
+          fi
