@@ -1,5 +1,5 @@
 {
- "run": "2026-12-30 03:08 UTC",
+ "run": "2026-12-30 03:19 UTC",
  "tests": [
   {
    "source": "Census ACS",
@@ -10,7 +10,7 @@
    "date": "5 years ending 2024; file modified 29 Jan 2026",
    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01003.dat",
    "note": "Newer years tried: acsdt5y2025-b01003.dat: HTTP 401",
-   "seconds": 0.6
+   "seconds": 0.8
   },
   {
    "source": "Census ACS",
@@ -21,7 +21,7 @@
    "date": "file modified 29 Jan 2026",
    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b08302.dat",
    "note": "",
-   "seconds": 0.8
+   "seconds": 0.7
   },
   {
    "source": "Census TIGER",
@@ -32,7 +32,7 @@
    "date": "file modified 06 Oct 2026",
    "url": "https://www2.census.gov/geo/tiger/TIGER2026/BG/tl_2026_06_bg.zip",
    "note": "",
-   "seconds": 2.3
+   "seconds": 1.0
   },
   {
    "source": "Census LODES",
@@ -43,7 +43,7 @@
    "date": "2024 data; file modified 14 Oct 2026",
    "url": "https://lehd.ces.census.gov/data/lodes/LODES8/ca/wac/ca_wac_S000_JT00_2024.csv.gz",
    "note": "",
-   "seconds": 8.8
+   "seconds": 9.2
   },
   {
    "source": "Census LODES",
@@ -54,7 +54,7 @@
    "date": "2024 data; file modified 14 Oct 2026",
    "url": "https://lehd.ces.census.gov/data/lodes/LODES8/ca/od/ca_od_main_JT00_2024.csv.gz",
    "note": "",
-   "seconds": 131.4
+   "seconds": 138.1
   },
   {
    "source": "City of Sacramento open data",
@@ -65,7 +65,7 @@
    "date": "newest entry 2026-12-29",
    "url": "https://data.cityofsacramento.org/api/feed/dcat-us/1.1.json",
    "note": "",
-   "seconds": 3.6
+   "seconds": 1.4
   },
   {
    "source": "City ArcGIS server",
@@ -76,40 +76,84 @@
    "date": "newest edit 2026-12-30",
    "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services",
    "note": "0 layers failed",
-   "seconds": 35.4
+   "seconds": 28.8
   },
   {
-   "source": "Overpass (OpenStreetMap)",
+   "source": "OpenStreetMap: Overpass, main server",
    "what": "Shops, food and services in the city's area",
    "ok": false,
    "rows": "",
    "local": "",
    "date": "",
    "url": "",
-   "note": "ConnectionError: HTTPSConnectionPool(host='overpass-api.de', port=443): Max retries exceeded with url: /api/interpreter (Caused by NewConnectionError(\"HTTPSConnection(host='overpass-api.de', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))",
-   "seconds": 0.3
+   "note": "ConnectionError: HTTPSConnectionPool(host='overpass-api.de', port=443): Max retries exceeded with url: /api/interpreter (Caused by NewConnectionError(\"HTTPSConnection(host='overpass-api.de', port=443): Failed to establish a new connection: [Errno 111] Connection refused\"))",
+   "seconds": 61.0
   },
   {
-   "source": "Geofabrik (OpenStreetMap)",
-   "what": "Northern California extract",
+   "source": "OpenStreetMap: Overpass, Kumi copy",
+   "what": "Shops, food and services in the city's area",
+   "ok": true,
+   "rows": 3314,
+   "local": "328 marked vacant or disused",
+   "date": "map as of 2026-12-23",
+   "url": "https://overpass.kumi.systems/api/interpreter",
+   "note": "",
+   "seconds": 16.8
+  },
+  {
+   "source": "OpenStreetMap: Overpass, Private.coffee copy",
+   "what": "Shops, food and services in the city's area",
+   "ok": true,
+   "rows": 3324,
+   "local": "328 marked vacant or disused",
+   "date": "map as of 2026-12-30",
+   "url": "https://overpass.private.coffee/api/interpreter",
+   "note": "",
+   "seconds": 10.9
+  },
+  {
+   "source": "OpenStreetMap: Geofabrik",
+   "what": "Map extract download",
    "ok": false,
    "rows": "",
    "local": "",
    "date": "",
    "url": "",
-   "note": "ConnectionError: HTTPSConnectionPool(host='download.geofabrik.de', port=443): Max retries exceeded with url: /north-america/us/california/norcal-latest.osm.pbf (Caused by NewConnectionError(\"HTTPSConnection(host='download.geofabrik.de', port=443): Failed to establish a new connection: [Errno 101] Ne",
-   "seconds": 1.1
+   "note": "ConnectionError: HTTPSConnectionPool(host='download.geofabrik.de', port=443): Max retries exceeded with url: /north-america/us/california/norcal-latest.osm.pbf (Caused by NewConnectionError(\"HTTPSConnection(host='download.geofabrik.de', port=443): Failed to establish a new connection: [Errno 111] Co",
+   "seconds": 63.2
+  },
+  {
+   "source": "OpenStreetMap: BBBike",
+   "what": "Map extract download",
+   "ok": true,
+   "rows": 9475,
+   "local": "6288 shop/amenity points in the city's area",
+   "date": "file modified 26 Dec 2026",
+   "url": "https://download.bbbike.org/osm/bbbike/Sacramento/Sacramento.osm.pbf",
+   "note": "30 MB; row count is shop and amenity points only. Covers the whole city: yes (file covers [38.374, -121.625, 38.738, -121.154], city needs [38.437, -121.561, 38.686, -121.362])",
+   "seconds": 4.3
+  },
+  {
+   "source": "City business register",
+   "what": "Business Operation Tax Information",
+   "ok": true,
+   "rows": 64918,
+   "local": "all City",
+   "date": "last edit 2026-12-29",
+   "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/account_data_with_header_NEW/FeatureServer/0",
+   "note": "28 fields; only field names are kept here because the register names people",
+   "seconds": 0.5
   },
   {
    "source": "SacRT",
    "what": "Bus and light rail schedule (GTFS)",
    "ok": true,
-   "rows": 194417,
-   "local": "2821 stops, 65 routes",
-   "date": "service 20250105 to 20250405",
-   "url": "https://www.sacrt.com/wp-content/uploads/google_transit.zip",
-   "note": "https://iportal.sacrt.com/gtfs/Roseville/google_transit.zip: ConnectionError: HTTPSConnectionPool(host='iportal.sacrt.com', port=443): Max retries exceeded with url: /gtfs/Roseville/google_transit.zip (Caused by NewConnectionError(\"HTTPSConnection(host='iportal.sacrt.com', port=443): Failed to establish a new connection: [Errno 111] Connection refused\")); http://iportal.sacrt.com/GTFS/SRTD/google_transit.zip: ConnectionError: HTTPConnectionPool(host='iportal.sacrt.com', port=80): Max retries exceeded with url: /GTFS/SRTD/google_transit.zip (Caused by NewConnectionError(\"HTTPConnection(host='iportal.sacrt.com', port=80): Failed to establish a new connection: [Errno 111] Connection refused\")); https://elkgrovetransit.com/gtfs: BadZipFile: File is not a zip file",
-   "seconds": 2.4
+   "rows": 194439,
+   "local": "2822 stops, 64 routes",
+   "date": "service 20260809 to 20270102",
+   "url": "https://apps.sacrt.com/gtfs/srtd/google_transit.zip",
+   "note": "Timetable is current. ",
+   "seconds": 2.3
   },
   {
    "source": "BLS API",
@@ -120,7 +164,7 @@
    "date": "latest year 2025",
    "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
    "note": "",
-   "seconds": 0.5
+   "seconds": 0.3
   }
  ]
 }
