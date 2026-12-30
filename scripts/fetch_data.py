@@ -16,6 +16,7 @@ import re
 import shutil
 import sys
 import time
+import warnings
 import zipfile
 
 import h3
@@ -27,6 +28,7 @@ from shapely import STRtree, make_valid
 from shapely.geometry import Point, Polygon, mapping, shape
 from shapely.ops import transform, unary_union
 
+warnings.filterwarnings("ignore", category=DeprecationWarning)
 AREA = os.environ.get("SIM_AREA") or "city"
 if AREA not in ("core", "city"):
     sys.exit(f"SIM_AREA must be core or city, not {AREA!r}")
@@ -313,6 +315,8 @@ for t, what, st in (("B01003", "People", "estimated"), ("B11001", "Households", 
     source(f"Census American Community Survey {t}", what + (", shared out from block groups to cells" if t != "B08302" else ""), T[t][1], survey, sum(x.startswith(P) for x in T[t][0]) if t != "B08302" else 1, st, PUBLIC)
 source("Census 2020 block counts", "People and homes per block, used to share out block group figures", block_url, block_date, len(blocks), "measured", PUBLIC)
 
+gone = {t: sum(T[t][0][P + g].get(i) is None for g in bgs if g.startswith("06067") for i in cols) for t, cols in (("B01003", [1]), ("B11001", [1]), ("B25044", [3, 10]))}
+check("No block group in the county lacks people, homes or cars", not any(gone.values()), f"missing values: {gone}")
 sac = sum(v.get(1) or 0 for k, v in T["B01003"][0].items() if k.startswith(P + "06067"))
 county = T["B01003"][0]["0500000US06067"][1]
 check("Block group people add up to Sacramento County", abs(sac / county - 1) < .001, f"{sac:,.0f} against {county:,.0f}")
@@ -320,6 +324,9 @@ city_pop = T["B01003"][0][CITY_PLACE][1]
 in_pop = sum(c["pop"] for c in CELLS.values() if c["in_area"])
 if AREA == "city":
     check("People in cells match the Census figure for the city", abs(in_pop / city_pop - 1) < .05, f"{in_pop:,.0f} against {city_pop:,.0f} (blocks inside the outline: {city_direct:,.0f})")
+    for f, t, cols in (("households", "B11001", [1]), ("no_car_households", "B25044", [3, 10])):
+        a, b = sum(c[f] for c in CELLS.values() if c["in_area"]), sum(T[t][0][CITY_PLACE][i] for i in cols)
+        check(f"{f} match the Census figure for the city", abs(a / b - 1) < .07, f"{a:,.0f} against {b:,.0f}")
 else:
     want = sum(b.get("est", 0) for b in blocks.values() if area.contains(Point(b["xy"])))
     check("People in cells match blocks inside the outline", abs(in_pop / want - 1) < .1, f"{in_pop:,.0f} against {want:,.0f}")
@@ -442,7 +449,8 @@ span = [d0 + dt.timedelta(i) for i in range((d1 - d0).days + 1)]
 span = [d for d in span if d.weekday() in (1, 2, 3)][-26:]  # recent Tuesdays to Thursdays
 counts = {d: sum(per_service[s] for s in running(d)) for d in span}
 usual = collections.Counter(counts.values()).most_common(1)[0][0]  # the ordinary day, not a holiday
-day = max(d for d in span if counts[d] == usual)
+usual_days = [d for d in span if counts[d] == usual and not (d.month == 12 and d.day > 20)] or [d for d in span if counts[d] == usual]
+day = usual_days[len(usual_days) // 2]
 on = running(day)
 stop_cell = {s["stop_id"]: cell_of(float(s["stop_lat"]), float(s["stop_lon"])) for s in gtfs("stops.txt") if s.get("stop_lat")}
 times, used = collections.defaultdict(list), 0
@@ -670,7 +678,7 @@ for apn, (p, g) in sorted(parcels.items()):
         dropped["lot has an active business on the map"] += 1
     else:
         spaces.append(dict(id=f"lot-{apn}", kind="vacant_lot", lat=round(lat, 5), lon=round(lon, 5), cell=c, address=(p["ADDRESS"] or "").strip() or None, zone=z, size_sqft=sqft, size_status="measured", rent=None, condition=None,
-                           source="City of Sacramento Vacant Lot Program", date=ldate, evidence="Open case in the City's Vacant Lot Program. Size is measured from the City's lot outline. Date is when the City last updated the list.", allowed_types=None))
+                           source="City of Sacramento Vacant Lot Program", date=ldate, evidence="Open case in the City's Vacant Lot Program. Size is measured from the City's lot outline. Date is when the City last updated the list. It gives no date for each case, so check the lot is still empty.", allowed_types=None))
 source("City Vacant Lot Program", "Open vacant lot cases in zones for commerce", lurl, ldate, len(spaces) - units, "measured", CITY_LICENCE)
 log("Spaces:", units, "units,", len(spaces) - units, "lots. Left out:", dict(dropped))
 check("Empty spaces found", units >= (3 if AREA == "core" else 15) and len(spaces) - units >= (5 if AREA == "core" else 100), f"{units} units, {len(spaces) - units} lots; left out {dict(dropped)}")
@@ -684,7 +692,7 @@ ITEMS = {"grocery": (["FOODHOME"], "Food at home, bought at any shop"), "pharmac
          "clinic": (["560110"], "Physicians' services, out of pocket only"), "dentist": (["560210"], "Dental services, out of pocket only"), "pet": (["PETS"], "Pet food, supplies, services and vets"),
          "bookstore": (["590230"], "Books, including digital, bought anywhere"), "bike": (["600310"], "Bicycles")}
 EAT = ("restaurant", "fast_food", "cafe")
-codes = ["INCBEFTX", "RESTCOAO"] + [c for cs, _ in ITEMS.values() for c in cs]
+codes = ["INCBEFTX", "FOODAWAY"] + [c for cs, _ in ITEMS.values() for c in cs]
 BLS = "https://api.bls.gov/publicAPI/v1/timeseries/data/"
 try:
     ids, data = [f"CXU{c}LB01{q:02d}M" for c in codes for q in range(2, 7)], {}
@@ -709,13 +717,13 @@ try:
             spending[t] = dict(by_income=v, year=int(y), status="measured", source=f"BLS Consumer Expenditure Survey, national, item {'+'.join(cs)}", note=note + ". US average, not Sacramento.")
         else:
             NOTES.append(f"No complete spending figures for {t} ({'+'.join(cs)}).")
-    y, v = by_fifth(["RESTCOAO"])
+    y, v = by_fifth(["FOODAWAY"])
     if v:
         tot = sum(by_type[t] for t in EAT)
         for t in EAT:
             sh = by_type[t] / tot
-            spending[t] = dict(by_income=[[i, round(d * sh, 1)] for i, d in v], year=int(y), status="estimated", source="BLS Consumer Expenditure Survey, national, item RESTCOAO, split by local outlet counts",
-                               note=f"BLS gives one figure for all meals out. {sh:.0%} is given to this type because it has {by_type[t]} of the {tot} places to eat mapped here. This assumes the average place of each type sells the same.")
+            spending[t] = dict(by_income=[[i, round(d * sh, 1)] for i, d in v], year=int(y), status="estimated", source="BLS Consumer Expenditure Survey, national, item FOODAWAY, split by local outlet counts",
+                               note=f"One BLS figure covers all food away from home, including school, work and travel meals. {sh:.0%} is given to this type because it has {by_type[t]} of the {tot} places to eat mapped here. This assumes the average place of each type sells the same. US average, not Sacramento.")
     check("Spending for most business types", len(spending) >= 14, f"{len(spending)} types: {', '.join(sorted(spending))}")
     check("Income rises across the five groups", all(a[0] < b[0] for s in spending.values() for a, b in zip(s["by_income"], s["by_income"][1:])), [x[0] for x in v or []])
     source("BLS Consumer Expenditure Survey", "Household spending by income fifth (US)", BLS, str(max(s["year"] for s in spending.values())), sum(map(len, data.values())), "measured", PUBLIC)
