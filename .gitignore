@@ -31,3 +31,7 @@ dist/
 Thumbs.db
 .vscode/
 .idea/
+
+# Made-up test data for the page (tests/make_site_fixture.py). Never commit it.
+data/fixture*/
+tests/fixture*/
