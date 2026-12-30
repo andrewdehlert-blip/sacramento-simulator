@@ -1,0 +1,93 @@
+name: Build Model
+
+# Tests the model, runs it on data/clean and commits data/site.
+# If something fails, the error text is committed to data/model_errors.txt.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "data/clean/**"
+      - scripts/build_model.py
+      - scripts/make_test_data.py
+      - scripts/test_cells.json
+      - tests/**
+      - requirements.txt
+      - .github/workflows/build-model.yml
+  # Pushes made by another workflow do not start this one, so also follow it directly.
+  workflow_run:
+    workflows: ["Refresh Data"]
+    types: [completed]
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: build-model-${{ github.event.workflow_run.head_branch || github.ref_name }}
+
+jobs:
+  build:
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      BRANCH: ${{ github.event.workflow_run.head_branch || github.ref_name }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BRANCH }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -r requirements.txt pytest 2>&1 | tee "$RUNNER_TEMP/log.txt"
+      - name: Test the model on made-up data
+        run: python -m pytest tests -q 2>&1 | tee "$RUNNER_TEMP/log.txt"
+      - name: Build data/site
+        run: |
+          if [ ! -f data/clean/cells.json ]; then
+            echo "No data/clean on this branch yet, so there is nothing to build."
+            exit 0
+          fi
+          python scripts/build_model.py 2>&1 | tee "$RUNNER_TEMP/log.txt"
+          rm -f data/model_errors.txt
+      - name: Save the result
+        run: |
+          {
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add -A data
+            if git diff --cached --quiet; then
+              echo "Nothing changed."
+            else
+              git commit -m "Update model results"
+              git pull --rebase origin "$BRANCH"
+              git push origin "HEAD:$BRANCH"
+              echo "pushed=yes" >> "$GITHUB_ENV"
+            fi
+          } 2>&1 | tee "$RUNNER_TEMP/log.txt"
+      - name: Refresh the live page
+        # commits made by a workflow may not start a Pages build on their own
+        if: env.pushed == 'yes' && env.BRANCH == github.event.repository.default_branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || echo "::warning::Could not ask for a Pages build."
+      - name: Save the error text
+        if: failure()
+        run: |
+          git rebase --abort 2>/dev/null || true
+          git fetch origin "$BRANCH"
+          git checkout -f -B errors "origin/$BRANCH"
+          mkdir -p data
+          { echo "Run $GITHUB_RUN_ID on $BRANCH, $(date -u '+%Y-%m-%d %H:%M UTC')"; tail -n 80 "$RUNNER_TEMP/log.txt"; } > data/model_errors.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/model_errors.txt
+          git commit -m "Save model error text"
+          git push origin "HEAD:$BRANCH"
