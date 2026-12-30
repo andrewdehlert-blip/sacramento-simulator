@@ -1,6 +1,6 @@
 {
- "area": "city",
- "run": "2026-12-30 03:30 UTC",
+ "area": "core",
+ "run": "2026-12-30 03:34 UTC",
  "passed": true,
  "checks": [
   {
@@ -39,19 +39,9 @@
    "detail": "1,594,006 against 1,594,006"
   },
   {
-   "name": "People in cells match the Census figure for the city",
+   "name": "People in cells match blocks inside the outline",
    "passed": true,
-   "detail": "528,146 against 528,706 (blocks inside the outline: 527,929)"
-  },
-  {
-   "name": "households match the Census figure for the city",
-   "passed": true,
-   "detail": "200,036 against 200,321"
-  },
-  {
-   "name": "no_car_households match the Census figure for the city",
-   "passed": true,
-   "detail": "16,938 against 16,852"
+   "detail": "35,555 against 35,870"
   },
   {
    "name": "Departure shares add up to 1",
@@ -71,17 +61,17 @@
   {
    "name": "Commutes add up to jobs",
    "passed": true,
-   "detail": "447,310 commuters into cells against 447,310 jobs"
+   "detail": "179,968 commuters into cells against 179,968 jobs"
   },
   {
    "name": "Commutes add up to resident workers",
    "passed": true,
-   "detail": "326,956 against 329,737 (people working in other states are not in the pairs)"
+   "detail": "36,947 against 37,265 (people working in other states are not in the pairs)"
   },
   {
    "name": "Jobs in the area are a sensible part of the county",
    "passed": true,
-   "detail": "356,678 of 735,652"
+   "detail": "130,023 of 735,652"
   },
   {
    "name": "No headway-only trips in the timetable",
@@ -89,14 +79,44 @@
    "detail": "frequencies.txt is empty or absent"
   },
   {
+   "name": "Transit day is an ordinary term-time weekday",
+   "passed": true,
+   "detail": "Thursday 08 October 2026"
+  },
+  {
    "name": "Weekday departures found",
    "passed": true,
-   "detail": "60,195 departures, 2,396 trips, on 2026-11-25"
+   "detail": "15,670 departures, 2,396 trips, on 2026-10-08"
+  },
+  {
+   "name": "Points, outlines and multi-part outlines all read",
+   "passed": true,
+   "detail": "{'node': 456, 'way': 97}"
+  },
+  {
+   "name": "Businesses found in OpenStreetMap",
+   "passed": true,
+   "detail": "553"
+  },
+  {
+   "name": "City layer business register read in full",
+   "passed": true,
+   "detail": "64,918 of 64,918 rows"
+  },
+  {
+   "name": "Business register has usable addresses",
+   "passed": true,
+   "detail": "2,838 addresses with an active storefront-type licence"
+  },
+  {
+   "name": "City layer business addresses read in full",
+   "passed": true,
+   "detail": "23,752 of 23,752 rows"
   },
   {
    "name": "Businesses found",
    "passed": true,
-   "detail": "1,977"
+   "detail": "899: 553 from OpenStreetMap, 346 from the City register"
   },
   {
    "name": "Every business type found",
@@ -104,19 +124,19 @@
    "detail": "none of: nothing missing"
   },
   {
-   "name": "City layer account_data_with_header_NEW read in full",
-   "passed": true,
-   "detail": "64,918 of 64,918 rows"
-  },
-  {
-   "name": "Business register has usable addresses",
-   "passed": true,
-   "detail": "4,577 active storefront-type licences with an address"
-  },
-  {
    "name": "City layer Vacant_Lot_Program read in full",
    "passed": true,
    "detail": "4,826 of 4,826 rows"
+  },
+  {
+   "name": "City layer BldgPermitIssued_Archive, new buildings read in full",
+   "passed": true,
+   "detail": "10,269 of 10,269 rows"
+  },
+  {
+   "name": "City layer BldgPermitIssued_CurrentYear, new buildings read in full",
+   "passed": true,
+   "detail": "340 of 340 rows"
   },
   {
    "name": "Vacant lot cases include open ones",
@@ -126,7 +146,7 @@
   {
    "name": "Empty spaces found",
    "passed": true,
-   "detail": "52 units, 791 lots; left out {'newer active licence at the same address': 3, 'unit in use again on the map': 2, 'lot not zoned for commerce': 4030, 'lot under 1000 sq ft': 4, 'lot has an active business on the map': 1}"
+   "detail": "20 units, 126 lots; left out {'newer active licence at the same address': 1, 'unit in use again on the map': 1, 'lot not zoned for commerce': 195, 'lot under 1000 sq ft': 1, 'lot outside the area': 4504}"
   },
   {
    "name": "Spending for most business types",
@@ -141,12 +161,12 @@
   {
    "name": "Cells found",
    "passed": true,
-   "detail": "2,376 in the area, 1,697 around it"
+   "detail": "87 in the area, 239 around it"
   },
   {
    "name": "All coordinates are in the area",
    "passed": true,
-   "detail": "6,893 points within 38.412,-121.585 to 38.712,-121.337"
+   "detail": "1,371 points within 38.535,-121.542 to 38.613,-121.436"
   },
   {
    "name": "Ids are unique",
@@ -166,17 +186,17 @@
   {
    "name": "Commercial shares are between 0 and 1",
    "passed": true,
-   "detail": "2376 of 2376 area cells have zoning"
+   "detail": "87 of 87 area cells have zoning"
   },
   {
    "name": "Incomes are plausible",
    "passed": true,
-   "detail": "14,018 to 250,001; 798 area cells unknown"
+   "detail": "16,707 to 141,944; 5 area cells unknown"
   },
   {
    "name": "Area cells have a neighborhood",
    "passed": true,
-   "detail": "62 without one"
+   "detail": "0 without one"
   },
   {
    "name": "No emails or phone numbers",
@@ -186,59 +206,168 @@
   {
    "name": "Files are small enough for the page",
    "passed": true,
-   "detail": "7.9 MB"
+   "detail": "0.7 MB"
   }
  ],
- "notes": [],
+ "notes": [
+  "Allowed uses are not filled in: the City code site (codelibrary.amlegal.com) refused automated access (HTTP 403)."
+ ],
  "counts": {
-  "cells": 4073,
-  "cells_in_area": 2376,
-  "people": 528146,
-  "jobs": 356678,
-  "commute_pairs": 124777,
-  "businesses": 1977,
+  "cells": 326,
+  "cells_in_area": 87,
+  "people": 35555,
+  "jobs": 130023,
+  "commute_pairs": 7058,
+  "businesses": 899,
   "businesses_by_type": {
-   "fast_food": 408,
-   "restaurant": 500,
-   "convenience": 111,
-   "dentist": 37,
-   "cafe": 187,
-   "bar": 71,
-   "bakery": 32,
-   "grocery": 98,
-   "gym": 38,
-   "hair_beauty": 122,
-   "pharmacy": 39,
-   "laundry": 32,
-   "clothing": 89,
-   "pet": 31,
-   "bank": 85,
-   "childcare": 12,
-   "clinic": 43,
-   "hardware": 16,
-   "bookstore": 15,
-   "bike": 11
+   "grocery": {
+    "osm": 8,
+    "register_added": 7,
+    "register_already_in_osm": 9,
+    "register_has_this_type": true
+   },
+   "convenience": {
+    "osm": 22,
+    "register_added": 20,
+    "register_already_in_osm": 8,
+    "register_has_this_type": true
+   },
+   "pharmacy": {
+    "osm": 4,
+    "register_added": 5,
+    "register_already_in_osm": 0,
+    "register_has_this_type": true
+   },
+   "restaurant": {
+    "osm": 204,
+    "register_added": 69,
+    "register_already_in_osm": 163,
+    "register_has_this_type": true
+   },
+   "fast_food": {
+    "osm": 50,
+    "register_added": 0,
+    "register_already_in_osm": 0,
+    "register_has_this_type": false
+   },
+   "cafe": {
+    "osm": 82,
+    "register_added": 13,
+    "register_already_in_osm": 32,
+    "register_has_this_type": true
+   },
+   "bar": {
+    "osm": 56,
+    "register_added": 16,
+    "register_already_in_osm": 18,
+    "register_has_this_type": true
+   },
+   "bakery": {
+    "osm": 9,
+    "register_added": 5,
+    "register_already_in_osm": 5,
+    "register_has_this_type": true
+   },
+   "gym": {
+    "osm": 10,
+    "register_added": 0,
+    "register_already_in_osm": 0,
+    "register_has_this_type": false
+   },
+   "hair_beauty": {
+    "osm": 30,
+    "register_added": 87,
+    "register_already_in_osm": 13,
+    "register_has_this_type": true
+   },
+   "laundry": {
+    "osm": 10,
+    "register_added": 2,
+    "register_already_in_osm": 2,
+    "register_has_this_type": true
+   },
+   "clothing": {
+    "osm": 15,
+    "register_added": 0,
+    "register_already_in_osm": 0,
+    "register_has_this_type": false
+   },
+   "hardware": {
+    "osm": 1,
+    "register_added": 0,
+    "register_already_in_osm": 0,
+    "register_has_this_type": false
+   },
+   "childcare": {
+    "osm": 4,
+    "register_added": 4,
+    "register_already_in_osm": 0,
+    "register_has_this_type": true
+   },
+   "clinic": {
+    "osm": 6,
+    "register_added": 76,
+    "register_already_in_osm": 1,
+    "register_has_this_type": true
+   },
+   "dentist": {
+    "osm": 5,
+    "register_added": 38,
+    "register_already_in_osm": 2,
+    "register_has_this_type": true
+   },
+   "bank": {
+    "osm": 14,
+    "register_added": 0,
+    "register_already_in_osm": 0,
+    "register_has_this_type": false
+   },
+   "pet": {
+    "osm": 6,
+    "register_added": 4,
+    "register_already_in_osm": 1,
+    "register_has_this_type": true
+   },
+   "bookstore": {
+    "osm": 11,
+    "register_added": 0,
+    "register_already_in_osm": 0,
+    "register_has_this_type": false
+   },
+   "bike": {
+    "osm": 6,
+    "register_added": 0,
+    "register_already_in_osm": 0,
+    "register_has_this_type": false
+   }
   },
-  "vacant_units": 52,
-  "vacant_lots": 791,
-  "names_withheld": 5,
+  "register_rows_not_used": {
+   "not at an address the City marks as business (home, mobile or outside the city)": 230,
+   "outside the area": 1264,
+   "second licence for the same premises": 69,
+   "home and business address in a housing zone": 6,
+   "map says this place closed after the licence began": 1
+  },
+  "vacant_units": 20,
+  "vacant_lots": 126,
+  "names_withheld": 2,
   "left_out": {
-   "newer active licence at the same address": 3,
-   "unit in use again on the map": 2,
-   "lot not zoned for commerce": 4030,
-   "lot under 1000 sq ft": 4,
-   "lot has an active business on the map": 1
+   "newer active licence at the same address": 1,
+   "unit in use again on the map": 1,
+   "lot not zoned for commerce": 195,
+   "lot under 1000 sq ft": 1,
+   "lot outside the area": 4504
   },
   "spending_types": 17
  },
  "bytes": {
-  "area.geojson": 74956,
-  "businesses.json": 283724,
-  "cells.json": 2109589,
-  "commute.json": 4939050,
+  "area.geojson": 4681,
+  "businesses.json": 141409,
+  "cells.json": 172445,
+  "commute.json": 276974,
   "depart_time.json": 467,
-  "sources.json": 5587,
-  "spaces.json": 431961,
-  "spending.json": 5541
+  "sources.json": 6413,
+  "spaces.json": 76165,
+  "spending.json": 5535
  }
 }
