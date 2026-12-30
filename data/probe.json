@@ -1,2512 +1,328 @@
 {
-"lots": [
-[
-"Open",
-4826
-]
-],
-"zones": [
-[
-"MIP",
-"Manufacturing-Industrial Park Zone",
-3
-],
-[
-"R-1A",
-"Single-Unit or Duplex Dwelling Zone",
-1764
-],
-[
-"M-T",
-"Industrial and Transit-Area Zone",
-6
-],
-[
-"HC",
-"Highway Commercial Zone",
-13
-],
-[
-"R-1",
-"Single-Unit Dwelling Zone",
-4409
-],
-[
-"R-5",
-"High-Rise Residential Zone",
-61
-],
-[
-"TC",
-"Transportation Corridor Zone",
-44
-],
-[
-"R-1B",
-"Single-Unit or Duplex Dwelling Zone",
-187
-],
-[
-"RMX",
-"Residential Mixed Use Zone",
-245
-],
-[
-"RE",
-"Rural Estates Zone",
-11
-],
-[
-"R-3",
-"Multi-Unit Dwelling Zone",
-300
-],
-[
-"R-2",
-"Duplex Dwelling Zone",
-131
-],
-[
-"C-2",
-"General Commercial Zone",
-1321
-],
-[
-"M-1",
-"Light Industrial Zone",
-257
-],
-[
-"M-2",
-"Heavy Industrial Zone",
-78
-],
-[
-"C-3",
-"Central Business District Zone",
-125
-],
-[
-"A-OS",
-"Agricultural-Open Space Zone",
-164
-],
-[
-"RO",
-"Residential Office Zone",
-107
-],
-[
-"H",
-"Hospital Zone",
-21
-],
-[
-"R-2A",
-"Multi-Unit Dwelling Zone",
-225
-],
-[
-"R-3A",
-"Multi-Unit Dwelling Zone",
-340
-],
-[
-"A",
-"Agricultural Zone",
-121
-],
-[
-"R-2B",
-"Multi-Unit Dwelling Zone",
-266
-],
-[
-"ARP-F",
-"American River Parkway-Floodplain Zone",
-21
-],
-[
-"MRD",
-"Manufacturing, Research and Development Zone",
-8
-],
-[
-"R-4A",
-"Multi-Unit Dwelling Zone",
-4
-],
-[
-"OB",
-"Low-Rise Mixed-Use Zone",
-175
-],
-[
-"C-1",
-"Limited Commercial Zone",
-174
-],
-[
-"C-4",
-"Heavy Commercial Zone",
-102
-],
-[
-"R-4",
-"Multi-Unit Dwelling Zone",
-106
-],
-[
-"SC",
-"Shopping Center Zone",
-59
-],
-[
-"EC",
-"Employment Center Zone",
-51
-],
-[
-"F",
-"Flood Zone",
-41
-]
-],
-"zone_types": [
-[
-"O",
-409
-],
-[
-"T",
-2
-],
-[
-"A",
-1
-],
-[
-"R",
-8156
-],
-[
-"C",
-2019
-],
-[
-"I",
-353
-]
-],
-"hoods": [
-"Airport",
-"Alhambra Triangle",
-"Alkali Flat",
-"American River Parkway",
-"Arden Fair",
-"Avondale",
-"Belvedere",
-"Ben Ali",
-"Boulevard Park",
-"Brentwood",
-"CSUS",
-"Cal Expo",
-"Campus Commons",
-"Cannon Industrial Park",
-"Carleton Tract",
-"Central Oak Park",
-"College Town",
-"College/Glen",
-"Colonial Heights",
-"Colonial Manor",
-"Colonial Village",
-"Creekside",
-"Curtis Park",
-"Del Paso Heights",
-"Del Paso Park",
-"Depot Park",
-"Dos Rios Triangle",
-"Downtown",
-"East Del Paso Heights",
-"East Sacramento",
-"Elder Creek",
-"Elmhurst",
-"Erikson Industrial Park",
-"Fairgrounds",
-"Florin Fruitridge Industrial Park",
-"Freeport Manor",
-"Fruitridge Manor",
-"Gardenland",
-"Gateway Center",
-"Gateway West",
-"Glen Elder",
-"Glenwood Meadows",
-"Golf Course Terrace",
-"Granite Regional Park",
-"Greenbriar",
-"Greenhaven",
-"Hagginwood",
-"Hansen Park Golf Course Site",
-"Heritage Park",
-"Hollywood Park",
-"Johnson Business Park",
-"Johnson Heights",
-"Land Park",
-"Lawrence Park",
-"Little Pocket",
-"Mangan Park",
-"Mansion Flats",
-"Marshall School",
-"Meadowview",
-"Med Center",
-"Metro Center",
-"Midtown / Winn Park / Capital Avenue",
-"Morrison Creek",
-"Natomas Corporate Center",
-"Natomas Creek",
-"Natomas Crossing",
-"Natomas Park",
-"New Brighton",
-"New Era Park",
-"Newton Booth",
-"Noralto",
-"North City Farms",
-"North Oak Park",
-"Northgate",
-"Northpointe",
-"Norwood I-80",
-"Norwood Tech",
-"Oak Knoll",
-"Old North Sacramento",
-"Old Sacramento",
-"Parker Homes",
-"Parkway",
-"Pell/Main Industrial Park",
-"Pocket",
-"Point West",
-"Power Ridge",
-"RP - Sports Complex",
-"Raley Industrial Park",
-"Ramona Village",
-"Regency Park",
-"Richardson Village",
-"Richmond Grove",
-"River Gardens",
-"River Park",
-"Robla",
-"SCC",
-"Sierra Oaks",
-"South City Farms",
-"South Hagginwood",
-"South Land Park",
-"South Natomas",
-"South Oak Park",
-"Southeast Village",
-"Southern Pacific / Richards",
-"Southside Park",
-"Strawberry Manor",
-"Sundance Lake",
-"Swanston Estates",
-"Tahoe Park",
-"Tahoe Park East",
-"Tahoe Park South",
-"Tallac Village",
-"Upper Land Park",
-"Valley Hi / North Laguna",
-"Valleyview Acres",
-"Village 12",
-"Village 14",
-"Village 5",
-"Village 7",
-"Village Green",
-"West Del Paso Heights",
-"West Tahoe Park",
-"Westlake",
-"Willowcreek",
-"Wills Acres",
-"Woodbine",
-"Woodlake",
-"Youngs Heights",
-"Z'berg Park"
-],
-"addresses": "FAILED Traceback (most recent call last):\n  File \"/home/runner/work/sacramento-simulator/sacramento-simulator/scripts/probe.py\", line 22, in d\n    try: O[name] = fn()\n                   ^^^^\n  File \"/home/runner/work/sacramento-simulator/sacramento-simulator/scripts/probe.py\", line 39, in _\n    return dict(fields=[f[\"name\"] for f in m[\"fields\"]], geom=m.get(\"geometryType\"), max=m.get(\"maxRecordCount\"), n=q(u + \"/0\", returnCountOnly=\"true\")[\"count\"])\n                                           ~^^^^^^^^^^\nKeyError: 'fields'\n",
-"register": {
-"read": 60000,
-"geometry": null,
-"fields": {
-"OBJECTID": {
-"type": "esriFieldTypeOID",
-"filled": 60000,
-"distinct": 60000,
-"common": []
+"addresses": {
+"https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/All_Addresses/FeatureServer/2": {
+"name": "All Addresses",
+"geom": "esriGeometryPolygon",
+"max": 2000,
+"count": {
+"count": 255714
 },
-"Account_Number": {
-"type": "esriFieldTypeString",
-"filled": 60000,
-"distinct": 60000,
-"common": []
+"sample": [
+{
+"OBJECTID": 69973,
+"FULLADDRESS": "200 RICHARDS BLVD",
+"CITY": "SACRAMENTO",
+"STATE": "CA",
+"ZIP": 95811,
+"ADDRESSTYPE": "B",
+"MAILTYPE": "Business",
+"ISPRIMARY": "Y",
+"ADDRESSID": 831781,
+"PARCELID": "00100400310000",
+"LANDMARKID": null,
+"APN": "001-0040-031-0000",
+"APN_NODASH": "00100400310000",
+"ESRI_OID": 1,
+"Shape__Area": 40098.6630859375,
+"Shape__Length": 836.9149952648943
 },
-"Business_Name": {
-"type": "esriFieldTypeString",
-"filled": 60000,
-"distinct": 55548
+{
+"OBJECTID": 69974,
+"FULLADDRESS": "210 RICHARDS BLVD",
+"CITY": "SACRAMENTO",
+"STATE": "CA",
+"ZIP": 95811,
+"ADDRESSTYPE": "RB",
+"MAILTYPE": "Resident and Business",
+"ISPRIMARY": "Y",
+"ADDRESSID": 831782,
+"PARCELID": "00100400340000",
+"LANDMARKID": null,
+"APN": "001-0040-034-0000",
+"APN_NODASH": "00100400340000",
+"ESRI_OID": 2,
+"Shape__Area": 34506.0654296875,
+"Shape__Length": 767.622784438757
 },
-"Business_Description": {
-"type": "esriFieldTypeString",
-"filled": 59869,
-"distinct": 156,
-"common": [
-[
-"Service - General",
-4443
-],
-[
-"Retail Sales - General",
-4358
-],
-[
-"Rental - Commercial",
-2780
-],
-[
-"Consultant",
-2572
-],
-[
-"Other",
-2258
-],
-[
-"Rental - Residential",
-1981
-],
-[
-"Restaurants ",
-1891
-],
-[
-"House Cleaning - Janitorial Services",
-1828
-],
-[
-"Contractors - General ",
-1712
-],
-[
-"Retail Sales - Online",
-1624
-],
-[
-"Short-Term Rental",
-1557
-],
-[
-"Beauty - Parlors & Shops",
-1453
-],
-[
-"Contractors - Construction",
-1255
-],
-[
-"Gardeners, Landscaping ",
-1115
-],
-[
-"Service - Repairs",
-1109
-],
-[
-"Attorneys",
-1088
-],
-[
-"Automotive - Repair",
-983
-],
-[
-"Automobile Dealers - New / Used",
-941
-],
-[
-"Contractors - Sub ",
-891
-],
-[
-"Counseling/Therapy/Psychology Services",
-795
-],
-[
-"Artist",
-778
-],
-[
-"Beauty - Independent Stylist",
-748
-],
-[
-"Service Provider",
-724
-],
-[
-"Non-profit",
-708
-],
-[
-"Schools, Teachers, Educators",
-660
-],
-[
-"Food - Other",
-644
-],
-[
-"Manufacturing",
-606
-],
-[
-"Medical Offices",
-605
-],
-[
-"Information Technology/IT",
-603
-],
-[
-"Accounting - Bookkeeping",
-587
-],
-[
-"Wholesale Business",
-585
-],
-[
-"Massage - Establishment",
-576
-],
-[
-"Architects & Engineers ",
-509
-],
-[
-"Photography",
-501
-],
-[
-"Fitness/Personal Trainer",
-474
-],
-[
-"Entertainment",
-453
-],
-[
-"Real Estate Agents & Agencies",
-427
-],
-[
-"Medical - Other",
-423
-],
-[
-"Security Systems/Guard Service ",
-401
-],
-[
-"Transportation/Rentals",
-386
-],
-[
-"Legal Services - Other",
-386
-],
-[
-"Dental Offices",
-377
-],
-[
-"Taxicabs",
-372
-],
-[
-"Healing (Alternative)/Healthcare",
-364
-],
-[
-"Trucking/Hauling",
-361
-],
-[
-"Mobile Vendor - Food",
-352
-],
-[
-"Cafes",
-316
-],
-[
-"Catering",
-302
-],
-[
-"Automotive - Parts",
-288
-],
-[
-"Barbershops",
-268
-],
-[
-"Advertising ",
-238
-],
-[
-"Equip. Rentals",
-235
-],
-[
-"Air Cond/Heating (HVAC) ",
-224
-],
-[
-"Independent Contractor",
-223
-],
-[
-"Pet Care/Grooming/Boarding/Supplies",
-221
-],
-[
-"Cottage Food Operation",
-220
-],
-[
-"Convenience Store",
-214
-],
-[
-"Hotels & Motels",
-209
-],
-[
-"Distributor",
-209
-],
-[
-"Massage - Technician",
-204
+{
+"OBJECTID": 69975,
+"FULLADDRESS": "210 RICHARDS BLVD",
+"CITY": "SACRAMENTO",
+"STATE": "CA",
+"ZIP": 95811,
+"ADDRESSTYPE": "RB",
+"MAILTYPE": "Resident and Business",
+"ISPRIMARY": "Y",
+"ADDRESSID": 831782,
+"PARCELID": "00100400350000",
+"LANDMARKID": null,
+"APN": "001-0040-035-0000",
+"APN_NODASH": "00100400350000",
+"ESRI_OID": 3,
+"Shape__Area": 70695.447265625,
+"Shape__Length": 1149.8144357323904
+}
 ]
-]
+}
 },
-"Business_Start_Date": {
-"type": "esriFieldTypeDate",
-"filled": 59990,
-"distinct": 10041,
-"common": [
+"cx": {
+"dims": [
+"category",
+"characteristics",
+"demographics",
+"item",
+"process",
+"seasonal",
+"subcategory"
+],
+"indexed": "2025-12-20T02:12:35.258Z",
+"category": [
 [
-"1577865600000",
-431
+"ADDENDA",
+"Assets and liabilities, and other financial info"
 ],
 [
-"791798400000",
-409
+"CUCHARS",
+"Consumer Characteristics"
 ],
 [
-"1546329600000",
-340
+"EXPEND",
+"Expenditures"
 ],
 [
-"1609488000000",
-330
-],
-[
-"1641024000000",
-295
-],
-[
-"1514793600000",
-263
-],
-[
-"1672560000000",
-243
-],
-[
-"1704096000000",
-221
-],
-[
-"63100800000",
-218
-],
-[
-"1735718400000",
-185
-],
-[
-"1767254400000",
-178
-],
-[
-"1483257600000",
-164
-],
-[
-"1593586800000",
-160
-],
-[
-"1656658800000",
-151
-],
-[
-"1451635200000",
-142
-],
-[
-"1538377200000",
-141
-],
-[
-"1630479600000",
-140
-],
-[
-"1617260400000",
-138
-],
-[
-"1561964400000",
-137
-],
-[
-"1601535600000",
-135
-],
-[
-"1175238000000",
-132
-],
-[
-"1654066800000",
-132
-],
-[
-"1667286000000",
-130
-],
-[
-"1622530800000",
-129
-],
-[
-"1646121600000",
-128
-],
-[
-"1633071600000",
-128
-],
-[
-"1625122800000",
-127
-],
-[
-"1682924400000",
-125
-],
-[
-"1648796400000",
-125
-],
-[
-"1234339200000",
-123
-],
-[
-"1685602800000",
-122
-],
-[
-"1680332400000",
-121
-],
-[
-"1635750000000",
-121
-],
-[
-"1554102000000",
-120
-],
-[
-"1569913200000",
-119
-],
-[
-"1590994800000",
-119
-],
-[
-"1612166400000",
-118
-],
-[
-"1491030000000",
-118
-],
-[
-"1527836400000",
-117
-],
-[
-"1598943600000",
-117
-],
-[
-"1614585600000",
-117
-],
-[
-"1110528000000",
-116
-],
-[
-"1420099200000",
-116
-],
-[
-"1659337200000",
-113
-],
-[
-"1205910000000",
-111
-],
-[
-"1533106800000",
-107
-],
-[
-"1142236800000",
-106
-],
-[
-"1522566000000",
-105
-],
-[
-"1564642800000",
-104
-],
-[
-"1551427200000",
-104
-],
-[
-"1677657600000",
-104
-],
-[
-"1530428400000",
-103
-],
-[
-"1643702400000",
-103
-],
-[
-"1669881600000",
-103
-],
-[
-"1388563200000",
-101
-],
-[
-"1662015600000",
-98
-],
-[
-"1549008000000",
-97
-],
-[
-"1357027200000",
-97
-],
-[
-"1675238400000",
-95
-],
-[
-"1556694000000",
-95
+"INCOME",
+"Income and Taxes"
 ]
-]
-},
-"Business_Close_Date": {
-"type": "esriFieldTypeDate",
-"filled": 15652,
-"distinct": 2357,
-"common": [
-[
-"1586242800000",
-83
-],
-[
-"1640937600000",
-79
-],
-[
-"1672473600000",
-78
-],
-[
-"1615449600000",
-74
-],
-[
-"1704009600000",
-67
-],
-[
-"1767168000000",
-63
-],
-[
-"1735632000000",
-60
-],
-[
-"1769414400000",
-55
-],
-[
-"1583996400000",
-55
-],
-[
-"1609401600000",
-53
-],
-[
-"1690354800000",
-51
-],
-[
-"1607328000000",
-50
-],
-[
-"1621407600000",
-47
-],
-[
-"1591599600000",
-46
-],
-[
-"1759302000000",
-46
-],
-[
-"1601276400000",
-45
-],
-[
-"1603177200000",
-45
-],
-[
-"1754463600000",
-44
-],
-[
-"1600844400000",
-44
-],
-[
-"1575878400000",
-44
-],
-[
-"1727679600000",
-42
-],
-[
-"1633935600000",
-41
-],
-[
-"1672560000000",
-38
-],
-[
-"1641024000000",
-36
-],
-[
-"1719730800000",
-36
-],
-[
-"1704096000000",
-36
-],
-[
-"1586847600000",
-36
-],
-[
-"1762243200000",
-36
-],
-[
-"1646121600000",
-35
-],
-[
-"1592982000000",
-35
-],
-[
-"1759129200000",
-35
-],
-[
-"1578297600000",
-34
-],
-[
-"1615276800000",
-34
-],
-[
-"1760425200000",
-34
-],
-[
-"1600671600000",
-33
-],
-[
-"1561359600000",
-33
-],
-[
-"1656572400000",
-32
-],
-[
-"1635922800000",
-32
-],
-[
-"1601017200000",
-32
-],
-[
-"1762156800000",
-31
-],
-[
-"1738742400000",
-31
-],
-[
-"1623654000000",
-30
-],
-[
-"1632985200000",
-29
-],
-[
-"1607673600000",
-29
-],
-[
-"1616655600000",
-29
-],
-[
-"1555743600000",
-29
-],
-[
-"1719817200000",
-29
-],
-[
-"1763452800000",
-29
-],
-[
-"1759906800000",
-29
-],
-[
-"1551772800000",
-28
-],
-[
-"1688108400000",
-28
-],
-[
-"1608019200000",
-28
-],
-[
-"1724223600000",
-28
-],
-[
-"1594105200000",
-27
-],
-[
-"1664521200000",
-27
-],
-[
-"1617260400000",
-27
-],
-[
-"1561532400000",
-27
-],
-[
-"1568703600000",
-27
-],
-[
-"1648018800000",
-27
-],
-[
-"1583910000000",
-27
-]
-]
-},
-"Current_Expire_Date": {
-"type": "esriFieldTypeDate",
-"filled": 59996,
-"distinct": 637,
-"common": [
-[
-"1806476400000",
-6118
-],
-[
-"1798704000000",
-3928
-],
-[
-"1814338800000",
-3809
-],
-[
-"1822287600000",
-3269
-],
-[
-"1711868400000",
-1781
-],
-[
-"1585638000000",
-1756
-],
-[
-"1648710000000",
-1586
-],
-[
-"1617174000000",
-1585
-],
-[
-"1830240000000",
-1556
-],
-[
-"1625036400000",
-1553
-],
-[
-"1640937600000",
-1545
-],
-[
-"1609401600000",
-1491
-],
-[
-"1743404400000",
-1487
-],
-[
-"1704009600000",
-1453
-],
-[
-"1774940400000",
-1453
-],
-[
-"1672473600000",
-1391
-],
-[
-"1554015600000",
-1378
-],
-[
-"1782802800000",
-1313
-],
-[
-"1735632000000",
-1302
-],
-[
-"1680246000000",
-1261
-],
-[
-"1751266800000",
-1256
-],
-[
-"1632985200000",
-1248
-],
-[
-"1577779200000",
-1232
-],
-[
-"1656572400000",
-1189
-],
-[
-"1767168000000",
-1182
-],
-[
-"1561878000000",
-1160
-],
-[
-"1593500400000",
-1152
-],
-[
-"1759215600000",
-1141
-],
-[
-"1790751600000",
-1101
-],
-[
-"1719730800000",
-1091
-],
-[
-"1664521200000",
-1080
-],
-[
-"1601449200000",
-1061
-],
-[
-"1696057200000",
-993
-],
-[
-"1569826800000",
-944
-],
-[
-"1688108400000",
-940
-],
-[
-"1727679600000",
-789
-],
-[
-"1796025600000",
-168
-],
-[
-"1793430000000",
-32
-],
-[
-"1559286000000",
-27
-]
-]
-},
-"Current_License_Status": {
-"type": "esriFieldTypeString",
-"filled": 59997,
-"distinct": 7,
-"common": [
-[
-"Closed",
-21953
-],
-[
-"Active",
-21129
-],
-[
-"Expired",
-13660
-],
-[
-"Pending",
-1426
-],
-[
-"Inactive",
-1196
-],
-[
-"Training ",
-632
-]
-]
-},
-"Location_Street_Number": {
-"type": "esriFieldTypeString",
-"filled": 59590,
-"distinct": 7638
-},
-"Location_Direction": {
-"type": "esriFieldTypeString",
-"filled": 20330,
-"distinct": 10,
-"common": [
-[
-"ON FILE",
-17488
-],
-[
-"N",
-1012
-],
-[
-"W",
-641
-],
-[
-"S",
-607
-],
-[
-"E",
-458
-],
-[
-"NE",
-43
-],
-[
-"SW",
-35
-]
-]
-},
-"Location_Street_Name": {
-"type": "esriFieldTypeString",
-"filled": 59593,
-"distinct": 6614
-},
-"Location_Street_Type": {
-"type": "esriFieldTypeString",
-"filled": 58272,
-"distinct": 60
-},
-"Location_Unit": {
-"type": "esriFieldTypeString",
-"filled": 34413,
-"distinct": 3296,
-"common": [
-[
-"ON FILE",
-17488
-],
-[
-"A",
-504
-],
-[
-"100",
-495
-],
-[
-"B",
-431
-],
-[
-"200",
-421
-],
-[
-"STE 100",
-348
-],
-[
-"STE 200",
-312
-],
-[
-"STE A",
-249
-],
-[
-"C",
-240
-],
-[
-"300",
-190
-],
-[
-"STE B",
-189
-],
-[
-"1",
-179
-],
-[
-"110",
-164
-],
-[
-"D",
-159
-],
-[
-"STE 120",
-158
-],
-[
-"STE N",
-156
-],
-[
-"101",
-154
-],
-[
-"STE 300",
-149
-],
-[
-"2",
-147
-],
-[
-"3",
-137
-],
-[
-"4",
-118
-],
-[
-"130",
-113
-],
-[
-"120",
-112
-],
-[
-"STE 110",
-106
-],
-[
-"# A",
-105
-],
-[
-"STE C",
-102
-],
-[
-"150",
-100
-],
-[
-"STE 130",
-97
-],
-[
-"6",
-94
-],
-[
-"E",
-94
-],
-[
-"400",
-91
-],
-[
-"140",
-91
-],
-[
-"STE R",
-88
-],
-[
-"STE D",
-87
-],
-[
-"# 100",
-85
-],
-[
-"STE 150",
-85
-],
-[
-"5",
-84
-],
-[
-"F",
-76
-],
-[
-"STE 1",
-73
-],
-[
-"STE 140",
-72
 ],
+"characteristics": [
 [
-"STE 400",
-71
+"01",
+"All Consumer Units"
 ],
 [
-"8",
-67
+"02",
+"Under 30 years"
 ],
 [
-"105",
-66
+"03",
+"30 and older"
 ],
 [
-"102",
-64
+"04",
+"Under 50 years"
 ],
 [
-"103",
-64
+"05",
+"50 and older"
 ],
 [
-"201",
-63
+"06",
+"Under 55 years"
 ],
 [
-"STE 2",
-63
+"07",
+"55 and older"
 ],
 [
-"210",
-62
+"08",
+"Under 65 years"
 ],
 [
-"7",
-60
+"09",
+"65 and older"
 ],
 [
 "10",
-59
+"Ninth 10 percent"
 ],
 [
-"STE 101",
-59
+"11",
+"Highest 10 percent"
 ],
 [
-"500",
-57
-],
-[
-"250",
-57
-],
-[
-"# 200",
-54
-],
-[
-"G",
-52
-],
-[
-"# B",
-51
-],
-[
-"104",
-49
-],
-[
-"202",
-47
-],
-[
-"# C",
-47
-],
-[
-"STE E",
-47
+"12",
+"$70,000 to $79,999 before tax income(from 2003)"
 ]
+],
+"demographics": [
+[
+"LB01",
+"Quintiles of income before taxes"
+],
+[
+"LB02",
+"Income before taxes"
+],
+[
+"LB04",
+"Age of reference person"
+],
+[
+"LB05",
+"Size of consumer unit"
+],
+[
+"LB06",
+"Composition of consumer unit"
+],
+[
+"LB07",
+"Number of earners"
+],
+[
+"LB09",
+"Race of reference person"
+],
+[
+"LB10",
+"Hispanic or Latino origin of reference person"
+],
+[
+"LB11",
+"Region of residence"
+],
+[
+"LB12",
+"Occupation of reference person"
+],
+[
+"LB13",
+"Education of reference person"
+],
+[
+"LB14",
+"Highest education level of any member"
 ]
+],
+"item": {
+"FOODHOME": "Food at home",
+"FOODAWAY": "Food away from home",
+"ALCAWAY": "Away from home",
+"DRUGS": "Drugs",
+"APPAREL": "Apparel and services",
+"PERSCARE": "Personal care products and services",
+"650310": "Personal care services",
+"440210": "Apparel laundry and dry cleaning not coin-operated",
+"440120": "Coin-operated apparel laundry and dry cleaning",
+"HHPERSRV": "Personal services",
+"560110": "Physician's services",
+"560210": "Dental services",
+"PETS": "Pets",
+"610310": "Pet food",
+"610320": "Pet purchase, supplies, and medicine",
+"READING": "Reading",
+"600310": "Bicycles",
+"620111": "Social, recreation, and health club memberships",
+"620121": "Fees for participant sports",
+"320903": "Indoor plants and fresh flowers",
+"670310": "Day care centers, nurseries, and preschools",
+"190903": "Food on out of town trips",
+"INCBEFTX": "Income before taxes",
+"MISCHHEQ": "Miscellaneous household equipment"
 },
-"Location_City": {
-"type": "esriFieldTypeString",
-"filled": 59600,
-"distinct": 1309,
-"common": [
+"search": {
+"020810": "Frozen and refrigerated bakery products",
+"190112": "Lunch at full service restaurants",
+"190212": "Dinner at full service restaurants",
+"190312": "Snacks and nonalcoholic beverages at full service restaurants",
+"190322": "Breakfast and brunch at full service restaurants",
+"190500": "Food and nonalcoholic beverages at full service restaurants",
+"200512": "Beer and ale at full service restaurants",
+"200522": "Wine at full service restaurants",
+"200532": "Other alcoholic beverages at full service restaurants",
+"220616": "Wall-to-wall carpeting",
+"230133": "Wall-to-wall carpet (replacement) (owned home)",
+"230134": "Wall-to-wall carpet (renter)",
+"240121": "Tools and equipment for painting and wallpapering",
+"240122": "Tools and equipment for painting and wallpapering",
+"240123": "Tools and equipment for painting and wallpapering",
+"310230": "Video game hardware and software",
+"310232": "Video game hardware and accessories",
+"320140": "Laundry and cleaning equipment",
+"320163": "Wall-to-wall carpet (replacement)(renter)",
+"320420": "Power tools",
+"320430": "Other hardware",
+"320902": "Hand tools",
+"330119": "Laundry and cleaning products",
+"330210": "Other laundry cleaning products",
+"340210": "Babysitting and childcare",
+"340520": "Household laundry and dry cleaning, sent out (nonclothing) not coin-operated",
+"340530": "Coin-operated household laundry and dry cleaning (nonclothing)",
+"340901": "Repairs/rentals of lawn and garden equipment, hand or power tools, and other household equipment",
+"340910": "Adult day care centers",
+"440120": "Coin-operated apparel laundry and dry cleaning",
+"440210": "Apparel laundry and dry cleaning not coin-operated",
+"560110": "Physician's services",
+"560210": "Dental services",
+"560310": "Eyecare services",
+"560400": "Service by professionals other than physician",
+"560410": "Non physician services inside the home",
+"560420": "Non physician services outside the home",
+"580411": "Dental care insurance (not BCBS)",
+"580412": "Dental care insurance (BCBS)",
+"590220": "Books through book clubs",
+"590230": "Books, digital books, or book subscriptions",
+"600310": "Bicycles",
+"610310": "Pet food",
+"610320": "Pet purchase, supplies, and medicine",
+"620111": "Social, recreation, and health club memberships",
+"620113": "Automobile service clubs",
+"620114": "Automobile service clubs and GPS services",
+"620115": "Shopping club membership fees",
+"620410": "Pet services",
+"620420": "Vet services",
+"620916": "Rental of computer and video game hardware and software",
+"620917": "Rental of video hardware/accessories",
+"640219": "Nonelectric dental and shaving products",
+"660001": "Educational books, supplies, and other expenditures",
+"660110": "School books, supplies, equipment for college",
+"660115": "School books for college",
+"660210": "School books, supplies, equipment for elementary, high school",
+"660215": "School books for elementary and high schools",
+"660310": "Encyclopedias and other sets of reference books",
+"660410": "School books, supplies, equipment for vocational and technical schools",
+"660415": "School books for vocational and technical schools",
+"660901": "School books, supplies, equipment for day care, nursery",
+"660902": "School books, supplies, equipment for other schools",
+"660903": "School books for day cares and nurseries",
+"660905": "School books for other schools",
+"670310": "Day care centers, nurseries, and preschools",
+"670320": "Babysitting, childcare, daycare, preschool",
+"680220": "Checking accounts, other bank service charges",
+"680905": "Vacation clubs",
+"690111": "Computers and computer hardware for nonbusiness use",
+"690118": "Digital book readers",
+"790420": "Alcoholic beverages at restaurants, taverns",
+"BAKERY": "Bakery products",
+"CERBAKRY": "Cereals and bakery products",
+"LAUNDRY": "Laundry and cleaning supplies",
+"OTHBAKRY": "Other bakery products",
+"PETS": "Pets",
+"PETSPLAY": "Pets, toys, hobbies, and playground equipment",
+"RESTCOAO": "Meals at restaurants, carry out, delivery, and other",
+"RNTCARPT": "Wall-to-wall carpeting (renter)"
+},
+"process": [
 [
-"SACRAMENTO",
-32271
-],
-[
-"ON FILE",
-17488
-],
-[
-"ELK GROVE",
-624
-],
-[
-"RANCHO CORDOVA",
-472
-],
-[
-"ROSEVILLE",
-374
-],
-[
-"WEST SACRAMENTO",
-357
-],
-[
-"CARMICHAEL",
-256
-],
-[
-"CITRUS HEIGHTS",
-199
-],
-[
-"STOCKTON",
-191
-],
-[
-"NORTH HIGHLANDS",
-167
-],
-[
-"ROCKLIN",
-158
-],
-[
-"FOLSOM",
-151
-],
-[
-"SAN FRANCISCO",
-141
-],
-[
-"FAIR OAKS",
-134
-],
-[
-"SAN JOSE",
-118
-],
-[
-"ANTELOPE",
-117
-],
-[
-"EL DORADO HILLS",
-102
-],
-[
-"WOODLAND",
-101
-],
-[
-"LODI",
-91
-],
-[
-"OAKLAND",
-90
-],
-[
-"MODESTO",
-89
-],
-[
-"AUBURN",
-89
-],
-[
-"FRESNO",
-86
-],
-[
-"RIO LINDA",
-85
-],
-[
-"ORANGEVALE",
-84
-],
-[
-"DAVIS",
-81
-],
-[
-"LOOMIS",
-75
-],
-[
-"LOS ANGELES",
-71
-],
-[
-"SAN DIEGO",
-68
-],
-[
-"VACAVILLE",
-68
-],
-[
-"LIVERMORE",
-62
-],
-[
-"GALT",
-61
-],
-[
-"HAYWARD",
-60
-],
-[
-"CONCORD",
-60
-],
-[
-"FAIRFIELD",
-60
-],
-[
-"LINCOLN",
-52
-],
-[
-"GRANITE BAY",
-48
-],
-[
-"MCCLELLAN",
-47
-],
-[
-"IRVINE",
-47
-],
-[
-"GOLD RIVER",
-42
-],
-[
-"SANTA ROSA",
-41
-],
-[
-"YUBA CITY",
-41
-],
-[
-"PLEASANTON",
-41
-],
-[
-"WALNUT CREEK",
-40
-],
-[
-"PLACERVILLE",
-40
-],
-[
-"NEW YORK",
-39
-],
-[
-"FREMONT",
-38
-],
-[
-"SAN LEANDRO",
-36
-],
-[
-"BRENTWOOD",
-35
-],
-[
-"BENICIA",
-35
-],
-[
-"ANAHEIM",
-35
-],
-[
-"TRACY",
-34
-],
-[
-"WILTON",
-33
-],
-[
-"BAKERSFIELD",
-32
-],
-[
-"RIVERSIDE",
-32
-],
-[
-"VALLEJO",
-31
-],
-[
-"PORTLAND",
-31
-],
-[
-"GRASS VALLEY",
-31
-],
-[
-"ORANGE",
-31
-],
-[
-"CHICAGO",
-31
+"M",
+"Means"
 ]
+],
+"seasonal": [
+[
+"S",
+"Seasonally Adjusted"
+],
+[
+"U",
+"Not Seasonally Adjusted"
 ]
-},
-"Location_State": {
-"type": "esriFieldTypeString",
-"filled": 59598,
-"distinct": 56,
-"common": [
-[
-"CA",
-40359
 ],
-[
-"ON FILE",
-17488
-],
-[
-"TX",
-163
-],
-[
-"FL",
-126
-],
-[
-"NY",
-95
-],
-[
-"WA",
-94
-],
-[
-"AZ",
-87
-],
-[
-"NV",
-86
-],
-[
-"IL",
-82
-],
-[
-"OR",
-79
-],
-[
-"UT",
-71
-],
-[
-"CO",
-66
-],
-[
-"GA",
-60
-],
-[
-"PA",
-60
-],
-[
-"OH",
-52
-],
-[
-"VA",
-50
-],
-[
-"MN",
-49
-],
-[
-"WI",
-48
-],
-[
-"NJ",
-48
-],
-[
-"NC",
-48
-],
-[
-"MD",
-42
-],
-[
-"MI",
-36
-],
-[
-"MA",
-35
-]
-]
-},
-"Location_Zip_code": {
-"type": "esriFieldTypeString",
-"filled": 59590,
-"distinct": 17669,
-"common": [
-[
-"ON FILE",
-17488
-],
-[
-"95814",
-595
-],
-[
-"95815",
-568
-],
-[
-"95811",
-493
-],
-[
-"95816",
-457
-],
-[
-"95826",
-355
-],
-[
-"95822",
-287
-],
-[
-"95823",
-286
-],
-[
-"95816 - 5712",
-276
-],
-[
-"95818",
-250
-],
-[
-"95834",
-250
-],
-[
-"95820",
-229
-],
-[
-"95828",
-214
-],
-[
-"95833",
-212
-],
-[
-"95838",
-189
-],
-[
-"95825",
-181
-],
-[
-"95826 - 3792",
-177
-],
-[
-"95819",
-172
-],
-[
-"95831",
-138
-],
-[
-"95811 - 5226",
-138
-],
-[
-"95811 - 0397",
-123
-],
-[
-"95824",
-120
-],
-[
-"95817",
-111
-],
-[
-"95819 - 3327",
-108
-],
-[
-"95811 - 0314",
-94
-],
-[
-"95826 - 9740",
-85
-],
-[
-"95811 - 0332",
-85
-],
-[
-"95835",
-79
-],
-[
-"95815 - 4030",
-77
-],
-[
-"95831 - 3875",
-74
-],
-[
-"95832",
-73
-],
-[
-"95837 - 1109",
-71
-],
-[
-"95814 - 4704",
-70
-],
-[
-"95834 - 2952",
-69
-],
-[
-"95825 - 6540",
-57
-],
-[
-"95811 - 5208",
-53
-],
-[
-"95816 - 4921",
-52
-],
-[
-"95825 - 6531",
-52
-],
-[
-"95838 - 1712",
-52
-],
-[
-"95826 - 9723",
-47
-],
-[
-"95822 - 3313",
-44
-],
-[
-"95811 - 0320",
-42
-],
-[
-"95816 - 7178",
-42
-],
-[
-"95828 - 1006",
-42
-],
-[
-"95814 - 2614",
-42
-],
-[
-"95819 - 3326",
-40
-],
-[
-"95826 - 2629",
-37
-],
-[
-"95838 - 1740",
-36
-],
-[
-"95823 - 1813",
-36
-],
-[
-"95834 - 2939",
-36
-],
-[
-"95831 - 3513",
-35
-],
-[
-"95814 - 4760",
-35
-],
-[
-"95814 - 6015",
-35
-],
-[
-"95823 - 4602",
-34
-],
-[
-"95814 - 4724",
-34
-],
-[
-"95816 - 4923",
-33
-],
-[
-"95814 - 4407",
-33
-],
-[
-"95826 - 3538",
-32
-],
-[
-"95814 - 4737",
-32
-],
-[
-"95831 - 1407",
-31
-]
-]
-},
-"Mail_Street_Number": {
-"type": "esriFieldTypeString",
-"filled": 58663,
-"distinct": 9540
-},
-"Mail_Street_Direction": {
-"type": "esriFieldTypeString",
-"filled": 20790,
-"distinct": 9
-},
-"Mail_Street_name": {
-"type": "esriFieldTypeString",
-"filled": 59737,
-"distinct": 10068
-},
-"Mail_Unit": {
-"type": "esriFieldTypeString",
-"filled": 33078,
-"distinct": 3678
-},
-"Mail_City": {
-"type": "esriFieldTypeString",
-"filled": 59733,
-"distinct": 1744
-},
-"Mail_State": {
-"type": "esriFieldTypeString",
-"filled": 59744,
-"distinct": 58
-},
-"Mail_Zip_code": {
-"type": "esriFieldTypeString",
-"filled": 59716,
-"distinct": 25215
-},
-"Primary_Phone_number": {
-"type": "esriFieldTypeString",
-"filled": 57997,
-"distinct": 49150
-},
-"Principal_Owner_First_name": {
-"type": "esriFieldTypeString",
-"filled": 40651,
-"distinct": 16409
-},
-"Principal_Owner_Last_Name": {
-"type": "esriFieldTypeString",
-"filled": 56698,
-"distinct": 35778
-},
-"BIA_Area": {
-"type": "esriFieldTypeString",
-"filled": 3042,
-"distinct": 6,
-"common": [
-[
-"Franklin Blvd",
-890
-],
-[
-"Stockton Blvd",
-772
-],
-[
-"Del Paso Boulevard",
-754
-],
-[
-"Old Sacramento",
-338
-],
-[
-"Sutter",
-178
-],
-[
-"Downtown Plaza",
-110
-]
-]
-},
-"Mail_Street_Type": {
-"type": "esriFieldTypeString",
-"filled": 55258,
-"distinct": 58
+"subcategory": {
+"APPAREL": "Apparel and services",
+"PERSCARE": "Personal care products and services",
+"READING": "Reading",
+"INCBEFTX": "Income before taxes"
 }
-}
-},
-"cx_items": "FAILED \"/home/runner/work/sacramento-simulator/sacramento-simulator/scripts/probe.py\", line 64, in _\n    r = S.get(\"https://download.bls.gov/pub/time.series/cx/cx.item\", timeout=60); r.raise_for_status()\n                                                                                  ^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/models.py\", line 1167, in raise_for_status\n    raise HTTPError(http_error_msg, response=self)\nrequests.exceptions.HTTPError: 403 Client Error: Forbidden for url: https://download.bls.gov/pub/time.series/cx/cx.item\n",
-"bls": {
-"msg0": [
-200,
-"REQUEST_SUCCEEDED",
-[
-"No Data Available for Series CXUFOODHOMELB0104M Year: 2026",
-"No Data Available for Series CXUFOODAWAYLB0104M Year: 2026",
-"No Data Available for Series CXUDRUGSLB0104M Year: 2026",
-"No Data Available for Series CXUAPPARELLB0104M Year: 2026",
-"No Data Available for Series CXUPERSCARELB0104M Year: 2026"
-]
-],
-"CXUINCBEFTXLB0104M": {
-"2025": "78584",
-"2024": "74474",
-"2023": "71057",
-"2022": "65659"
-},
-"CXUINCAFTTXLB0104M": {
-"2023": "66606",
-"2022": "63380"
-},
-"CXUFOODHOMELB0104M": {
-"2025": "6002",
-"2024": "5820",
-"2023": "5756",
-"2022": "5525"
-},
-"CXUFOODAWAYLB0104M": {
-"2025": "3699",
-"2024": "3277",
-"2023": "3234",
-"2022": "3030"
-},
-"CXUALCBEVGLB0104M": {
-"2025": "427",
-"2024": "504",
-"2023": "441",
-"2022": "471"
-},
-"CXUALCAWAYLB0104M": {
-"2025": "227",
-"2024": "278",
-"2023": "207",
-"2022": "242"
-},
-"CXUBAKERYLB0104M": {
-"2025": "489",
-"2024": "517",
-"2023": "546",
-"2022": "492"
-},
-"CXUBAKPRODSLB0104M": {},
-"CXUBKRYPRODLB0104M": {},
-"CXUDRUGSLB0104M": {
-"2025": "631",
-"2024": "572",
-"2023": "776",
-"2022": "887"
-},
-"CXUNONPRESCLB0104M": {},
-"CXUAPPARELLB0104M": {
-"2025": "1541",
-"2024": "1642",
-"2023": "1640",
-"2022": "1719"
-},
-"CXUFOOTWEARLB0104M": {
-"2025": "354",
-"2024": "415",
-"2023": "368",
-"2022": "416"
-},
-"CXUPERSCARELB0104M": {
-"2025": "810",
-"2024": "852",
-"2023": "875",
-"2022": "814"
-},
-"CXU650310LB0104M": {
-"2025": "379",
-"2024": "423",
-"2023": "385",
-"2022": "375"
-},
-"CXU440210LB0104M": {
-"2025": "19",
-"2024": "23",
-"2023": "22",
-"2022": "17"
-},
-"CXUHHPERSRVLB0104M": {
-"2025": "268",
-"2024": "320",
-"2023": "300",
-"2022": "266"
-},
-"CXULAUNDRYLB0104M": {
-"2022": "186"
-},
-"CXUMEDSERVSLB0104M": {
-"2025": "1017",
-"2024": "1063",
-"2023": "940",
-"2022": "1182"
-},
-"CXU560110LB0104M": {
-"2025": "143",
-"2024": "154",
-"2023": "160",
-"2022": "221"
-},
-"CXU560210LB0104M": {
-"2025": "437",
-"2024": "350",
-"2023": "384",
-"2022": "375"
-},
-"CXUPETSPLAYLB0104M": {
-"2025": "803",
-"2024": "843",
-"2023": "854",
-"2022": "788"
-},
-"CXUPETSLB0104M": {
-"2025": "688",
-"2024": "673",
-"2023": "722",
-"2022": "657"
-},
-"CXU610310LB0104M": {
-"2025": "241",
-"2024": "310",
-"2023": "299",
-"2022": "276"
-},
-"CXU620420LB0104M": {
-"2025": "222",
-"2024": "138",
-"2023": "189",
-"2022": "187"
-},
-"msg25": [
-200,
-"REQUEST_SUCCEEDED",
-[
-"Series does not exist for Series CXUFASTFOODLB0104M",
-"Series does not exist for Series CXUFULLSERVLB0104M",
-"Series does not exist for Series CXUHKPGOPERLB0104M",
-"Series does not exist for Series CXUHOUSEOPSLB0104M",
-"Series does not exist for Series CXUMAINREPSLB0104M"
-]
-],
-"CXUREADINGLB0104M": {
-"2025": "91",
-"2024": "82",
-"2023": "88",
-"2022": "91"
-},
-"CXU590220LB0104M": {
-"2024": "1",
-"2023": "-",
-"2022": "-"
-},
-"CXU600310LB0104M": {
-"2025": "31",
-"2024": "23",
-"2023": "35",
-"2022": "70"
-},
-"CXU620111LB0104M": {
-"2025": "175",
-"2024": "164",
-"2023": "145",
-"2022": "162"
-},
-"CXU620121LB0104M": {
-"2025": "103",
-"2024": "71",
-"2023": "56",
-"2022": "59"
-},
-"CXU670310LB0104M": {
-"2023": "28",
-"2022": "156"
-},
-"CXU340211LB0104M": {},
-"CXU340212LB0104M": {},
-"CXUHKPGOPERLB0104M": {},
-"CXUMAINREPSLB0104M": {},
-"CXU320903LB0104M": {
-"2025": "63",
-"2024": "67",
-"2023": "63",
-"2022": "65"
-},
-"CXUPRFRNCDRLB0104M": {},
-"CXUFASTFOODLB0104M": {},
-"CXUFULLSERVLB0104M": {},
-"CXU190901LB0104M": {
-"2023": "1",
-"2022": "22"
-},
-"CXU190902LB0104M": {
-"2025": "7",
-"2024": "41",
-"2023": "18",
-"2022": "40"
-},
-"CXU190903LB0104M": {
-"2025": "356",
-"2024": "348",
-"2023": "317",
-"2022": "338"
-},
-"CXUMISCHHEQLB0104M": {
-"2025": "866",
-"2024": "850",
-"2023": "931",
-"2022": "1034"
-},
-"CXU320130LB0104M": {
-"2025": "9",
-"2024": "26",
-"2023": "38",
-"2022": "15"
-},
-"CXUHOUSEOPSLB0104M": {},
-"CXUENTRTAINLB0104M": {
-"2025": "2743",
-"2024": "2764",
-"2023": "2718",
-"2022": "2932"
-},
-"CXUFEESADMLB0104M": {
-"2025": "599",
-"2024": "545",
-"2023": "555",
-"2022": "524"
-},
-"CXUTELEPHONLB0104M": {},
-"CXUOTHENTERLB0104M": {},
-"CXUSHOESLB0104M": {}
 }
 }
