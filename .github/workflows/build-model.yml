@@ -8,6 +8,7 @@ on:
     paths:
       - "data/clean/**"
       - scripts/build_model.py
+      - scripts/location_fit.py
       - scripts/make_test_data.py
       - scripts/test_cells.json
       - tests/**

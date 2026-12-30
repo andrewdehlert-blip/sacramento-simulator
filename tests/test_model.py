@@ -10,6 +10,7 @@ import pytest
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import build_model as m  # noqa: E402
+import location_fit as lf  # noqa: E402
 import make_test_data  # noqa: E402
 
 BLOCKS = {"cells.json", "presence.json", "flows.json", "demand.json", "outlets.json", "gaps.json", "spaces.json",
@@ -145,6 +146,41 @@ def test_own_trade_jobs_do_not_feed_the_score(d):
     assert b["bank"][j] > a["bank"][j]  # they are customers of other trades
 
 
+def test_fit_features_do_not_see_the_type_they_predict(d):
+    e = {**d, "resident_workers": m._num(d["cells"], "resident_workers")}
+    k = m.KEYS.index("cafe")
+    moved = {**e, "o_cell": np.where(d["o_type"] == k, 0, d["o_cell"]), "sector": d["sector"].copy()}
+    moved["sector"][:, m.SECTORS.index("CNS18")] += 300  # staff of the trade
+    assert np.array_equal(lf.features(e, k), lf.features(moved, k))
+    assert not np.array_equal(lf.features(e, 0), lf.features(moved, 0))
+
+
+def test_fit_features_far_from_test_cells_do_not_see_them(d):
+    # the shared model trains on other types, whose features count cafes nearby
+    e = {**d, "resident_workers": m._num(d["cells"], "resident_workers"), "block": lf.blocks(d)}
+    land = m.open_cells(d)
+    test = lf.split_blocks(e, land, 5, 1) == 0
+    train = lf.away_from(e, land & ~test, test)
+    assert train.any() and d["dist"][np.ix_(train, test)].min() > lf.NEAR_KM
+    gone = m.only(e, ~test[d["o_cell"]])
+    for k in (0, 5):
+        assert np.array_equal(lf.features(e, k)[train], lf.features(gone, k)[train])
+
+
+def test_blocks_stay_whole(d):
+    e = {**d, "block": lf.blocks(d)}
+    fold = lf.split_blocks(e, np.ones(d["n"], bool), 5, 1)
+    for b in np.unique(e["block"]):
+        assert len(set(fold[e["block"] == b])) == 1
+
+
+def test_logistic_finds_a_known_answer():
+    rng = np.random.default_rng(0)
+    X = rng.normal(size=(20000, 2))
+    y = (rng.random(20000) < 1 / (1 + np.exp(-(-.5 + X @ [1.0, -2.0])))).astype(float)
+    assert lf.logistic(X, y, np.ones(20000), 1e-6) == pytest.approx([-.5, 1, -2], abs=.08)
+
+
 def test_schema(site, d):
     n = d["n"]
     assert set(site) == BLOCKS
@@ -160,9 +196,9 @@ def test_schema(site, d):
     assert set(site["demand.json"]) == set(site["gaps.json"]) == set(site["meta.json"]["types"]) == set(m.KEYS)
     for t in m.KEYS:
         g = site["gaps.json"][t]
-        assert len(site["demand.json"][t]) == n and set(g) == {"score", "unmet", "new_outlet"}
+        assert len(site["demand.json"][t]) == n and set(g) == {"score", "unmet", "new_outlet", "fit"}
         assert all(len(v) == n for v in g.values())
-        assert all(s is None or 0 <= s <= 100 for s in g["score"])
+        assert all(s is None or 0 <= s <= 100 for s in g["score"] + g["fit"])
         assert set(site["meta.json"]["types"][t]) == {"label", "beta_km", "status", "note", "demand_unit", "thin_data"}
         for s, z, a in zip(g["score"], c["commercial_share"], c["in_area"]):
             assert s is None or (z >= m.MIN_COMMERCIAL and a)
@@ -208,7 +244,8 @@ def test_spaces_only_get_allowed_types(site, d):
             assert bool(s["best"]) == (z >= m.MIN_COMMERCIAL and a)
         if s["kind"] == "vacant_lot":
             assert all("Check that the lot is still empty." in b["why"] for b in s["best"])
-        assert [b["score"] for b in s["best"]] == sorted((b["score"] for b in s["best"]), reverse=True)
+        if not site["validation.json"]["location_fit"]["beats_baseline"]:
+            assert [b["score"] for b in s["best"]] == sorted((b["score"] for b in s["best"]), reverse=True)
     assert any(s["best"] for s in site["spaces.json"])
 
 
@@ -244,7 +281,10 @@ def test_register_businesses_are_reported_separately(d):
 
 def test_validation_and_meta(site):
     v = site["validation.json"]
-    assert set(v) == {"method", "folds", "seed", "overall", "baseline", "by_type", "limits"}
+    assert set(v) == {"method", "folds", "seed", "overall", "baseline", "by_type", "limits", "location_fit"}
+    f = v["location_fit"]
+    assert {"overall", "by_type", "baseline", "beats_baseline", "differences", "limits"} <= set(f)
+    assert f["beats_baseline"] is (f["differences"][-1]["ci_low"] > 0)
     for r in [v["overall"], *v["by_type"].values()]:
         assert r["ci_low"] <= r["auc"] <= r["ci_high"] and r["n"] >= m.MIN_TEST
     assert set(site["meta.json"]) == {"generated", "area", "center", "types", "sources", "assumptions", "counts", "fixture"}

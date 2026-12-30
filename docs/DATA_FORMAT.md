@@ -72,3 +72,26 @@ always has weight `w0 = 0.5`. An outlet's draw is `sum_i D[i] * w_ij / (w0 + sum
    and it isn't already in OSM. Names that could be a person's are `null`.
 3. **Thin data.** `meta.types[key]` gains `thin_data` (true or false): true when there is reason to think many existing businesses
    are missing from the sources. The page must warn that a gap for such a type may be missing data, not a missing business.
+
+## Location fit (optional output; the page must load without it)
+
+The gap score measures demand that is not well served. It does not measure where businesses tend to open.
+Location fit is a separate figure for that. The two are never mixed in `score`.
+
+- `gaps.json` `{type}.fit`: `[0-100 or null per cell]`. 80 means the cell looks more like the places where this type really is
+  than 80% of the area's commercial land.
+- `validation.json` `location_fit`: `{method, folds, seed, overall, baseline, by_type, differences:[{against, diff, ci_low, ci_high}], beats_baseline, limits}`.
+  `overall`, `baseline` and `by_type` have the same shape as for the gap score.
+- `spaces.json` `best` is ordered by the square root of gap score x fit if `beats_baseline` is true, else by gap score. `score` is always the gap score.
+
+Plan, written before the first run on real data (one analysis, one report, no reruns to improve the result; the same analysis runs again only when the data changes):
+
+- Model: ridge logistic regression of real outlets against random commercial land, per type (`scripts/location_fit.py`).
+- Features: people present at night, midday and evening (commuting only), residents, jobs, transit departures, commercial zoning, and
+  businesses of other types; in the cell and within 0.7 km. Outlets and jobs of the type's own trade are left out. No income, race or ethnicity.
+- Folds: 5 outer and 4 inner folds made of whole 2 km blocks (1 km if the area has under 500 cells). Training cells within 0.7 km of a test cell are dropped.
+  The penalty (0.01 to 100) is chosen on inner folds only.
+- 30 or more outlets: own model. 10 to 29: one shared model. Fewer: `null`.
+- Result: the chance that a real outlet's cell beats a random commercial spot in the same outer fold, over all outlets. Compared on the same folds with a coin toss,
+  commercial share, and the number of other businesses nearby. Intervals redraw whole blocks 1,000 times.
+- `beats_baseline` is true only if the whole interval of the difference from the number of other businesses nearby is above 0.

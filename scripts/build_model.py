@@ -393,7 +393,8 @@ def holdout(d):
             hits.append(np.column_stack([np.full(len(keep), k), keep] + [
                 place_rank(np.where(use, v, -1), w, keep) for v in (scores[t], near, np.nan_to_num(d["commercial"]))]))
     out = {"folds": FOLDS, "seed": SEED,
-           "method": "We split the listed businesses into 5 groups. Each time we hid one group, rebuilt the scores "
+           "method": "The gap score measures demand that is not well served. It does not measure where businesses tend to open. "
+                     "We split the listed businesses into 5 groups. Each time we hid one group, rebuilt the scores "
                      "without it, and checked how often a hidden business's cell scored above a random commercial spot "
                      "in the same area. 0.5 is a coin toss and 1 is perfect. The range is a 95% interval."}
     empty = {"auc": None, "ci_low": None, "ci_high": None, "n": 0}
@@ -482,9 +483,10 @@ def money(x, unit):
     return f"${x / 1e6:.1f} million a year" if x >= 1e6 else f"${float(f'{x:.2g}'):,.0f} a year"
 
 
-def match_spaces(d, scores, counts, info):
+def match_spaces(d, scores, counts, info, fits=None):
     """Best types for each space. If allowed types are unknown, all types are ranked, but only
-    in cells with commercial zoning, and the space is marked as not checked."""
+    in cells with commercial zoning, and the space is marked as not checked.
+    `fits` is given only if location fit beat its baseline; then gap and fit set the order together."""
     out = []
     thin, zoned = thin_data(d, counts), open_cells(d)
     near = {t: counts[k] @ (d["dist"] <= 1.0) for k, t in enumerate(KEYS)}
@@ -495,9 +497,13 @@ def match_spaces(d, scores, counts, info):
         if j is not None and (checked or zoned[j]):
             for t in s["allowed_types"] if checked else KEYS:
                 if t in TYPES and np.isfinite(scores[t][0][j]):
-                    best.append((float(scores[t][0][j]), t))
+                    sc = float(scores[t][0][j])
+                    x = 50.0  # no location fit for this type here: count it as average
+                    if fits and t in fits and np.isfinite(fits[t][j]):
+                        x = float(fits[t][j])
+                    best.append((np.sqrt(sc * x) if fits else sc, sc, t))
         rows = []
-        for sc, t in sorted(best, key=lambda x: (-x[0], x[1]))[:5]:
+        for _, sc, t in sorted(best, key=lambda x: (-x[0], x[2]))[:5]:
             c = int(near[t][j])
             seen = "none is listed" if c == 0 else "1 is listed" if c == 1 else f"{c} are listed"
             new = float(scores[t][2][j])
@@ -529,6 +535,7 @@ def assumptions(d):
         ("Hours at work by job sector", "6.5 to 9 hours", "assumed"),
         ("Share of jobs filled on site on a weekday, by sector, after days off and home working", "55% to 85%", "assumed"),
         ("Share of jobs filled on site on a weekend day, by sector", "5% to 65%", "assumed"),
+        ("Location fit: settings of the model of where businesses open. Income is not used.", "see docs/DATA_FORMAT.md", "assumed"),
         ("One-way commute time. Travellers are counted where the trip began.", "30 minutes", "assumed"),
         ("People commuting in from outside leave home at the same hours as Sacramento residents.", "same hours", "assumed"),
         ("Most people at home who are out on a visit in any hour", f"{OUT_WEEKDAY.max():.0%} weekday, {OUT_WEEKEND.max():.0%} weekend", "assumed"),
@@ -546,6 +553,7 @@ def assumptions(d):
 
 
 def build(d):
+    import location_fit  # it uses this module, so it is loaded here
     n = d["n"]
     counts = count_outlets(d)
     wd, we = presence(d, counts, "weekday"), presence(d, counts, "weekend")
@@ -553,6 +561,7 @@ def build(d):
     scores = all_scores(d, counts, dem)
     ok = open_cells(d)
     cells = d["cells"]
+    fits, fit_test = location_fit.run(d)
     parts = {k: np.round(wd[k], 1) for k in ("home", "work", "visit")}
     wparts = {k: np.round(we[k], 1) for k in ("home", "work", "visit")}
 
@@ -591,9 +600,10 @@ def build(d):
         "demand.json": {t: r1(dem[t]) for t in KEYS},
         "outlets.json": [[int(i), b["lat"], b["lon"], b["type"], b["name"]] for i, b in zip(d["o_cell"], d["outlets"])],
         "gaps.json": {t: {"score": nulls(np.where(ok, scores[t][0], np.nan)), "unmet": r1(scores[t][1]),
-                          "new_outlet": r1(scores[t][2])} for t in KEYS},
-        "spaces.json": match_spaces(d, scores, counts, info),
-        "validation.json": validate(d),
+                          "new_outlet": r1(scores[t][2]),
+                          "fit": nulls(fits[t]) if t in fits else [None] * n} for t in KEYS},
+        "spaces.json": match_spaces(d, scores, counts, info, fits if fit_test["beats_baseline"] else None),
+        "validation.json": validate(d) | {"location_fit": fit_test},
     }
     site["meta.json"] = {
         "generated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
@@ -632,4 +642,6 @@ def main():
 
 
 if __name__ == "__main__":
+    import sys
+    sys.modules["build_model"] = sys.modules["__main__"]  # one copy, shared with location_fit
     main()
