@@ -1,6 +1,6 @@
 {
- "area": "core",
- "run": "2026-12-30 03:24 UTC",
+ "area": "city",
+ "run": "2026-12-30 03:30 UTC",
  "passed": true,
  "checks": [
   {
@@ -29,14 +29,29 @@
    "detail": "1,483 in the survey, 1,483 in the block file"
   },
   {
+   "name": "No block group in the county lacks people, homes or cars",
+   "passed": true,
+   "detail": "missing values: {'B01003': 0, 'B11001': 0, 'B25044': 0}"
+  },
+  {
    "name": "Block group people add up to Sacramento County",
    "passed": true,
    "detail": "1,594,006 against 1,594,006"
   },
   {
-   "name": "People in cells match blocks inside the outline",
+   "name": "People in cells match the Census figure for the city",
    "passed": true,
-   "detail": "35,555 against 35,870"
+   "detail": "528,146 against 528,706 (blocks inside the outline: 527,929)"
+  },
+  {
+   "name": "households match the Census figure for the city",
+   "passed": true,
+   "detail": "200,036 against 200,321"
+  },
+  {
+   "name": "no_car_households match the Census figure for the city",
+   "passed": true,
+   "detail": "16,938 against 16,852"
   },
   {
    "name": "Departure shares add up to 1",
@@ -56,17 +71,17 @@
   {
    "name": "Commutes add up to jobs",
    "passed": true,
-   "detail": "179,968 commuters into cells against 179,968 jobs"
+   "detail": "447,310 commuters into cells against 447,310 jobs"
   },
   {
    "name": "Commutes add up to resident workers",
    "passed": true,
-   "detail": "36,947 against 37,265 (people working in other states are not in the pairs)"
+   "detail": "326,956 against 329,737 (people working in other states are not in the pairs)"
   },
   {
    "name": "Jobs in the area are a sensible part of the county",
    "passed": true,
-   "detail": "130,023 of 735,652"
+   "detail": "356,678 of 735,652"
   },
   {
    "name": "No headway-only trips in the timetable",
@@ -76,12 +91,12 @@
   {
    "name": "Weekday departures found",
    "passed": true,
-   "detail": "15,670 departures, 2,396 trips, on 2026-12-31"
+   "detail": "60,195 departures, 2,396 trips, on 2026-11-25"
   },
   {
    "name": "Businesses found",
    "passed": true,
-   "detail": "552"
+   "detail": "1,977"
   },
   {
    "name": "Every business type found",
@@ -111,7 +126,7 @@
   {
    "name": "Empty spaces found",
    "passed": true,
-   "detail": "20 units, 126 lots; left out {'newer active licence at the same address': 1, 'unit in use again on the map': 1, 'lot not zoned for commerce': 195, 'lot under 1000 sq ft': 1, 'lot outside the area': 4504}"
+   "detail": "52 units, 791 lots; left out {'newer active licence at the same address': 3, 'unit in use again on the map': 2, 'lot not zoned for commerce': 4030, 'lot under 1000 sq ft': 4, 'lot has an active business on the map': 1}"
   },
   {
    "name": "Spending for most business types",
@@ -121,17 +136,17 @@
   {
    "name": "Income rises across the five groups",
    "passed": true,
-   "detail": "[13165.0, 34767.0, 61214.0, 100527.0, 226386.0]"
+   "detail": "[18125.0, 46080.0, 78584.0, 126349.0, 286188.0]"
   },
   {
    "name": "Cells found",
    "passed": true,
-   "detail": "87 in the area, 239 around it"
+   "detail": "2,376 in the area, 1,697 around it"
   },
   {
    "name": "All coordinates are in the area",
    "passed": true,
-   "detail": "1,024 points within 38.535,-121.542 to 38.613,-121.436"
+   "detail": "6,893 points within 38.412,-121.585 to 38.712,-121.337"
   },
   {
    "name": "Ids are unique",
@@ -151,17 +166,17 @@
   {
    "name": "Commercial shares are between 0 and 1",
    "passed": true,
-   "detail": "87 of 87 area cells have zoning"
+   "detail": "2376 of 2376 area cells have zoning"
   },
   {
    "name": "Incomes are plausible",
    "passed": true,
-   "detail": "16,707 to 141,944; 5 area cells unknown"
+   "detail": "14,018 to 250,001; 798 area cells unknown"
   },
   {
    "name": "Area cells have a neighborhood",
    "passed": true,
-   "detail": "0 without one"
+   "detail": "62 without one"
   },
   {
    "name": "No emails or phone numbers",
@@ -171,59 +186,59 @@
   {
    "name": "Files are small enough for the page",
    "passed": true,
-   "detail": "0.6 MB"
+   "detail": "7.9 MB"
   }
  ],
  "notes": [],
  "counts": {
-  "cells": 326,
-  "cells_in_area": 87,
-  "people": 35555,
-  "jobs": 130023,
-  "commute_pairs": 7058,
-  "businesses": 552,
+  "cells": 4073,
+  "cells_in_area": 2376,
+  "people": 528146,
+  "jobs": 356678,
+  "commute_pairs": 124777,
+  "businesses": 1977,
   "businesses_by_type": {
-   "cafe": 82,
-   "restaurant": 204,
-   "bar": 56,
-   "convenience": 22,
-   "dentist": 5,
-   "pharmacy": 4,
-   "clothing": 15,
-   "bakery": 9,
-   "fast_food": 50,
-   "childcare": 4,
-   "hair_beauty": 30,
-   "clinic": 5,
-   "bank": 14,
-   "pet": 6,
-   "bookstore": 11,
-   "gym": 10,
-   "laundry": 10,
-   "bike": 6,
-   "grocery": 8,
-   "hardware": 1
+   "fast_food": 408,
+   "restaurant": 500,
+   "convenience": 111,
+   "dentist": 37,
+   "cafe": 187,
+   "bar": 71,
+   "bakery": 32,
+   "grocery": 98,
+   "gym": 38,
+   "hair_beauty": 122,
+   "pharmacy": 39,
+   "laundry": 32,
+   "clothing": 89,
+   "pet": 31,
+   "bank": 85,
+   "childcare": 12,
+   "clinic": 43,
+   "hardware": 16,
+   "bookstore": 15,
+   "bike": 11
   },
-  "vacant_units": 20,
-  "vacant_lots": 126,
-  "names_withheld": 2,
+  "vacant_units": 52,
+  "vacant_lots": 791,
+  "names_withheld": 5,
   "left_out": {
-   "newer active licence at the same address": 1,
-   "unit in use again on the map": 1,
-   "lot not zoned for commerce": 195,
-   "lot under 1000 sq ft": 1,
-   "lot outside the area": 4504
+   "newer active licence at the same address": 3,
+   "unit in use again on the map": 2,
+   "lot not zoned for commerce": 4030,
+   "lot under 1000 sq ft": 4,
+   "lot has an active business on the map": 1
   },
   "spending_types": 17
  },
  "bytes": {
-  "area.geojson": 4681,
-  "businesses.json": 79798,
-  "cells.json": 172445,
-  "commute.json": 276974,
+  "area.geojson": 74956,
+  "businesses.json": 283724,
+  "cells.json": 2109589,
+  "commute.json": 4939050,
   "depart_time.json": 467,
-  "sources.json": 5586,
-  "spaces.json": 65005,
-  "spending.json": 5304
+  "sources.json": 5587,
+  "spaces.json": 431961,
+  "spending.json": 5541
  }
 }

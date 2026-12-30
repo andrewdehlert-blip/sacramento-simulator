@@ -1,63 +1,56 @@
-[03:22:54] Area: core
-[03:22:54] PASS City layer City_Boundary read in full - 1 of 1 rows
-/home/runner/work/sacramento-simulator/sacramento-simulator/scripts/fetch_data.py:152: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
-  return make_valid(transform(to_m, shape(g))) if g else None
-[03:22:55] PASS City layer Neighborhoods read in full - 129 of 129 rows
-[03:22:55] PASS Downtown and Midtown neighborhoods found - missing: none
-/home/runner/work/sacramento-simulator/sacramento-simulator/scripts/fetch_data.py:174: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
-  ids |= set(h3.geo_to_cells(transform(to_deg, p), RES))
-/home/runner/work/sacramento-simulator/sacramento-simulator/scripts/fetch_data.py:186: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
-  poly = transform(to_m, Polygon([(x, y) for y, x in h3.cell_to_boundary(c)]))
-[03:22:55] 326 cells, 87 in area
-/home/runner/work/sacramento-simulator/sacramento-simulator/scripts/fetch_data.py:205: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
-  feats = [dict(type="Feature", properties=dict(name="Downtown and Midtown" if AREA == "core" else "City of Sacramento", kind="area"), geometry=rnd(transform(to_deg, area.simplify(8))))]
-/home/runner/work/sacramento-simulator/sacramento-simulator/scripts/fetch_data.py:208: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
-  feats.append(dict(type="Feature", properties=dict(name=n, kind="neighborhood", core=n in CORE), geometry=rnd(transform(to_deg, g.simplify(8)))))
-[03:23:01] PASS City layer Zoning read in full - 10,940 of 10,940 rows
-[03:23:02] Census blocks
-[03:23:09] 30350 blocks read, 1955 in cells
-[03:23:09] B01003 2024 1488 rows
-[03:23:10] B11001 2024 1488 rows
-[03:23:10] B19013 2024 1488 rows
-[03:23:11] B25044 2024 1488 rows
-[03:23:12] B08302 2024 1488 rows
-[03:23:12] PASS Block groups match census blocks - 1,483 in the survey, 1,483 in the block file
-[03:23:12] PASS Block group people add up to Sacramento County - 1,594,006 against 1,594,006
-[03:23:12] PASS People in cells match blocks inside the outline - 35,555 against 35,870
-[03:23:12] PASS Departure shares add up to 1 - 1.0
-[03:23:12] Jobs
-[03:23:15] PASS Every job's block is in the block file - 0 jobs unmatched
-[03:23:15] PASS Jobs in Sacramento County are plausible - 735,652
-[03:23:20] Commutes
-[03:24:06] PASS Commutes add up to jobs - 179,968 commuters into cells against 179,968 jobs
-[03:24:06] PASS Commutes add up to resident workers - 36,947 against 37,265 (people working in other states are not in the pairs)
-[03:24:06] PASS Jobs in the area are a sensible part of the county - 130,023 of 735,652
-[03:24:06] Transit
-[03:24:09] PASS No headway-only trips in the timetable - frequencies.txt is empty or absent
-[03:24:09] PASS Weekday departures found - 15,670 departures, 2,396 trips, on 2026-12-31
-[03:24:09] OpenStreetMap
-[03:24:22] {'cafe': 82, 'restaurant': 204, 'bar': 56, 'convenience': 22, 'dentist': 5, 'pharmacy': 4, 'clothing': 15, 'bakery': 9, 'fast_food': 50, 'childcare': 4, 'hair_beauty': 30, 'clinic': 5, 'bank': 14, 'pet': 6, 'bookstore': 11, 'gym': 10, 'laundry': 10, 'bike': 6, 'grocery': 8, 'hardware': 1} names withheld: 2
-[03:24:22] PASS Businesses found - 552
-[03:24:22] PASS Every business type found - none of: nothing missing
-[03:24:22] Business register
-[03:24:31] PASS City layer account_data_with_header_NEW read in full - 64,918 of 64,918 rows
-[03:24:31] PASS Business register has usable addresses - 4,577 active storefront-type licences with an address
-[03:24:32] Vacant lots
-[03:24:33] PASS City layer Vacant_Lot_Program read in full - 4,826 of 4,826 rows
-[03:24:33] PASS Vacant lot cases include open ones - {'Open': 4826}
-[03:24:34] Spaces: 20 units, 126 lots. Left out: {'newer active licence at the same address': 1, 'unit in use again on the map': 1, 'lot not zoned for commerce': 195, 'lot under 1000 sq ft': 1, 'lot outside the area': 4504}
-[03:24:34] PASS Empty spaces found - 20 units, 126 lots; left out {'newer active licence at the same address': 1, 'unit in use again on the map': 1, 'lot not zoned for commerce': 195, 'lot under 1000 sq ft': 1, 'lot outside the area': 4504}
-[03:24:34] Spending
-[03:24:35] PASS Spending for most business types - 17 types: bar, bike, bookstore, cafe, childcare, clinic, clothing, dentist, fast_food, grocery, gym, hair_beauty, hardware, laundry, pet, pharmacy, restaurant
-[03:24:35] PASS Income rises across the five groups - [13165.0, 34767.0, 61214.0, 100527.0, 226386.0]
-[03:24:35] PASS Cells found - 87 in the area, 239 around it
-[03:24:35] PASS All coordinates are in the area - 1,024 points within 38.535,-121.542 to 38.613,-121.436
-[03:24:35] PASS Ids are unique - cells, businesses, spaces
-[03:24:35] PASS Job sectors add up to jobs - every cell
-[03:24:35] PASS Homes without a car never exceed homes - every cell
-[03:24:35] PASS Commercial shares are between 0 and 1 - 87 of 87 area cells have zoning
-[03:24:35] PASS Incomes are plausible - 16,707 to 141,944; 5 area cells unknown
-[03:24:35] PASS Area cells have a neighborhood - 0 without one
-[03:24:35] PASS No emails or phone numbers - businesses, spaces, cells
-[03:24:35] PASS Files are small enough for the page - 0.6 MB
-[03:24:35] Done {'area.geojson': 4681, 'businesses.json': 79798, 'cells.json': 172445, 'commute.json': 276974, 'depart_time.json': 467, 'sources.json': 5586, 'spaces.json': 65005, 'spending.json': 5304}
+[03:26:35] Area: city
+[03:26:36] PASS City layer City_Boundary read in full - 1 of 1 rows
+[03:26:36] PASS City layer Neighborhoods read in full - 129 of 129 rows
+[03:26:36] PASS Downtown and Midtown neighborhoods found - missing: none
+[03:26:37] 4073 cells, 2376 in area
+[03:26:45] PASS City layer Zoning read in full - 10,940 of 10,940 rows
+[03:26:48] Census blocks
+[03:26:55] 30350 blocks read, 9470 in cells
+[03:26:56] B01003 2024 1488 rows
+[03:26:56] B11001 2024 1488 rows
+[03:26:57] B19013 2024 1488 rows
+[03:26:57] B25044 2024 1488 rows
+[03:26:58] B08302 2024 1488 rows
+[03:26:58] PASS Block groups match census blocks - 1,483 in the survey, 1,483 in the block file
+[03:26:59] PASS No block group in the county lacks people, homes or cars - missing values: {'B01003': 0, 'B11001': 0, 'B25044': 0}
+[03:26:59] PASS Block group people add up to Sacramento County - 1,594,006 against 1,594,006
+[03:26:59] PASS People in cells match the Census figure for the city - 528,146 against 528,706 (blocks inside the outline: 527,929)
+[03:26:59] PASS households match the Census figure for the city - 200,036 against 200,321
+[03:26:59] PASS no_car_households match the Census figure for the city - 16,938 against 16,852
+[03:26:59] PASS Departure shares add up to 1 - 1.0
+[03:26:59] Jobs
+[03:27:08] PASS Every job's block is in the block file - 0 jobs unmatched
+[03:27:08] PASS Jobs in Sacramento County are plausible - 735,652
+[03:27:24] Commutes
+[03:29:28] PASS Commutes add up to jobs - 447,310 commuters into cells against 447,310 jobs
+[03:29:28] PASS Commutes add up to resident workers - 326,956 against 329,737 (people working in other states are not in the pairs)
+[03:29:28] PASS Jobs in the area are a sensible part of the county - 356,678 of 735,652
+[03:29:28] Transit
+[03:29:30] PASS No headway-only trips in the timetable - frequencies.txt is empty or absent
+[03:29:30] PASS Weekday departures found - 60,195 departures, 2,396 trips, on 2026-11-25
+[03:29:30] OpenStreetMap
+[03:29:52] {'fast_food': 408, 'restaurant': 500, 'convenience': 111, 'dentist': 37, 'cafe': 187, 'bar': 71, 'bakery': 32, 'grocery': 98, 'gym': 38, 'hair_beauty': 122, 'pharmacy': 39, 'laundry': 32, 'clothing': 89, 'pet': 31, 'bank': 85, 'childcare': 12, 'clinic': 43, 'hardware': 16, 'bookstore': 15, 'bike': 11} names withheld: 5
+[03:29:52] PASS Businesses found - 1,977
+[03:29:52] PASS Every business type found - none of: nothing missing
+[03:29:52] Business register
+[03:30:08] PASS City layer account_data_with_header_NEW read in full - 64,918 of 64,918 rows
+[03:30:08] PASS Business register has usable addresses - 4,577 active storefront-type licences with an address
+[03:30:12] Vacant lots
+[03:30:14] PASS City layer Vacant_Lot_Program read in full - 4,826 of 4,826 rows
+[03:30:14] PASS Vacant lot cases include open ones - {'Open': 4826}
+[03:30:14] Spaces: 52 units, 791 lots. Left out: {'newer active licence at the same address': 3, 'unit in use again on the map': 2, 'lot not zoned for commerce': 4030, 'lot under 1000 sq ft': 4, 'lot has an active business on the map': 1}
+[03:30:14] PASS Empty spaces found - 52 units, 791 lots; left out {'newer active licence at the same address': 3, 'unit in use again on the map': 2, 'lot not zoned for commerce': 4030, 'lot under 1000 sq ft': 4, 'lot has an active business on the map': 1}
+[03:30:14] Spending
+[03:30:16] PASS Spending for most business types - 17 types: bar, bike, bookstore, cafe, childcare, clinic, clothing, dentist, fast_food, grocery, gym, hair_beauty, hardware, laundry, pet, pharmacy, restaurant
+[03:30:16] PASS Income rises across the five groups - [18125.0, 46080.0, 78584.0, 126349.0, 286188.0]
+[03:30:16] PASS Cells found - 2,376 in the area, 1,697 around it
+[03:30:16] PASS All coordinates are in the area - 6,893 points within 38.412,-121.585 to 38.712,-121.337
+[03:30:16] PASS Ids are unique - cells, businesses, spaces
+[03:30:16] PASS Job sectors add up to jobs - every cell
+[03:30:16] PASS Homes without a car never exceed homes - every cell
+[03:30:16] PASS Commercial shares are between 0 and 1 - 2376 of 2376 area cells have zoning
+[03:30:16] PASS Incomes are plausible - 14,018 to 250,001; 798 area cells unknown
+[03:30:16] PASS Area cells have a neighborhood - 62 without one
+[03:30:16] PASS No emails or phone numbers - businesses, spaces, cells
+[03:30:16] PASS Files are small enough for the page - 7.9 MB
+[03:30:16] Done {'area.geojson': 74956, 'businesses.json': 283724, 'cells.json': 2109589, 'commute.json': 4939050, 'depart_time.json': 467, 'sources.json': 5587, 'spaces.json': 431961, 'spending.json': 5541}
