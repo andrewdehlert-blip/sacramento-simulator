@@ -32,8 +32,9 @@ export function createMap({ cells, core, onPick, onHover, onNote, dark }) {
   const points = { outlets: EMPTY, spaces: EMPTY, adds: EMPTY };
   const cache = {};
 
-  const sources = () => ({
-    hex: { type: "geojson", data: hexes, attribution: OSM },
+  // The street map brings its own OpenStreetMap credit; without it we show ours.
+  const sources = (credit) => ({
+    hex: { type: "geojson", data: hexes, ...(credit && { attribution: OSM }) },
     hoods: { type: "geojson", data: outlines },
     outlets: { type: "geojson", data: points.outlets },
     spaces: { type: "geojson", data: points.spaces },
@@ -64,14 +65,17 @@ export function createMap({ cells, core, onPick, onHover, onNote, dark }) {
     ];
   };
 
-  const blank = () => ({ version: 8, sources: sources(), layers: [
+  const blank = () => ({ version: 8, sources: sources(true), layers: [
     { id: "background", type: "background", paint: { "background-color": css("--land") } }, ...ownLayers(), ...pointLayers()] });
 
   function merge(base) {
     const tint = { background: ["background-color", "--land"], water: ["fill-color", "--water"], park: ["fill-color", "--park"], landuse_park: ["fill-color", "--park"], landcover_wood: ["fill-color", "--park"] };
     const layers = base.layers.filter((l) => !/shield/.test(l.id)).map((l) => {
       const t = tint[l.id];
-      return t ? { ...l, paint: { ...l.paint, [t[0]]: css(t[1]) } } : l;
+      if (t) { const { "fill-pattern": _, ...paint } = l.paint || {}; return { ...l, paint: { ...paint, [t[0]]: css(t[1]) } }; }
+      // The dark style writes dark names, which vanish on our hexagons.
+      if (isDark && l.type === "symbol" && l.layout?.["text-field"]) return { ...l, paint: { ...l.paint, "text-color": css("--ink"), "text-halo-color": css("--land"), "text-halo-width": 1.4, "text-halo-blur": 0 } };
+      return l;
     });
     let at = 0;
     layers.forEach((l, i) => { if (/^(highway|railway|road)/.test(l.id) && l.type === "line") at = i + 1; });
@@ -89,6 +93,7 @@ export function createMap({ cells, core, onPick, onHover, onNote, dark }) {
       }
       if (theme !== (isDark ? "dark" : "light")) return;
       baseOk = true;
+      onNote("");
       map.setStyle(merge(cache[theme]), { diff: false });
     } catch {
       noBase();
@@ -123,7 +128,11 @@ export function createMap({ cells, core, onPick, onHover, onNote, dark }) {
   map.on("styleimagemissing", (e) => { const im = icon(e.id); if (im && !map.hasImage(e.id)) map.addImage(e.id, im, { pixelRatio: 2 }); });
   map.on("style.load", () => { for (const id of ["vacant_unit", "vacant_lot", "added", "vacant_unit-sel", "vacant_lot-sel"]) if (!map.hasImage(id)) map.addImage(id, icon(id), { pixelRatio: 2 }); paintBins(); mark("sel", selected, true); });
   let tileErrors = 0;
-  map.on("error", (e) => { if (e.sourceId === "openmaptiles" && ++tileErrors === 3) noBase(); });
+  map.on("error", (e) => { 
+    if (e.sourceId !== "openmaptiles") return;
+    if (!map.getSource("openmaptiles")?.attribution) { noBase(); map.setStyle(blank(), { diff: false }); } // no tiles at all
+    else if (++tileErrors === 3) noBase();
+  });
 
   function icon(id) {
     const [kind, sel] = id.split("-");
@@ -203,7 +212,7 @@ export function createMap({ cells, core, onPick, onHover, onNote, dark }) {
     },
     select(i) { mark("sel", selected, false); selected = i; mark("sel", i, true); },
     fit(list) { map.fitBounds(bounds(list), { padding: pad(), maxZoom: 15.5, duration: calm() ? 0 : 700 }); },
-    show(lngLat, zoom = 14.5) {
+    show(lngLat, zoom = 13.8) {
       const p = pad();
       map.easeTo({ center: lngLat, zoom: Math.max(map.getZoom(), zoom), offset: [0, (p.top - p.bottom) / 2], duration: calm() ? 0 : 600 });
     },
@@ -232,7 +241,7 @@ export function createOverlay({ canvas, view, cells }) {
       for (const l of view.labels) { const p = view.map.project(l.at); g.strokeText(l.name, p.x, p.y); g.fillText(l.name, p.x, p.y); }
     }
     const still = motion.matches;
-    for (const s of trips) {
+    for (const s of still ? trips.slice(0, 40) : trips) {
       const a = view.map.project([cells.lon[s.from], cells.lat[s.from]]), b = view.map.project([cells.lon[s.to], cells.lat[s.to]]);
       const len = Math.hypot(b.x - a.x, b.y - a.y) || 1;
       const cx = (a.x + b.x) / 2 - (b.y - a.y) * 0.16, cy = (a.y + b.y) / 2 + (b.x - a.x) * 0.16;

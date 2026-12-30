@@ -9,7 +9,7 @@ export function h(tag, props, ...kids) {
     else if (k === "style") for (const [p, val] of Object.entries(v)) el.style.setProperty(p, val);
     else if (k === "class") el.className = v;
     else if (k === "value" || k === "checked" || k === "selected") el[k] = v;
-    else el.setAttribute(k, v === true ? "" : v);
+    else el.setAttribute(k, v === true && !k.startsWith("aria-") ? "" : v);
   }
   for (const kid of kids.flat(Infinity)) if (kid != null && kid !== false) el.append(kid);
   return el;

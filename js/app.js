@@ -1,17 +1,19 @@
-import { $, h, fill, num, exact, amount, pct, hourName, chip, safeUrl, breaks, binOf } from "./ui.js";
+import { $, h, fill, num, exact, amount, pct, hourName, chip, breaks, binOf } from "./ui.js";
 import { load } from "./data.js";
 import * as model from "./model.js";
 import { aboutContent, verdict } from "./about.js";
 
 const PURPOSES = [["commute_out", "Going to work", "work"], ["commute_home", "Going home", "home"], ["visit", "Shopping, eating, visiting", "visit"]];
 const PARTS = [["home", "At home"], ["work", "At work"], ["visit", "Visiting"]];
-const KINDS = { vacant_unit: "Vacant unit", vacant_lot: "Vacant lot" };
+const KINDS = { vacant_unit: "Vacant unit", vacant_lot: "Listed as vacant by the City" };
+// The City list does not prove a lot is empty today, so lots always carry the list's date.
+const kindText = (s) => (s.kind === "vacant_lot" ? `${KINDS.vacant_lot}, ${s.date || "date unknown"}` : KINDS[s.kind] || String(s.kind));
 const METRICS = {
   score: { label: "Gap score", key: "Gap score, 0 to 100", hint: "100 is the biggest gap" },
   unmet: { label: "Not well served", key: "Demand not well served, per hexagon", hint: "what people here want but do not get nearby" },
   new_outlet: { label: "What a new one would draw", key: "What one new business here would draw", hint: "from people near and far" },
 };
-const SCORE_BREAKS = [20, 40, 60, 80];
+const SCORE_BREAKS = [10, 20, 30, 45, 60]; // the same for every type, so colors can be compared
 
 const S = {
   view: "people", day: "weekday", hour: 12, playing: false, dots: true,
@@ -24,6 +26,7 @@ let D, cells, n, inside, core, hoods, types, view, overlay, presenceBreaks, next
 /* ---------- start ---------- */
 
 function showMissing(missing) {
+  document.querySelector(".tabs").hidden = document.querySelector(".tools").hidden = true;
   fill($("message"),
     h("h2", {}, "The city’s data isn’t here yet"),
     h("p", {}, "The map needs figures that are gathered and worked out automatically. They have not been published yet, or did not load."),
@@ -43,7 +46,7 @@ async function start(data) {
     const [lon, lat] = D.meta.center;
     core = inside.filter((i) => model.distanceKm(lat, lon, cells.lat[i], cells.lon[i]) < 2);
   }
-  if (!core.length) core = inside;
+  if (!core.length || D.meta.area === "core") core = inside;
   types = Object.keys(D.meta.types || {}).filter((t) => D.gaps?.[t] || D.demand?.[t]);
   types.sort((a, b) => label(a).localeCompare(label(b)));
   S.type = types.includes("cafe") ? "cafe" : types[0];
@@ -77,12 +80,14 @@ function hoodOf(i) { return cells.neighborhood?.[i] || "Unnamed area"; }
 function label(t) { return D.meta.types?.[t]?.label || t; }
 const lower = (t) => label(t).toLowerCase();
 const an = (t) => (/^[aeiou]/i.test(label(t)) ? "an " : "a ") + lower(t);
+const thin = (t) => D.meta.types[t]?.thin_data === true;
+const THIN_SHORT = "May be missing data, not a missing business";
 const unit = (t) => D.meta.types[t]?.demand_unit;
 const isDark = () => (document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark";
 const nameOf = (o) => o.name || `${label(o.type)} (no name given)`;
 const say = (text) => { $("live").textContent = text; };
 function note(text) { $("map-note").textContent = text; $("map-note").hidden = !text; }
-const spaceName = (s) => s.address || `${KINDS[s.kind] || "Space"} in ${hoodOf(s.cell_index)} (address unknown)`;
+const spaceName = (s) => s.address || `${s.kind === "vacant_lot" ? "Lot" : "Unit"} in ${hoodOf(s.cell_index)} (address unknown)`;
 
 /* ---------- scenario: shops added or hidden ---------- */
 
@@ -199,7 +204,7 @@ function hover(hit, at) {
     else if (S.view === "gaps") line = METRICS[metricNow()].label + ": " + showMetric(metricNow(), values(S.type, metricNow())?.[hit.id]);
     else line = "Select to see what fits here";
   } else if (hit.kind === "outlets") { const o = D.outlets[hit.id]; head = nameOf(o); line = label(o.type); }
-  else if (hit.kind === "spaces") { const s = D.spaces[hit.id]; head = spaceName(s); line = KINDS[s.kind]; }
+  else if (hit.kind === "spaces") { const s = D.spaces[hit.id]; head = spaceName(s); line = kindText(s); }
   else { const c = S.changes.find((x) => x.id === hit.id); if (!c) return; head = `Your ${lower(c.type)}`; line = c.where; }
   fill(tip, h("strong", {}, head), h("span", {}, line));
   tip.hidden = false;
@@ -236,7 +241,7 @@ function renderMap() {
   else if (S.view === "gaps") {
     const m = metricNow(), v = values(t, m);
     if (!v) needNewOutlet(t);
-    else { const br = gapBreaks(t, m); view.setBins(range(n).map((i) => gapBin(v[i], br, m)), "gap"); }
+    else { const br = gapBreaks(t, m); view.setBins(range(n).map((i) => binOf(v[i], br)), "gap"); }
   } else view.setBins([], S.view === "gaps" ? "gap" : "people");
 
   const hidden = new Set(S.changes.filter((c) => c.kind === "hide").map((c) => c.outlet));
@@ -249,12 +254,11 @@ function renderMap() {
 // Fixed to the published figures, so a colour means the same before and after a change.
 const brCache = {};
 function gapBreaks(t, m) { return m === "score" ? SCORE_BREAKS : (brCache[t + m] ??= breaks(inside.map((i) => D.gaps?.[t]?.[m]?.[i]))); }
-function gapBin(v, br, m) { const b = binOf(v, br); return m === "score" && b != null ? [0, 1, 2, 4, 5][b] : b; }
 
 function legend() {
   const box = $("legend");
-  const swatches = (name, br, show, map = (b) => b) => h("div", { class: "swatches" }, range(br.length + 1).map((b) =>
-    h("span", {}, h("i", { class: `sw ${name}-${map(b) + 1}`, "aria-hidden": "true" }),
+  const swatches = (name, br, show) => h("div", { class: "swatches" }, range(br.length + 1).map((b) =>
+    h("span", {}, h("i", { class: `sw ${name}-${b + 1}`, "aria-hidden": "true" }),
       b === 0 ? h("span", {}, "0", h("span", { class: "sr" }, " to " + show(br[0]))) : b === br.length ? show(br[b - 1]) + "+" : h("span", {}, show(br[b - 1]), h("span", { class: "sr" }, " to " + show(br[b])))
     )));
   if (S.view === "people") {
@@ -265,14 +269,14 @@ function legend() {
   } else if (S.view === "gaps" && S.type) {
     const m = metricNow();
     fill(box, h("p", { class: "key" }, METRICS[m].key + " ", chip("estimated")),
-      m === "score" ? swatches("gap", SCORE_BREAKS, String, (b) => [0, 1, 2, 4, 5][b]) : swatches("gap", gapBreaks(S.type, m), (v) => amount(v, unit(S.type), true)),
-      h("div", { class: "marks" }, h("span", {}, h("i", { class: "dot shop", "aria-hidden": "true" }), "Open now"),
+      m === "score" ? swatches("gap", SCORE_BREAKS, String) : swatches("gap", gapBreaks(S.type, m), (v) => amount(v, unit(S.type), true)),
+      h("div", { class: "marks" }, h("span", {}, h("i", { class: "dot shop", "aria-hidden": "true" }), "Existing"),
         S.changes.some((c) => c.kind === "hide" && c.type === S.type) && h("span", {}, h("i", { class: "dot off", "aria-hidden": "true" }), "Hidden by you"),
         S.changes.some((c) => c.kind === "add" && c.type === S.type) && h("span", {}, h("i", { class: "mine", "aria-hidden": "true" }), "Added by you"),
         m === "score" && h("span", {}, "No color: not scored")));
   } else {
     fill(box, h("p", { class: "key" }, "Empty spaces"),
-      h("div", { class: "marks" }, h("span", {}, h("i", { class: "dot unit", "aria-hidden": "true" }), "Vacant unit"), h("span", {}, h("i", { class: "dot lot", "aria-hidden": "true" }), "Vacant lot"),
+      h("div", { class: "marks" }, h("span", {}, h("i", { class: "dot unit", "aria-hidden": "true" }), "Vacant unit"), h("span", {}, h("i", { class: "dot lot", "aria-hidden": "true" }), KINDS.vacant_lot),
         S.changes.some((c) => c.kind === "add") && h("span", {}, h("i", { class: "mine", "aria-hidden": "true" }), "Added by you")));
   }
 }
@@ -430,8 +434,9 @@ function whatIf() {
     [...S.changes].reverse().map((c) => changeCard(c, c === latest)),
     touched.map((t) => {
       const now = sum(scenario(t).unmet, inside), was = sum(model.unmetPerCell(demandOf(t), basePull(t)), inside);
-      return h("p", { class: "tot" }, `${label(t)}, not well served across the map: `, h("b", {}, amount(was, unit(t), true)), " before, ", h("b", {}, amount(now, unit(t))), " now ", chip("estimated"));
-    }));
+      return h("p", { class: "tot" }, `${label(t)}, not well served inside the map area: `, h("b", {}, amount(was, unit(t), true)), " before, ", h("b", {}, amount(now, unit(t))), " now ", chip("estimated"));
+    }),
+    inside.length < n && h("p", { class: "mute" }, "The amounts for each business also count people just outside the map area."));
 }
 function changeCard(c, open) {
   const e = effect(c), u = unit(c.type), add = c.kind === "add", w = e.draw || 1;
@@ -444,6 +449,7 @@ function changeCard(c, open) {
       h("li", {}, h("i", { class: "dot taken", "aria-hidden": "true" }), h("span", {}, add ? "Taken from others" : "Goes to others"), h("b", {}, pct(e.fromOthers / w)), h("span", { class: "mute" }, amount(e.fromOthers, u, true))),
       h("li", {}, h("i", { class: "dot fresh", "aria-hidden": "true" }), h("span", {}, add ? "Newly served" : "No longer served"), h("b", {}, pct(e.newlyServed / w)), h("span", { class: "mute" }, amount(e.newlyServed, u, true)))),
     e.rivals.length > 0 && [h("h4", {}, add ? "Would lose the most" : "Would gain the most"), h("ul", { class: "plain" }, e.rivals.map((r) => h("li", {}, h("span", {}, nameOf(r.o)), h("span", {}, amount(r.by, u, true)))))],
+    thin(c.type) && h("p", { class: "mute" }, "Thin data: some existing businesses of this type may be missing, so this could be too high."),
     S.changes.length > 1 && h("p", { class: "mute" }, "Worked out with your other changes in place."),
     h("button", { class: "link", "data-key": "rm-" + c.id, on: { click: () => commit(S.changes.filter((x) => x !== c), "Removed.") } }, add ? "Remove it" : "Show it again"));
 }
@@ -461,29 +467,35 @@ function gapsPanel() {
   }).sort((a, b) => (b.v ?? -1) - (a.v ?? -1));
   const shown = S.hoodsAll ? rows : rows.slice(0, 8);
   const lead = { score: "The best spot in each neighborhood, by gap score", unmet: "Total not well served in each neighborhood", new_outlet: "What a new one would draw at the best spot" }[m];
-  return [
+  const controls = [
     h("label", { class: "field" }, h("span", {}, "Type of business"), typeSelect(t, (x) => { S.type = x; if (S.sel?.kind === "outlet") S.sel = null; render(); }, "type")),
     h("fieldset", { class: "radios" }, h("legend", {}, "Color the map by"), Object.entries(METRICS).map(([k, x]) =>
       h("label", {}, h("input", { type: "radio", name: "metric", value: k, checked: m === k, disabled: k === "score" && locked, "data-key": "m-" + k, on: { change: () => { S.metric = k; render(); } } }), h("span", {}, x.label)))),
     locked && h("p", { class: "mute" }, "The gap score is only worked out for the city as it is today. After a change, the map shows recalculated demand instead."),
-    whatIf(),
-    S.sel?.kind === "outlet" ? outletCard(D.outlets[S.sel.id]) : selCell() != null ? cellCard(selCell()) : h("p", { class: "hint" }, "Pick a hexagon to see what it lacks and try a business there. Pick a dot to see or hide that business."),
+  ];
+  const warning = thin(t) && h("p", { class: "warn" }, h("b", {}, "Thin data. "), `Many ${lower(t)} businesses may be missing from our sources. A gap here may be missing data, not a missing business.`);
+  const card = S.sel?.kind === "outlet" ? outletCard(D.outlets[S.sel.id]) : selCell() != null ? cellCard(selCell()) : null;
+  return [
+    warning,
+    // A selection comes first, so on a phone the answer shows without scrolling.
+    card ? [whatIf(), card, controls] : [controls, whatIf(), h("p", { class: "hint" }, "Pick a hexagon to see what it lacks and try a business there. Pick a dot to see or hide that business.")],
     h("h3", {}, `${label(t)} gaps by neighborhood`),
     h("p", { class: "mute" }, lead + ". ", chip("estimated")),
     v ? rankList(shown.map((r) => ({ key: r.name, name: r.name, v: r.v, text: r.v == null ? "not scored" : m === "score" ? String(Math.round(r.v)) : amount(r.v, unit(t), true),
       on: r.cell != null && r.cell === selCell(), go: () => { const i = r.cell ?? hoods.get(r.name)[0]; choose({ kind: "cell", id: i }, [cells.lon[i], cells.lat[i]]); } }))) : h("p", { class: "mute" }, "Working it out…"),
     v && moreHoods(rows.length),
-    h("p", { class: "mute" }, `Demand for this type: `, chip(info.status), info.note ? " " + info.note : ""),
+    h("p", { class: "mute" }, `Demand for this type: `, chip(info.status)),
+    info.note && h("details", {}, h("summary", { "data-key": "demandnote" }, "How demand was worked out"), h("p", { class: "mute" }, info.note)),
     h("p", { class: "mute" }, verdict(D.validation, t)),
   ];
 }
 function cellCard(i) {
-  const rows = types.map((t) => ({ t, s: D.gaps?.[t]?.score?.[i] })).filter((r) => r.s != null).sort((a, b) => b.s - a.s).slice(0, 5);
+  const rows = topMissing(i);
   return h("section", { class: "card" }, back(), h("h2", {}, `One hexagon in ${hoodOf(i)}`),
     rows.length ? [h("p", { class: "mute" }, "Most missing here. The number is the gap score; the amount is what a new one would draw. ", chip("estimated")),
       h("ol", { class: "missing" }, rows.map(({ t, s }) => h("li", {},
         h("b", { class: "score" }, String(Math.round(s))),
-        h("span", { class: "nm" }, label(t), h("small", {}, amount(drawNow(t, i), unit(t)) + (changed(t) ? ", after your changes" : ""))),
+        h("span", { class: "nm" }, label(t), h("small", {}, amount(drawNow(t, i), unit(t)) + (changed(t) ? ", after your changes" : "")), thin(t) && h("small", {}, THIN_SHORT)),
         h("button", { "data-key": "add-" + t, "aria-label": `Add ${an(t)} here`, disabled: !canModel(t), on: { click: () => addShop(t, i) } }, "Add")))),
     ] : h("p", { class: "mute" }, "This hexagon is not scored for any type. You can still try a business here."),
     addBox(i));
@@ -491,7 +503,7 @@ function cellCard(i) {
 function outletCard(o) {
   const gone = S.changes.find((c) => c.kind === "hide" && c.outlet === o.id), ok = canModel(o.type) && o.cell >= 0 && o.cell < n;
   return h("section", { class: "card" }, back(), h("h2", {}, nameOf(o)),
-    h("p", { class: "sub" }, `${label(o.type)}, listed in OpenStreetMap `, chip("measured")),
+    h("p", { class: "sub" }, `${label(o.type)}, on our list of existing businesses `, chip("measured")),
     ok && !gone && h("p", {}, "Its share of demand comes to about ", h("b", {}, amount(model.drawAt(cells, demandOf(o.type), scenario(o.type)?.W || basePull(o.type), o.cell, betaOf(o.type)), unit(o.type))), ". This is not its real sales. ", chip("estimated")),
     gone ? h("button", { "data-key": "hide", on: { click: () => commit(S.changes.filter((c) => c !== gone), "Shown again.") } }, "Show it again")
       : h("button", { "data-key": "hide", disabled: !ok, on: { click: () => hideShop(o) } }, "Hide it and see what happens"),
@@ -500,14 +512,19 @@ function outletCard(o) {
 
 /* ---------- 3. empty spaces ---------- */
 
+const fits = (s) => s.best || [];
+const NOT_CHECKED = "Zoning not checked. Confirm with the City.";
+/** Types a hexagon lacks most, by gap score. */
+const topMissing = (i) => types.map((t) => ({ t, s: D.gaps?.[t]?.score?.[i] })).filter((r) => r.s != null).sort((a, b) => b.s - a.s).slice(0, 5);
+
 function spaceList() {
-  const f = S.spaceType, list = D.spaces.filter((s) => (S.spaceKind === "all" || s.kind === S.spaceKind) && (!f || s.best?.some((b) => b.type === f)));
-  const rank = (s) => (f ? s.best.find((b) => b.type === f)?.score : s.best?.[0]?.score) ?? -1;
+  const f = S.spaceType, list = D.spaces.filter((s) => (S.spaceKind === "all" || s.kind === S.spaceKind) && (!f || fits(s).some((b) => b.type === f)));
+  const rank = (s) => (f ? fits(s).find((b) => b.type === f)?.score : fits(s)[0]?.score) ?? -1;
   return list.sort((a, b) => rank(b) - rank(a));
 }
 function spacesPanel() {
   const one = S.sel?.kind === "space" && D.spaces.find((s) => s.id === S.sel.id);
-  if (one) return [spaceCard(one), whatIf()];
+  if (one) return [whatIf(), spaceCard(one)];
   const list = spaceList(), f = S.spaceType;
   return [
     h("h2", {}, "Empty spaces"),
@@ -518,29 +535,31 @@ function spacesPanel() {
     selCell() != null && h("section", { class: "card" }, back(), h("h2", {}, `One hexagon in ${hoodOf(selCell())}`), addBox(selCell())),
     h("p", { class: "mute" }, list.length ? `${list.length} ${list.length === 1 ? "space" : "spaces"}, best fit first. Check with the owner or the City that a space is really available.` : "No spaces match. Try another kind or business."),
     h("ul", { class: "spaces" }, list.slice(0, S.spacesShown).map((s) => {
-      const b = f ? s.best.find((x) => x.type === f) : s.best?.[0];
+      const b = f ? fits(s).find((x) => x.type === f) : fits(s)[0];
       return h("li", {}, h("button", { "data-key": "s-" + s.id, on: { click: () => choose({ kind: "space", id: s.id }, [s.lon, s.lat]) } },
         h("i", { class: "dot " + (s.kind === "vacant_lot" ? "lot" : "unit"), "aria-hidden": "true" }),
-        h("span", { class: "nm" }, spaceName(s), h("small", {}, `${KINDS[s.kind] || s.kind}, ${hoodOf(s.cell_index)}`)),
-        h("span", { class: "val" }, b ? label(b.type) : "fit unknown")));
+        h("span", { class: "nm" }, spaceName(s), h("small", {}, `${hoodOf(s.cell_index)}. ${kindText(s)}`)),
+        h("span", { class: "val" }, b ? label(b.type) : "no suggestion", b && s.zoning_checked !== true && h("small", {}, "Zoning not checked"))));
     })),
     list.length > S.spacesShown && h("button", { class: "link", "data-key": "morespaces", on: { click: () => { S.spacesShown += 60; render(); } } }, "Show more"),
   ];
 }
 function spaceCard(s) {
+  const best = fits(s);
   return h("section", { class: "card" }, back(), h("h2", {}, spaceName(s)),
-    h("p", { class: "sub" }, `${KINDS[s.kind] || s.kind} in ${hoodOf(s.cell_index)}`),
+    h("p", { class: "sub" }, `${kindText(s)}. ${hoodOf(s.cell_index)}.`),
+    s.kind === "vacant_lot" && h("p", { class: "mute" }, "Being on the list does not prove the lot is empty today."),
     h("dl", { class: "facts" },
       h("div", {}, h("dt", {}, "Size"), h("dd", { class: s.size_sqft == null ? "unknown" : null }, s.size_sqft == null ? "unknown" : exact(s.size_sqft) + " sq ft ", s.size_sqft != null && chip(s.size_status))),
       fact("Rent", s.rent == null ? "unknown" : String(s.rent)), fact("Condition", s.condition == null ? "unknown" : String(s.condition)), fact("Zoning", s.zone == null ? "unknown" : String(s.zone))),
     h("h3", {}, "What could fit"),
-    s.best?.length ? h("ol", { class: "missing" }, s.best.map((b) => h("li", {},
+    s.zoning_checked !== true && h("p", { class: "warn" }, h("b", {}, NOT_CHECKED)),
+    best.length ? h("ol", { class: "missing" }, best.map((b) => h("li", {},
       h("b", { class: "score" }, b.score == null ? "–" : String(Math.round(b.score))),
-      h("span", { class: "nm" }, label(b.type), h("small", {}, changed(b.type) ? amount(drawNow(b.type, s.cell_index), unit(b.type)) + ", after your changes" : amount(b.new_outlet, unit(b.type))), b.why && h("small", {}, b.why)),
+      h("span", { class: "nm" }, label(b.type), h("small", {}, changed(b.type) ? amount(drawNow(b.type, s.cell_index), unit(b.type)) + ", after your changes" : amount(b.new_outlet, unit(b.type))), b.why && h("small", {}, b.why), thin(b.type) && h("small", {}, THIN_SHORT)),
       h("button", { "data-key": "add-" + b.type, "aria-label": `Add ${an(b.type)} here`, disabled: !canModel(b.type), on: { click: () => addShop(b.type, s.cell_index, s) } }, "Add"))))
-      : h("p", { class: "mute" }, s.allowed_types ? "Nothing scored well here." : "We could not tell which businesses the zoning allows here."),
-    s.best?.length > 0 && h("p", { class: "mute" }, "The number is the gap score; the amount is what a new one would draw. ", chip("estimated")),
-    !s.allowed_types && s.best?.length > 0 && h("p", { class: "mute" }, "Zoning rules for this space are unknown."),
+      : h("p", { class: "mute" }, "We have no suggestion for this space."),
+    best.length > 0 && h("p", { class: "mute" }, "The number is the gap score; the amount is what a new one would draw. ", chip("estimated")),
     addBox(s.cell_index, s),
     h("p", { class: "fine" }, `Found in: ${s.source || "unknown"}. Date: ${s.date || "unknown"}.`, s.evidence ? ` ${s.evidence}` : ""));
 }

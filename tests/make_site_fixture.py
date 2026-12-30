@@ -143,14 +143,14 @@ def main():
     for q, j in enumerate(pick):
         lot = rnd.random() < .4
         allowed = None if rnd.random() < .12 else rnd.sample(list(TYPES), rnd.randint(4, 18))
-        best = sorted((t for t in allowed or [] if gaps[t]["score"][j] is not None), key=lambda t: -gaps[t]["score"][j])[:5]
+        best = sorted((t for t in allowed or list(TYPES) if gaps[t]["score"][j] is not None), key=lambda t: -gaps[t]["score"][j])[:5]
         sized = rnd.random() < (.8 if lot else .25)
         spaces.append({"id": f"test-{q}", "kind": "vacant_lot" if lot else "vacant_unit", "lat": round(lat[j] + rnd.uniform(-.0008, .0008), 5),
                        "lon": round(lon[j] + rnd.uniform(-.001, .001), 5), "cell": ids[j], "cell_index": j,
                        "address": None if rnd.random() < .15 else f"{rnd.randint(100, 2900)} Test Street", "zone": rnd.choice(["C-2", "C-3", "RMX", None]),
                        "size_sqft": rnd.randint(8, 120) * 100 if sized else None, "size_status": "measured" if sized else None,
                        "rent": None, "condition": rnd.choice([None, None, None, "Boarded up"]), "source": "Made-up test record",
-                       "date": f"2026-{rnd.randint(1, 12):02d}-{rnd.randint(1, 28):02d}", "evidence": "Invented for testing", "allowed_types": allowed,
+                       "date": None if rnd.random() < .2 else f"2026-{rnd.randint(1, 12):02d}-{rnd.randint(1, 28):02d}", "evidence": "Invented for testing", "allowed_types": allowed, "zoning_checked": allowed is not None,
                        "best": [{"type": t, "score": gaps[t]["score"][j], "new_outlet": gaps[t]["new_outlet"][j],
                                  "why": f"Few {TYPES[t][0].lower()} options within a short walk (test text)"} for t in best]})
     dump("spaces.json", spaces)
@@ -161,7 +161,7 @@ def main():
                              "limits": ["Made-up numbers.", "A real shop is not proof of a good location."]})
     dump("meta.json", {"generated": "2026-12-29T00:00:00Z", "area": a.size, "center": [CENTER[1], CENTER[0]], "fixture": True,
                        "types": {t: {"label": v[0], "beta_km": v[1], "status": "assumed" if v[2].startswith("visits") else "estimated",
-                                     "note": "Made-up demand for testing.", "demand_unit": v[2]} for t, v in TYPES.items()},
+                                     "note": "Made-up demand for testing.", "demand_unit": v[2], "thin_data": t in ("childcare", "dentist")} for t, v in TYPES.items()},
                        "sources": [{"name": "Made-up source", "what": "Nothing real", "url": "https://example.com/", "date": "2026-12-29", "rows": n, "status": "assumed", "licence": "none"},
                                    {"name": "Bad link test", "what": "Must not become a link", "url": "javascript:alert(1)", "date": None, "rows": None, "status": "measured", "licence": None}],
                        "assumptions": [{"text": "Going elsewhere, online or without always has the same pull", "value": .5, "status": "assumed"}],

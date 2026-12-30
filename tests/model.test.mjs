@@ -10,6 +10,11 @@ const cells = { lat: [38.5, 38.5 + dLat], lon: [-121.5, -121.5] };
 
 test("distance", () => near(m.distanceKm(38.5, -121.5, 38.5 + dLat, -121.5), 1, 1e-6));
 
+test("fast and plain distance agree", () => {
+  const c = { lat: [38.55, 38.61], lon: [-121.51, -121.4] };
+  near(m.weightsFrom(c, 0, 0.8)[1], Math.exp(-m.distanceKm(38.55, -121.51, 38.61, -121.4) / 0.8), 1e-9);
+});
+
 test("matches a sum worked by hand", () => {
   // One shop in cell 1. Demand 1000 in cell 0, 500 in cell 1.
   const D = [1000, 500], W = m.totalPull(cells, [1], 1);

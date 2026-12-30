@@ -13,14 +13,32 @@ export function distanceKm(lat1, lon1, lat2, lon2) {
   return 2 * EARTH_KM * Math.asin(Math.min(1, Math.sqrt(a)));
 }
 
+// The same straight-line distance, from points on a unit sphere worked out once: much faster in long loops.
+const spheres = new WeakMap();
+function sphere(cells) {
+  let p = spheres.get(cells);
+  if (!p) {
+    const n = cells.lat.length;
+    p = { x: new Float64Array(n), y: new Float64Array(n), z: new Float64Array(n) };
+    for (let i = 0; i < n; i++) {
+      const a = cells.lat[i] * RAD, o = cells.lon[i] * RAD;
+      p.x[i] = Math.cos(a) * Math.cos(o); p.y[i] = Math.cos(a) * Math.sin(o); p.z[i] = Math.sin(a);
+    }
+    spheres.set(cells, p);
+  }
+  return p;
+}
+function pull(p, i, j, beta) {
+  if (i === j) return Math.exp(-SAME_CELL_KM / beta);
+  const dx = p.x[i] - p.x[j], dy = p.y[i] - p.y[j], dz = p.z[i] - p.z[j];
+  return Math.exp(-2 * EARTH_KM * Math.asin(Math.sqrt(dx * dx + dy * dy + dz * dz) / 2) / beta);
+}
+
 /** Pull of an outlet in cell j on every cell i. */
 export function weightsFrom(cells, j, beta) {
   const n = cells.lat.length;
-  const w = new Float64Array(n);
-  for (let i = 0; i < n; i++) {
-    const d = i === j ? SAME_CELL_KM : distanceKm(cells.lat[i], cells.lon[i], cells.lat[j], cells.lon[j]);
-    w[i] = Math.exp(-d / beta);
-  }
+  const w = new Float64Array(n), p = sphere(cells);
+  for (let i = 0; i < n; i++) w[i] = pull(p, i, j, beta);
   return w;
 }
 
@@ -43,10 +61,10 @@ export function unmetPerCell(D, W) {
 /** Draw of one more outlet at j, on top of the outlets already summed in W. */
 export function newOutletAt(cells, D, W, j, beta) {
   let sum = 0;
+  const p = sphere(cells);
   for (let i = 0; i < D.length; i++) {
     if (!D[i]) continue;
-    const d = i === j ? SAME_CELL_KM : distanceKm(cells.lat[i], cells.lon[i], cells.lat[j], cells.lon[j]);
-    const w = Math.exp(-d / beta);
+    const w = pull(p, i, j, beta);
     sum += D[i] * w / (W0 + W[i] + w);
   }
   return sum;
@@ -68,7 +86,7 @@ export function outletEffect(cells, D, others, j, beta) {
   return { draw, fromOthers, newlyServed, w };
 }
 
-/** Change in the draw of an outlet at k when pull goes from `before` to `after`. */
+/** Draw of an outlet at k that is already counted in W. */
 export function drawAt(cells, D, W, k, beta) {
   const w = weightsFrom(cells, k, beta);
   let s = 0;

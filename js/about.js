@@ -16,12 +16,12 @@ export function verdict(v, type) {
 }
 
 export function aboutContent(D, { check, close }) {
-  const m = D.meta, v = D.validation, o = v?.overall, list = (x) => (Array.isArray(x) ? x : x ? [x] : []);
+  const m = D.meta, v = D.validation, o = v?.overall, counted = ["people", "jobs", "businesses", "spaces"].filter((k) => typeof m.counts?.[k] === "number").map((k) => `${exact(m.counts[k])} ${k === "spaces" ? "listed spaces" : k}`), list = (x) => (Array.isArray(x) ? x : x ? [x] : []);
   return h("div", { class: "sheetin" },
     h("div", { class: "row" }, h("h2", { id: "about-title" }, "About the numbers"), h("button", { on: { click: close }, autofocus: true }, "Close")),
     h("p", { class: "lead" }, "These are estimates, not financial advice."),
     m.fixture && h("p", { class: "lead" }, "This is TEST DATA. Every number is made up."),
-    h("p", {}, "Last worked out: ", String(m.generated || "unknown").slice(0, 10), ". ", m.counts ? Object.entries(m.counts).filter(([, x]) => typeof x === "number").map(([k, x]) => `${k.replaceAll("_", " ")}: ${exact(x)}`).join(", ") + "." : ""),
+    h("p", {}, "Last worked out: ", String(m.generated || "unknown").slice(0, 10), ". ", counted.length > 0 && `It covers ${counted.join(", ")}, in and around the map area.`),
     D.missing.length > 0 && h("p", {}, "Some files did not load: " + D.missing.join(", ") + "."),
     h("h3", {}, "What the labels mean"),
     h("ul", { class: "labels" },
@@ -41,14 +41,15 @@ export function aboutContent(D, { check, close }) {
     h("h3", {}, "How “Add a business” works"),
     h("p", {}, "People’s yearly spending or visits are shared between nearby businesses of the same type. Closer ones get more. Some always goes elsewhere, online or unspent. Adding one shares it out again. Every business is treated as average: size, price, quality, parking and rivers are ignored."),
     check && h("p", {}, check.worst < 0.01 ? `Your browser repeats the published sums to within 1% for all ${check.tried} types.` : `Your browser’s sums differ from the published ones by up to ${(check.worst * 100).toFixed(1)}%. Treat “before and after” figures with extra care.`),
-    list(m.assumptions).length > 0 && [h("h3", {}, "What we assumed"), h("ul", { class: "assume" }, m.assumptions.map((a) => h("li", {}, String(a.text), a.value != null ? `: ${typeof a.value === "object" ? JSON.stringify(a.value) : a.value} ` : " ", chip(a.status))))],
+    list(m.assumptions).length > 0 && [h("h3", {}, "What we assumed"), h("ul", { class: "assume" }, m.assumptions.map((a) => h("li", {}, String(a.text).replace(/\.$/, ""), a.value != null ? `: ${typeof a.value === "object" ? JSON.stringify(a.value) : a.value} ` : " ", chip(a.status))))],
+    D.flows?.note && [h("h3", {}, "The moving dots"), h("p", {}, String(D.flows.note))],
     h("h3", {}, "Where the figures come from"),
     list(m.sources).length ? h("ul", { class: "sources" }, m.sources.map((s) => {
       const url = safeUrl(s.url);
       return h("li", {}, url ? h("a", { href: url, target: "_blank", rel: "noopener noreferrer" }, String(s.name)) : h("b", {}, String(s.name)), " ", chip(s.status),
-        h("span", {}, [s.what, "Date: " + (s.date || "unknown"), s.rows != null && exact(s.rows) + " rows", s.licence && "Licence: " + s.licence].filter(Boolean).join(". ")));
+        h("span", {}, [s.what, "Date: " + (s.date || "unknown"), s.rows != null && exact(s.rows) + (s.rows === 1 ? " row" : " rows"), s.licence && "License: " + s.licence].filter(Boolean).join(". ")));
     })) : h("p", {}, "No sources were listed with this data."),
-    h("p", {}, "Businesses, street map and place names: ", h("a", { href: "https://www.openstreetmap.org/copyright", target: "_blank", rel: "noopener" }, "© OpenStreetMap contributors"), ", under the Open Database Licence. Map tiles: ",
+    h("p", {}, "Most businesses, the street map and place names: ", h("a", { href: "https://www.openstreetmap.org/copyright", target: "_blank", rel: "noopener" }, "© OpenStreetMap contributors"), ", under the Open Database License. Map tiles: ",
       h("a", { href: "https://openfreemap.org/", target: "_blank", rel: "noopener" }, "OpenFreeMap"), " and ", h("a", { href: "https://openmaptiles.org/", target: "_blank", rel: "noopener" }, "© OpenMapTiles"), "."),
     h("p", {}, "Race and ethnicity are never used."));
 }

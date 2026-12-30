@@ -10,6 +10,8 @@
   --edge: #7d8d85;
   --oak: #17473a;
   --on-oak: #fbfcf9;
+  --bar: #17473a;
+  --on-bar: #fbfcf9;
   --gold: #f2b632;
   --land: #eef1ea;
   --water: #c3d7dd;
@@ -144,17 +146,17 @@ select { width: 100%; min-height: 44px; padding: .4rem .6rem; border: 1px solid 
 #test-banner strong { font: 800 1.35rem/1 "Bricolage Grotesque", system-ui, sans-serif; margin-right: .5rem; }
 
 /* header */
-.top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 1rem; padding: .6rem 1rem 0; background: var(--oak); color: var(--on-oak); }
+.top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 1rem; padding: .6rem 1rem 0; background: var(--bar); color: var(--on-bar); }
 .top h1 { font: 700 1.3rem/1 "Bricolage Grotesque", system-ui, sans-serif; padding-bottom: .85rem; }
 .top h1 span { font-weight: 400; }
 .tabs { display: flex; gap: .25rem; }
 .tabs button { border: 0; border-radius: 8px 8px 0 0; background: none; padding: .65rem 1.15rem; font: 600 1.05rem/1.2 "Bricolage Grotesque", system-ui, sans-serif; color: inherit; }
-.tabs button:hover { background: color-mix(in srgb, var(--on-oak) 14%, transparent); }
+.tabs button:hover { background: color-mix(in srgb, var(--on-bar) 14%, transparent); }
 .tabs button[aria-selected="true"] { background: var(--surface); color: var(--ink); }
 .top :focus-visible { outline-color: var(--gold); outline-offset: -3px; }
 .tools { display: flex; justify-content: end; gap: .25rem; padding-bottom: .35rem; }
 .quiet { border: 0; background: none; color: inherit; }
-.quiet:hover:not(:disabled) { background: color-mix(in srgb, var(--on-oak) 14%, transparent); }
+.quiet:hover:not(:disabled) { background: color-mix(in srgb, var(--on-bar) 14%, transparent); }
 .icon { width: 44px; padding: 0; display: grid; place-items: center; }
 .icon span { width: 18px; height: 18px; border-radius: 50%; border: 2px solid currentColor; background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
 .short { display: none; }
@@ -272,6 +274,7 @@ input[type="checkbox"], input[type="radio"] { width: 20px; height: 20px; margin:
 .radios label { display: flex; gap: .55rem; padding: .25rem 0; }
 .radios label:has(:disabled) { color: var(--soft); }
 .hint { padding: .7rem .8rem; background: var(--raise); border-radius: 6px; }
+.warn { padding: .6rem .8rem; border-left: 5px solid var(--gold); background: var(--raise); }
 .card { display: grid; gap: .65rem; padding: .3rem 0 .9rem; border-bottom: 1px solid var(--line); }
 .card > button { justify-self: start; }
 .back { justify-self: start; align-self: start; }
