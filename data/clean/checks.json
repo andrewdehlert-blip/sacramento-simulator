@@ -1,0 +1,229 @@
+{
+ "area": "core",
+ "run": "2026-12-30 03:24 UTC",
+ "passed": true,
+ "checks": [
+  {
+   "name": "City layer City_Boundary read in full",
+   "passed": true,
+   "detail": "1 of 1 rows"
+  },
+  {
+   "name": "City layer Neighborhoods read in full",
+   "passed": true,
+   "detail": "129 of 129 rows"
+  },
+  {
+   "name": "Downtown and Midtown neighborhoods found",
+   "passed": true,
+   "detail": "missing: none"
+  },
+  {
+   "name": "City layer Zoning read in full",
+   "passed": true,
+   "detail": "10,940 of 10,940 rows"
+  },
+  {
+   "name": "Block groups match census blocks",
+   "passed": true,
+   "detail": "1,483 in the survey, 1,483 in the block file"
+  },
+  {
+   "name": "Block group people add up to Sacramento County",
+   "passed": true,
+   "detail": "1,594,006 against 1,594,006"
+  },
+  {
+   "name": "People in cells match blocks inside the outline",
+   "passed": true,
+   "detail": "35,555 against 35,870"
+  },
+  {
+   "name": "Departure shares add up to 1",
+   "passed": true,
+   "detail": "1.0"
+  },
+  {
+   "name": "Every job's block is in the block file",
+   "passed": true,
+   "detail": "0 jobs unmatched"
+  },
+  {
+   "name": "Jobs in Sacramento County are plausible",
+   "passed": true,
+   "detail": "735,652"
+  },
+  {
+   "name": "Commutes add up to jobs",
+   "passed": true,
+   "detail": "179,968 commuters into cells against 179,968 jobs"
+  },
+  {
+   "name": "Commutes add up to resident workers",
+   "passed": true,
+   "detail": "36,947 against 37,265 (people working in other states are not in the pairs)"
+  },
+  {
+   "name": "Jobs in the area are a sensible part of the county",
+   "passed": true,
+   "detail": "130,023 of 735,652"
+  },
+  {
+   "name": "No headway-only trips in the timetable",
+   "passed": true,
+   "detail": "frequencies.txt is empty or absent"
+  },
+  {
+   "name": "Weekday departures found",
+   "passed": true,
+   "detail": "15,670 departures, 2,396 trips, on 2026-12-31"
+  },
+  {
+   "name": "Businesses found",
+   "passed": true,
+   "detail": "552"
+  },
+  {
+   "name": "Every business type found",
+   "passed": true,
+   "detail": "none of: nothing missing"
+  },
+  {
+   "name": "City layer account_data_with_header_NEW read in full",
+   "passed": true,
+   "detail": "64,918 of 64,918 rows"
+  },
+  {
+   "name": "Business register has usable addresses",
+   "passed": true,
+   "detail": "4,577 active storefront-type licences with an address"
+  },
+  {
+   "name": "City layer Vacant_Lot_Program read in full",
+   "passed": true,
+   "detail": "4,826 of 4,826 rows"
+  },
+  {
+   "name": "Vacant lot cases include open ones",
+   "passed": true,
+   "detail": "{'Open': 4826}"
+  },
+  {
+   "name": "Empty spaces found",
+   "passed": true,
+   "detail": "20 units, 126 lots; left out {'newer active licence at the same address': 1, 'unit in use again on the map': 1, 'lot not zoned for commerce': 195, 'lot under 1000 sq ft': 1, 'lot outside the area': 4504}"
+  },
+  {
+   "name": "Spending for most business types",
+   "passed": true,
+   "detail": "17 types: bar, bike, bookstore, cafe, childcare, clinic, clothing, dentist, fast_food, grocery, gym, hair_beauty, hardware, laundry, pet, pharmacy, restaurant"
+  },
+  {
+   "name": "Income rises across the five groups",
+   "passed": true,
+   "detail": "[13165.0, 34767.0, 61214.0, 100527.0, 226386.0]"
+  },
+  {
+   "name": "Cells found",
+   "passed": true,
+   "detail": "87 in the area, 239 around it"
+  },
+  {
+   "name": "All coordinates are in the area",
+   "passed": true,
+   "detail": "1,024 points within 38.535,-121.542 to 38.613,-121.436"
+  },
+  {
+   "name": "Ids are unique",
+   "passed": true,
+   "detail": "cells, businesses, spaces"
+  },
+  {
+   "name": "Job sectors add up to jobs",
+   "passed": true,
+   "detail": "every cell"
+  },
+  {
+   "name": "Homes without a car never exceed homes",
+   "passed": true,
+   "detail": "every cell"
+  },
+  {
+   "name": "Commercial shares are between 0 and 1",
+   "passed": true,
+   "detail": "87 of 87 area cells have zoning"
+  },
+  {
+   "name": "Incomes are plausible",
+   "passed": true,
+   "detail": "16,707 to 141,944; 5 area cells unknown"
+  },
+  {
+   "name": "Area cells have a neighborhood",
+   "passed": true,
+   "detail": "0 without one"
+  },
+  {
+   "name": "No emails or phone numbers",
+   "passed": true,
+   "detail": "businesses, spaces, cells"
+  },
+  {
+   "name": "Files are small enough for the page",
+   "passed": true,
+   "detail": "0.6 MB"
+  }
+ ],
+ "notes": [],
+ "counts": {
+  "cells": 326,
+  "cells_in_area": 87,
+  "people": 35555,
+  "jobs": 130023,
+  "commute_pairs": 7058,
+  "businesses": 552,
+  "businesses_by_type": {
+   "cafe": 82,
+   "restaurant": 204,
+   "bar": 56,
+   "convenience": 22,
+   "dentist": 5,
+   "pharmacy": 4,
+   "clothing": 15,
+   "bakery": 9,
+   "fast_food": 50,
+   "childcare": 4,
+   "hair_beauty": 30,
+   "clinic": 5,
+   "bank": 14,
+   "pet": 6,
+   "bookstore": 11,
+   "gym": 10,
+   "laundry": 10,
+   "bike": 6,
+   "grocery": 8,
+   "hardware": 1
+  },
+  "vacant_units": 20,
+  "vacant_lots": 126,
+  "names_withheld": 2,
+  "left_out": {
+   "newer active licence at the same address": 1,
+   "unit in use again on the map": 1,
+   "lot not zoned for commerce": 195,
+   "lot under 1000 sq ft": 1,
+   "lot outside the area": 4504
+  },
+  "spending_types": 17
+ },
+ "bytes": {
+  "area.geojson": 4681,
+  "businesses.json": 79798,
+  "cells.json": 172445,
+  "commute.json": 276974,
+  "depart_time.json": 467,
+  "sources.json": 5586,
+  "spaces.json": 65005,
+  "spending.json": 5304
+ }
+}

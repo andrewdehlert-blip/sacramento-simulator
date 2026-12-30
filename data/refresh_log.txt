@@ -1,0 +1,63 @@
+[03:22:54] Area: core
+[03:22:54] PASS City layer City_Boundary read in full - 1 of 1 rows
+/home/runner/work/sacramento-simulator/sacramento-simulator/scripts/fetch_data.py:152: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  return make_valid(transform(to_m, shape(g))) if g else None
+[03:22:55] PASS City layer Neighborhoods read in full - 129 of 129 rows
+[03:22:55] PASS Downtown and Midtown neighborhoods found - missing: none
+/home/runner/work/sacramento-simulator/sacramento-simulator/scripts/fetch_data.py:174: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  ids |= set(h3.geo_to_cells(transform(to_deg, p), RES))
+/home/runner/work/sacramento-simulator/sacramento-simulator/scripts/fetch_data.py:186: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly = transform(to_m, Polygon([(x, y) for y, x in h3.cell_to_boundary(c)]))
+[03:22:55] 326 cells, 87 in area
+/home/runner/work/sacramento-simulator/sacramento-simulator/scripts/fetch_data.py:205: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  feats = [dict(type="Feature", properties=dict(name="Downtown and Midtown" if AREA == "core" else "City of Sacramento", kind="area"), geometry=rnd(transform(to_deg, area.simplify(8))))]
+/home/runner/work/sacramento-simulator/sacramento-simulator/scripts/fetch_data.py:208: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  feats.append(dict(type="Feature", properties=dict(name=n, kind="neighborhood", core=n in CORE), geometry=rnd(transform(to_deg, g.simplify(8)))))
+[03:23:01] PASS City layer Zoning read in full - 10,940 of 10,940 rows
+[03:23:02] Census blocks
+[03:23:09] 30350 blocks read, 1955 in cells
+[03:23:09] B01003 2024 1488 rows
+[03:23:10] B11001 2024 1488 rows
+[03:23:10] B19013 2024 1488 rows
+[03:23:11] B25044 2024 1488 rows
+[03:23:12] B08302 2024 1488 rows
+[03:23:12] PASS Block groups match census blocks - 1,483 in the survey, 1,483 in the block file
+[03:23:12] PASS Block group people add up to Sacramento County - 1,594,006 against 1,594,006
+[03:23:12] PASS People in cells match blocks inside the outline - 35,555 against 35,870
+[03:23:12] PASS Departure shares add up to 1 - 1.0
+[03:23:12] Jobs
+[03:23:15] PASS Every job's block is in the block file - 0 jobs unmatched
+[03:23:15] PASS Jobs in Sacramento County are plausible - 735,652
+[03:23:20] Commutes
+[03:24:06] PASS Commutes add up to jobs - 179,968 commuters into cells against 179,968 jobs
+[03:24:06] PASS Commutes add up to resident workers - 36,947 against 37,265 (people working in other states are not in the pairs)
+[03:24:06] PASS Jobs in the area are a sensible part of the county - 130,023 of 735,652
+[03:24:06] Transit
+[03:24:09] PASS No headway-only trips in the timetable - frequencies.txt is empty or absent
+[03:24:09] PASS Weekday departures found - 15,670 departures, 2,396 trips, on 2026-12-31
+[03:24:09] OpenStreetMap
+[03:24:22] {'cafe': 82, 'restaurant': 204, 'bar': 56, 'convenience': 22, 'dentist': 5, 'pharmacy': 4, 'clothing': 15, 'bakery': 9, 'fast_food': 50, 'childcare': 4, 'hair_beauty': 30, 'clinic': 5, 'bank': 14, 'pet': 6, 'bookstore': 11, 'gym': 10, 'laundry': 10, 'bike': 6, 'grocery': 8, 'hardware': 1} names withheld: 2
+[03:24:22] PASS Businesses found - 552
+[03:24:22] PASS Every business type found - none of: nothing missing
+[03:24:22] Business register
+[03:24:31] PASS City layer account_data_with_header_NEW read in full - 64,918 of 64,918 rows
+[03:24:31] PASS Business register has usable addresses - 4,577 active storefront-type licences with an address
+[03:24:32] Vacant lots
+[03:24:33] PASS City layer Vacant_Lot_Program read in full - 4,826 of 4,826 rows
+[03:24:33] PASS Vacant lot cases include open ones - {'Open': 4826}
+[03:24:34] Spaces: 20 units, 126 lots. Left out: {'newer active licence at the same address': 1, 'unit in use again on the map': 1, 'lot not zoned for commerce': 195, 'lot under 1000 sq ft': 1, 'lot outside the area': 4504}
+[03:24:34] PASS Empty spaces found - 20 units, 126 lots; left out {'newer active licence at the same address': 1, 'unit in use again on the map': 1, 'lot not zoned for commerce': 195, 'lot under 1000 sq ft': 1, 'lot outside the area': 4504}
+[03:24:34] Spending
+[03:24:35] PASS Spending for most business types - 17 types: bar, bike, bookstore, cafe, childcare, clinic, clothing, dentist, fast_food, grocery, gym, hair_beauty, hardware, laundry, pet, pharmacy, restaurant
+[03:24:35] PASS Income rises across the five groups - [13165.0, 34767.0, 61214.0, 100527.0, 226386.0]
+[03:24:35] PASS Cells found - 87 in the area, 239 around it
+[03:24:35] PASS All coordinates are in the area - 1,024 points within 38.535,-121.542 to 38.613,-121.436
+[03:24:35] PASS Ids are unique - cells, businesses, spaces
+[03:24:35] PASS Job sectors add up to jobs - every cell
+[03:24:35] PASS Homes without a car never exceed homes - every cell
+[03:24:35] PASS Commercial shares are between 0 and 1 - 87 of 87 area cells have zoning
+[03:24:35] PASS Incomes are plausible - 16,707 to 141,944; 5 area cells unknown
+[03:24:35] PASS Area cells have a neighborhood - 0 without one
+[03:24:35] PASS No emails or phone numbers - businesses, spaces, cells
+[03:24:35] PASS Files are small enough for the page - 0.6 MB
+[03:24:35] Done {'area.geojson': 4681, 'businesses.json': 79798, 'cells.json': 172445, 'commute.json': 276974, 'depart_time.json': 467, 'sources.json': 5586, 'spaces.json': 65005, 'spending.json': 5304}
