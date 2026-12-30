@@ -53,15 +53,22 @@ CITY_LICENCE = "City of Sacramento open data"
 
 TYPES = [
     ("grocery", {"shop": "supermarket grocery greengrocer"}), ("convenience", {"shop": "convenience"}),
-    ("pharmacy", {"amenity": "pharmacy", "shop": "chemist"}), ("restaurant", {"amenity": "restaurant"}),
+    ("pharmacy", {"amenity": "pharmacy", "shop": "chemist", "healthcare": "pharmacy"}), ("restaurant", {"amenity": "restaurant"}),
     ("fast_food", {"amenity": "fast_food"}), ("cafe", {"amenity": "cafe", "shop": "coffee"}),
     ("bar", {"amenity": "bar pub"}), ("bakery", {"shop": "bakery pastry"}), ("gym", {"leisure": "fitness_centre"}),
     ("hair_beauty", {"shop": "hairdresser beauty"}), ("laundry", {"shop": "laundry dry_cleaning"}),
     ("clothing", {"shop": "clothes shoes"}), ("hardware", {"shop": "hardware doityourself"}),
-    ("childcare", {"amenity": "childcare kindergarten"}), ("clinic", {"amenity": "doctors clinic"}),
-    ("dentist", {"amenity": "dentist"}), ("bank", {"amenity": "bank"}),
+    ("childcare", {"amenity": "childcare kindergarten"}), ("clinic", {"amenity": "doctors clinic", "healthcare": "doctor clinic"}),
+    ("dentist", {"amenity": "dentist", "healthcare": "dentist"}), ("bank", {"amenity": "bank"}),
     ("pet", {"shop": "pet", "amenity": "veterinary"}), ("bookstore", {"shop": "books"}), ("bike", {"shop": "bicycle"})]
 LOOKUP = {(k, v): t for t, tags in TYPES for k, vs in tags.items() for v in vs.split()}
+# City register categories that clearly mean one of our types. Others ("Retail Sales - General", "Fitness/Personal Trainer",
+# "Pet Care/Grooming/...", mobile vendors, home kitchens, independent stylists) are too vague or not storefronts, so are not used.
+REGISTER_TYPES = {"Restaurants": "restaurant", "Cafes": "cafe", "Bars - Taverns": "bar", "Bakery": "bakery", "Convenience Store": "convenience", "Grocery Store/Supermarkets": "grocery",
+                  "Drugs Stores & Pharmacies": "pharmacy", "Beauty - Parlors & Shops": "hair_beauty", "Barbershops": "hair_beauty", "Laundry Services": "laundry", "Laundromats - Self Service": "laundry",
+                  "Medical Offices": "clinic", "Dental Offices": "dentist", "Veterinarians": "pet", "Day Care": "childcare"}
+# Types that the two sources may label differently for the same place.
+GROUP = {**{t: "food" for t in ("restaurant", "fast_food", "cafe", "bar", "bakery")}, "convenience": "shop", "grocery": "shop"}
 # Former uses that were business premises (so not a bus stop or a school).
 PREMISES = set("restaurant fast_food cafe bar pub pharmacy bank clinic doctors dentist childcare veterinary cinema nightclub car_rental dojo ice_cream marketplace theatre".split())
 
@@ -131,19 +138,19 @@ def arc(url, params):
         time.sleep(wait)
 
 
-def layer(service, fields, geometry=True, lid=0):
+def layer(service, fields, geometry=True, lid=0, where="1=1", name=None):
     """Every row of a City layer, page by page, compared with the server's own count."""
     u = f"{CITY}/{service}/FeatureServer/{lid}"
     meta = arc(u, {})
-    want = arc(u + "/query", {"where": "1=1", "returnCountOnly": "true"})["count"]
+    want = arc(u + "/query", {"where": where, "returnCountOnly": "true"})["count"]
     oid, rows = meta.get("objectIdField") or "OBJECTID", []
     while len(rows) < want:
-        got = arc(u + "/query", {"where": "1=1", "outFields": fields, "orderByFields": oid, "resultOffset": len(rows), "resultRecordCount": min(1000, meta.get("maxRecordCount", 1000)),
+        got = arc(u + "/query", {"where": where, "outFields": fields, "orderByFields": oid, "resultOffset": len(rows), "resultRecordCount": min(1000, meta.get("maxRecordCount", 1000)),
                                  "returnGeometry": str(geometry).lower(), "outSR": 4326, "f": "geojson" if geometry else "json"})["features"]
         if not got:
             break
         rows += got
-    check(f"City layer {service} read in full", len(rows) == want and want > 0, f"{len(rows):,} of {want:,} rows")
+    check(f"City layer {name or service} read in full", len(rows) == want and want > 0, f"{len(rows):,} of {want:,} rows")
     info = meta.get("editingInfo") or {}
     ed = info.get("dataLastEditDate") or info.get("lastEditDate")
     return rows, dt.datetime.fromtimestamp(ed / 1000, dt.timezone.utc).date().isoformat() if ed else None, u
@@ -446,10 +453,16 @@ def running(day):
 
 d0, d1 = (dt.datetime.strptime(x, "%Y%m%d").date() for x in (start, end))
 span = [d0 + dt.timedelta(i) for i in range((d1 - d0).days + 1)]
-span = [d for d in span if d.weekday() in (1, 2, 3)][-26:]  # recent Tuesdays to Thursdays
+span = [d for d in span if d.weekday() in (1, 2, 3)]
+# Weeks clear of public holidays and the usual school breaks.
+TERM = (((1, 20), (2, 10)), ((2, 24), (3, 20)), ((4, 14), (5, 20)), ((9, 9), (11, 6)))
+term = [d for d in span if any(a <= (d.month, d.day) <= b for a, b in TERM)]
+if not term:
+    NOTES.append("The SacRT timetable covers no ordinary school-term weeks, so another weekday was used.")
+span = term or span
 counts = {d: sum(per_service[s] for s in running(d)) for d in span}
 usual = collections.Counter(counts.values()).most_common(1)[0][0]  # the ordinary day, not a holiday
-usual_days = [d for d in span if counts[d] == usual and not (d.month == 12 and d.day > 20)] or [d for d in span if counts[d] == usual]
+usual_days = [d for d in span if counts[d] == usual]
 day = usual_days[len(usual_days) // 2]
 on = running(day)
 stop_cell = {s["stop_id"]: cell_of(float(s["stop_lat"]), float(s["stop_lon"])) for s in gtfs("stops.txt") if s.get("stop_lat")}
@@ -466,17 +479,23 @@ for seq in times.values():
             used += 1
 if end < TODAY.strftime("%Y%m%d"):
     NOTES.append(f"The newest SacRT timetable ended {d1}.")
+check("Transit day is an ordinary term-time weekday", bool(term), day.strftime("%A %d %B %Y"))
 check("Weekday departures found", used > 5000, f"{used:,} departures, {len(times):,} trips, on {day}")
 source("SacRT timetable (GTFS)", f"Bus and light rail departures on an ordinary weekday, {day}; timetable runs {d0} to {d1}", gurl, day.isoformat(), used, "measured", "SacRT open data terms")
 
 # ---------- 7. OpenStreetMap ----------
 log("OpenStreetMap")
-KEYS = ("shop", "amenity", "leisure")
+KEYS = ("shop", "amenity", "leisure", "healthcare")
 VKEYS = ("disused:shop", "disused:amenity", "abandoned:shop", "abandoned:amenity")
 
 
+def osm_type(t):
+    """First matching type; a tag may hold several values, as in hairdresser;beauty."""
+    return next((LOOKUP[k, v.strip()] for k in KEYS for v in t.get(k, "").split(";") if (k, v.strip()) in LOOKUP), None)
+
+
 def wanted(t):
-    return any((k, t.get(k)) in LOOKUP for k in KEYS) or t.get("shop") == "vacant" or any(k in t for k in VKEYS)
+    return osm_type(t) or t.get("shop") == "vacant" or any(k in t for k in VKEYS)
 
 
 def from_overpass(host):
@@ -485,7 +504,7 @@ def from_overpass(host):
         vals[k].add(v)
     vals["shop"].add("vacant")
     box = f"({So:.4f},{W:.4f},{N:.4f},{E_:.4f})"
-    q = "[out:json][timeout:180];(" + "".join(f'nwr["{k}"~"^({"|".join(sorted(v))})$"]{box};' for k, v in vals.items()) + "".join(f'nwr["{k}"]{box};' for k in VKEYS) + ");out meta center;"
+    q = "[out:json][timeout:180];(" + "".join(f'nwr["{k}"~"(^|; ?)({"|".join(sorted(v))})(;|$)"]{box};' for k, v in vals.items()) + "".join(f'nwr["{k}"]{box};' for k in VKEYS) + ");out meta center;"
     j = fetch(f"https://{host}/api/interpreter", "post", data={"data": q}, timeout=(20, 240)).json()
     if j.get("remark"):
         raise RuntimeError(j["remark"])
@@ -544,10 +563,13 @@ osm, osm_date, osm_url = osm
 PERSON = re.compile(r"\b(dr|dds|dmd|md|do|dpm|phd|lcsw|mft|od|dc|family (day|child) ?care)\b|\bd\.?d\.?s\b|\bm\.d\b", re.I)
 
 
+HEALTH = re.compile(r"dent|smile|ortho|oral|clinic|medic|health|care|cent(er|re)|hospital|wellness|parenthood|kaiser|sutter|dignity|mercy|associates|group|urgent|physical|therapy|acupunct|eye|vision|family|pediatric", re.I)
+
+
 def public_name(t, kind):
     """Shop names are public, but practices named after a person are left unnamed."""
     n = (t.get("name") or t.get("brand") or "").strip()
-    if not n or (kind in ("clinic", "dentist", "childcare", "pet") and PERSON.search(n)) or re.search(r"@|\d{3}[-. ]\d{4}", n):
+    if not n or (kind in ("clinic", "dentist", "childcare", "pet") and PERSON.search(n)) or (kind in ("clinic", "dentist") and not HEALTH.search(n)) or re.search(r"@|\d{3}[-. ]\d{4}", n):
         return None
     return n
 
@@ -555,7 +577,7 @@ def public_name(t, kind):
 biz, seen, hidden = [], collections.defaultdict(list), 0
 for e in sorted(osm, key=lambda e: (not e["id"].startswith("node"), e["id"])):
     t = e["tags"]
-    kind = next((LOOKUP[k, t[k]] for k in KEYS if (k, t.get(k)) in LOOKUP), None)
+    kind = osm_type(t)
     c = cell_of(e["lat"], e["lon"])
     if not kind or not c or t.get("opening_hours") in ("closed", "off") or t.get("disused") == "yes" or t.get("abandoned") == "yes":
         continue
@@ -565,12 +587,13 @@ for e in sorted(osm, key=lambda e: (not e["id"].startswith("node"), e["id"])):
     if any(name and name == n2 and math.hypot(x - x2, y - y2) < 60 for n2, x2, y2 in seen[kind]):
         continue  # the same shop drawn twice, as a point and as a building
     seen[kind].append((name, x, y))
-    biz.append(dict(id=e["id"], name=name, type=kind, lat=round(e["lat"], 5), lon=round(e["lon"], 5), cell=c, date=e["date"], _p=Point(x, y), _t=t))
+    biz.append(dict(id=e["id"], name=name, type=kind, source="osm", lat=round(e["lat"], 5), lon=round(e["lon"], 5), cell=c, date=e["date"], _p=Point(x, y), _t=t))
 source("OpenStreetMap businesses", "Active businesses of our 20 types. Volunteer map: some are missing or out of date", osm_url, osm_date, len(biz), "measured", OSM_LICENCE)
-by_type = collections.Counter(b["type"] for b in biz)
-log(dict(by_type), "names withheld:", hidden)
-check("Businesses found", len(biz) > (400 if AREA == "core" else 1500), f"{len(biz):,}")
-check("Every business type found", len(by_type) == len(TYPES), f"none of: {[t for t, _ in TYPES if t not in by_type] or 'nothing missing'}")
+osm_counts = collections.Counter(b["type"] for b in biz)
+shapes = collections.Counter(b["id"].split("/")[0] for b in biz)
+log(dict(osm_counts), "by shape:", dict(shapes), "names withheld:", hidden)
+check("Points, outlines and multi-part outlines all read", shapes["node"] and shapes["way"], dict(shapes))
+check("Businesses found in OpenStreetMap", len(biz) > (400 if AREA == "core" else 1500), f"{len(biz):,}")
 
 # ---------- 8. Empty spaces ----------
 log("Business register")
@@ -589,26 +612,125 @@ def unit_key(u):
     return u or None
 
 
-STOREFRONT = re.compile(r"retail|restaurant|cafe|food - other|beauty|barber|convenience|grocer|market|medical office|dental office|fitness|pet care|laundr|dry clean|massage - est|bar|liquor|pharmac|bank|child|day ?care|automotive|hotel|entertain", re.I)
-# Only the fields needed: no names, phones, account numbers or mailing addresses are requested.
-rows, rdate, rurl = layer("account_data_with_header_NEW", "OBJECTID,Business_Description,Business_Start_Date,Business_Close_Date,Current_Expire_Date,Current_License_Status,Location_Street_Number,Location_Direction,Location_Street_Name,Location_Street_Type,Location_Unit", geometry=False)
+STOREFRONT = re.compile(r"retail|restaurant|cafe|food - other|beauty - parlor|barber|convenience|grocer|medical office|dental office|fitness|pet care|laundr|massage - est|bars|liquor|pharmac|day care|automotive|hotel|entertain|bakery|veterin", re.I)
+# Not proof that a lot is in use.
+WEAK_USE = re.compile(r"rental|parking|billboard|mobile|sidewalk|vending|seasonal|contractor|non-?profit|real estate|property|online|delivery|trucking|consultant|cottage", re.I)
+BUSINESS_WORD = re.compile(r"\b(market|mart|foods?|grocery|store|shop|pharmacy|drugs?|cafe|coffee|tea|restaurant|grill|pizza|pizzeria|taqueria|tacos?|sushi|ramen|noodles?|pho|bbq|burgers?|chicken|kitchen|bistro|eatery|diner|deli|bar|pub|tavern|lounge|brewing|brewery|taproom|bakery|donuts?|doughnuts?|bagels?|laundromat|laundry|cleaners|wash|buffet|cuisine|express|house|liquor|gas|thai|china|chinese|mexican|indian|vietnamese|korean|japanese)\b", re.I)
+# Phones, account numbers and mailing addresses are never requested. Owner names are read only in memory, to hide business names that contain them.
+rows, rdate, rurl = layer("account_data_with_header_NEW", "OBJECTID,Business_Name,Principal_Owner_First_name,Principal_Owner_Last_Name,Business_Description,Business_Start_Date,Business_Close_Date,Current_Expire_Date,Current_License_Status,Location_Street_Number,Location_Direction,Location_Street_Name,Location_Street_Type,Location_Unit,Location_City", geometry=False, name="business register")
 now_ms = time.time() * 1000
-register, live = collections.defaultdict(list), 0
+register, any_use, wanted_rows = collections.defaultdict(list), collections.defaultdict(list), []
+
+
+def register_name(a, kind):
+    """Publish a register name only when it is plainly a shop's name and holds no part of the owner's name."""
+    n = re.sub(r"\s+", " ", a["Business_Name"] or "").strip()
+    owner = set(re.findall(r"[a-z]{3,}", f"{a['Principal_Owner_First_name'] or ''} {a['Principal_Owner_Last_Name'] or ''}".lower())) if a["Principal_Owner_First_name"] else set()
+    if kind in ("hair_beauty", "clinic", "dentist", "childcare", "pet") or not BUSINESS_WORD.search(n) or PERSON.search(n) or owner & set(re.findall(r"[a-z]{3,}", re.sub(r"'s\b", "", n.lower()))) or re.search(r"@|\d{3}[-. ]?\d{4}", n):
+        return None
+    return n.title().replace("'S", "'s")
+
+
 for f in rows:
     a = {k: (v.strip() if isinstance(v, str) else v) for k, v in f["attributes"].items()}
-    if a["Current_License_Status"] != "Active" or a["Business_Close_Date"] or (a["Current_Expire_Date"] or 0) < now_ms or "Online" in (a["Business_Description"] or "") or not STOREFRONT.search(a["Business_Description"] or ""):
+    what = a["Business_Description"] or ""
+    if a["Current_License_Status"] != "Active" or a["Business_Close_Date"] or (a["Current_Expire_Date"] or 0) < now_ms or (a["Location_City"] or "").upper() != "SACRAMENTO":
         continue
     direction = "" if a["Location_Direction"] in (None, "ON FILE") else a["Location_Direction"]
     k = addr_key(a["Location_Street_Number"], f"{direction} {a['Location_Street_Name'] or ''} {a['Location_Street_Type'] or ''}")
-    if k:
-        live += 1
-        s = a["Business_Start_Date"]
-        register[k].append(dict(unit=unit_key(a["Location_Unit"]), start=dt.datetime.fromtimestamp(s / 1000, dt.timezone.utc).date().isoformat() if s and s > 0 else ""))
-check("Business register has usable addresses", live > 2000, f"{live:,} active storefront-type licences with an address")
-source("City business tax register", "Used only to see whether an empty unit's address has an active business licence. No names are read or kept", rurl, rdate, len(rows), "measured", CITY_LICENCE)
+    if not k:
+        continue
+    t0 = a["Business_Start_Date"]
+    row = dict(key=k, unit=unit_key(a["Location_Unit"]), start=dt.datetime.fromtimestamp(t0 / 1000, dt.timezone.utc).date().isoformat() if t0 and t0 > 0 else "")
+    if not WEAK_USE.search(what):
+        any_use[k].append(row)
+    if STOREFRONT.search(what) and "Online" not in what:
+        register[k].append(row)
+    if what in REGISTER_TYPES:
+        kind = REGISTER_TYPES[what]
+        wanted_rows.append(dict(row, type=kind, oid=a["OBJECTID"], name=register_name(a, kind), match=re.sub(r"[^a-z0-9 ]", "", (a["Business_Name"] or "").lower())))
+del rows[:]
+check("Business register has usable addresses", len(register) > 1000, f"{len(register):,} addresses with an active storefront-type licence")
+
+log("City addresses")
+# Only addresses the City marks as business, or resident and business. Home addresses are never used.
+addr_rows, adate, aurl = layer("All_Addresses", "FULLADDRESS,ADDRESSTYPE,APN_NODASH", lid=2, where="ADDRESSTYPE IN ('B','RB')", name="business addresses")
+places = collections.defaultdict(list)
+for f in addr_rows:
+    a, g = f["properties"], geom_m(f)
+    num, _, rest = re.sub(r"\s*(#|\bSTE\b|\bUNIT\b).*", "", (a["FULLADDRESS"] or "").upper()).strip().partition(" ")
+    k = addr_key(num, rest)
+    if k and g is not None and not g.is_empty:
+        places[k].append((a["ADDRESSTYPE"], a["APN_NODASH"], g))
+source("City of Sacramento addresses", "Finds the lot for each register address; only addresses marked as business are used", aurl, adate, len(addr_rows), "measured", CITY_LICENCE)
+
+log("Matching the register to the map")
+why, candidates, done = collections.Counter(), collections.defaultdict(list), set()
+closed_units = [(addr_key(e["tags"].get("addr:housenumber"), e["tags"].get("addr:street")), e["date"]) for e in osm if any(k in e["tags"] for k in VKEYS) or e["tags"].get("shop") == "vacant"]
+closed_units = {k: d for k, d in closed_units if k}
+for x in sorted(wanted_rows, key=lambda x: (x["name"] is None, x["oid"])):
+    lots = places.get(x["key"])
+    if not lots:
+        why["not at an address the City marks as business (home, mobile or outside the city)"] += 1
+        continue
+    kinds = {l[0] for l in lots}
+    g = max((l[2] for l in lots), key=lambda g: g.area)
+    pt = g.representative_point()
+    lon, lat = to_deg(pt.x, pt.y)
+    c = cell_of(lat, lon)
+    if not c:
+        why["outside the area"] += 1
+    elif "B" not in kinds and (zone_at(pt) or "R").startswith("R") and zone_at(pt) != "RMX" and zone_at(pt) != "RO":
+        why["home and business address in a housing zone"] += 1
+    elif (x["type"], x["key"], x["unit"]) in done:
+        why["second licence for the same premises"] += 1
+    elif x["start"] <= closed_units.get(x["key"], ""):
+        why["map says this place closed after the licence began"] += 1
+    else:
+        done.add((x["type"], x["key"], x["unit"]))
+        candidates[GROUP.get(x["type"], x["type"])].append(dict(x, cell=c, lat=round(lat, 5), lon=round(lon, 5), _p=pt, _g=unary_union([l[2] for l in lots])))
+GENERIC = set("the and of inc llc corp co restaurant cafe market store shop sacramento food foods pharmacy dental dentistry clinic salon medical bar grill".split())
+
+
+def words(n):
+    return {w for w in re.sub(r"[^a-z0-9 ]", "", (n or "").lower()).split() if len(w) > 2} - GENERIC
+
+
+in_osm, added = collections.Counter(), []
+for grp, cands in candidates.items():
+    mapped = [b for b in biz if GROUP.get(b["type"], b["type"]) == grp]
+    free = set(range(len(mapped)))
+    tree = STRtree([b["_p"] for b in mapped]) if mapped else None
+    left = []
+    for x in cands:  # first by name, close by
+        near = [i for i in (tree.query(x["_g"].buffer(100)) if tree else []) if i in free and mapped[i]["_p"].distance(x["_g"]) < 100]
+        hit = next((i for i in near if words(mapped[i]["_t"].get("name")) & words(x["match"])), None)
+        if hit is None:
+            left.append(x)
+        else:
+            free.discard(hit)
+            in_osm[x["type"]] += 1
+    for x in left:  # then by place: each mapped business on the lot accounts for one licence
+        near = [i for i in (tree.query(x["_g"].buffer(20)) if tree else []) if i in free and mapped[i]["_p"].distance(x["_g"]) < 20]
+        same = [i for i in free if addr_key(mapped[i]["_t"].get("addr:housenumber"), mapped[i]["_t"].get("addr:street")) == x["key"]]
+        hit = min(same or near, key=lambda i: mapped[i]["_p"].distance(x["_p"]), default=None)
+        if hit is None:
+            added.append(dict(id=f"reg-{x['oid']}", name=x["name"], type=x["type"], source="city_register", lat=x["lat"], lon=x["lon"], cell=x["cell"], date=rdate, _p=x["_p"], _t={}))
+        else:
+            free.discard(hit)
+            in_osm[x["type"]] += 1
+biz += added
+reg_counts = collections.Counter(b["type"] for b in added)
+by_type = collections.Counter(b["type"] for b in biz)
+coverage = {t: dict(osm=osm_counts[t], register_added=reg_counts[t], register_already_in_osm=in_osm[t], register_has_this_type=t in REGISTER_TYPES.values()) for t, _ in TYPES}
+log("Added from the register:", dict(reg_counts), "already on the map:", dict(in_osm), "not used:", dict(why))
+check("Businesses found", len(biz) > (450 if AREA == "core" else 2000), f"{len(biz):,}: {len(biz) - len(added):,} from OpenStreetMap, {len(added):,} from the City register")
+check("Every business type found", all(by_type[t] for t, _ in TYPES), f"none of: {[t for t, _ in TYPES if not by_type[t]] or 'nothing missing'}")
+source("City business tax register", "Active licences in clear categories at business addresses that are not on OpenStreetMap; placed at the middle of the lot. Also used to see whether empty places are in use. Owner details are never kept, and names that could be a person's are hidden", rurl, rdate, len(added), "measured", CITY_LICENCE)
 
 spaces, dropped = [], collections.Counter()
 btree = STRtree([b["_p"] for b in biz])
+lots_at = {k: {l[1] for l in v} for k, v in places.items()}
 for e in osm:
     t = e["tags"]
     former = [t[k] for k in VKEYS if k in t]
@@ -650,6 +772,19 @@ source("OpenStreetMap empty units", "Shops marked vacant, disused or abandoned",
 
 log("Vacant lots")
 rows, ldate, lurl = layer("Vacant_Lot_Program", "CASE_NUMBER,APN,ADDRESS,CASE_STATUS")
+lot_addresses = collections.defaultdict(set)
+for f in rows:
+    num, _, rest = (f["properties"]["ADDRESS"] or "").partition(" ")
+    if addr_key(num, rest):
+        lot_addresses[addr_key(num, rest)].add(f["properties"]["APN"])
+built = collections.defaultdict(list)
+for svc in ("BldgPermitIssued_Archive", "BldgPermitIssued_CurrentYear"):
+    got, pdate, purl = layer(svc, "Parcel_No,Current_Status,Status_Date", geometry=False, where="Sub_Type='New Building' AND Category<>'Private Garage'", name=f"{svc}, new buildings")
+    for f in got:
+        a = f["attributes"]
+        if re.search(r"/(\d{4})$", a["Status_Date"] or ""):
+            built[a["Parcel_No"]].append((int(a["Status_Date"][-4:]), a["Current_Status"]))
+source("City building permits", "New-building permits, used to leave out lots that have since been built on", purl, pdate, sum(map(len, built.values())), "measured", CITY_LICENCE)
 statuses = collections.Counter(f["properties"]["CASE_STATUS"] for f in rows)
 check("Vacant lot cases include open ones", statuses.get("Open", 0) > 0, dict(statuses))
 parcels = {}
@@ -661,8 +796,9 @@ for f in rows:
     k = p["APN"] or p["CASE_NUMBER"]
     if k in parcels:
         dropped["second case on the same lot"] += 1
-        continue
-    parcels[k] = (p, g)
+        if p["CASE_NUMBER"] <= parcels[k][0]["CASE_NUMBER"]:
+            continue
+    parcels[k] = (p, g)  # keep the newest case
 for apn, (p, g) in sorted(parcels.items()):
     pt = g.representative_point()
     lon, lat = to_deg(pt.x, pt.y)
@@ -675,13 +811,35 @@ for apn, (p, g) in sorted(parcels.items()):
     elif sqft < MIN_LOT_SQFT:
         dropped[f"lot under {MIN_LOT_SQFT} sq ft"] += 1
     elif len(btree.query(g, predicate="intersects")):
-        dropped["lot has an active business on the map"] += 1
+        dropped["lot has an active business"] += 1
     else:
+        # Case numbers all look like 26-004880: two-digit year, then a serial number.
+        m = re.fullmatch(r"(\d\d)-\d{6}", p["CASE_NUMBER"] or "")
+        year = 2000 + int(m.group(1)) if m and 15 <= int(m.group(1)) <= TODAY.year - 2000 else None
+        num, _, rest = (p["ADDRESS"] or "").partition(" ")
+        key = addr_key(num, rest)
+        parcels_here = lots_at.get(key, set()) | lot_addresses.get(key, set())
+        permits = [x for x in built.get(apn, []) if year and x[0] > year]
+        if any(st in ("Finaled", "Certificate of Occupancy", "Certificate of Compliance") for _, st in permits):
+            dropped["new building finished since the case"] += 1
+            continue
+        if any_use.get(key) and len(parcels_here) <= 1:
+            dropped["active licence at the lot's address"] += 1
+            continue
+        ev = [f"Listed in the City's Vacant Lot Program (case {p['CASE_NUMBER']}" + (f"; the number shows it was opened in {year})" if year else ")")]
+        ev.append("Every case in that list is marked open, so this does not prove the lot is empty now")
+        if permits and any(st in ("Issued", "Temporary C of O") for _, st in permits):
+            ev.append(f"A new-building permit was issued in {max(y for y, _ in permits)}, so building may be under way")
+        if any_use.get(key):
+            ev.append("An active business licence uses the same street address, which covers more than one lot")
+        ev.append("Size is measured from the City's lot outline")
         spaces.append(dict(id=f"lot-{apn}", kind="vacant_lot", lat=round(lat, 5), lon=round(lon, 5), cell=c, address=(p["ADDRESS"] or "").strip() or None, zone=z, size_sqft=sqft, size_status="measured", rent=None, condition=None,
-                           source="City of Sacramento Vacant Lot Program", date=ldate, evidence="Open case in the City's Vacant Lot Program. Size is measured from the City's lot outline. Date is when the City last updated the list. It gives no date for each case, so check the lot is still empty.", allowed_types=None))
-source("City Vacant Lot Program", "Open vacant lot cases in zones for commerce", lurl, ldate, len(spaces) - units, "measured", CITY_LICENCE)
+                           source="City of Sacramento Vacant Lot Program", date=str(year) if year else None, evidence=". ".join(ev) + ".", allowed_types=None))
+source("City Vacant Lot Program", "Lots listed in zones for commerce, less those that show signs of use", lurl, ldate, len(spaces) - units, "measured", CITY_LICENCE)
 log("Spaces:", units, "units,", len(spaces) - units, "lots. Left out:", dict(dropped))
-check("Empty spaces found", units >= (3 if AREA == "core" else 15) and len(spaces) - units >= (5 if AREA == "core" else 100), f"{units} units, {len(spaces) - units} lots; left out {dict(dropped)}")
+check("Empty spaces found", units >= (3 if AREA == "core" else 15) and len(spaces) - units >= (5 if AREA == "core" else 50), f"{units} units, {len(spaces) - units} lots; left out {dict(dropped)}")
+
+NOTES.append("Allowed uses are not filled in: the City code site (codelibrary.amlegal.com) refused automated access (HTTP 403).")
 
 # ---------- 9. Household spending ----------
 log("Spending")
@@ -762,7 +920,7 @@ check("Files are small enough for the page", size < 15, f"{size:.1f} MB")
 files = {f.name: f.stat().st_size for f in sorted(NEW.iterdir())}
 passed = all(c["passed"] for c in CHECKS)
 summary = dict(area=AREA, run=dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), passed=passed, checks=CHECKS, notes=NOTES,
-               counts=dict(cells=len(clean), cells_in_area=len(ina), people=round(in_pop), jobs=in_jobs, commute_pairs=len(commute), businesses=len(biz), businesses_by_type=dict(by_type), vacant_units=units,
+               counts=dict(cells=len(clean), cells_in_area=len(ina), people=round(in_pop), jobs=in_jobs, commute_pairs=len(commute), businesses=len(biz), businesses_by_type=coverage, register_rows_not_used=dict(why), vacant_units=units,
                            vacant_lots=len(spaces) - units, names_withheld=hidden, left_out=dict(dropped), spending_types=len(spending)), bytes=files)
 if not passed:
     pathlib.Path("data/checks_failed.json").write_text(json.dumps(summary, indent=1, ensure_ascii=False), encoding="utf-8")
