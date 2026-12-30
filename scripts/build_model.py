@@ -366,7 +366,7 @@ def validate(d):
     limits = ["Shops tend to open near other shops, but a gap score goes down where there is already competition. "
               "So a low result here does not prove the gaps are wrong, and a high one does not prove a new business would succeed.",
               "The test cannot show sales, rent, profit or whether a business would survive.",
-              "It relies on OpenStreetMap, which misses some businesses.",
+              "The list of existing businesses is not complete.",
               "Hidden businesses may already have shaped zoning, transit and homes nearby."]
     if not hits:
         return out | {"overall": empty, "baseline": {"name": "Number of businesses nearby", "auc": None},
@@ -527,7 +527,7 @@ def build(d):
         if c < MIN_OUTLETS:
             note += f" Only {c} mapped, so there is no score."
         elif c < 10:
-            note += f" Only {c} mapped. OpenStreetMap may miss some, so gaps may look too big."
+            note += f" Only {c} mapped. The list may miss some, so gaps may look too big."
         types[t] = {"label": label, "beta_km": beta, "status": status, "note": note, "demand_unit": info[t]["unit"]}
 
     a = d["in_area"]
