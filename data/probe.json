@@ -1,0 +1,1942 @@
+{
+"active_categories": [
+[
+"Service - General",
+1605
+],
+[
+"Retail Sales - General",
+1457
+],
+[
+"Rental - Commercial",
+1189
+],
+[
+"Consultant",
+1056
+],
+[
+"Other",
+889
+],
+[
+"Restaurants ",
+842
+],
+[
+"Contractors - General ",
+841
+],
+[
+"Rental - Residential",
+832
+],
+[
+"House Cleaning - Janitorial Services",
+627
+],
+[
+"Contractors - Construction",
+600
+],
+[
+"Short-Term Rental",
+574
+],
+[
+"Non-profit",
+538
+],
+[
+"Contractors - Sub ",
+517
+],
+[
+"Attorneys",
+500
+],
+[
+"Gardeners, Landscaping ",
+488
+],
+[
+"Service Provider",
+476
+],
+[
+"Beauty - Parlors & Shops",
+444
+],
+[
+"Retail Sales - Online",
+400
+],
+[
+"Automotive - Repair",
+398
+],
+[
+"Service - Repairs",
+388
+],
+[
+"Counseling/Therapy/Psychology Services",
+373
+],
+[
+"Medical Offices",
+335
+],
+[
+"Automobile Dealers - New / Used",
+324
+],
+[
+"Manufacturing",
+316
+],
+[
+"Architects & Engineers ",
+297
+],
+[
+"Artist",
+274
+],
+[
+"Wholesale Business",
+274
+],
+[
+"Beauty - Independent Stylist",
+271
+],
+[
+"Accounting - Bookkeeping",
+262
+],
+[
+"Information Technology/IT",
+259
+],
+[
+"Food - Other",
+246
+],
+[
+"Massage - Establishment",
+235
+],
+[
+"Schools, Teachers, Educators",
+227
+],
+[
+"Security Systems/Guard Service ",
+215
+],
+[
+"Medical - Other",
+214
+],
+[
+"Legal Services - Other",
+184
+],
+[
+"Photography",
+180
+],
+[
+"Dental Offices",
+178
+],
+[
+"Exempt",
+168
+],
+[
+"Fitness/Personal Trainer",
+157
+],
+[
+"Cafes",
+152
+],
+[
+"Real Estate Agents & Agencies",
+146
+],
+[
+"Cottage Food Operation",
+146
+],
+[
+"Healing (Alternative)/Healthcare",
+142
+],
+[
+"Convenience Store",
+131
+],
+[
+"Trucking/Hauling",
+125
+],
+[
+"Distributor",
+124
+],
+[
+"Transportation/Rentals",
+122
+],
+[
+"Catering",
+117
+],
+[
+"Automotive - Parts",
+116
+],
+[
+"Grocery Store/Supermarkets",
+115
+],
+[
+"Equip. Rentals",
+111
+],
+[
+"Independent Contractor",
+110
+],
+[
+"Entertainment",
+109
+],
+[
+"Hotels & Motels",
+109
+],
+[
+"Cannabis - Cultivation",
+103
+],
+[
+"Professional & Semi-Professional ",
+102
+],
+[
+"Air Cond/Heating (HVAC) ",
+92
+],
+[
+"Adult Care ",
+90
+],
+[
+"Massage - Technician",
+89
+],
+[
+"Advertising ",
+85
+],
+[
+"Mobile Vendor - Food",
+80
+],
+[
+"Parking Lots/Services",
+79
+],
+[
+"Automobile Dealers - Used",
+77
+],
+[
+"Taxicabs",
+77
+],
+[
+"Finance",
+77
+],
+[
+"Pet Care/Grooming/Boarding/Supplies",
+75
+],
+[
+"Insurance Brokers/Agents/Services ",
+71
+],
+[
+"Barbershops",
+70
+],
+[
+"Bakery",
+69
+],
+[
+"Property Management ",
+67
+],
+[
+"Computer - Programming",
+63
+],
+[
+"Bars - Taverns",
+61
+],
+[
+"Delivery/Couriers & Messengers ",
+59
+],
+[
+"Electronics & Repairs",
+59
+],
+[
+"Adult Entertainment ",
+56
+],
+[
+"Towing and Storage",
+55
+],
+[
+"Travel Services",
+54
+],
+[
+"Printers",
+52
+],
+[
+"Transient Occupancy Tax",
+50
+],
+[
+"Computer - Consultant",
+48
+],
+[
+"Tattoo Parlor/Artist ",
+47
+],
+[
+"Medical Transport ",
+47
+],
+[
+"Warehouse",
+46
+],
+[
+"Cannabis - Dispensary",
+45
+],
+[
+"Cannabis - Distribution",
+42
+],
+[
+"Laundry Services",
+42
+],
+[
+"Vending Machines",
+41
+],
+[
+"Performing Arts",
+40
+],
+[
+"Liquor Store",
+40
+],
+[
+"Agricultural/Farming",
+40
+],
+[
+"Art Dealer - Studio",
+40
+],
+[
+"Veterinarians",
+38
+],
+[
+"Cannabis - Delivery",
+37
+],
+[
+"Tobacco Products",
+37
+],
+[
+"Day Care",
+34
+],
+[
+"Service Stations",
+31
+],
+[
+"Government Services/Affairs",
+31
+],
+[
+"Chiropractors",
+30
+],
+[
+"Optometrists",
+29
+],
+[
+"Live Entertainment  ",
+28
+],
+[
+"Board and Care/Assisted Living",
+27
+],
+[
+"Medical Supplies",
+26
+],
+[
+"Amusement - Other",
+26
+],
+[
+"Clothing Alterations, &Tailors Shops ",
+25
+],
+[
+"Real Estate Brokers",
+25
+],
+[
+"Scientific",
+24
+],
+[
+"Appliances, Sales & Service ",
+24
+],
+[
+"Cannabis - Manufacturing",
+21
+],
+[
+null,
+20
+],
+[
+"Secondhand Dealers & Stores",
+20
+],
+[
+"Office Supplies",
+18
+],
+[
+"Loan Agencies - Personal & Real Estate ",
+17
+],
+[
+"Rental Leasing Companies",
+17
+],
+[
+"Public Utilities",
+16
+],
+[
+"Room and Board/Placement Services",
+16
+],
+[
+"Drugs Stores & Pharmacies ",
+16
+],
+[
+"Cannabis - Microbusiness",
+15
+],
+[
+"Trade Schools",
+15
+],
+[
+"Laundromats - Self Service",
+14
+],
+[
+"Automotive - Rental",
+13
+],
+[
+"Sidewalk Vendor - Food",
+13
+],
+[
+"Pedicabs",
+12
+],
+[
+"Sidewalk Vendor - Merchandise",
+11
+],
+[
+"Theatres",
+10
+],
+[
+"Newspaper & Magazine Agencies",
+10
+],
+[
+"Medical, Dental & Optical Laboratories",
+10
+],
+[
+"Dressmaking & Sewing",
+9
+],
+[
+"Automotive - Smog and Registration Services",
+8
+],
+[
+"Vehicle for Hire",
+7
+],
+[
+"Funeral Home & Crematory ",
+6
+],
+[
+"Mobile Vendor - Ice Cream",
+6
+],
+[
+"Auctioneers",
+5
+],
+[
+"Department Store",
+3
+],
+[
+"Automotive - Wrecking ",
+3
+],
+[
+"Amusement - Bingo",
+2
+],
+[
+"Seasonal Lots",
+2
+],
+[
+"Solicitors",
+2
+],
+[
+"Fireworks",
+2
+],
+[
+"Cardrooms",
+2
+],
+[
+"Amusement - Arcades",
+2
+],
+[
+"Firearms Sales",
+2
+],
+[
+"Tattoo Removal - Laser",
+1
+],
+[
+"Wholesale Business (Office Use Only)",
+1
+],
+[
+"Tanning Salon",
+1
+],
+[
+"Pet Cremation Services",
+1
+],
+[
+"Pawnbrokers",
+1
+],
+[
+"Billboards ",
+1
+]
+],
+"address_types": [
+[
+"R",
+"Resident",
+220336
+],
+[
+"B",
+"Business",
+14439
+],
+[
+"RB",
+"Resident and Business",
+9313
+],
+[
+"X",
+"Address type unknown",
+7521
+],
+[
+null,
+"Resident",
+3351
+],
+[
+"UT",
+"Resident",
+399
+],
+[
+"AP",
+"Resident",
+229
+],
+[
+"V",
+"Resident",
+65
+],
+[
+"LS",
+"Resident",
+27
+],
+[
+"PA",
+"Resident",
+12
+],
+[
+"BB",
+"Resident",
+9
+],
+[
+"CF",
+"Resident",
+4
+],
+[
+"MH",
+"Resident",
+4
+],
+[
+"PS",
+"Resident",
+3
+],
+[
+"EQ",
+"Resident",
+1
+],
+[
+"TR",
+"Resident",
+1
+]
+],
+"cases": {
+"masks": [
+[
+"99-999999",
+4826
+]
+],
+"prefixes": [
+[
+"19-02",
+1366
+],
+[
+"19-03",
+3
+],
+[
+"20-00",
+2
+],
+[
+"20-03",
+94
+],
+[
+"21-01",
+28
+],
+[
+"21-02",
+1
+],
+[
+"21-03",
+2
+],
+[
+"21-04",
+5
+],
+[
+"22-00",
+134
+],
+[
+"22-02",
+1
+],
+[
+"22-03",
+3
+],
+[
+"22-04",
+1
+],
+[
+"23-00",
+257
+],
+[
+"23-01",
+1
+],
+[
+"23-02",
+3
+],
+[
+"23-03",
+1
+],
+[
+"23-04",
+2
+],
+[
+"24-00",
+233
+],
+[
+"24-01",
+1
+],
+[
+"24-02",
+1
+],
+[
+"24-03",
+1
+],
+[
+"24-04",
+1
+],
+[
+"25-00",
+438
+],
+[
+"25-01",
+274
+],
+[
+"25-02",
+23
+],
+[
+"25-03",
+188
+],
+[
+"25-04",
+120
+],
+[
+"26-00",
+1566
+],
+[
+"26-01",
+6
+],
+[
+"26-02",
+47
+],
+[
+"26-03",
+19
+],
+[
+"26-04",
+4
+]
+],
+"sample": [
+"26-004880",
+"21-011117",
+"21-010738",
+"23-005925",
+"25-010016",
+"25-010018",
+"25-010012",
+"25-010015"
+]
+},
+"permits": {
+"BldgPermitIssued_CurrentYear": {
+"fields": [
+"OBJECTID",
+"Type",
+"Sub_Type",
+"Category",
+"Application",
+"Rpt_Status",
+"Status_Date",
+"Current_Status",
+"Parcel_No",
+"Address",
+"Site_Location",
+"ZIP",
+"Inspection_District",
+"House_Count",
+"Project_Sq_Ft",
+"Habitable_Sq_Ft",
+"Valuation",
+"Activity_Code",
+"Contractor",
+"Council_Dist",
+"Comm_Plan_Area",
+"Work_Desc",
+"Project_Name"
+],
+"Type": [
+[
+"Residential",
+16469
+],
+[
+"Commercial",
+2494
+],
+[
+"County Fire",
+218
+],
+[
+"Sign",
+161
+],
+[
+"Facilities Permit Program",
+78
+]
+],
+"Sub_Type": [
+[
+"Web-Minor",
+11984
+],
+[
+"Minor",
+2571
+],
+[
+"Remodel",
+1227
+],
+[
+"Production Permit",
+854
+],
+[
+"Repair-Maintenance",
+512
+],
+[
+"New Building",
+357
+],
+[
+"Housing-Minor",
+337
+],
+[
+"Addition",
+335
+],
+[
+"CF",
+218
+],
+[
+"Fire Equipment",
+201
+],
+[
+"Other Struct (non-bldg)",
+173
+],
+[
+"Housing Dept Permit",
+161
+],
+[
+"1-5",
+142
+],
+[
+"Pool",
+129
+],
+[
+"Demolition",
+81
+],
+[
+"Housing-Demo",
+38
+],
+[
+"5+",
+19
+],
+[
+"Demolition Interior",
+19
+],
+[
+"New Temp Power",
+17
+],
+[
+"Housing-Rental Program-Minor",
+16
+],
+[
+"Tenant Improvement",
+14
+],
+[
+"Phased",
+8
+],
+[
+"New Underground",
+6
+],
+[
+"Fire-Equipment",
+1
+]
+],
+"Category": [
+[
+"Single Family",
+15343
+],
+[
+"Apts 5+",
+869
+],
+[
+"Duplex",
+668
+],
+[
+"Office",
+362
+],
+[
+"Retail Store",
+320
+],
+[
+"NA",
+282
+],
+[
+"Apts 3-4",
+227
+],
+[
+"Industrial",
+223
+],
+[
+"CF",
+218
+],
+[
+"Other Struct (non-bldg)",
+218
+],
+[
+"Private Garage",
+136
+],
+[
+"Half Plex",
+115
+],
+[
+"Condos",
+105
+],
+[
+"Other Non-Res Bldgs",
+67
+],
+[
+"Mix-Use",
+58
+],
+[
+"Churches",
+52
+],
+[
+"EV Charging Station",
+48
+],
+[
+"Amusement",
+27
+],
+[
+"Hotel or Motel",
+22
+],
+[
+"Service Stations",
+14
+],
+[
+"Schools",
+13
+],
+[
+"Solar System",
+8
+],
+[
+"Hospitals",
+7
+],
+[
+"Public Parking",
+4
+],
+[
+"Public Works",
+3
+],
+[
+"undefined",
+3
+],
+[
+"Manuf Bldg",
+2
+],
+[
+"Other Non-Housekeeping Shelter",
+2
+],
+[
+"Reroof",
+1
+],
+[
+"Water Heater",
+1
+],
+[
+"HVAC",
+1
+],
+[
+"Electrical",
+1
+]
+],
+"Rpt_Status": [
+[
+"Issued",
+19420
+]
+],
+"Status_Date": [
+[
+"07/27/2026",
+127
+],
+[
+"06/17/2026",
+126
+],
+[
+"09/15/2026",
+125
+],
+[
+"08/12/2026",
+122
+],
+[
+"09/24/2026",
+120
+],
+[
+"06/15/2026",
+120
+],
+[
+"08/21/2026",
+117
+],
+[
+"09/09/2026",
+115
+],
+[
+"04/02/2026",
+113
+],
+[
+"09/10/2026",
+112
+],
+[
+"06/24/2026",
+111
+],
+[
+"08/03/2026",
+110
+],
+[
+"07/17/2026",
+109
+],
+[
+"09/18/2026",
+108
+],
+[
+"01/20/2026",
+108
+],
+[
+"08/05/2026",
+107
+],
+[
+"01/05/2026",
+107
+],
+[
+"06/25/2026",
+107
+],
+[
+"09/22/2026",
+107
+],
+[
+"06/12/2026",
+107
+],
+[
+"07/23/2026",
+107
+],
+[
+"07/07/2026",
+105
+],
+[
+"08/25/2026",
+104
+],
+[
+"07/09/2026",
+104
+],
+[
+"06/22/2026",
+103
+],
+[
+"10/26/2026",
+102
+],
+[
+"05/05/2026",
+102
+],
+[
+"10/30/2026",
+101
+],
+[
+"10/01/2026",
+101
+],
+[
+"08/20/2026",
+101
+],
+[
+"10/14/2026",
+100
+],
+[
+"07/31/2026",
+100
+],
+[
+"10/06/2026",
+99
+],
+[
+"07/20/2026",
+99
+],
+[
+"06/23/2026",
+99
+],
+[
+"04/17/2026",
+99
+],
+[
+"04/20/2026",
+98
+],
+[
+"04/29/2026",
+98
+],
+[
+"08/31/2026",
+98
+],
+[
+"01/26/2026",
+98
+]
+],
+"Current_Status": [
+[
+"Finaled",
+11416
+],
+[
+"Issued",
+7714
+],
+[
+"Withdrawn",
+131
+],
+[
+"Expired Permit",
+130
+],
+[
+"Void",
+14
+],
+[
+"Certificate of Occupancy",
+13
+],
+[
+"Temporary C of O",
+2
+]
+],
+"sample": [
+{
+"Rpt_Status": "Issued",
+"Status_Date": "01/01/2026",
+"Current_Status": "Finaled",
+"Parcel_No": "03601330010000",
+"Address": "2824 51ST AVE"
+},
+{
+"Rpt_Status": "Issued",
+"Status_Date": "01/02/2026",
+"Current_Status": "Issued",
+"Parcel_No": "02402340090000",
+"Address": "6081 14TH ST"
+},
+{
+"Rpt_Status": "Issued",
+"Status_Date": "01/02/2026",
+"Current_Status": "Finaled",
+"Parcel_No": "01401610200000",
+"Address": "4233 BROADWAY"
+}
+]
+},
+"BldgPermitIssued_Archive": {
+"fields": [
+"OBJECTID",
+"Type",
+"Sub_Type",
+"Category",
+"Application",
+"Rpt_Status",
+"Status_Date",
+"Current_Status",
+"Parcel_No",
+"Address",
+"Site_Location",
+"ZIP",
+"Inspection_District",
+"House_Count",
+"Project_Sq_Ft",
+"Habitable_Sq_Ft",
+"Valuation",
+"Activity_Code",
+"Contractor",
+"Council_Dist",
+"Comm_Plan_Area",
+"Work_Desc",
+"Project_Name"
+],
+"Type": [
+[
+"Residential",
+166709
+],
+[
+"Commercial",
+28919
+],
+[
+"Sign",
+2668
+],
+[
+"County Fire",
+1657
+],
+[
+"Facilities Permit Program",
+961
+]
+],
+"Sub_Type": [
+[
+"Web-Minor",
+115589
+],
+[
+"Minor",
+29363
+],
+[
+"Remodel",
+14285
+],
+[
+"New Building",
+10717
+],
+[
+"Addition",
+5197
+],
+[
+"Housing-Minor",
+5172
+],
+[
+"Repair-Maintenance",
+2985
+],
+[
+"Production Permit",
+2636
+],
+[
+"1-5",
+2428
+],
+[
+"Fire Equipment",
+2234
+],
+[
+"Pool",
+1891
+],
+[
+"Other Struct (non-bldg)",
+1781
+],
+[
+"Housing Dept Permit",
+1698
+],
+[
+"CF",
+1657
+],
+[
+"Demolition",
+1216
+],
+[
+"Demolition Interior",
+464
+],
+[
+"Tenant Improvement",
+339
+],
+[
+"Housing-Rental Program-Minor",
+319
+],
+[
+"New Temp Power",
+252
+],
+[
+"5+",
+240
+],
+[
+"Housing-Demo",
+229
+],
+[
+"Phased",
+109
+],
+[
+"New Underground",
+58
+],
+[
+"New Structural",
+17
+],
+[
+"Fire-Equipment",
+11
+],
+[
+"New Grading",
+9
+],
+[
+"Moved Building",
+7
+],
+[
+"Housing-Fire-Equipment",
+5
+],
+[
+"Housing-Rental Program",
+4
+],
+[
+"New Foundation",
+2
+]
+],
+"Category": [
+[
+"Single Family",
+154621
+],
+[
+"Apts 5+",
+8450
+],
+[
+"Duplex",
+5433
+],
+[
+"Office",
+5192
+],
+[
+"Retail Store",
+3907
+],
+[
+"NA",
+3867
+],
+[
+"Other Struct (non-bldg)",
+3055
+],
+[
+"Industrial",
+2902
+],
+[
+"Apts 3-4",
+2297
+],
+[
+"Private Garage",
+2242
+],
+[
+"CF",
+1657
+],
+[
+"Condos",
+1464
+],
+[
+"Half Plex",
+1107
+],
+[
+"Other Non-Res Bldgs",
+833
+],
+[
+"Mix-Use",
+792
+],
+[
+"Churches",
+557
+],
+[
+"Solar System",
+430
+],
+[
+"pool",
+388
+],
+[
+"Amusement",
+341
+],
+[
+"Hotel or Motel",
+305
+],
+[
+"EV Charging Station",
+199
+],
+[
+"Hospitals",
+175
+],
+[
+"Schools",
+149
+],
+[
+"Service Stations",
+98
+],
+[
+"Swimming Pool",
+89
+],
+[
+"Public Parking",
+72
+],
+[
+"Pool Remodel",
+41
+],
+[
+"Other Non-Housekeeping Shelter",
+38
+],
+[
+"Public Works",
+18
+],
+[
+"undefined",
+15
+],
+[
+"POOLS",
+13
+],
+[
+"Manuf Bldg",
+13
+],
+[
+"HVAC",
+13
+],
+[
+"Pool Refinish",
+11
+],
+[
+"N/A",
+10
+],
+[
+"IN-GROUND",
+9
+],
+[
+"Water Heater",
+9
+],
+[
+"Pool and Spa",
+7
+],
+[
+"Pool & Spa",
+7
+],
+[
+"SPA",
+7
+]
+],
+"Rpt_Status": [
+[
+"Issued",
+200914
+]
+],
+"Status_Date": [
+[
+"05/11/2017",
+162
+],
+[
+"03/13/2018",
+154
+],
+[
+"09/14/2018",
+152
+],
+[
+"09/30/2019",
+144
+],
+[
+"12/08/2025",
+138
+],
+[
+"11/07/2017",
+131
+],
+[
+"08/06/2025",
+128
+],
+[
+"09/22/2016",
+127
+],
+[
+"01/12/2016",
+126
+],
+[
+"03/12/2019",
+125
+],
+[
+"11/21/2019",
+125
+],
+[
+"10/09/2018",
+125
+],
+[
+"06/29/2017",
+123
+],
+[
+"06/04/2025",
+123
+],
+[
+"09/20/2016",
+122
+],
+[
+"10/11/2018",
+122
+],
+[
+"06/28/2019",
+122
+],
+[
+"09/25/2025",
+121
+],
+[
+"11/05/2024",
+121
+],
+[
+"07/13/2021",
+121
+],
+[
+"05/17/2023",
+120
+],
+[
+"03/27/2018",
+120
+],
+[
+"06/26/2018",
+120
+],
+[
+"06/07/2019",
+119
+],
+[
+"02/07/2022",
+119
+],
+[
+"09/07/2018",
+118
+],
+[
+"05/29/2024",
+118
+],
+[
+"03/28/2017",
+117
+],
+[
+"09/14/2017",
+117
+],
+[
+"06/17/2021",
+117
+],
+[
+"01/28/2020",
+117
+],
+[
+"10/26/2017",
+116
+],
+[
+"07/23/2024",
+116
+],
+[
+"03/08/2023",
+115
+],
+[
+"06/03/2024",
+115
+],
+[
+"06/21/2018",
+115
+],
+[
+"07/25/2017",
+114
+],
+[
+"04/22/2025",
+114
+],
+[
+"12/03/2025",
+113
+],
+[
+"11/19/2019",
+113
+]
+],
+"Current_Status": [
+[
+"Finaled",
+159111
+],
+[
+"Expired Permit",
+35195
+],
+[
+"Withdrawn",
+2698
+],
+[
+"Issued",
+2225
+],
+[
+"Certificate of Occupancy",
+1449
+],
+[
+"Void",
+133
+],
+[
+"Certificate of Compliance",
+72
+],
+[
+"Revoked",
+23
+],
+[
+"Temporary C of O",
+4
+],
+[
+"Expired Application",
+3
+],
+[
+"Processing",
+1
+]
+],
+"sample": [
+{
+"Rpt_Status": "Issued",
+"Status_Date": "01/01/2016",
+"Current_Status": "Finaled",
+"Parcel_No": "00403530030000",
+"Address": "5200 B ST"
+},
+{
+"Rpt_Status": "Issued",
+"Status_Date": "01/01/2016",
+"Current_Status": "Expired Permit",
+"Parcel_No": "01401610300000",
+"Address": "2929 42ND ST"
+},
+{
+"Rpt_Status": "Issued",
+"Status_Date": "01/02/2016",
+"Current_Status": "Withdrawn",
+"Parcel_No": "01701430020000",
+"Address": "1708 SHERWOOD AVE"
+}
+]
+}
+},
+"code_sites": {
+"https://library.qcode.us/robots.txt": [
+200,
+"http://resolve.ecode360.com/robots.txt",
+2676,
+"# As a condition of accessing this website, you agree to abide by the following # content signals: # (a) If a Content-Signal = yes, you may collect content for the corresponding # use. # (b) If a Content-Signal = no, you may not collect content for the # corresponding use. # (c) If the website operator does not include a Content-Signal for a # corresponding use, the website operator neither grants nor restricts # permission via Content-Signal with respect to the corresponding use. # The content signals and their meanings are: # search: building a search index and providing search results (e.g., returning # hyperlinks and short excerpts from your website's contents). Search does not # include",
+[]
+],
+"https://library.qcode.us/lib/sacramento_ca/pub/city_code/item/title_17": [
+403,
+"https://codelibrary.amlegal.com/codes/sacramentoca/latest/overview",
+5270,
+" Just a moment... *{box-sizing:border-box;margin:0;padding:0}html{line-height:1.15;-webkit-text-size-adjust:100%;color:#313131;font-family:system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,\"Helvetica Neue\",Arial,\"Noto Sans\",sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\",\"Segoe UI Symbol\",\"Noto Color Emoji\"}body{display:flex;flex-direction:column;height:100vh;min-height:100vh}.main-content{margin:8rem auto;padding-left:1.5rem;max-width:60rem}@media (width Enable JavaScript and cookies to continue ",
+[]
+],
+"https://ecode360.com/robots.txt": [
+200,
+"https://ecode360.com/robots.txt",
+3613,
+"# As a condition of accessing this website, you agree to abide by the following # content signals: # (a) If a Content-Signal = yes, you may collect content for the corresponding # use. # (b) If a Content-Signal = no, you may not collect content for the # corresponding use. # (c) If the website operator does not include a Content-Signal for a # corresponding use, the website operator neither grants nor restricts # permission via Content-Signal with respect to the corresponding use. # The content signals and their meanings are: # search: building a search index and providing search results (e.g., returning # hyperlinks and short excerpts from your website's contents). Search does not # include",
+[]
+],
+"https://ecode360.com/SA5009": [
+200,
+"https://ecode360.com/SA5009",
+73564,
+" Table of Contents - City of Santa Rosa, CA body { display: none; } body { display: initial; } Skip to content home Home code Code Code law Laws (8) New Laws (8) Law Ledger (65) note Notes (1) help_center Help Help About Us ecode search Login City of Santa Rosa, CA chevron_right City of Santa Rosa, CA Includes legislation through Ord. No. 2026-014 adopted September 15, 2026. NEW ORDINANCES **PLEASE NOTE, ADOPTED ORDINANCES THAT INCLUDE NEW OR AMENDED CODE LANGUAGE ARE AVAILABLE. CLICK HERE TO VIEW NEW ORDINANCES OR VIEW NEW LAWS TAB TO THE LEFT OF THIS SCREEN. PLEASE LOOK FOR CODE CHANGE INDICATOR ICON AT THE TOP OF EACH TITLE OR CHAPTER. 2025-04-21 The Charter Title CHA Charter of the City ",
+[]
+],
+"https://www.cityofsacramento.gov/community-development/planning/zoning": [
+200,
+"https://www.cityofsacramento.gov/community-development/planning/zoning",
+3554141,
+" Zoning | City of Sacramento Skip to Main Content Home Page Accessibility --> Translate Español 简化字 正體字 tiếng Việt Filipino Hmoob ਪੰਜਾਬੀ دری русский &#43; More Languages mail Contact Us Menu Close Search City Departments Community Development Community Response Convention and Cultural Services Economic Development Finance Fire Department Human Resources Information Technology Mayor and Council Office of Public Safety Accountability Office of the City Attorney Office of the City Auditor Office of the City Clerk Office of the City Manager Office of the City Treasurer Police Department Public Works Utilities Youth, Parks, &amp; Community Enrichment Browse by categories hiking Activities pets An",
+[
+[
+"https://www.cityofsacramento.gov/community-development/planning/zoning/faq",
+"Planning Applications and Zoning FAQ"
+],
+[
+"https://www.cityofsacramento.gov/community-development/planning/zoning/faq",
+"\n                                Planning Applications and Zoning FAQ\n          "
+]
+]
+]
+}
+}
