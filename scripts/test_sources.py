@@ -166,66 +166,136 @@ def arcgis():
     return dict(rows=sum(f["count"] for f in good), local=f"{len(good)} relevant layers with rows, of {len(services)} services", date="newest edit " + max(dates) if dates else "unknown", url=CITY_ORG, note=f"{sum('error' in f for f in found)} layers failed")
 
 
-@test("Overpass (OpenStreetMap)", "Shops, food and services in the city's area")
-def overpass():
-    q = f'[out:json][timeout:120];(nwr["shop"]({BBOX});nwr["amenity"~"^(restaurant|cafe|fast_food|bar|pub|pharmacy|bank|clinic|dentist|doctors|childcare|gym|post_office|veterinary)$"]({BBOX});nwr["disused:shop"]({BBOX});nwr["disused:amenity"]({BBOX}););out tags center;'
-    r = S.post("https://overpass-api.de/api/interpreter", data={"data": q}, timeout=180)
-    r.raise_for_status()
-    j = r.json()
-    if j.get("remark"):
-        raise RuntimeError(j["remark"])
+def ipv4_only():
+    """GitHub's machines have no IPv6 route; without this, a host's IPv6 error can hide the IPv4 one."""
+    import urllib3.util.connection as c
+    c.HAS_IPV6 = False
+
+
+ipv4_only()
+
+
+def tries(fn, waits=(0, 15, 45)):
+    """Run fn, waiting longer after each failure."""
+    err = None
+    for w in waits:
+        time.sleep(w)
+        try:
+            return fn()
+        except Exception as e:
+            err = e
+            code = getattr(getattr(e, "response", None), "status_code", None)
+            if code and code < 500 and code != 429:
+                break
+    raise err
+
+
+OVERPASS_Q = f'[out:json][timeout:120];(nwr["shop"]({BBOX});nwr["amenity"~"^(restaurant|cafe|fast_food|bar|pub|pharmacy|bank|clinic|dentist|doctors|childcare|gym|post_office|veterinary)$"]({BBOX});nwr["disused:shop"]({BBOX});nwr["disused:amenity"]({BBOX}););out tags center;'
+
+
+def overpass(host):
+    def run():
+        r = S.post(f"https://{host}/api/interpreter", data={"data": OVERPASS_Q}, timeout=(15, 180))
+        r.raise_for_status()
+        j = r.json()
+        if j.get("remark"):
+            raise RuntimeError(j["remark"])
+        return j
+    j = tries(run)
     e = j["elements"]
     kinds = collections.Counter(next(f"{k}={x['tags'][k]}" for k in ("shop", "amenity", "disused:shop", "disused:amenity") if k in x["tags"]) for x in e)
     save("overpass_kinds", dict(kinds.most_common()))
     vac = sum(x["tags"].get("shop") == "vacant" or any(k.startswith("disused:") for k in x["tags"]) for x in e)
-    return dict(rows=len(e), local=f"{vac} marked vacant or disused", date="map as of " + j["osm3s"]["timestamp_osm_base"][:10], url="https://overpass-api.de/api/interpreter")
+    return dict(rows=len(e), local=f"{vac} marked vacant or disused", date="map as of " + j["osm3s"]["timestamp_osm_base"][:10], url=f"https://{host}/api/interpreter")
 
 
-@test("Geofabrik (OpenStreetMap)", "Northern California extract")
-def geofabrik():
+def extract(url, name):
     import osmium
-    url = "https://download.geofabrik.de/north-america/us/california/norcal-latest.osm.pbf"
-    p = RAW / "norcal.osm.pbf"
-    with get(url, stream=True) as r:
-        mod = modified(r)
-        with p.open("wb") as f:
-            for c in r.iter_content(1 << 20):
-                f.write(c)
+    p = RAW / name
+
+    def run():
+        with get(url, stream=True, timeout=(15, 120)) as r:
+            mod = modified(r)
+            with p.open("wb") as f:
+                for c in r.iter_content(1 << 20):
+                    f.write(c)
+        return mod
+    mod = tries(run)
     s, w, n, e = map(float, BBOX.split(","))
+    box = osmium.io.Reader(str(p)).header().box()
     total = loc = 0
     for o in osmium.FileProcessor(str(p), osmium.osm.NODE).with_filter(osmium.filter.KeyFilter("shop", "amenity")):
         total += 1
         loc += s <= o.lat <= n and w <= o.lon <= e
-    return dict(rows=total, local=f"{loc} shop/amenity points in the city's area", date=mod, url=url, note=f"{p.stat().st_size / 1e6:.0f} MB; row count is shop and amenity points only")
+    note = f"{p.stat().st_size / 1e6:.0f} MB; row count is shop and amenity points only. "
+    if box.valid():
+        b = [round(x, 3) for x in (box.bottom_left.lat, box.bottom_left.lon, box.top_right.lat, box.top_right.lon)]
+        whole = b[0] <= s and b[1] <= w and b[2] >= n and b[3] >= e
+        note += f"Covers the whole city: {'yes' if whole else 'NO'} (file covers {b}, city needs {[s, w, n, e]})"
+    else:
+        note += "The file does not state the area it covers"
+    return dict(rows=total, local=f"{loc} shop/amenity points in the city's area", date=mod, url=url, note=note)
+
+
+for _name, _host in (("Overpass, main server", "overpass-api.de"), ("Overpass, Kumi copy", "overpass.kumi.systems"), ("Overpass, Private.coffee copy", "overpass.private.coffee")):
+    test(f"OpenStreetMap: {_name}", "Shops, food and services in the city's area")(lambda h=_host: overpass(h))
+for _name, _url, _file in (("Geofabrik", "https://download.geofabrik.de/north-america/us/california/norcal-latest.osm.pbf", "norcal.osm.pbf"),
+                           ("BBBike", "https://download.bbbike.org/osm/bbbike/Sacramento/Sacramento.osm.pbf", "bbbike.osm.pbf")):
+    test(f"OpenStreetMap: {_name}", "Map extract download")(lambda u=_url, f=_file: extract(u, f))
+
+
+@test("City business register", "Business Operation Tax Information")
+def register():
+    u = f"{CITY_ORG}/account_data_with_header_NEW/FeatureServer"
+    meta = get(u, params={"f": "json"}).json()
+    lay = (meta.get("layers", []) + meta.get("tables", []))[0]
+    u += f"/{lay['id']}"
+    m = get(u, params={"f": "json"}).json()
+    c = get(u + "/query", params={"where": "1=1", "returnCountOnly": "true", "f": "json"}).json()["count"]
+    ed = (m.get("editingInfo") or {}).get("dataLastEditDate") or (m.get("editingInfo") or {}).get("lastEditDate")
+    day = dt.datetime.fromtimestamp(ed / 1000, dt.timezone.utc).date().isoformat() if ed else "unknown"
+    # Field names only: the register holds personal details.
+    save("business_register", dict(url=u, rows=c, geometry=m.get("geometryType"), edited=day, fields=[dict(name=f["name"], type=f["type"].replace("esriFieldType", "")) for f in m["fields"]]))
+    return dict(rows=c, local="all City", date=f"last edit {day}", url=u, note=f"{len(m['fields'])} fields; only field names are kept here because the register names people")
 
 
 @test("SacRT", "Bus and light rail schedule (GTFS)")
 def sacrt():
-    urls = ["https://apps.sacrt.com/gtfs/google_transit.zip", "https://apps.sacrt.com/transit/gtfs/google_transit.zip", "https://apps.sacrt.com/GTFS/SRTD/google_transit.zip", "http://iportal.sacrt.com/GTFS/SRTD/google_transit.zip"]
+    urls = ["https://apps.sacrt.com/gtfs/srtd/google_transit.zip"]
     note = ""
     try:  # The public Mobility Database lists the agency's current address.
         cat = get("https://storage.googleapis.com/storage/v1/b/mdb-csv/o/sources.csv?alt=media").text
         hits = [r for r in csv.DictReader(io.StringIO(cat)) if re.search(r"sacrt|Sacramento Regional", json.dumps(r), re.I) and r.get("data_type") == "gtfs"]
         save("sacrt_catalogue", hits)
-        found = [r[k] for k in ("urls.direct_download", "urls.latest") for r in hits if r.get(k)]
-        urls = found[:len(hits)] + urls + found[len(hits):]
+        main = [r for r in hits if "(SacRT)" in r["provider"]]
+        main.sort(key=lambda r: r.get("status") != "active")
+        urls += [r[k] for r in main for k in ("urls.direct_download", "urls.latest") if r.get(k) and r[k] not in urls]
     except Exception as e:
         note = "Feed catalogue: " + short(e) + ". "
-    errs = []
+    today = dt.date.today().strftime("%Y%m%d")
+    errs, expired = [], None
     for u in urls:
         try:
-            r = get(u)
-            z = zipfile.ZipFile(io.BytesIO(r.content))
+            z = zipfile.ZipFile(io.BytesIO(tries(lambda: get(u)).content))
         except Exception as e:
             errs.append(f"{u}: {short(e)}")
             continue
+
         def rows(n):
             return list(csv.DictReader(io.TextIOWrapper(z.open(n), "utf-8-sig"))) if n in z.namelist() else []
-        cal = rows("calendar.txt")
-        cd = rows("calendar_dates.txt")
-        ends = [c["end_date"] for c in cal] + [c["date"] for c in cd]
-        starts = [c["start_date"] for c in cal] + [c["date"] for c in cd]
-        return dict(rows=len(rows("stop_times.txt")), local=f"{len(rows('stops.txt'))} stops, {len(rows('routes.txt'))} routes", date=f"service {min(starts)} to {max(ends)}", url=u, note=note + "; ".join(errs))
+        cal, cd = rows("calendar.txt"), rows("calendar_dates.txt")
+        ends = [c["end_date"] for c in cal] + [c["date"] for c in cd if c["exception_type"] == "1"]
+        starts = [c["start_date"] for c in cal] + [c["date"] for c in cd if c["exception_type"] == "1"]
+        out = dict(rows=len(rows("stop_times.txt")), local=f"{len(rows('stops.txt'))} stops, {len(rows('routes.txt'))} routes", date=f"service {min(starts)} to {max(ends)}", url=u)
+        if max(ends) < today:
+            errs.append(f"{u}: EXPIRED, service ended {max(ends)}")
+            expired = expired or out
+            continue
+        out["note"] = note + "Timetable is current. " + "; ".join(errs)
+        return out
+    if expired:
+        expired["note"] = "**No current timetable found; this one has EXPIRED.** " + note + "; ".join(errs)
+        return expired
     raise RuntimeError(note + "; ".join(errs))
 
 
@@ -259,6 +329,8 @@ for r in ROWS:
     n = f"{r['rows']:,}" if r["rows"] else "0"
     md.append(f"| {r['source']} | {r['what']} | {'Yes' if r['ok'] else '**No**'} | {n} | {cell(r['local'])} | {cell(r['date'])} | {cell(r['note'])} |")
 md += ["", "## Addresses used", ""] + [f"- {r['source']}, {r['what'].lower()}: {r['url'] or 'none worked'}" for r in ROWS]
+md += ["", "The first run (30 Dec 2026, 03:08 UTC) could not reach `overpass-api.de` or `download.geofabrik.de` (network unreachable), and used a SacRT timetable that ended 5 April 2025.", "",
+       "OpenStreetMap is one map with several download servers, so one working server is enough."]
 md += ["", "`www.bls.gov` refused the December 27 test (HTTP 403), so the official BLS API is used instead.", ""]
 pathlib.Path("results.md").write_text("\n".join(md), encoding="utf-8")
 save("summary", dict(run=now, tests=ROWS))
