@@ -121,6 +121,15 @@ def test_holdout_does_not_leak(d, clean):
         assert np.array_equal(before[t], after[t], equal_nan=True)
 
 
+def test_size_of_national_spending_does_not_feed_the_score(d):
+    # spending.json splits "meals out" by outlet counts, hidden ones included. That only
+    # scales a type's demand everywhere, which must leave the score as it was.
+    C = m.count_outlets(d)[m.KEYS.index("cafe")]
+    K = np.exp(-d["dist"] / .6)
+    D = m.demand(d, np.zeros(d["n"]))["cafe"]
+    assert np.allclose(m.score(D, C, K)[0], m.score(D * 3.7, C, K)[0], equal_nan=True)
+
+
 def test_own_trade_jobs_do_not_feed_the_score(d):
     # the staff of a hidden cafe must not raise the cafe demand at its place
     base = copy.deepcopy(d)

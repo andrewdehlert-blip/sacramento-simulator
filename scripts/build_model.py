@@ -19,7 +19,9 @@ BOOTSTRAPS = 1000
 W0 = 0.5            # weight of going elsewhere (shared formula)
 SAME_CELL_KM = 0.12  # distance inside one cell (shared formula)
 MIN_COMMERCIAL = 0.02
-MIN_OUTLETS = 3      # fewer mapped outlets than this: no score
+# Fewer mapped outlets than this: no score. Raised from 3 after the first real data, where types with
+# 1 to 5 mapped outlets (pharmacy, clinic, dentist...) had the biggest gaps only because the list is thin.
+MIN_OUTLETS = 6
 MIN_TEST = 10        # fewer testable outlets than this: no result for the type
 MAX_TRIPS = 2500
 
@@ -340,6 +342,7 @@ def validate(d):
     ok = open_cells(d)
     fold = fold_of(d)
     hits = []  # type, cell, model rank, density rank, commercial-share rank
+    outside = int((~d["in_area"][d["o_cell"]]).sum())
     skipped = 0
     w_all = np.where(ok, np.nan_to_num(d["commercial"]), 0)
     for f in range(FOLDS):
@@ -349,6 +352,7 @@ def validate(d):
         scores, near = holdout_scores(d, ~hidden)
         for k, t in enumerate(KEYS):
             at = d["o_cell"][hidden & (d["o_type"] == k)]
+            at = at[d["in_area"][at]]
             use = ok & ~np.isnan(scores[t])
             keep = at[use[at]]
             skipped += len(at) - len(keep)
@@ -390,8 +394,10 @@ def validate(d):
     head += (f" Counting nearby businesses did {'better' if b > o['auc'] else 'no better'} ({b:.2f}). "
              f"The share of commercial land alone got {h[:, 4].mean():.2f}.")
     if skipped:
-        limits.append(f"{skipped} hidden businesses were left out because their cell has almost no commercial zoning, "
-                      "lies outside the area, or has no score.")
+        limits.append(f"{skipped} businesses in the area could not be tested, because their cell has almost no commercial "
+                      "zoning or too few businesses of their type are mapped.")
+    if outside:
+        limits.append(f"{outside} businesses just outside the area count as competition but were not tested.")
     few = [TYPES[t][0] for t in KEYS if t not in out["by_type"]]
     if few:
         limits.append("Too few to test on their own: " + ", ".join(few) + ".")
@@ -478,6 +484,7 @@ def assumptions(d):
         ("Smallest share of commercial zoning for a cell to get a score", MIN_COMMERCIAL, "assumed"),
         ("Fewest mapped businesses of a type needed to give a score", MIN_OUTLETS, "assumed"),
         ("National household spending is applied to local homes by median income.", "US average by income", "estimated"),
+        ("Cells with no published income use the average of the other cells.", "average", "assumed"),
         ("Types with no spending figures use a visits-per-household rate.", "1 to 100 visits a year", "assumed"),
         ("Share of a worker's spending made near work. It is moved from home, not added.", "5% to 45% by type", "assumed"),
         ("Staff of the same trade are not counted as its daytime customers.", "excluded", "assumed"),
@@ -525,7 +532,7 @@ def build(d):
             note, status = f"Demand: we assume {TYPES[t][3]} visits per household per year.", "assumed"
         note += f" The {beta} km distance scale is assumed."
         if c < MIN_OUTLETS:
-            note += f" Only {c} mapped, so there is no score."
+            note += f" Only {c} mapped. That is too few to trust, so there is no score."
         elif c < 10:
             note += f" Only {c} mapped. The list may miss some, so gaps may look too big."
         types[t] = {"label": label, "beta_km": beta, "status": status, "note": note, "demand_unit": info[t]["unit"]}
