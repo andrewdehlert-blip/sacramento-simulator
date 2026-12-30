@@ -163,7 +163,7 @@ def test_schema(site, d):
         assert len(site["demand.json"][t]) == n and set(g) == {"score", "unmet", "new_outlet"}
         assert all(len(v) == n for v in g.values())
         assert all(s is None or 0 <= s <= 100 for s in g["score"])
-        assert set(site["meta.json"]["types"][t]) == {"label", "beta_km", "status", "note", "demand_unit"}
+        assert set(site["meta.json"]["types"][t]) == {"label", "beta_km", "status", "note", "demand_unit", "thin_data"}
         for s, z, a in zip(g["score"], c["commercial_share"], c["in_area"]):
             assert s is None or (z >= m.MIN_COMMERCIAL and a)
     assert any(s is not None for s in site["gaps.json"]["cafe"]["score"])
@@ -198,11 +198,48 @@ def test_spaces_only_get_allowed_types(site, d):
     assert len(site["spaces.json"]) == len(d["spaces"])
     for s in site["spaces.json"]:
         assert len(s["best"]) <= 5
-        assert all(b["type"] in (s["allowed_types"] or []) and b["why"] for b in s["best"])
+        assert all(b["why"] for b in s["best"])
+        assert s["zoning_checked"] is (s["allowed_types"] is not None)
+        if s["zoning_checked"]:
+            assert all(b["type"] in s["allowed_types"] for b in s["best"])
+        else:  # suggestions only where the cell has commercial zoning
+            z = site["cells.json"]["commercial_share"][s["cell_index"]]
+            a = site["cells.json"]["in_area"][s["cell_index"]]
+            assert bool(s["best"]) == (z >= m.MIN_COMMERCIAL and a)
+        if s["kind"] == "vacant_lot":
+            assert all("Check that the lot is still empty." in b["why"] for b in s["best"])
         assert [b["score"] for b in s["best"]] == sorted((b["score"] for b in s["best"]), reverse=True)
-        if s["allowed_types"] is None:
-            assert s["best"] == []
     assert any(s["best"] for s in site["spaces.json"])
+
+
+def test_unknown_zoning_gives_no_suggestion_without_commercial_land(d):
+    e = {**d, "commercial": np.zeros(d["n"])}
+    counts = m.count_outlets(d)
+    dem, info = m.demand(d, np.zeros(d["n"]), parts=True)
+    for s in m.match_spaces(e, m.all_scores(d, counts, dem), counts, info):
+        assert s["zoning_checked"] or s["best"] == []
+
+
+def test_thin_data_rule(d):
+    counts = np.zeros((len(m.KEYS), d["n"]))
+    e = {**d, "pop": np.full(d["n"], 200000 / d["n"])}  # 200,000 people: expect 26 pharmacies
+    k = m.KEYS.index("pharmacy")
+    counts[k, 0] = 12
+    assert m.thin_data(e, counts)["pharmacy"] is True
+    counts[k, 0] = 13
+    assert m.thin_data(e, counts)["pharmacy"] is False
+    e["pop"] = np.zeros(d["n"])
+    counts[k, 0] = m.MIN_OUTLETS - 1
+    assert m.thin_data(e, counts)["pharmacy"] is True
+
+
+def test_register_businesses_are_reported_separately(d):
+    half = [{**b, "source": "city_register" if i % 2 else "osm"} for i, b in enumerate(d["outlets"])]
+    v = m.validate({**d, "outlets": half})
+    alone = m.holdout(m.only(d, np.arange(len(half)) % 2 == 0))["overall"]
+    assert f"{alone['auc']:.2f}" in v["limits"][1] and "OpenStreetMap alone" in v["limits"][1]
+    assert v["overall"] == m.holdout(d)["overall"]
+    assert not any("OpenStreetMap alone" in x for x in m.validate(d)["limits"])
 
 
 def test_validation_and_meta(site):

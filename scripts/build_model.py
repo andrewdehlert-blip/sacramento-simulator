@@ -51,6 +51,9 @@ TYPES = {
     "bike": ("Bike shop", 3.0, .15, 1, 0.4, ("CNS07",)),
 }
 KEYS = list(TYPES)
+# Rough number of outlets we would expect per 10,000 residents (assumed, order of magnitude only).
+# Used only to flag thin data: a type is thin if fewer than half of these are listed.
+EXPECTED = dict(zip(KEYS, [2, 4, 1.3, 10, 7, 2, 1.5, .5, 1, 8, 1, 3, .5, 2.5, 6, 4, 2, 1, .2, .2]))
 SECTORS = [f"CNS{i:02d}" for i in range(1, 21)]
 # hours at work, share of jobs filled on site on a weekday, and on a weekend day (all assumed)
 _OFFICE = (8.5, .60, .05)
@@ -137,6 +140,18 @@ def load(folder):
     d["sources"] = _read(folder, "sources.json", [])
     d["fixture"] = bool(_read(folder, "fixture.json", {"fixture": False})["fixture"])
     return d
+
+
+def only(d, keep):
+    """The same data with only some of the outlets."""
+    return {**d, "outlets": [b for b, k in zip(d["outlets"], keep) if k],
+            "o_cell": d["o_cell"][keep], "o_type": d["o_type"][keep]}
+
+
+def thin_data(d, counts):
+    """Types for which many existing businesses are probably missing from the sources."""
+    people = d["pop"].sum() / 10000
+    return {t: bool(counts[k].sum() < max(MIN_OUTLETS, EXPECTED[t] * people / 2)) for k, t in enumerate(KEYS)}
 
 
 def count_outlets(d, keep=None):
@@ -339,6 +354,21 @@ def holdout_scores(d, visible):
 
 
 def validate(d):
+    """Test on every listed business. If some come from the City register, also say what
+    the same test gives with OpenStreetMap alone."""
+    v = holdout(d)
+    osm = np.array([b.get("source", "osm") != "city_register" for b in d["outlets"]], bool)
+    if len(osm) and osm.any() and not osm.all():
+        o, a = holdout(only(d, osm)), v["overall"]
+        if o["overall"]["auc"] is not None and a["auc"] is not None:
+            x = o["overall"]
+            v["limits"].insert(1, f"This test uses OpenStreetMap and the City register together. With OpenStreetMap alone the score got "
+                                  f"{x['auc']:.2f} ({x['ci_low']:.2f} to {x['ci_high']:.2f}, {x['n']} businesses), and counting "
+                                  f"nearby businesses got {o['baseline']['auc']:.2f}.")
+    return v
+
+
+def holdout(d):
     ok = open_cells(d)
     fold = fold_of(d)
     hits = []  # type, cell, model rank, density rank, commercial-share rank
@@ -363,7 +393,7 @@ def validate(d):
             hits.append(np.column_stack([np.full(len(keep), k), keep] + [
                 place_rank(np.where(use, v, -1), w, keep) for v in (scores[t], near, np.nan_to_num(d["commercial"]))]))
     out = {"folds": FOLDS, "seed": SEED,
-           "method": "We split the mapped businesses into 5 groups. Each time we hid one group, rebuilt the scores "
+           "method": "We split the listed businesses into 5 groups. Each time we hid one group, rebuilt the scores "
                      "without it, and checked how often a hidden business's cell scored above a random commercial spot "
                      "in the same area. 0.5 is a coin toss and 1 is perfect. The range is a 95% interval."}
     empty = {"auc": None, "ci_low": None, "ci_high": None, "n": 0}
@@ -395,7 +425,7 @@ def validate(d):
              f"The share of commercial land alone got {h[:, 4].mean():.2f}.")
     if skipped:
         limits.append(f"{skipped} businesses in the area could not be tested, because their cell has almost no commercial "
-                      "zoning or too few businesses of their type are mapped.")
+                      "zoning or too few businesses of their type are listed.")
     if outside:
         limits.append(f"{outside} businesses just outside the area count as competition but were not tested.")
     few = [TYPES[t][0] for t in KEYS if t not in out["by_type"]]
@@ -453,24 +483,30 @@ def money(x, unit):
 
 
 def match_spaces(d, scores, counts, info):
+    """Best types for each space. If allowed types are unknown, all types are ranked, but only
+    in cells with commercial zoning, and the space is marked as not checked."""
     out = []
+    thin, zoned = thin_data(d, counts), open_cells(d)
     near = {t: counts[k] @ (d["dist"] <= 1.0) for k, t in enumerate(KEYS)}
     for s in d["spaces"]:
         j = d["idx"].get(s.get("cell"))
         best = []
-        if j is not None:
-            for t in s.get("allowed_types") or []:
+        checked = s.get("allowed_types") is not None
+        if j is not None and (checked or zoned[j]):
+            for t in s["allowed_types"] if checked else KEYS:
                 if t in TYPES and np.isfinite(scores[t][0][j]):
                     best.append((float(scores[t][0][j]), t))
         rows = []
         for sc, t in sorted(best, key=lambda x: (-x[0], x[1]))[:5]:
             c = int(near[t][j])
-            seen = "none is mapped" if c == 0 else "1 is mapped" if c == 1 else f"{c} are mapped"
+            seen = "none is listed" if c == 0 else "1 is listed" if c == 1 else f"{c} are listed"
             new = float(scores[t][2][j])
             rows.append({"type": t, "score": round(sc, 1), "new_outlet": round(new, 1),
                          "why": f"{TYPES[t][0]}: {seen} within 1 km. A new one could draw about "
-                                f"{money(new, info[t]['unit'])} (estimate)."})
-        out.append({**s, "cell_index": j, "best": rows})
+                                f"{money(new, info[t]['unit'])} (estimate)."
+                                + (" Some existing ones may be missing from our list." if thin[t] else "")
+                                + (" Check that the lot is still empty." if s.get("kind") == "vacant_lot" else "")})
+        out.append({**s, "cell_index": j, "zoning_checked": checked, "best": rows})
     return out
 
 
@@ -482,7 +518,9 @@ def assumptions(d):
         ("Score: the square root of two parts multiplied, from 0 to 100. One is the share of nearby demand not well "
          "served. The other compares a new outlet's draw with a typical existing one.", "0 to 100", "assumed"),
         ("Smallest share of commercial zoning for a cell to get a score", MIN_COMMERCIAL, "assumed"),
-        ("Fewest mapped businesses of a type needed to give a score", MIN_OUTLETS, "assumed"),
+        ("Fewest listed businesses of a type needed to give a score", MIN_OUTLETS, "assumed"),
+        ("A type has thin data if fewer than half the businesses we would expect for the number of residents are listed. "
+         "The expected numbers are rough.", f"{min(EXPECTED.values())} to {max(EXPECTED.values())} per 10,000 residents", "assumed"),
         ("National household spending is applied to local homes by median income.", "US average by income", "estimated"),
         ("Cells with no published income use the average of the other cells.", "average", "assumed"),
         ("Types with no spending figures use a visits-per-household rate.", "1 to 100 visits a year", "assumed"),
@@ -518,7 +556,7 @@ def build(d):
     parts = {k: np.round(wd[k], 1) for k in ("home", "work", "visit")}
     wparts = {k: np.round(we[k], 1) for k in ("home", "work", "visit")}
 
-    types = {}
+    types, thin = {}, thin_data(d, counts)
     for k, t in enumerate(KEYS):
         label, beta = TYPES[t][0], TYPES[t][1]
         c = int(counts[k].sum())
@@ -532,10 +570,11 @@ def build(d):
             note, status = f"Demand: we assume {TYPES[t][3]} visits per household per year.", "assumed"
         note += f" The {beta} km distance scale is assumed."
         if c < MIN_OUTLETS:
-            note += f" Only {c} mapped. That is too few to trust, so there is no score."
-        elif c < 10:
-            note += f" Only {c} mapped. The list may miss some, so gaps may look too big."
-        types[t] = {"label": label, "beta_km": beta, "status": status, "note": note, "demand_unit": info[t]["unit"]}
+            note += f" Only {c} listed. That is too few to trust, so there is no score."
+        elif thin[t]:
+            note += f" Only {c} listed, less than half of what we would expect. A gap may be missing data."
+        types[t] = {"label": label, "beta_km": beta, "status": status, "note": note, "demand_unit": info[t]["unit"],
+                    "thin_data": thin[t]}
 
     a = d["in_area"]
     lat, lon = d["lat"], d["lon"]

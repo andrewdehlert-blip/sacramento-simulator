@@ -15,7 +15,7 @@ on:
       - .github/workflows/build-model.yml
   # Pushes made by another workflow do not start this one, so also follow it directly.
   workflow_run:
-    workflows: ["Refresh Data"]
+    workflows: ["Refresh data", "Refresh Data"]
     types: [completed]
 
 permissions:
