@@ -60,3 +60,15 @@ Demand in cell `i` for type `t` is `D[i]`. An outlet in cell `j` pulls with weig
 `d` = straight-line km between cell centres (0.12 km inside the same cell). An outside option (go elsewhere, shop online, go without)
 always has weight `w0 = 0.5`. An outlet's draw is `sum_i D[i] * w_ij / (w0 + sum over outlets k of w_ik)`.
 `new_outlet[j]` is exactly that draw for one outlet added at `j`; `unmet[i]` is `D[i] * w0 / (w0 + sum_k w_ik)`.
+
+## Changes after the first real data
+
+1. **Zoning not checked.** `spaces.json` in `data/site` gains `zoning_checked` (true or false). If `allowed_types` is `null`,
+   `best` is still filled from all types, with `zoning_checked: false`, but only for spaces in a cell with commercial zoning.
+   The page must say "Zoning not checked. Confirm with the City" on each of them, and must not call them allowed.
+   `allowed_types` may be filled only from the City's published zoning rules, with the rule and its address in `evidence`; never from memory.
+2. **Businesses from the City register.** `businesses.json` gains `source` (`osm` or `city_register`). Register rows may be added
+   only if the business is active, the register's own category maps clearly to one of our types, it has a location inside the area,
+   and it isn't already in OSM. Names that could be a person's are `null`.
+3. **Thin data.** `meta.types[key]` gains `thin_data` (true or false): true when there is reason to think many existing businesses
+   are missing from the sources. The page must warn that a gap for such a type may be missing data, not a missing business.
