@@ -1,0 +1,64 @@
+{
+ "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Police_Crime_3Years/FeatureServer/0",
+ "rows": 173195,
+ "edited": "2026-12-31",
+ "geometry": "esriGeometryPoint",
+ "fields": [
+  [
+   "BeatFilter",
+   "String"
+  ],
+  [
+   "PDistrictFilter",
+   "String"
+  ],
+  [
+   "Record_ID",
+   "String"
+  ],
+  [
+   "Offense_Code",
+   "String"
+  ],
+  [
+   "Offense_Ext",
+   "String"
+  ],
+  [
+   "Offense_Category",
+   "String"
+  ],
+  [
+   "Description",
+   "String"
+  ],
+  [
+   "Police_District",
+   "String"
+  ],
+  [
+   "Beat",
+   "String"
+  ],
+  [
+   "Location",
+   "String"
+  ],
+  [
+   "OBJECTID",
+   "String"
+  ],
+  [
+   "Occurrence_Date_PT",
+   "String"
+  ],
+  [
+   "Occurrence_Date_UTC",
+   "Date"
+  ],
+  [
+   "OBJECTID_1",
+   "OID"
+  ]
+ ]
+}

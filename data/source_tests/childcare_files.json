@@ -1,0 +1,224 @@
+[
+ [
+  "Community Care Licensing Facilities",
+  "Foster Family Agencies",
+  "https://data.chhs.ca.gov/dataset/46ffcbdf-4874-4cc1-92c2-fb715e3ad014/resource/5f5f7124-1a38-4b61-93b9-4e4be3b3b07d/download/tmpsbmchusr.csv",
+  "2025-05-27T23:42:27.011911"
+ ],
+ [
+  "Community Care Licensing Facilities",
+  "24-Hour Residential Care for Children",
+  "https://data.chhs.ca.gov/dataset/46ffcbdf-4874-4cc1-92c2-fb715e3ad014/resource/c9df723a-437f-4dcd-be37-ec73ae518bb9/download/tmp8fw7esa8.csv",
+  "2025-05-27T23:42:05.195461"
+ ],
+ [
+  "Community Care Licensing Facilities",
+  "Residential Care Facilities for the Elderly",
+  "https://data.chhs.ca.gov/dataset/46ffcbdf-4874-4cc1-92c2-fb715e3ad014/resource/744d1583-f9eb-45b6-b0f8-b9a9dab936a6/download/tmpacjmwy9v.csv",
+  "2025-05-27T23:43:15.194749"
+ ],
+ [
+  "Community Care Licensing Facilities",
+  "Child Care Centers",
+  "https://data.chhs.ca.gov/dataset/46ffcbdf-4874-4cc1-92c2-fb715e3ad014/resource/7aed8063-cea7-4367-8651-c81643164ae0/download/tmpwya01y9s.csv",
+  "2025-05-27T23:42:16.512684"
+ ],
+ [
+  "Community Care Licensing Facilities",
+  "Family Child Care Homes",
+  "https://data.chhs.ca.gov/dataset/46ffcbdf-4874-4cc1-92c2-fb715e3ad014/resource/4b5cc48d-03b1-4f42-a7d1-b9816903eb2b/download/tmpghf_prqt.csv",
+  "2025-05-27T23:42:21.908087"
+ ],
+ [
+  "Community Care Licensing Facilities",
+  "Adult Residential Facilities",
+  "https://data.chhs.ca.gov/dataset/46ffcbdf-4874-4cc1-92c2-fb715e3ad014/resource/9f5d1d00-6b24-4f44-a158-9cbe4b43f117/download/tmpx8kml5z4.csv",
+  "2025-05-27T23:42:09.892479"
+ ],
+ [
+  "Community Care Licensing Facilities",
+  "Home Care Organization",
+  "https://data.chhs.ca.gov/dataset/46ffcbdf-4874-4cc1-92c2-fb715e3ad014/resource/b4d78b7f-12df-4b0c-a81a-ff40b949bc75/download/tmpbgsqj_4n.csv",
+  "2025-05-27T23:42:32.906945"
+ ],
+ [
+  "Community Care Licensing Facilities",
+  "CSV",
+  "https://gis.data.chhs.ca.gov/api/download/v1/items/db31b0884a074cff9260facb3f2ade45/csv?layers=0",
+  null
+ ],
+ [
+  "Community Care Licensing Facilities",
+  "CSV",
+  "https://gis.data.chhs.ca.gov/api/download/v1/items/db31b0884a074cff9260facb3f2ade45/csv?layers=0",
+  null
+ ],
+ [
+  "Community Care Licensing Facilities",
+  "CSV",
+  "https://gis.data.chhs.ca.gov/api/download/v1/items/db31b0884a074cff9260facb3f2ade45/csv?layers=0",
+  null
+ ],
+ [
+  "Licensed Healthcare Facility Listing",
+  "Current California Healthcare Facility Listing",
+  "https://data.chhs.ca.gov/dataset/59d9abe7-2664-407a-a5aa-f89a866f3381/resource/641c5557-7d65-4379-8fea-6b7dedbda40b/download/current-healthcare-facility-listing20261201.csv",
+  "2026-12-02T16:50:53.499316"
+ ],
+ [
+  "Licensed Healthcare Facility Listing",
+  "Licensed Healthcare Facility Listing, June 30, 2026",
+  "https://data.chhs.ca.gov/dataset/59d9abe7-2664-407a-a5aa-f89a866f3381/resource/66e8522e-daa1-4de3-9aa0-e77bddfbf0b5/download/licensed-healthcare-facility-listing-june-30-2026.csv",
+  null
+ ],
+ [
+  "Licensed Healthcare Facility Listing",
+  "Licensed Healthcare Facility Listing, December 31, 2025",
+  "https://data.chhs.ca.gov/dataset/59d9abe7-2664-407a-a5aa-f89a866f3381/resource/81361b94-077a-443b-97aa-d4e7b9bbd5e4/download/licensed-healthcare-facility-listing-december-31-2025.csv",
+  "2026-07-16T16:23:06.271213"
+ ],
+ [
+  "Licensed Healthcare Facility Listing",
+  "Licensed Healthcare Facility Listing, June 30, 2025",
+  "https://data.chhs.ca.gov/dataset/59d9abe7-2664-407a-a5aa-f89a866f3381/resource/eca781b1-643f-499d-92c2-7b229e0d1e9a/download/licensed-healthcare-facility-listing-june-30-2025.csv",
+  null
+ ],
+ [
+  "Licensed Healthcare Facility Listing",
+  "Licensed Healthcare Facility Listing, December 31, 2024",
+  "https://data.chhs.ca.gov/dataset/59d9abe7-2664-407a-a5aa-f89a866f3381/resource/f5bc9454-325a-406f-aa72-d7b1f29d899d/download/licensed-healthcare-facility-listing-december-31-2024.csv",
+  null
+ ],
+ [
+  "Licensed Healthcare Facility Listing",
+  "Licensed Healthcare Facility Listing, June 30, 2024",
+  "https://data.chhs.ca.gov/dataset/59d9abe7-2664-407a-a5aa-f89a866f3381/resource/5bbf6d3d-e284-47e3-b31e-397802d9f7b9/download/licensed-healthcare-facility-listing-june-30-2024.csv",
+  "2024-07-01T14:15:19.582177"
+ ],
+ [
+  "Licensed Healthcare Facility Listing",
+  "Licensed Healthcare Facility Listing, December 31, 2023",
+  "https://data.chhs.ca.gov/dataset/59d9abe7-2664-407a-a5aa-f89a866f3381/resource/1f4f684b-3413-437a-8441-8858fd568d10/download/licensed-healthcare-facility-listing-december-31-2023.csv",
+  "2024-01-02T13:53:53.184393"
+ ],
+ [
+  "Licensed Healthcare Facility Listing",
+  "Licensed Healthcare Facility Listing, June 30, 2023",
+  "https://data.chhs.ca.gov/dataset/59d9abe7-2664-407a-a5aa-f89a866f3381/resource/64d0e9d0-39c9-45bb-8772-4c4daff10c5a/download/licensed-healthcare-facility-listing-june-30-2023.csv",
+  "2023-07-03T13:57:14.911070"
+ ],
+ [
+  "Licensed Healthcare Facility Listing",
+  "Licensed Healthcare Facility Listing, December 31, 2022",
+  "https://data.chhs.ca.gov/dataset/59d9abe7-2664-407a-a5aa-f89a866f3381/resource/e93f1582-17be-4289-8efe-2f653246b46f/download/licensed-healthcare-facility-listing-december-31-2022.csv",
+  "2023-01-01T13:00:50.895361"
+ ],
+ [
+  "Licensed Healthcare Facility Listing",
+  "Licensed Healthcare Facility Listing, June 30, 2022",
+  "https://data.chhs.ca.gov/dataset/59d9abe7-2664-407a-a5aa-f89a866f3381/resource/2d73e50b-e9b7-41b5-88ff-4efaa101b022/download/licensed-healthcare-facility-listing-june-30-2022.csv",
+  "2022-07-01T13:02:48.441519"
+ ],
+ [
+  "Licensed Healthcare Facility Listing",
+  "Licensed Healthcare Facility Listing, December 31, 2021",
+  "https://data.chhs.ca.gov/dataset/59d9abe7-2664-407a-a5aa-f89a866f3381/resource/21836826-39d5-47e5-8b43-6e62dba7b52b/download/licensed-healthcare-facility-listing-december-31-2021.csv",
+  "2022-01-03T14:22:15.970436"
+ ],
+ [
+  "Licensed Healthcare Facility Listing",
+  "Licensed Healthcare Facility Listing, June 30, 2021",
+  "https://data.chhs.ca.gov/dataset/59d9abe7-2664-407a-a5aa-f89a866f3381/resource/160d4cd5-148a-408a-b093-01cacc504320/download/licensed-healthcare-facility-listing-june-30-2021.csv",
+  "2021-07-01T15:05:41.413519"
+ ],
+ [
+  "Licensed Healthcare Facility Listing",
+  "Licensed Healthcare Facility Listing, December 31, 2020",
+  "https://data.chhs.ca.gov/dataset/59d9abe7-2664-407a-a5aa-f89a866f3381/resource/677eb6cf-46b0-47f0-9184-7e36f6743ac4/download/licensed-healthcare-facility-listing-december-31-2020.csv",
+  "2021-01-05T14:17:06.654737"
+ ],
+ [
+  "Licensed Healthcare Facility Listing",
+  "Licensed Healthcare Facility Listing, June 30, 2020",
+  "https://data.chhs.ca.gov/dataset/59d9abe7-2664-407a-a5aa-f89a866f3381/resource/c640e4be-9b0a-4099-9d60-f12d58c790e8/download/licensed-healthcare-facility-listing-june-30-2020.csv",
+  "2020-07-01T15:37:34.787664"
+ ],
+ [
+  "Licensed Healthcare Facility Listing",
+  "Licensed Healthcare Facility Listing, December 31, 2019",
+  "https://data.chhs.ca.gov/dataset/59d9abe7-2664-407a-a5aa-f89a866f3381/resource/a849e4cc-be50-4ff0-99a2-b7910b6b6f79/download/licensed-healthcare-facility-listing-december-31-2019.csv",
+  "2020-01-02T15:05:50.471360"
+ ],
+ [
+  "Licensed Healthcare Facility Listing",
+  "Licensed Healthcare Facility Listing, June 30, 2019",
+  "https://data.chhs.ca.gov/dataset/59d9abe7-2664-407a-a5aa-f89a866f3381/resource/e9c0e2a1-a2dd-462f-b35a-17841810e78f/download/licensed-healthcare-facility-listing-june-30-2019.csv",
+  "2019-07-01T14:26:59.429569"
+ ],
+ [
+  "Licensed Healthcare Facility Listing",
+  "Licensed Healthcare Facility Listing, December 31, 2018",
+  "https://data.chhs.ca.gov/dataset/59d9abe7-2664-407a-a5aa-f89a866f3381/resource/bd107216-1e93-4dea-abc6-001176a389b5/download/licensed-healthcare-facility-listing-december-31-2018.csv",
+  "2019-01-02T15:22:56.897739"
+ ],
+ [
+  "Licensed Healthcare Facility Listing",
+  "Licensed Healthcare Facility Listing, June 30, 2018",
+  "https://data.chhs.ca.gov/dataset/59d9abe7-2664-407a-a5aa-f89a866f3381/resource/6ff44089-c5d8-46f0-add1-8c10236ce7fa/download/licensed-healthcare-facility-listing-june-30-2018.csv",
+  "2018-07-03T21:19:45.140606"
+ ],
+ [
+  "Licensed Healthcare Facility Listing",
+  "Licensed Healthcare Facility Listing, December 31, 2017",
+  "https://data.chhs.ca.gov/dataset/59d9abe7-2664-407a-a5aa-f89a866f3381/resource/eff78ca9-5595-4c3a-880d-3488f129329c/download/licensed-healthcare-facility-listing-december-31-2017.csv",
+  "2018-04-20T14:52:47.610412"
+ ],
+ [
+  "Licensed Healthcare Facility Listing",
+  "Licensed Healthcare Facility Listing, June 30, 2017",
+  "https://data.chhs.ca.gov/dataset/59d9abe7-2664-407a-a5aa-f89a866f3381/resource/0efcdfc8-9623-4155-9de5-d08d5d986a49/download/licensed-healthcare-facility-listing-june-30-2017.csv",
+  "2017-09-12T17:13:29.800513"
+ ],
+ [
+  "Licensed Healthcare Facility Listing",
+  "Licensed Healthcare Facility Listing, December 31, 2016 (CSV)",
+  "https://data.chhs.ca.gov/dataset/59d9abe7-2664-407a-a5aa-f89a866f3381/resource/27b8786d-c06f-47f0-b4fb-7a8fc4d7c2a9/download/licensed-healthcare-facility-listing-december-31-2016.csv",
+  "2017-06-16T22:20:26.541767"
+ ],
+ [
+  "Licensed Healthcare Facility Listing",
+  "Facility Listing Data Dictionary",
+  "https://data.chhs.ca.gov/dataset/59d9abe7-2664-407a-a5aa-f89a866f3381/resource/be3892dd-ae92-4c46-9f77-6391c69cd693/download/facility-listing-data-dictionary.csv",
+  "2022-12-05T15:43:58.149672"
+ ],
+ [
+  "Licensed and Certified Healthcare Facility Listing",
+  "Licensed and Certified Healthcare Facility Locations",
+  "https://data.chhs.ca.gov/dataset/3b5b80e8-6b8d-4715-b3c0-2699af6e72e5/resource/f0ae5731-fef8-417f-839d-54a0ed3a126e/download/health_facility_locations.csv",
+  "2026-12-18T19:37:41.244173"
+ ],
+ [
+  "Licensed and Certified Healthcare Facility Listing",
+  "Across Time Summary Data-Licensed and Certified Healthcare Facilities",
+  "https://data.chhs.ca.gov/dataset/3b5b80e8-6b8d-4715-b3c0-2699af6e72e5/resource/bae6b86c-9df9-4a72-b794-09df072aa97e/download/healthcare_facilities_across_time_summary_2026.csv",
+  "2026-08-10T20:37:59.960295"
+ ],
+ [
+  "Licensed Narcotic Treatment Programs",
+  "CSV",
+  "https://gis.dhcs.ca.gov/api/download/v1/items/fd7ab76cdbae40cc921fb799ab2567f3/csv?layers=2",
+  null
+ ],
+ [
+  "Licensed Narcotic Treatment Programs",
+  "CSV",
+  "https://gis.dhcs.ca.gov/api/download/v1/items/fd7ab76cdbae40cc921fb799ab2567f3/csv?layers=0",
+  null
+ ],
+ [
+  "Licensed Bed Classification and Designations Trends",
+  "Licensed Bed Classification and Designations Trends (CSV)",
+  "https://data.chhs.ca.gov/dataset/9413d0d9-c1bd-4641-805f-7fb76455dab2/resource/2cfb1ff7-c204-4f5b-8e1f-2373007fe1d1/download/licensed-bed-classification-and-designations-trends.csv",
+  "2017-06-16T22:30:33.309139"
+ ]
+]

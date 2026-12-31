@@ -1,0 +1,722 @@
+[
+ {
+  "title": "Fire_Stations",
+  "modified": "2025-06-20T17:57:00.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Fire_Stations/FeatureServer"
+ },
+ {
+  "title": "Checks Issued",
+  "modified": "2026-11-25T23:02:12.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/issuedchecks/FeatureServer"
+ },
+ {
+  "title": "Campaign Finance Disbursements",
+  "modified": "2026-11-25T23:00:26.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/nf-disbursements/FeatureServer"
+ },
+ {
+  "title": "HR Payroll Dataset",
+  "modified": "2026-11-25T23:00:53.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/payroll/FeatureServer"
+ },
+ {
+  "title": "RAILS Grant Recipients 2018",
+  "modified": "2026-11-25T23:00:11.000Z",
+  "url": "https://data.cityofsacramento.org/apps/aa5e61b11dbf487eb3326fd18bfa9ffc"
+ },
+ {
+  "title": "Subdivisions",
+  "modified": "2017-06-19T16:24:09.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Subdivisions/FeatureServer"
+ },
+ {
+  "title": "Utilities Water Service Boundary",
+  "modified": "2023-10-04T20:29:47.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Utilities Water Service Boundary/FeatureServer"
+ },
+ {
+  "title": "City of Sacramento Public Parking Information Quick App",
+  "modified": "2026-05-19T23:24:57.000Z",
+  "url": "https://data.cityofsacramento.org/apps/c5c67e43b37c42c9ac5ff39da3362d93"
+ },
+ {
+  "title": "Sacramento 5 year projection General Fund",
+  "modified": "2026-11-25T23:00:20.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/GeneralFundproj_5yr/FeatureServer"
+ },
+ {
+  "title": "Business Operation Tax Information",
+  "modified": "2026-11-25T23:02:48.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/account_data_with_header_NEW/FeatureServer"
+ },
+ {
+  "title": "311 Incidents Application",
+  "modified": "2026-11-25T22:59:51.000Z",
+  "url": "https://data.cityofsacramento.org/apps/132938c233a84beeb6dac9e1af32557e"
+ },
+ {
+  "title": "Sacramento Citation Data 2025",
+  "modified": "2025-05-07T02:27:22.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Sacramento_Citation_Data_2025/FeatureServer"
+ },
+ {
+  "title": "City of Sacramento Zip Codes",
+  "modified": "2026-11-25T23:01:04.000Z",
+  "url": "https://data.cityofsacramento.org/apps/24a68418cd0f40f1841859ba49870c5d"
+ },
+ {
+  "title": "Council Office Expenses",
+  "modified": "2026-11-25T23:02:08.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/councilexp/FeatureServer"
+ },
+ {
+  "title": "Missed Solid Waste Service Pick-ups",
+  "modified": "2026-11-25T22:59:41.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/MissedSolidWastePickups/FeatureServer"
+ },
+ {
+  "title": "35th Avenue Demonstration Garden",
+  "modified": "2026-11-25T23:02:18.000Z",
+  "url": "https://data.cityofsacramento.org/apps/08dfc4ca4aa641189bdcc970cb1a6cae"
+ },
+ {
+  "title": "Elections: Measures, 1921-2024",
+  "modified": "2026-11-25T23:00:47.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Elections_Measures/FeatureServer"
+ },
+ {
+  "title": "Empowering Sacramento with GIS ",
+  "modified": "2026-11-25T23:00:41.000Z",
+  "url": "https://data.cityofsacramento.org/apps/5e1d1bcc1c7c4cbabc37bf08acc29622"
+ },
+ {
+  "title": "Bid Activities Report",
+  "modified": "2026-11-25T23:01:39.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/BidActivitiesReport/FeatureServer"
+ },
+ {
+  "title": "Traffic Counts",
+  "modified": "2026-11-25T23:00:45.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/TrafficCount/FeatureServer"
+ },
+ {
+  "title": "Population by Race 2010",
+  "modified": "2026-11-25T23:01:23.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/PopulationbyRace_2010/FeatureServer"
+ },
+ {
+  "title": "Campaign Finance Form Receipts",
+  "modified": "2026-11-25T23:02:36.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/nf-receipts/FeatureServer"
+ },
+ {
+  "title": "Outstanding Checks",
+  "modified": "2026-11-25T23:00:55.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/outstandingchecks/FeatureServer"
+ },
+ {
+  "title": "Fees and Charges Application",
+  "modified": "2026-11-25T23:00:57.000Z",
+  "url": "https://data.cityofsacramento.org/apps/8f6c6d34188b40798b3fcfa2c0c41a67"
+ },
+ {
+  "title": "City of Sacramento 311 Calls (2016)",
+  "modified": "2026-11-25T23:01:56.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/311Calls_2016/FeatureServer"
+ },
+ {
+  "title": "Public Records Act Requests (2017)",
+  "modified": "2026-11-25T22:59:43.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/PRA_2017/FeatureServer"
+ },
+ {
+  "title": "EV Charging Locations",
+  "modified": "2026-02-04T00:06:53.000Z",
+  "url": "https://data.cityofsacramento.org/apps/585d1faa21474be8b46059322026bc01"
+ },
+ {
+  "title": "Neighborhood Resource Boundary Lookup",
+  "modified": "2026-11-25T23:01:41.000Z",
+  "url": "https://data.cityofsacramento.org/apps/4702efdc49224d3f8b58f6d3338748aa"
+ },
+ {
+  "title": "Sacramento Call for Service Data 2026",
+  "modified": "2026-12-05T01:13:28.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Sacramento Call for Service Data 2026/FeatureServer"
+ },
+ {
+  "title": "Expenses 2014-2015",
+  "modified": "2026-11-25T23:02:42.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/budget-expense-14-15/FeatureServer"
+ },
+ {
+  "title": "Lobbyist Report",
+  "modified": "2026-11-25T23:00:30.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Lobbyist Report_Raw Data/FeatureServer"
+ },
+ {
+  "title": "City of Sacramento 311 Calls (2013)",
+  "modified": "2026-11-25T23:02:34.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/311Calls_2013/FeatureServer"
+ },
+ {
+  "title": "City of Sacramento 311 Calls (2015)",
+  "modified": "2026-11-25T23:00:49.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/311Calls_2015/FeatureServer"
+ },
+ {
+  "title": "City of Sacramento 311 Calls (2014)",
+  "modified": "2026-11-25T23:01:12.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/311Calls_2014/FeatureServer"
+ },
+ {
+  "title": "Revenue 2014-2015",
+  "modified": "2026-11-25T23:01:17.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Budget-revenue-14-15/FeatureServer"
+ },
+ {
+  "title": "Sacramento Report Data 2026",
+  "modified": "2026-11-25T22:59:47.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Sacramento Report Data 2026/FeatureServer"
+ },
+ {
+  "title": "2021-2029 Housing Element Hub",
+  "modified": "2026-11-25T23:01:48.000Z",
+  "url": "https://data.cityofsacramento.org/apps/9cda01da0b6d4f27a4a726d5f1092d7a"
+ },
+ {
+  "title": "Sacramento Citation Data 2026",
+  "modified": "2026-02-17T22:45:02.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Sacramento_Citation_Data_2026/FeatureServer"
+ },
+ {
+  "title": "Special Study Areas",
+  "modified": "2019-12-05T00:23:05.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Special_Study_Areas/FeatureServer"
+ },
+ {
+  "title": "Special Fee Districts",
+  "modified": "2026-11-25T23:00:15.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Special_Fee_Districts/FeatureServer"
+ },
+ {
+  "title": "Design Review Areas",
+  "modified": "2026-11-25T23:02:02.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Design_Review_Areas/FeatureServer"
+ },
+ {
+  "title": "EV Chargers",
+  "modified": "2023-04-14T23:17:10.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/EV_Chargers/FeatureServer"
+ },
+ {
+  "title": "Sphere Of Influence",
+  "modified": "2026-08-27T11:31:36.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Sphere_Of_Influence/FeatureServer"
+ },
+ {
+  "title": "City of Sacramento Traffic Signals",
+  "modified": "2026-12-31T12:32:33.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/City_of_Sacramento_Traffic_Signals/FeatureServer"
+ },
+ {
+  "title": "Street Lights",
+  "modified": "2026-12-31T12:34:09.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Street_Lights/FeatureServer"
+ },
+ {
+  "title": "General Plan",
+  "modified": "2026-11-25T22:59:32.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/General_Plan/FeatureServer"
+ },
+ {
+  "title": "UFC Parking Districts",
+  "modified": "2026-11-25T23:01:58.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/UFC_Parking_Districts/FeatureServer"
+ },
+ {
+  "title": "Annual Service Districts",
+  "modified": "2026-12-17T12:32:02.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Annual_Service_Districts/FeatureServer"
+ },
+ {
+  "title": "Historic Resources",
+  "modified": "2026-11-25T22:18:45.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Historic_Resources/FeatureServer"
+ },
+ {
+  "title": "SPDs",
+  "modified": "2026-11-25T22:59:57.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/SPDs/FeatureServer"
+ },
+ {
+  "title": "Libraries",
+  "modified": "2026-11-25T23:02:38.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Libraries/FeatureServer"
+ },
+ {
+  "title": "City of Sacramento Shared Rideables Opportunity Areas",
+  "modified": "2026-11-25T23:01:54.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Shared_Rideables_Opportunity_Zones/FeatureServer"
+ },
+ {
+  "title": "Active Short Term Rental Permits",
+  "modified": "2026-11-25T22:58:26.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Active_Short_Term_Rental_Permits/FeatureServer"
+ },
+ {
+  "title": "Community Plan Areas",
+  "modified": "2026-11-25T23:00:28.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Community_Plan_Areas/FeatureServer"
+ },
+ {
+  "title": "Zoning",
+  "modified": "2026-11-11T12:31:29.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Zoning/FeatureServer"
+ },
+ {
+  "title": "Bonded CFDs",
+  "modified": "2026-12-18T17:44:18.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Bonded_CFDs/FeatureServer"
+ },
+ {
+  "title": "City of Sacramento Community Centers",
+  "modified": "2026-11-25T23:01:25.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/City_of_Sacramento_Community_Centers/FeatureServer"
+ },
+ {
+  "title": "POLICE DISTRICTS",
+  "modified": "2026-11-25T23:02:06.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/POLICE_DISTRICTS/FeatureServer"
+ },
+ {
+  "title": "PUDs",
+  "modified": "2026-12-04T12:32:00.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/PUDs/FeatureServer"
+ },
+ {
+  "title": "Issued Building Permits Current Year",
+  "modified": "2026-11-25T23:00:01.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/BldgPermitIssued_CurrentYear/FeatureServer"
+ },
+ {
+  "title": "Sacramento Call for Service Data 2024",
+  "modified": "2026-10-16T19:46:24.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Sacramento_Call_for_Service_Data_2024/FeatureServer"
+ },
+ {
+  "title": "BIDs BIAs",
+  "modified": "2026-11-25T23:01:02.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/BIDs_BIAs/FeatureServer"
+ },
+ {
+  "title": "Schools",
+  "modified": "2025-09-18T11:33:30.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Schools/FeatureServer"
+ },
+ {
+  "title": "Streetcar Stops (Proposed)",
+  "modified": "2026-11-25T23:01:29.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Streetcar_Stops/FeatureServer"
+ },
+ {
+  "title": "Applied Building Permits Archive",
+  "modified": "2026-11-25T23:01:51.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/BldgPermitApplied_Archive/FeatureServer"
+ },
+ {
+  "title": "Streetcar Lines (Proposed)",
+  "modified": "2026-11-25T23:01:45.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Streetcar_Line/FeatureServer"
+ },
+ {
+  "title": "City Maintained Trees",
+  "modified": "2026-12-27T12:32:37.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/City_Maintained_Trees/FeatureServer"
+ },
+ {
+  "title": "Sacramento 311 Calls View (Current)",
+  "modified": "2026-04-29T20:23:26.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/SalesForce311_View/FeatureServer"
+ },
+ {
+  "title": "Annexations",
+  "modified": "2026-11-30T12:31:30.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Annexations/FeatureServer"
+ },
+ {
+  "title": "ONSTREETPARKING",
+  "modified": "2026-12-31T12:33:23.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/ONSTREETPARKING/FeatureServer"
+ },
+ {
+  "title": "Sacramento 311 Calls View (2016 - April 15 2020)",
+  "modified": "2026-11-25T23:00:22.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/311CallsOSC_2016_2020/FeatureServer"
+ },
+ {
+  "title": "Sacramento Report Data 2023",
+  "modified": "2026-05-11T23:28:58.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Sacramento_Report_Data_2023/FeatureServer"
+ },
+ {
+  "title": "Census 2010 Block Population",
+  "modified": "2026-11-25T23:00:13.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Census_2010_Block_Population/FeatureServer"
+ },
+ {
+  "title": "Historic Landmarks",
+  "modified": "2026-12-22T12:31:37.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Historic_Landmarks/FeatureServer"
+ },
+ {
+  "title": "Planning Team Area",
+  "modified": "2026-11-25T23:00:18.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Planning_Team_Area/FeatureServer"
+ },
+ {
+  "title": "Streets for People Public Layers",
+  "modified": "2026-11-25T23:02:30.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/StreetsforPeoplePublicLayers/FeatureServer"
+ },
+ {
+  "title": "Intersection Recommendations Public View",
+  "modified": "2026-11-25T23:02:30.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/StreetsforPeoplePublicLayers/FeatureServer/5"
+ },
+ {
+  "title": "Proposed Crossing Public View",
+  "modified": "2026-11-25T23:02:30.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/StreetsforPeoplePublicLayers/FeatureServer/4"
+ },
+ {
+  "title": "Sidewalk Improvements Public View",
+  "modified": "2026-11-25T23:02:30.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/StreetsforPeoplePublicLayers/FeatureServer/3"
+ },
+ {
+  "title": "Neighborhood Connections Public View",
+  "modified": "2026-11-25T23:02:30.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/StreetsforPeoplePublicLayers/FeatureServer/2"
+ },
+ {
+  "title": "Planned Bicycle Facilities Public View",
+  "modified": "2026-11-25T23:02:30.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/StreetsforPeoplePublicLayers/FeatureServer/1"
+ },
+ {
+  "title": "Existing Bicycle Facilities Public View",
+  "modified": "2026-11-25T23:02:30.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/StreetsforPeoplePublicLayers/FeatureServer/0"
+ },
+ {
+  "title": "Public Park Amenities",
+  "modified": "2025-10-10T16:36:44.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Public_Park_Amenities/FeatureServer"
+ },
+ {
+  "title": "Sacramento Call for Service Data 2021",
+  "modified": "2026-10-16T19:42:50.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Sacramento_Call_for_Service_Data_2021/FeatureServer"
+ },
+ {
+  "title": "City Enterprise Systems",
+  "modified": "2026-11-25T23:02:10.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/CityEnterpriseSystems/FeatureServer"
+ },
+ {
+  "title": "PBIDs",
+  "modified": "2026-12-31T12:31:10.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/PBIDs/FeatureServer"
+ },
+ {
+  "title": "Council Districts",
+  "modified": "2026-08-22T11:31:20.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Council_Districts/FeatureServer"
+ },
+ {
+  "title": "Sacramento Call for Service Data 2022",
+  "modified": "2026-10-16T19:44:33.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Sacramento_Call_for_Service_Data_2022/FeatureServer"
+ },
+ {
+  "title": "EIFDs",
+  "modified": "2026-11-25T22:59:39.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/EIFDs/FeatureServer"
+ },
+ {
+  "title": "Transit Oriented Development Large Gas Stations",
+  "modified": "2019-02-04T22:54:42.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Transit_Oriented_Development_Large_Gas_Stations/FeatureServer"
+ },
+ {
+  "title": "Parks",
+  "modified": "2026-11-21T12:31:27.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Parks/FeatureServer"
+ },
+ {
+  "title": "Parks Public Restrooms",
+  "modified": "2022-01-14T23:45:42.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Parks_Public_Restrooms/FeatureServer"
+ },
+ {
+  "title": "GPS Static Survey",
+  "modified": "2017-09-14T17:20:55.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/GPS_StaticSurvey/FeatureServer"
+ },
+ {
+  "title": "City of Sacramento Contracts",
+  "modified": "2026-11-25T23:01:33.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/CCMContracts/FeatureServer"
+ },
+ {
+  "title": "Animal Intakes and Outcomes for the Last 3 Years",
+  "modified": "2026-11-25T23:00:34.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/animal-intakeoutcome/FeatureServer"
+ },
+ {
+  "title": "Utilities Water Quality Data",
+  "modified": "2025-02-13T21:31:31.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Utilities_Water_Quality_Data/FeatureServer"
+ },
+ {
+  "title": "Sacramento Report Data 2025",
+  "modified": "2026-05-11T18:33:39.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Sacramento_Report_Data_2025/FeatureServer"
+ },
+ {
+  "title": "Issued Building Permits Archive",
+  "modified": "2026-11-25T23:02:24.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/BldgPermitIssued_Archive/FeatureServer"
+ },
+ {
+  "title": "Road Closures",
+  "modified": "2026-11-25T23:02:20.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/City_of_Sacramento_Road_Closures/FeatureServer"
+ },
+ {
+  "title": "Fire Battalion Boundaries",
+  "modified": "2026-11-25T23:00:36.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Fire_Battalion_Boundaries/FeatureServer"
+ },
+ {
+  "title": "Sacramento Report Data 2024",
+  "modified": "2026-05-11T20:29:11.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Sacramento_Report_Data_2024/FeatureServer"
+ },
+ {
+  "title": "Sacramento 311 Calls View (2020)",
+  "modified": "2026-11-25T22:59:53.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Sacramento_311_Calls_View_(2020)/FeatureServer"
+ },
+ {
+  "title": "POLICE GRIDS",
+  "modified": "2026-11-25T23:01:21.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/POLICE_GRIDS/FeatureServer"
+ },
+ {
+  "title": "Road Detours",
+  "modified": "2026-11-25T23:02:40.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Road_Detours/FeatureServer"
+ },
+ {
+  "title": "Sacramento Call for Service Data 2025",
+  "modified": "2026-10-16T19:48:17.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Sacramento_Call_for_Service_Data_2025/FeatureServer"
+ },
+ {
+  "title": "Specific Plan Areas",
+  "modified": "2026-11-25T23:00:51.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Specific_Plan_Areas/FeatureServer"
+ },
+ {
+  "title": "Sacramento Call for Service Data 2023",
+  "modified": "2026-10-16T19:45:28.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Sacramento_Call_for_Service_Data_2023/FeatureServer"
+ },
+ {
+  "title": "CDBG Low Mod Areas 2019",
+  "modified": "2026-11-25T23:01:13.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/CDBG_Low_Mod_Areas_2019/FeatureServer"
+ },
+ {
+  "title": "Survey Benchmarks",
+  "modified": "2021-10-01T23:16:34.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/SurveyBenchmarks/FeatureServer"
+ },
+ {
+  "title": "Council Districts 2011",
+  "modified": "2026-11-25T23:02:00.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Council_Districts_2011/FeatureServer"
+ },
+ {
+  "title": "Ticket Policy-Acceptance, Use, Distribution and Reporting Data",
+  "modified": "2026-11-25T23:01:35.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/802OpenData/FeatureServer"
+ },
+ {
+  "title": "Utilities Drainage Basins",
+  "modified": "2023-10-04T20:33:25.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Utilities Drainage Basins/FeatureServer"
+ },
+ {
+  "title": "Sacramento Report Data 2021",
+  "modified": "2026-05-11T23:55:28.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Sacramento_Report_Data_2021/FeatureServer"
+ },
+ {
+  "title": "Sacramento Report Data 2022",
+  "modified": "2026-05-11T23:53:34.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Sacramento_Report_Data_2022/FeatureServer"
+ },
+ {
+  "title": "Applied Building Permits Current Year",
+  "modified": "2026-11-25T23:01:08.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/BldgPermitApplied_CurrentYear/FeatureServer"
+ },
+ {
+  "title": "Fire Engine Districts",
+  "modified": "2026-11-25T22:59:37.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Fire_Engine_Districts/FeatureServer"
+ },
+ {
+  "title": "Utilities Sewer Basins",
+  "modified": "2023-10-04T20:35:12.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Utilities Sewer Basins/FeatureServer"
+ },
+ {
+  "title": "SB88 Diversions SRWTP 1_2",
+  "modified": "2024-07-26T20:06:10.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/SB88_Diversions_SRWTP_1_2/FeatureServer"
+ },
+ {
+  "title": "POLICE BEATS",
+  "modified": "2026-11-25T23:01:06.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/POLICE_BEATS/FeatureServer"
+ },
+ {
+  "title": "Fees_And_Charges",
+  "modified": "2026-11-25T23:02:46.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Fees_And_Charges/FeatureServer"
+ },
+ {
+  "title": "Neighborhood Associations",
+  "modified": "2026-11-25T23:01:37.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Neighborhood_Associations/FeatureServer"
+ },
+ {
+  "title": "Sacramento Citation Data 2019",
+  "modified": "2024-06-17T16:01:10.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Sacramento_Citation_Data_2019/FeatureServer"
+ },
+ {
+  "title": "Signs",
+  "modified": "2026-12-27T12:31:57.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Signs/FeatureServer"
+ },
+ {
+  "title": "Sacramento Citation Data 2021",
+  "modified": "2024-06-17T16:01:46.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Sacramento_Citation_Data_2021/FeatureServer"
+ },
+ {
+  "title": "SB88 Diversions EAFWTP 3_4",
+  "modified": "2024-07-26T20:06:42.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/SB88_Diversions_EAFWTP_3_4/FeatureServer"
+ },
+ {
+  "title": "Neighborhoods",
+  "modified": "2026-11-25T22:59:35.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Neighborhoods/FeatureServer"
+ },
+ {
+  "title": "Transit Oriented Development Ordinance",
+  "modified": "2025-04-03T21:03:31.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Transit_Oriented_Development_Ordinance/FeatureServer"
+ },
+ {
+  "title": "Sacramento Fire Department 911 Call Response",
+  "modified": "2026-11-25T23:00:58.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/GetNFIRSRespondReport/FeatureServer"
+ },
+ {
+  "title": "SB88 Diversions SRWTP 3_4",
+  "modified": "2024-07-26T20:03:51.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/SB88_Diversions_SRWTP_3_4/FeatureServer"
+ },
+ {
+  "title": "City of Sacramento Crash Data",
+  "modified": "2026-11-25T23:01:31.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/City_of_Sacramento_Crash_Data/FeatureServer"
+ },
+ {
+  "title": "Historic Districts",
+  "modified": "2026-11-25T23:01:10.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Historic_Districts/FeatureServer"
+ },
+ {
+  "title": "Fire Truck Districts",
+  "modified": "2026-11-25T23:01:27.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Fire_Truck_Districts/FeatureServer"
+ },
+ {
+  "title": "Hospitals",
+  "modified": "2026-11-25T23:02:32.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Hospitals/FeatureServer"
+ },
+ {
+  "title": "City of Sacramento Approved Budgets",
+  "modified": "2026-11-25T23:00:24.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/City_of_Sacramento_Approved_Budgets/FeatureServer"
+ },
+ {
+  "title": "Special Events - Routes",
+  "modified": "2026-11-25T23:01:19.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Special_Events_Routes_(View_Only)/FeatureServer"
+ },
+ {
+  "title": "Sacramento Citation Data 2023",
+  "modified": "2024-06-17T16:02:13.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Sacramento_Citation_Data_2023/FeatureServer"
+ },
+ {
+  "title": "Sacramento Citation Data 2024",
+  "modified": "2025-05-06T23:05:05.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Sacramento_Citation_Data_2024/FeatureServer"
+ },
+ {
+  "title": "Special Events - Areas",
+  "modified": "2026-11-25T23:02:44.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Special_Events_Areas_(View_Only)/FeatureServer"
+ },
+ {
+  "title": "Mid Century Modern Historic Survey",
+  "modified": "2026-11-25T23:01:47.000Z",
+  "url": "https://data.cityofsacramento.org/apps/0a898768b89b49d6a9feb4578b3f898c"
+ },
+ {
+  "title": "Sacramento Citation Data 2020",
+  "modified": "2024-06-17T16:01:28.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Sacramento_Citation_Data_2020/FeatureServer"
+ },
+ {
+  "title": "Sacramento Citation Data 2022",
+  "modified": "2024-06-17T16:02:00.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Sacramento_Citation_Data_2022/FeatureServer"
+ },
+ {
+  "title": "Purchase Orders to Date",
+  "modified": "2026-11-25T22:59:59.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/purchaseorder/FeatureServer"
+ },
+ {
+  "title": "Elections: Candidates, 1921-2024",
+  "modified": "2026-11-25T23:02:04.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Elections_Candidates/FeatureServer"
+ },
+ {
+  "title": "Off Street Parking",
+  "modified": "2022-10-21T15:54:16.000Z",
+  "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/PublicAccessParkingMapService/FeatureServer"
+ }
+]

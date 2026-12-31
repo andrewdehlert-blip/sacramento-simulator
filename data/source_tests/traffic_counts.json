@@ -1,0 +1,1803 @@
+{
+ "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/TrafficCount/FeatureServer/0",
+ "rows": 25164,
+ "edited": "2026-08-07",
+ "geometry": null,
+ "fields": {
+  "OBJECTID": {
+   "type": "OID",
+   "alias": "OBJECTID",
+   "filled": 25164,
+   "above_zero": 25164,
+   "min": 1,
+   "max": 25164,
+   "common": [
+    [
+     "1",
+     1
+    ],
+    [
+     "2",
+     1
+    ],
+    [
+     "3",
+     1
+    ],
+    [
+     "4",
+     1
+    ],
+    [
+     "5",
+     1
+    ]
+   ]
+  },
+  "UNIQUE_ID": {
+   "type": "Double",
+   "alias": "UNIQUE_ID",
+   "filled": 5809,
+   "above_zero": 5809,
+   "min": 5618,
+   "max": 367821,
+   "common": [
+    [
+     "62536",
+     24
+    ],
+    [
+     "13665",
+     17
+    ],
+    [
+     "78829",
+     17
+    ],
+    [
+     "10679",
+     14
+    ],
+    [
+     "5618",
+     14
+    ]
+   ]
+  },
+  "USEAGE": {
+   "type": "String",
+   "alias": "USEAGE",
+   "filled": 15784,
+   "above_zero": 0,
+   "min": null,
+   "max": null,
+   "common": [
+    [
+     "OTHER",
+     5035
+    ],
+    [
+     "NTMP",
+     4412
+    ],
+    [
+     "INVT",
+     2785
+    ],
+    [
+     "TSPL",
+     1076
+    ],
+    [
+     "HUMPS",
+     715
+    ]
+   ]
+  },
+  "ORDERED_BY": {
+   "type": "String",
+   "alias": "ORDERED_BY",
+   "filled": 9612,
+   "above_zero": 0,
+   "min": null,
+   "max": null,
+   "common": [
+    [
+     "DY",
+     1227
+    ],
+    [
+     "MH",
+     993
+    ],
+    [
+     "RN",
+     634
+    ],
+    [
+     "BS",
+     560
+    ],
+    [
+     "TW",
+     459
+    ]
+   ]
+  },
+  "TYPE": {
+   "type": "String",
+   "alias": "TYPE",
+   "filled": 25164,
+   "above_zero": 0,
+   "min": null,
+   "max": null,
+   "common": [
+    [
+     "VOL",
+     14290
+    ],
+    [
+     "APP",
+     5589
+    ],
+    [
+     "Vol",
+     1861
+    ],
+    [
+     "VOL/SPD",
+     1148
+    ],
+    [
+     "App",
+     665
+    ]
+   ]
+  },
+  "DIRECTION": {
+   "type": "String",
+   "alias": "DIRECTION",
+   "filled": 25143,
+   "above_zero": 0,
+   "min": null,
+   "max": null,
+   "common": [
+    [
+     "EB/WB",
+     4634
+    ],
+    [
+     "NB/SB",
+     4403
+    ],
+    [
+     "WB",
+     4103
+    ],
+    [
+     "EB",
+     4083
+    ],
+    [
+     "NB",
+     3944
+    ]
+   ]
+  },
+  "EDP2": {
+   "type": "String",
+   "alias": "EDP2",
+   "filled": 24991,
+   "above_zero": 0,
+   "min": null,
+   "max": null,
+   "common": [
+    [
+     "0",
+     17161
+    ],
+    [
+     "99999",
+     45
+    ],
+    [
+     "79066",
+     23
+    ],
+    [
+     "10167",
+     15
+    ],
+    [
+     "02022",
+     14
+    ]
+   ]
+  },
+  "STREETA": {
+   "type": "String",
+   "alias": "STREETA",
+   "filled": 25160,
+   "above_zero": 0,
+   "min": null,
+   "max": null,
+   "common": [
+    [
+     "24TH ST",
+     290
+    ],
+    [
+     "H ST",
+     228
+    ],
+    [
+     "FRUITRIDGE RD",
+     218
+    ],
+    [
+     "FRANKLIN BL",
+     205
+    ],
+    [
+     "TRUXEL RD",
+     198
+    ]
+   ]
+  },
+  "STREETB": {
+   "type": "String",
+   "alias": "STREETB",
+   "filled": 25092,
+   "above_zero": 0,
+   "min": null,
+   "max": null,
+   "common": [
+    [
+     "FRUITRIDGE RD",
+     381
+    ],
+    [
+     "22ND ST",
+     352
+    ],
+    [
+     "24TH ST",
+     241
+    ],
+    [
+     "H ST",
+     193
+    ],
+    [
+     "21ST ST",
+     187
+    ]
+   ]
+  },
+  "STREETC": {
+   "type": "String",
+   "alias": "STREETC",
+   "filled": 19528,
+   "above_zero": 0,
+   "min": null,
+   "max": null,
+   "common": [
+    [
+     "23RD ST",
+     357
+    ],
+    [
+     "H ST",
+     190
+    ],
+    [
+     "24TH ST",
+     171
+    ],
+    [
+     "34TH AV",
+     157
+    ],
+    [
+     "J ST",
+     150
+    ]
+   ]
+  },
+  "PRIORITY": {
+   "type": "String",
+   "alias": "PRIORITY",
+   "filled": 9320,
+   "above_zero": 0,
+   "min": null,
+   "max": null,
+   "common": [
+    [
+     "1",
+     4741
+    ],
+    [
+     "2",
+     2518
+    ],
+    [
+     "2 Routine",
+     924
+    ],
+    [
+     "3 Schedule",
+     822
+    ],
+    [
+     "1 Urgent",
+     296
+    ]
+   ]
+  },
+  "ADT": {
+   "type": "Double",
+   "alias": "ADT",
+   "filled": 24476,
+   "above_zero": 24472,
+   "min": 0,
+   "max": 90212,
+   "common": [
+    [
+     "110",
+     36
+    ],
+    [
+     "199",
+     35
+    ],
+    [
+     "97",
+     35
+    ],
+    [
+     "227",
+     35
+    ],
+    [
+     "129",
+     35
+    ]
+   ]
+  },
+  "ADT_YR": {
+   "type": "Double",
+   "alias": "ADT_YR",
+   "filled": 75,
+   "above_zero": 75,
+   "min": 2011,
+   "max": 2012,
+   "common": [
+    [
+     "2012",
+     50
+    ],
+    [
+     "2011",
+     25
+    ]
+   ]
+  },
+  "LANES": {
+   "type": "Double",
+   "alias": "LANES",
+   "filled": 4614,
+   "above_zero": 4613,
+   "min": 0,
+   "max": 8,
+   "common": [
+    [
+     "2",
+     2352
+    ],
+    [
+     "1",
+     1699
+    ],
+    [
+     "4",
+     299
+    ],
+    [
+     "3",
+     200
+    ],
+    [
+     "6",
+     46
+    ]
+   ]
+  },
+  "CAPACITY_HR": {
+   "type": "Double",
+   "alias": "CAPACITY_HR",
+   "filled": 4590,
+   "above_zero": 4590,
+   "min": 900,
+   "max": 82545,
+   "common": [
+    [
+     "1800",
+     2334
+    ],
+    [
+     "900",
+     1691
+    ],
+    [
+     "3600",
+     299
+    ],
+    [
+     "2700",
+     201
+    ],
+    [
+     "5400",
+     46
+    ]
+   ]
+  },
+  "LOS": {
+   "type": "Double",
+   "alias": "LOS",
+   "filled": 0,
+   "above_zero": 0,
+   "min": null,
+   "max": null,
+   "common": []
+  },
+  "AM_PEAK_HR": {
+   "type": "String",
+   "alias": "AM_PEAK_HR",
+   "filled": 22978,
+   "above_zero": 0,
+   "min": null,
+   "max": null,
+   "common": [
+    [
+     "7:30-8:29",
+     2331
+    ],
+    [
+     "7:15-8:14",
+     1683
+    ],
+    [
+     "1115-1215",
+     1442
+    ],
+    [
+     "7:45-8:44",
+     1330
+    ],
+    [
+     "7:00-7:59",
+     1083
+    ]
+   ]
+  },
+  "AM_PEAKVOL": {
+   "type": "Double",
+   "alias": "AM_PEAKVOL",
+   "filled": 22995,
+   "above_zero": 22958,
+   "min": 0,
+   "max": 9370,
+   "common": [
+    [
+     "11",
+     281
+    ],
+    [
+     "10",
+     281
+    ],
+    [
+     "8",
+     267
+    ],
+    [
+     "9",
+     262
+    ],
+    [
+     "14",
+     255
+    ]
+   ]
+  },
+  "PM_PEAK_HR": {
+   "type": "String",
+   "alias": "PM_PEAK_HR",
+   "filled": 23360,
+   "above_zero": 0,
+   "min": null,
+   "max": null,
+   "common": [
+    [
+     "5:00-5:59",
+     1833
+    ],
+    [
+     "4:45-5:44",
+     1336
+    ],
+    [
+     "4:30-5:29",
+     1094
+    ],
+    [
+     "1630-1730",
+     1046
+    ],
+    [
+     "1645-1745",
+     919
+    ]
+   ]
+  },
+  "PM_PEAKVOL": {
+   "type": "Double",
+   "alias": "PM_PEAKVOL",
+   "filled": 23355,
+   "above_zero": 23323,
+   "min": 0,
+   "max": 7648,
+   "common": [
+    [
+     "15",
+     259
+    ],
+    [
+     "14",
+     221
+    ],
+    [
+     "11",
+     218
+    ],
+    [
+     "17",
+     217
+    ],
+    [
+     "20",
+     211
+    ]
+   ]
+  },
+  "COUNT_DEVICE": {
+   "type": "String",
+   "alias": "COUNT_DEVICE",
+   "filled": 23891,
+   "above_zero": 0,
+   "min": null,
+   "max": null,
+   "common": [
+    [
+     "CON-ATD",
+     12257
+    ],
+    [
+     "M",
+     7908
+    ],
+    [
+     "CON-TRA",
+     1073
+    ],
+    [
+     "MICRO",
+     871
+    ],
+    [
+     "NU-MET",
+     464
+    ]
+   ]
+  },
+  "EDP_TOWARD": {
+   "type": "String",
+   "alias": "EDP_TOWARD",
+   "filled": 7673,
+   "above_zero": 0,
+   "min": null,
+   "max": null,
+   "common": [
+    [
+     "TOTAL",
+     4093
+    ],
+    [
+     "02343",
+     16
+    ],
+    [
+     "05574",
+     13
+    ],
+    [
+     "16124",
+     12
+    ],
+    [
+     "05508",
+     12
+    ]
+   ]
+  },
+  "ONE_WAY": {
+   "type": "Integer",
+   "alias": "ONE_WAY",
+   "filled": 25164,
+   "above_zero": 884,
+   "min": 0,
+   "max": 1,
+   "common": [
+    [
+     "0",
+     24280
+    ],
+    [
+     "1",
+     884
+    ]
+   ]
+  },
+  "Schedcheck": {
+   "type": "Integer",
+   "alias": "Schedcheck",
+   "filled": 25164,
+   "above_zero": 23903,
+   "min": 0,
+   "max": 1,
+   "common": [
+    [
+     "1",
+     23903
+    ],
+    [
+     "0",
+     1261
+    ]
+   ]
+  },
+  "autonumber": {
+   "type": "Integer",
+   "alias": "autonumber",
+   "filled": 25164,
+   "above_zero": 25164,
+   "min": 1,
+   "max": 35119,
+   "common": [
+    [
+     "21183",
+     2
+    ],
+    [
+     "21184",
+     2
+    ],
+    [
+     "21185",
+     2
+    ],
+    [
+     "21186",
+     2
+    ],
+    [
+     "21187",
+     2
+    ]
+   ]
+  },
+  "Data_Entered": {
+   "type": "Integer",
+   "alias": "Data_Entered",
+   "filled": 25164,
+   "above_zero": 23916,
+   "min": 0,
+   "max": 1,
+   "common": [
+    [
+     "1",
+     23916
+    ],
+    [
+     "0",
+     1248
+    ]
+   ]
+  },
+  "ID_Number": {
+   "type": "String",
+   "alias": "ID_Number",
+   "filled": 872,
+   "above_zero": 0,
+   "min": null,
+   "max": null,
+   "common": [
+    [
+     "6/22/01",
+     21
+    ],
+    [
+     "4/20/01",
+     20
+    ],
+    [
+     "5/4/01",
+     19
+    ],
+    [
+     "5/25/01",
+     19
+    ],
+    [
+     "5/18/01",
+     18
+    ]
+   ]
+  },
+  "Neighborhood": {
+   "type": "String",
+   "alias": "Neighborhood",
+   "filled": 1453,
+   "above_zero": 0,
+   "min": null,
+   "max": null,
+   "common": [
+    [
+     "4",
+     438
+    ],
+    [
+     "2",
+     206
+    ],
+    [
+     "1",
+     191
+    ],
+    [
+     "3",
+     188
+    ],
+    [
+     "S",
+     185
+    ]
+   ]
+  },
+  "ThomasGuide": {
+   "type": "String",
+   "alias": "ThomasGuide",
+   "filled": 1543,
+   "above_zero": 0,
+   "min": null,
+   "max": null,
+   "common": [
+    [
+     "317",
+     107
+    ],
+    [
+     "297F4",
+     28
+    ],
+    [
+     "277J3",
+     25
+    ],
+    [
+     "318",
+     24
+    ],
+    [
+     "277D6",
+     21
+    ]
+   ]
+  },
+  "Class": {
+   "type": "String",
+   "alias": "Class",
+   "filled": 4546,
+   "above_zero": 0,
+   "min": null,
+   "max": null,
+   "common": [
+    [
+     "LOCAL",
+     2433
+    ],
+    [
+     "A",
+     1196
+    ],
+    [
+     "C",
+     856
+    ],
+    [
+     "ALLEY",
+     31
+    ],
+    [
+     "RAMP",
+     19
+    ]
+   ]
+  },
+  "Site_ID": {
+   "type": "Double",
+   "alias": "Site_ID",
+   "filled": 1168,
+   "above_zero": 1168,
+   "min": 1,
+   "max": 81,
+   "common": [
+    [
+     "1",
+     143
+    ],
+    [
+     "2",
+     112
+    ],
+    [
+     "3",
+     89
+    ],
+    [
+     "4",
+     62
+    ],
+    [
+     "5",
+     53
+    ]
+   ]
+  },
+  "File_Name": {
+   "type": "String",
+   "alias": "File_Name",
+   "filled": 1025,
+   "above_zero": 0,
+   "min": null,
+   "max": null,
+   "common": [
+    [
+     "12-7470-001",
+     6
+    ],
+    [
+     "12-7470-002",
+     6
+    ],
+    [
+     "12-7470-003",
+     6
+    ],
+    [
+     "12-7470-004",
+     6
+    ],
+    [
+     "12-7470-005",
+     6
+    ]
+   ]
+  },
+  "Count_Duration": {
+   "type": "Double",
+   "alias": "Count_Duration",
+   "filled": 959,
+   "above_zero": 959,
+   "min": 24,
+   "max": 25,
+   "common": [
+    [
+     "24",
+     958
+    ],
+    [
+     "25",
+     1
+    ]
+   ]
+  },
+  "Start_Time": {
+   "type": "String",
+   "alias": "Start_Time",
+   "filled": 1143,
+   "above_zero": 0,
+   "min": null,
+   "max": null,
+   "common": [
+    [
+     "00:00",
+     1143
+    ]
+   ]
+  },
+  "Longitude": {
+   "type": "String",
+   "alias": "Longitude",
+   "filled": 1129,
+   "above_zero": 0,
+   "min": null,
+   "max": null,
+   "common": [
+    [
+     "38.56",
+     5
+    ],
+    [
+     "38.570171",
+     4
+    ],
+    [
+     "38.569832",
+     4
+    ],
+    [
+     "38.341415",
+     4
+    ],
+    [
+     "38.351019",
+     4
+    ]
+   ]
+  },
+  "Latitude": {
+   "type": "String",
+   "alias": "Latitude",
+   "filled": 1132,
+   "above_zero": 0,
+   "min": null,
+   "max": null,
+   "common": [
+    [
+     "-121.4757",
+     6
+    ],
+    [
+     "-121.4659",
+     6
+    ],
+    [
+     "-121.4576",
+     6
+    ],
+    [
+     "-121.473",
+     6
+    ],
+    [
+     "-121.4693",
+     6
+    ]
+   ]
+  },
+  "Remarks": {
+   "type": "String",
+   "alias": "Remarks",
+   "filled": 60,
+   "above_zero": 0,
+   "min": null,
+   "max": null,
+   "common": [
+    [
+     "Speed Summary data is from outside lanes",
+     6
+    ],
+    [
+     "@ 3874 - N/O GOLDSTONE CIR",
+     3
+    ],
+    [
+     "@ 2910 BTWN HUMPS",
+     3
+    ],
+    [
+     "SPC ADJ -- 939mm",
+     3
+    ],
+    [
+     "SPC ADJ -- 965mm",
+     3
+    ]
+   ]
+  },
+  "AM_PkHr_Left_Vol": {
+   "type": "Double",
+   "alias": "AM_PkHr_Left_Vol",
+   "filled": 208,
+   "above_zero": 137,
+   "min": 0,
+   "max": 1154,
+   "common": [
+    [
+     "0",
+     71
+    ],
+    [
+     "1",
+     5
+    ],
+    [
+     "6",
+     4
+    ],
+    [
+     "26",
+     4
+    ],
+    [
+     "22",
+     3
+    ]
+   ]
+  },
+  "AM_PkHr_Thru_Vol": {
+   "type": "Double",
+   "alias": "AM_PkHr_Thru_Vol",
+   "filled": 208,
+   "above_zero": 168,
+   "min": 0,
+   "max": 2273,
+   "common": [
+    [
+     "0",
+     40
+    ],
+    [
+     "1",
+     8
+    ],
+    [
+     "8",
+     2
+    ],
+    [
+     "20",
+     2
+    ],
+    [
+     "9",
+     2
+    ]
+   ]
+  },
+  "AM_PkHr_Right_Vol": {
+   "type": "Double",
+   "alias": "AM_PkHr_Right_Vol",
+   "filled": 208,
+   "above_zero": 160,
+   "min": 0,
+   "max": 1094,
+   "common": [
+    [
+     "0",
+     48
+    ],
+    [
+     "6",
+     9
+    ],
+    [
+     "10",
+     3
+    ],
+    [
+     "3",
+     3
+    ],
+    [
+     "25",
+     3
+    ]
+   ]
+  },
+  "AM_PkHr_Bikes": {
+   "type": "Double",
+   "alias": "AM_PkHr_Bikes",
+   "filled": 66,
+   "above_zero": 35,
+   "min": 0,
+   "max": 33,
+   "common": [
+    [
+     "0",
+     31
+    ],
+    [
+     "2",
+     12
+    ],
+    [
+     "1",
+     9
+    ],
+    [
+     "8",
+     3
+    ],
+    [
+     "5",
+     2
+    ]
+   ]
+  },
+  "AM_PkHr_Peds": {
+   "type": "Double",
+   "alias": "AM_PkHr_Peds",
+   "filled": 66,
+   "above_zero": 33,
+   "min": 0,
+   "max": 114,
+   "common": [
+    [
+     "0",
+     33
+    ],
+    [
+     "15",
+     4
+    ],
+    [
+     "1",
+     3
+    ],
+    [
+     "11",
+     2
+    ],
+    [
+     "4",
+     2
+    ]
+   ]
+  },
+  "PM_PkHr_Left_Vol": {
+   "type": "Double",
+   "alias": "PM_PkHr_Left_Vol",
+   "filled": 271,
+   "above_zero": 160,
+   "min": 0,
+   "max": 2445,
+   "common": [
+    [
+     "0",
+     111
+    ],
+    [
+     "3",
+     4
+    ],
+    [
+     "21",
+     4
+    ],
+    [
+     "14",
+     3
+    ],
+    [
+     "4",
+     3
+    ]
+   ]
+  },
+  "PM_PkHr_Thru_Vol": {
+   "type": "Double",
+   "alias": "PM_PkHr_Thru_Vol",
+   "filled": 271,
+   "above_zero": 205,
+   "min": 0,
+   "max": 4039,
+   "common": [
+    [
+     "0",
+     66
+    ],
+    [
+     "6",
+     6
+    ],
+    [
+     "1",
+     6
+    ],
+    [
+     "8",
+     3
+    ],
+    [
+     "4",
+     3
+    ]
+   ]
+  },
+  "PM_PkHr_Right_Vol": {
+   "type": "Double",
+   "alias": "PM_PkHr_Right_Vol",
+   "filled": 271,
+   "above_zero": 208,
+   "min": 0,
+   "max": 1840,
+   "common": [
+    [
+     "0",
+     63
+    ],
+    [
+     "7",
+     5
+    ],
+    [
+     "1",
+     5
+    ],
+    [
+     "11",
+     4
+    ],
+    [
+     "3",
+     4
+    ]
+   ]
+  },
+  "PM_PkHr_Bikes": {
+   "type": "Double",
+   "alias": "PM_PkHr_Bikes",
+   "filled": 66,
+   "above_zero": 39,
+   "min": 0,
+   "max": 73,
+   "common": [
+    [
+     "0",
+     27
+    ],
+    [
+     "1",
+     6
+    ],
+    [
+     "8",
+     5
+    ],
+    [
+     "3",
+     5
+    ],
+    [
+     "2",
+     5
+    ]
+   ]
+  },
+  "PM_PkHr_Peds": {
+   "type": "Double",
+   "alias": "PM_PkHr_Peds",
+   "filled": 66,
+   "above_zero": 32,
+   "min": 0,
+   "max": 111,
+   "common": [
+    [
+     "0",
+     34
+    ],
+    [
+     "2",
+     4
+    ],
+    [
+     "12",
+     3
+    ],
+    [
+     "5",
+     2
+    ],
+    [
+     "7",
+     2
+    ]
+   ]
+  },
+  "Avg_Spd": {
+   "type": "Double",
+   "alias": "Avg_Spd",
+   "filled": 654,
+   "above_zero": 654,
+   "min": 15,
+   "max": 47,
+   "common": [
+    [
+     "21",
+     71
+    ],
+    [
+     "22",
+     69
+    ],
+    [
+     "26",
+     57
+    ],
+    [
+     "20",
+     56
+    ],
+    [
+     "24",
+     56
+    ]
+   ]
+  },
+  "Spd_50pct": {
+   "type": "Double",
+   "alias": "Spd_50pct",
+   "filled": 635,
+   "above_zero": 633,
+   "min": 0,
+   "max": 47,
+   "common": [
+    [
+     "22",
+     86
+    ],
+    [
+     "23",
+     64
+    ],
+    [
+     "21",
+     56
+    ],
+    [
+     "24",
+     51
+    ],
+    [
+     "26",
+     45
+    ]
+   ]
+  },
+  "Spd_85pct": {
+   "type": "Double",
+   "alias": "Spd_85pct",
+   "filled": 636,
+   "above_zero": 634,
+   "min": 0,
+   "max": 54,
+   "common": [
+    [
+     "29",
+     71
+    ],
+    [
+     "30",
+     65
+    ],
+    [
+     "28",
+     54
+    ],
+    [
+     "25",
+     54
+    ],
+    [
+     "26",
+     51
+    ]
+   ]
+  },
+  "Pace": {
+   "type": "Double",
+   "alias": "Pace",
+   "filled": 397,
+   "above_zero": 397,
+   "min": 5,
+   "max": 40,
+   "common": [
+    [
+     "15",
+     106
+    ],
+    [
+     "20",
+     99
+    ],
+    [
+     "25",
+     38
+    ],
+    [
+     "16",
+     28
+    ],
+    [
+     "14",
+     16
+    ]
+   ]
+  },
+  "Pct_in_pace": {
+   "type": "String",
+   "alias": "Pct_in_pace",
+   "filled": 633,
+   "above_zero": 0,
+   "min": null,
+   "max": null,
+   "common": [
+    [
+     "1",
+     303
+    ],
+    [
+     "0",
+     11
+    ],
+    [
+     "0.64",
+     6
+    ],
+    [
+     "70%",
+     5
+    ],
+    [
+     "0.69",
+     4
+    ]
+   ]
+  },
+  "No_in_pace": {
+   "type": "Double",
+   "alias": "No_in_pace",
+   "filled": 630,
+   "above_zero": 630,
+   "min": 8,
+   "max": 12489,
+   "common": [
+    [
+     "42",
+     10
+    ],
+    [
+     "47",
+     6
+    ],
+    [
+     "13",
+     6
+    ],
+    [
+     "14",
+     5
+    ],
+    [
+     "15",
+     5
+    ]
+   ]
+  },
+  "AM_PHF": {
+   "type": "Double",
+   "alias": "AM_PHF",
+   "filled": 0,
+   "above_zero": 0,
+   "min": null,
+   "max": null,
+   "common": []
+  },
+  "PM_PHF": {
+   "type": "Double",
+   "alias": "PM_PHF",
+   "filled": 0,
+   "above_zero": 0,
+   "min": null,
+   "max": null,
+   "common": []
+  },
+  "Dir_Split": {
+   "type": "Double",
+   "alias": "Dir_Split",
+   "filled": 0,
+   "above_zero": 0,
+   "min": null,
+   "max": null,
+   "common": []
+  },
+  "Schedule_Date": {
+   "type": "String",
+   "alias": "Schedule_Date",
+   "filled": 2120,
+   "above_zero": 0,
+   "min": null,
+   "max": null,
+   "common": [
+    [
+     "03/19/2003",
+     80
+    ],
+    [
+     "03/12/2003",
+     60
+    ],
+    [
+     "03/10/2003",
+     51
+    ],
+    [
+     "03/21/2003",
+     45
+    ],
+    [
+     "11/10/2002",
+     43
+    ]
+   ]
+  },
+  "DATE_OF_CT": {
+   "type": "String",
+   "alias": "DATE_OF_CT",
+   "filled": 25155,
+   "above_zero": 0,
+   "min": null,
+   "max": null,
+   "common": [
+    [
+     "09/05/2012",
+     108
+    ],
+    [
+     "11/09/2006",
+     90
+    ],
+    [
+     "04/01/2009",
+     86
+    ],
+    [
+     "01/21/2009",
+     85
+    ],
+    [
+     "05/16/2012",
+     84
+    ]
+   ]
+  },
+  "percential_speed_85": {
+   "type": "Double",
+   "alias": "percential_speed_85",
+   "filled": 14372,
+   "above_zero": 7927,
+   "min": 0,
+   "max": 155,
+   "common": [
+    [
+     "0",
+     6445
+    ],
+    [
+     "28",
+     658
+    ],
+    [
+     "27",
+     585
+    ],
+    [
+     "26",
+     471
+    ],
+    [
+     "29",
+     408
+    ]
+   ]
+  }
+ },
+ "sample": [
+  {
+   "OBJECTID": 1,
+   "UNIQUE_ID": null,
+   "USEAGE": "HUMPS",
+   "ORDERED_BY": "JF",
+   "TYPE": "Speed Survey",
+   "DIRECTION": "NB/SB",
+   "EDP2": "0",
+   "STREETA": "REGINA WY",
+   "STREETB": "MARKHAM WY",
+   "STREETC": "VALLEJO WY",
+   "PRIORITY": "3 Schedule",
+   "ADT": 321,
+   "ADT_YR": null,
+   "LANES": null,
+   "CAPACITY_HR": null,
+   "LOS": null,
+   "AM_PEAK_HR": "08:00-08:59",
+   "AM_PEAKVOL": 31,
+   "PM_PEAK_HR": "02:45-03:44",
+   "PM_PEAKVOL": 35,
+   "COUNT_DEVICE": "CON-ATD",
+   "EDP_TOWARD": null,
+   "ONE_WAY": 0,
+   "Schedcheck": 1,
+   "autonumber": 9032,
+   "Data_Entered": 1,
+   "ID_Number": null,
+   "Neighborhood": "2",
+   "ThomasGuide": "297C7",
+   "Class": null,
+   "Site_ID": null,
+   "File_Name": null,
+   "Count_Duration": null,
+   "Start_Time": null,
+   "Longitude": null,
+   "Latitude": null,
+   "Remarks": null,
+   "AM_PkHr_Left_Vol": null,
+   "AM_PkHr_Thru_Vol": null,
+   "AM_PkHr_Right_Vol": null,
+   "AM_PkHr_Bikes": null,
+   "AM_PkHr_Peds": null,
+   "PM_PkHr_Left_Vol": null,
+   "PM_PkHr_Thru_Vol": null,
+   "PM_PkHr_Right_Vol": null,
+   "PM_PkHr_Bikes": null,
+   "PM_PkHr_Peds": null,
+   "Avg_Spd": null,
+   "Spd_50pct": null,
+   "Spd_85pct": null,
+   "Pace": null,
+   "Pct_in_pace": null,
+   "No_in_pace": null,
+   "AM_PHF": null,
+   "PM_PHF": null,
+   "Dir_Split": null,
+   "Schedule_Date": "05/06/2001",
+   "DATE_OF_CT": "04/03/2001",
+   "percential_speed_85": 28
+  },
+  {
+   "OBJECTID": 2,
+   "UNIQUE_ID": null,
+   "USEAGE": "INVT",
+   "ORDERED_BY": "BP",
+   "TYPE": "APP",
+   "DIRECTION": "TOTAL",
+   "EDP2": "0",
+   "STREETA": "J ST",
+   "STREETB": "24TH ST",
+   "STREETC": null,
+   "PRIORITY": "1 Urgent",
+   "ADT": 16423,
+   "ADT_YR": null,
+   "LANES": null,
+   "CAPACITY_HR": null,
+   "LOS": null,
+   "AM_PEAK_HR": "11:00-11:59",
+   "AM_PEAKVOL": 1102,
+   "PM_PEAK_HR": "17:00-17:59",
+   "PM_PEAKVOL": 1773,
+   "COUNT_DEVICE": "MICRO",
+   "EDP_TOWARD": null,
+   "ONE_WAY": 0,
+   "Schedcheck": 1,
+   "autonumber": 9034,
+   "Data_Entered": 1,
+   "ID_Number": null,
+   "Neighborhood": null,
+   "ThomasGuide": null,
+   "Class": null,
+   "Site_ID": null,
+   "File_Name": null,
+   "Count_Duration": null,
+   "Start_Time": null,
+   "Longitude": null,
+   "Latitude": null,
+   "Remarks": null,
+   "AM_PkHr_Left_Vol": null,
+   "AM_PkHr_Thru_Vol": null,
+   "AM_PkHr_Right_Vol": null,
+   "AM_PkHr_Bikes": null,
+   "AM_PkHr_Peds": null,
+   "PM_PkHr_Left_Vol": null,
+   "PM_PkHr_Thru_Vol": null,
+   "PM_PkHr_Right_Vol": null,
+   "PM_PkHr_Bikes": null,
+   "PM_PkHr_Peds": null,
+   "Avg_Spd": null,
+   "Spd_50pct": null,
+   "Spd_85pct": null,
+   "Pace": null,
+   "Pct_in_pace": null,
+   "No_in_pace": null,
+   "AM_PHF": null,
+   "PM_PHF": null,
+   "Dir_Split": null,
+   "Schedule_Date": "01/09/2001",
+   "DATE_OF_CT": "01/10/2001",
+   "percential_speed_85": null
+  },
+  {
+   "OBJECTID": 3,
+   "UNIQUE_ID": null,
+   "USEAGE": "INVT",
+   "ORDERED_BY": "JF",
+   "TYPE": "APP",
+   "DIRECTION": "NB",
+   "EDP2": "0",
+   "STREETA": "AMHERST ST",
+   "STREETB": "68TH AV",
+   "STREETC": null,
+   "PRIORITY": "1 Urgent",
+   "ADT": 1087,
+   "ADT_YR": null,
+   "LANES": null,
+   "CAPACITY_HR": null,
+   "LOS": null,
+   "AM_PEAK_HR": "07:00-07:59",
+   "AM_PEAKVOL": 105,
+   "PM_PEAK_HR": "17:00-17:59",
+   "PM_PEAKVOL": 101,
+   "COUNT_DEVICE": "MICRO",
+   "EDP_TOWARD": null,
+   "ONE_WAY": 0,
+   "Schedcheck": 1,
+   "autonumber": 9035,
+   "Data_Entered": 1,
+   "ID_Number": "2000908",
+   "Neighborhood": null,
+   "ThomasGuide": null,
+   "Class": null,
+   "Site_ID": null,
+   "File_Name": null,
+   "Count_Duration": null,
+   "Start_Time": null,
+   "Longitude": null,
+   "Latitude": null,
+   "Remarks": null,
+   "AM_PkHr_Left_Vol": null,
+   "AM_PkHr_Thru_Vol": null,
+   "AM_PkHr_Right_Vol": null,
+   "AM_PkHr_Bikes": null,
+   "AM_PkHr_Peds": null,
+   "PM_PkHr_Left_Vol": null,
+   "PM_PkHr_Thru_Vol": null,
+   "PM_PkHr_Right_Vol": null,
+   "PM_PkHr_Bikes": null,
+   "PM_PkHr_Peds": null,
+   "Avg_Spd": null,
+   "Spd_50pct": null,
+   "Spd_85pct": null,
+   "Pace": null,
+   "Pct_in_pace": null,
+   "No_in_pace": null,
+   "AM_PHF": null,
+   "PM_PHF": null,
+   "Dir_Split": null,
+   "Schedule_Date": "01/22/2001",
+   "DATE_OF_CT": "01/31/2001",
+   "percential_speed_85": null
+  }
+ ]
+}

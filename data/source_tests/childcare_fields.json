@@ -1,0 +1,19 @@
+[
+ "facility_type",
+ "facility_number",
+ "facility_name",
+ "licensee",
+ "facility_administrator",
+ "facility_telephone_number",
+ "facility_address",
+ "facility_city",
+ "facility_state",
+ "facility_zip",
+ "county_name",
+ "regional_office",
+ "facility_capacity",
+ "facility_status",
+ "license_first_date",
+ "closed_date",
+ "file_date"
+]

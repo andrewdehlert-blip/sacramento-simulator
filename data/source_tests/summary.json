@@ -1,0 +1,280 @@
+{
+ "run": "2026-12-31 21:42 UTC",
+ "tests": [
+  {
+   "source": "Census ACS",
+   "what": "5-year population table B01003, block groups",
+   "ok": true,
+   "rows": 616690,
+   "local": "1024 Sacramento County block groups",
+   "date": "5 years ending 2024; file modified 29 Jan 2026",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01003.dat",
+   "note": "Newer years tried: acsdt5y2025-b01003.dat: HTTP 401",
+   "seconds": 0.3
+  },
+  {
+   "source": "Census ACS",
+   "what": "5-year departure time to work, table B08302",
+   "ok": true,
+   "rows": 616690,
+   "local": "1024 Sacramento County block groups",
+   "date": "file modified 29 Jan 2026",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b08302.dat",
+   "note": "",
+   "seconds": 0.7
+  },
+  {
+   "source": "Census TIGER",
+   "what": "California block group shapes",
+   "ok": true,
+   "rows": 25607,
+   "local": "1024 in Sacramento County",
+   "date": "file modified 06 Oct 2026",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/BG/tl_2026_06_bg.zip",
+   "note": "",
+   "seconds": 1.2
+  },
+  {
+   "source": "Census LODES",
+   "what": "Jobs by workplace block",
+   "ok": true,
+   "rows": 264817,
+   "local": "11596 rows, 735,652 jobs in Sacramento County",
+   "date": "2024 data; file modified 14 Oct 2026",
+   "url": "https://lehd.ces.census.gov/data/lodes/LODES8/ca/wac/ca_wac_S000_JT00_2024.csv.gz",
+   "note": "",
+   "seconds": 2.8
+  },
+  {
+   "source": "Census LODES",
+   "what": "Home-to-work block pairs",
+   "ok": true,
+   "rows": 16385254,
+   "local": "689665 rows, 730,013 jobs in Sacramento County",
+   "date": "2024 data; file modified 14 Oct 2026",
+   "url": "https://lehd.ces.census.gov/data/lodes/LODES8/ca/od/ca_od_main_JT00_2024.csv.gz",
+   "note": "",
+   "seconds": 59.0
+  },
+  {
+   "source": "City of Sacramento open data",
+   "what": "Catalogue of published datasets",
+   "ok": true,
+   "rows": 144,
+   "local": "all City",
+   "date": "newest entry 2026-12-31",
+   "url": "https://data.cityofsacramento.org/api/feed/dcat-us/1.1.json",
+   "note": "",
+   "seconds": 1.4
+  },
+  {
+   "source": "City ArcGIS server",
+   "what": "Service list, then rows in every relevant layer",
+   "ok": true,
+   "rows": 1130365,
+   "local": "45 relevant layers with rows, of 361 services",
+   "date": "newest edit 2026-12-31",
+   "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services",
+   "note": "0 layers failed",
+   "seconds": 21.0
+  },
+  {
+   "source": "OpenStreetMap: Overpass, main server",
+   "what": "Shops, food and services in the city's area",
+   "ok": true,
+   "rows": 3325,
+   "local": "328 marked vacant or disused",
+   "date": "map as of 2026-12-31",
+   "url": "https://overpass-api.de/api/interpreter",
+   "note": "",
+   "seconds": 1.0
+  },
+  {
+   "source": "OpenStreetMap: Overpass, Kumi copy",
+   "what": "Shops, food and services in the city's area",
+   "ok": false,
+   "rows": "",
+   "local": "",
+   "date": "",
+   "url": "",
+   "note": "HTTP 504",
+   "seconds": 61.1
+  },
+  {
+   "source": "OpenStreetMap: Overpass, Private.coffee copy",
+   "what": "Shops, food and services in the city's area",
+   "ok": true,
+   "rows": 3325,
+   "local": "328 marked vacant or disused",
+   "date": "map as of 2026-12-31",
+   "url": "https://overpass.private.coffee/api/interpreter",
+   "note": "",
+   "seconds": 6.7
+  },
+  {
+   "source": "OpenStreetMap: Geofabrik",
+   "what": "Map extract download",
+   "ok": true,
+   "rows": 138397,
+   "local": "6296 shop/amenity points in the city's area",
+   "date": "file modified 31 Dec 2026",
+   "url": "https://download.geofabrik.de/north-america/us/california/norcal-latest.osm.pbf",
+   "note": "660 MB; row count is shop and amenity points only. Covers the whole city: yes (file covers [35.785, -126.434, 42.434, -115.604], city needs [38.437, -121.561, 38.686, -121.362])",
+   "seconds": 62.9
+  },
+  {
+   "source": "OpenStreetMap: BBBike",
+   "what": "Map extract download",
+   "ok": true,
+   "rows": 9475,
+   "local": "6288 shop/amenity points in the city's area",
+   "date": "file modified 26 Dec 2026",
+   "url": "https://download.bbbike.org/osm/bbbike/Sacramento/Sacramento.osm.pbf",
+   "note": "30 MB; row count is shop and amenity points only. Covers the whole city: yes (file covers [38.374, -121.625, 38.738, -121.154], city needs [38.437, -121.561, 38.686, -121.362])",
+   "seconds": 2.8
+  },
+  {
+   "source": "City business register",
+   "what": "Business Operation Tax Information",
+   "ok": true,
+   "rows": 64958,
+   "local": "all City",
+   "date": "last edit 2026-12-31",
+   "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/account_data_with_header_NEW/FeatureServer/0",
+   "note": "28 fields; only field names are kept here because the register names people",
+   "seconds": 0.3
+  },
+  {
+   "source": "SacRT",
+   "what": "Bus and light rail schedule (GTFS)",
+   "ok": true,
+   "rows": 193852,
+   "local": "2819 stops, 64 routes",
+   "date": "service 20270103 to 20270403",
+   "url": "https://apps.sacrt.com/gtfs/srtd/google_transit.zip",
+   "note": "Timetable is current. ",
+   "seconds": 5.7
+  },
+  {
+   "source": "BLS API: Consumer Expenditure Survey",
+   "what": "Household spending, by income fifth and for everyone",
+   "ok": true,
+   "rows": 222,
+   "local": "60 of 60 series have data (US figures)",
+   "date": "latest 2025",
+   "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
+   "note": "",
+   "seconds": 1.0
+  },
+  {
+   "source": "BLS API: wages",
+   "what": "Hourly pay, Sacramento metro area",
+   "ok": true,
+   "rows": 30,
+   "local": "30 of 32 series have data (Sacramento-Roseville-Folsom)",
+   "date": "latest 2025",
+   "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
+   "note": "No data for: OEUM004090000000039501103, OEUM004090000000039501108",
+   "seconds": 0.5
+  },
+  {
+   "source": "BLS: American Time Use Survey",
+   "what": "Activity file: what people do, hour by hour",
+   "ok": false,
+   "rows": "",
+   "local": "",
+   "date": "",
+   "url": "",
+   "note": "RuntimeError: atusact-2025.zip: HTTP 403; atusact-2024.zip: HTTP 403",
+   "seconds": 0.1
+  },
+  {
+   "source": "BLS: business survival",
+   "what": "How long new California businesses last",
+   "ok": false,
+   "rows": "",
+   "local": "",
+   "date": "",
+   "url": "",
+   "note": "RuntimeError: ca_age_total_table7.txt: HTTP 403; ca_age_total_table6.txt: HTTP 403",
+   "seconds": 0.0
+  },
+  {
+   "source": "Census Business Dynamics Statistics",
+   "what": "Businesses by state and age",
+   "ok": true,
+   "rows": 28152,
+   "local": "552 California rows",
+   "date": "latest year 2023",
+   "url": "https://www2.census.gov/programs-surveys/bds/tables/time-series/2023/bds2023_st_fa.csv",
+   "note": "bds2024_st_fa.csv: HTTP 404",
+   "seconds": 0.4
+  },
+  {
+   "source": "Economic Census",
+   "what": "File list for the latest census",
+   "ok": true,
+   "rows": 48,
+   "local": "-",
+   "date": "2022",
+   "url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/",
+   "note": "Folder list only; the sales files are picked when the model is checked",
+   "seconds": 0.0
+  },
+  {
+   "source": "City of Sacramento: Traffic Counts",
+   "what": "Every count, with cars and people on foot",
+   "ok": true,
+   "rows": 25164,
+   "local": "all City",
+   "date": "last edit 2026-08-07",
+   "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/TrafficCount/FeatureServer/0",
+   "note": "59 fields; how many are filled is in data/source_tests/traffic_counts.json",
+   "seconds": 6.0
+  },
+  {
+   "source": "City of Sacramento: Zoning",
+   "what": "Zone shapes",
+   "ok": true,
+   "rows": 10940,
+   "local": "all City",
+   "date": "last edit 2026-11-11",
+   "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Zoning/FeatureServer/0",
+   "note": "",
+   "seconds": 0.8
+  },
+  {
+   "source": "City of Sacramento: crime reports",
+   "what": "Reports from the last three years",
+   "ok": true,
+   "rows": 173195,
+   "local": "all City",
+   "date": "last edit 2026-12-31",
+   "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Police_Crime_3Years/FeatureServer/0",
+   "note": "Only field names are kept here",
+   "seconds": 0.3
+  },
+  {
+   "source": "California childcare licensing",
+   "what": "Licensed child care centers",
+   "ok": true,
+   "rows": 19426,
+   "local": "928 in Sacramento County",
+   "date": "2025-05-27",
+   "url": "https://data.chhs.ca.gov/dataset/46ffcbdf-4874-4cc1-92c2-fb715e3ad014/resource/7aed8063-cea7-4367-8651-c81643164ae0/download/tmpwya01y9s.csv",
+   "note": "",
+   "seconds": 0.6
+  },
+  {
+   "source": "OpenFreeMap",
+   "what": "Map background, no key",
+   "ok": true,
+   "rows": 16,
+   "local": "one Downtown tile, 241,648 bytes",
+   "date": "-",
+   "url": "https://tiles.openfreemap.org/planet",
+   "note": "Row count is map layers",
+   "seconds": 0.1
+  }
+ ]
+}

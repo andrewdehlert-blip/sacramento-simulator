@@ -1,0 +1,120 @@
+{
+ "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/account_data_with_header_NEW/FeatureServer/0",
+ "rows": 64958,
+ "geometry": null,
+ "edited": "2026-12-31",
+ "fields": [
+  {
+   "name": "OBJECTID",
+   "type": "OID"
+  },
+  {
+   "name": "Account_Number",
+   "type": "String"
+  },
+  {
+   "name": "Business_Name",
+   "type": "String"
+  },
+  {
+   "name": "Business_Description",
+   "type": "String"
+  },
+  {
+   "name": "Business_Start_Date",
+   "type": "Date"
+  },
+  {
+   "name": "Business_Close_Date",
+   "type": "Date"
+  },
+  {
+   "name": "Current_Expire_Date",
+   "type": "Date"
+  },
+  {
+   "name": "Current_License_Status",
+   "type": "String"
+  },
+  {
+   "name": "Location_Street_Number",
+   "type": "String"
+  },
+  {
+   "name": "Location_Direction",
+   "type": "String"
+  },
+  {
+   "name": "Location_Street_Name",
+   "type": "String"
+  },
+  {
+   "name": "Location_Street_Type",
+   "type": "String"
+  },
+  {
+   "name": "Location_Unit",
+   "type": "String"
+  },
+  {
+   "name": "Location_City",
+   "type": "String"
+  },
+  {
+   "name": "Location_State",
+   "type": "String"
+  },
+  {
+   "name": "Location_Zip_code",
+   "type": "String"
+  },
+  {
+   "name": "Mail_Street_Number",
+   "type": "String"
+  },
+  {
+   "name": "Mail_Street_Direction",
+   "type": "String"
+  },
+  {
+   "name": "Mail_Street_name",
+   "type": "String"
+  },
+  {
+   "name": "Mail_Unit",
+   "type": "String"
+  },
+  {
+   "name": "Mail_City",
+   "type": "String"
+  },
+  {
+   "name": "Mail_State",
+   "type": "String"
+  },
+  {
+   "name": "Mail_Zip_code",
+   "type": "String"
+  },
+  {
+   "name": "Primary_Phone_number",
+   "type": "String"
+  },
+  {
+   "name": "Principal_Owner_First_name",
+   "type": "String"
+  },
+  {
+   "name": "Principal_Owner_Last_Name",
+   "type": "String"
+  },
+  {
+   "name": "BIA_Area",
+   "type": "String"
+  },
+  {
+   "name": "Mail_Street_Type",
+   "type": "String"
+  }
+ ]
+}
