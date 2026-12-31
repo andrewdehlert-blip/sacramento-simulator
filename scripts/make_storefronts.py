@@ -104,6 +104,7 @@ def address_points(asks):
             where.add(f"FULLADDRESS LIKE '{lo} {name}%'")
         else:  # a range: every number that long on that street, narrowed below
             where.add(f"FULLADDRESS LIKE '{'_' * len(str(lo))} {name}%'")
+        where.add(f"FULLADDRESS LIKE '{str(lo)[:-1]}_ {name}%'")  # the neighbors, so the log can show what the City does have
     where, found, day, url = sorted(where), collections.defaultdict(list), None, None
     for i in range(0, len(where), 12):
         got, url, day = arc("All_Addresses", "FULLADDRESS", lid=2, where=" OR ".join(where[i:i + 12]))
@@ -222,10 +223,9 @@ def main():
                 log(r["id"], "OUTSIDE THE CITY, left out:", r["address"])
                 tally["left out, outside the city line"] += 1
                 continue
-            hood = next((n for n, g in hoods if g.contains(q)), None)
-            inside = hood in core
-            if how == "city address point":  # a street corner is in the road, so its zone would say nothing about the lot
-                z = zone_at((lon, lat))
+            if how == "city address point":  # a street corner is in the road, so the zone and neighborhood there say nothing about the lot
+                hood, z = next((n for n, g in hoods if g.contains(q)), None), zone_at((lon, lat))
+            inside = (hood or r.get("neighborhood")) in core
             lon, lat = round(lon, 6), round(lat, 6)
         else:  # not on the map: say only what the listing says
             inside = (r.get("neighborhood") or "") in core
@@ -237,7 +237,10 @@ def main():
             tally["left out, listing gone"] += 1
             continue
         key = (lon, lat) if lon is not None else r["id"]
-        spot = spots.setdefault(key, f"P{len(spots) + 1:02d}")
+        spot, note = spots.setdefault(key, f"P{len(spots) + 1:02d}"), short_note(r)
+        if re.match(r"R[-E]", z.get("BASE_ZONE") or ""):  # shops can predate a housing zone, so this is a question to ask, not a no
+            note = "; ".join(filter(None, [note, f"the City map shows a housing zone ({z['BASE_ZONE']}) here, confirm the use with the City"]))
+            tally["in a housing zone on the City map"] += 1
         rent = num(r.get("rent_usd_per_sqft_month"))
         out.append({
             "id": r["id"], "kind": "storefront", "core": bool(inside), "lon": lon, "lat": lat, "located": how, "matched": matched, "spot": spot,
@@ -245,7 +248,7 @@ def main():
             "sqft": num(r.get("size_sqft")), "rent": rent, "extra": num(r.get("extra_charges_usd_per_sqft_month")), "lease_type": r.get("lease_type") or "unknown",
             "sale_price": num(r.get("sale_price")), "condition": cond if cond in CONDITIONS else "unknown", "former_use": r.get("former_use") or "unknown",
             "plumbing": plumb if plumb in ("yes", "no") else "unknown", "listing": "lead" if lead else "confirmed", "seen": r.get("date_seen") or r.get("date_added") or None,
-            "url": r.get("listing_url") if re.match(r"https?://", r.get("listing_url") or "") else None, "note": short_note(r),
+            "url": r.get("listing_url") if re.match(r"https?://", r.get("listing_url") or "") else None, "note": note,
             "zone": z.get("ZONE"), "base": z.get("BASE_ZONE"), "overlays": z.get("OVERLAY"), "spd": z.get("SPDNAME"), "allowed": {}})
         said, got = r.get("zoning_stated") or "", z.get("BASE_ZONE") or ""
         if got and re.match(r"[A-Z]+-?\d|RMX", said) and not said.startswith(got):
