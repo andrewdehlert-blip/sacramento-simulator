@@ -1,0 +1,397 @@
+{
+ "as_of": "2026-12-31",
+ "fdd_status": "The 2026 FDD itself was NOT opened and no state-registry copy was looked up directly. Figures come from franchise-data sites that say they summarise the 2026 FDD.",
+ "claims": [
+  {
+   "claim": "Minimum total investment about $162,900 (Item 7)",
+   "verdict": "HOLDS, second-hand",
+   "detail": "Franchise Direct's 2026 FDD summary shows $162,900 to $1,656,800, and its line items add up to both totals. Two other sites show $164,700 to $1,644,900 and Entrepreneur shows $161,900 to $1,663,400, so expect about $162,000-$165,000 depending on edition. All are above $150,000.",
+   "sources": [
+    {
+     "name": "Franchise Direct summary of 7-Eleven 2026 FDD",
+     "url": "https://www.franchisedirect.com/retailfranchises/7-eleven-franchise-07012/ufoc",
+     "date": "2026",
+     "opened": true
+    },
+    {
+     "name": "Franchise Payback 7-Eleven page (labelled 2026 FDD)",
+     "url": "https://www.franchisepayback.com/franchise/7-eleven",
+     "date": "2026",
+     "opened": true
+    },
+    {
+     "name": "SharpSheets 7-Eleven page",
+     "url": "https://sharpsheets.io/blog/7-eleven-franchise-fdd-profits-costs-fees/",
+     "date": null,
+     "opened": true
+    },
+    {
+     "name": "Entrepreneur franchise directory, 7-Eleven",
+     "url": "https://www.entrepreneur.com/franchises/directory/7-eleven/282052",
+     "date": "2026-12",
+     "opened": true
+    }
+   ]
+  },
+  {
+   "claim": "7-Eleven expects a full-time owner",
+   "verdict": "SUPPORTED second-hand; not confirmed in 7-Eleven's own document",
+   "detail": "Entrepreneur's directory (updated Dec 2026) says No to absentee ownership and No to running it part time. 7-Eleven's FAQ page does not address it, and Item 15 was not opened. An undated older agreement asks for 'best efforts'; the part that was read had no full-time clause (only about the first 43% was read).",
+   "sources": [
+    {
+     "name": "Entrepreneur franchise directory, 7-Eleven",
+     "url": "https://www.entrepreneur.com/franchises/directory/7-eleven/282052",
+     "date": "2026-12",
+     "opened": true
+    },
+    {
+     "name": "7-Eleven franchising FAQ",
+     "url": "https://sites.7-eleven.com/franchise/faq",
+     "date": null,
+     "opened": true
+    },
+    {
+     "name": "7-Eleven store franchise agreement on Justia (undated on page)",
+     "url": "https://contracts.justia.com/companies/7-eleven-inc-68136/contract/811633",
+     "date": null,
+     "opened": true
+    }
+   ]
+  }
+ ],
+ "labels": [
+  "over budget",
+  "needs a full-time owner"
+ ],
+ "label_note": "Total is above $150,000 before any longer reserve. Ask 7-Eleven for the current FDD and read Items 7 and 15 before relying on either label.",
+ "item7": {
+  "initial_franchise_fee": {
+   "low": 0,
+   "mid": null,
+   "high": 1100000,
+   "unit": "USD",
+   "status": "measured",
+   "source_name": "Franchise Direct summary of 7-Eleven 2026 FDD",
+   "source_url": "https://www.franchisedirect.com/retailfranchises/7-eleven-franchise-07012/ufoc",
+   "source_date": "2026",
+   "note": "2026 FDD via summary site"
+  },
+  "training": {
+   "low": 0,
+   "mid": null,
+   "high": 13700,
+   "unit": "USD",
+   "status": "measured",
+   "source_name": "Franchise Direct summary of 7-Eleven 2026 FDD",
+   "source_url": "https://www.franchisedirect.com/retailfranchises/7-eleven-franchise-07012/ufoc",
+   "source_date": "2026",
+   "note": "2026 FDD via summary site"
+  },
+  "down_payment_opening_inventory": {
+   "low": 20000,
+   "mid": null,
+   "high": 20000,
+   "unit": "USD",
+   "status": "measured",
+   "source_name": "Franchise Direct summary of 7-Eleven 2026 FDD",
+   "source_url": "https://www.franchisedirect.com/retailfranchises/7-eleven-franchise-07012/ufoc",
+   "source_date": "2026",
+   "note": "2026 FDD via summary site"
+  },
+  "additional_opening_inventory": {
+   "low": 53400,
+   "mid": null,
+   "high": 257500,
+   "unit": "USD",
+   "status": "measured",
+   "source_name": "Franchise Direct summary of 7-Eleven 2026 FDD",
+   "source_url": "https://www.franchisedirect.com/retailfranchises/7-eleven-franchise-07012/ufoc",
+   "source_date": "2026",
+   "note": "2026 FDD via summary site"
+  },
+  "cash_register_fund": {
+   "low": 1800,
+   "mid": null,
+   "high": 8000,
+   "unit": "USD",
+   "status": "measured",
+   "source_name": "Franchise Direct summary of 7-Eleven 2026 FDD",
+   "source_url": "https://www.franchisedirect.com/retailfranchises/7-eleven-franchise-07012/ufoc",
+   "source_date": "2026",
+   "note": "2026 FDD via summary site"
+  },
+  "store_supplies": {
+   "low": 1000,
+   "mid": null,
+   "high": 3700,
+   "unit": "USD",
+   "status": "measured",
+   "source_name": "Franchise Direct summary of 7-Eleven 2026 FDD",
+   "source_url": "https://www.franchisedirect.com/retailfranchises/7-eleven-franchise-07012/ufoc",
+   "source_date": "2026",
+   "note": "2026 FDD via summary site"
+  },
+  "licenses_permits": {
+   "low": 7200,
+   "mid": null,
+   "high": 13000,
+   "unit": "USD",
+   "status": "measured",
+   "source_name": "Franchise Direct summary of 7-Eleven 2026 FDD",
+   "source_url": "https://www.franchisedirect.com/retailfranchises/7-eleven-franchise-07012/ufoc",
+   "source_date": "2026",
+   "note": "2026 FDD via summary site"
+  },
+  "insurance": {
+   "low": 2200,
+   "mid": null,
+   "high": 27400,
+   "unit": "USD",
+   "status": "measured",
+   "source_name": "Franchise Direct summary of 7-Eleven 2026 FDD",
+   "source_url": "https://www.franchisedirect.com/retailfranchises/7-eleven-franchise-07012/ufoc",
+   "source_date": "2026",
+   "note": "2026 FDD via summary site"
+  },
+  "grand_opening_fee": {
+   "low": 8000,
+   "mid": null,
+   "high": 8000,
+   "unit": "USD",
+   "status": "measured",
+   "source_name": "Franchise Direct summary of 7-Eleven 2026 FDD",
+   "source_url": "https://www.franchisedirect.com/retailfranchises/7-eleven-franchise-07012/ufoc",
+   "source_date": "2026",
+   "note": "2026 FDD via summary site"
+  },
+  "maintenance_fees_first_3_months": {
+   "low": 3300,
+   "mid": null,
+   "high": 7500,
+   "unit": "USD",
+   "status": "measured",
+   "source_name": "Franchise Direct summary of 7-Eleven 2026 FDD",
+   "source_url": "https://www.franchisedirect.com/retailfranchises/7-eleven-franchise-07012/ufoc",
+   "source_date": "2026",
+   "note": "2026 FDD via summary site"
+  },
+  "additional_funds_first_3_months": {
+   "low": 66000,
+   "mid": null,
+   "high": 198000,
+   "unit": "USD",
+   "status": "measured",
+   "source_name": "Franchise Direct summary of 7-Eleven 2026 FDD",
+   "source_url": "https://www.franchisedirect.com/retailfranchises/7-eleven-franchise-07012/ufoc",
+   "source_date": "2026",
+   "note": "2026 FDD via summary site"
+  }
+ },
+ "item7_total": {
+  "low": 162900,
+  "mid": null,
+  "high": 1656800,
+  "unit": "USD",
+  "status": "measured",
+  "source_name": "Franchise Direct summary of 7-Eleven 2026 FDD",
+  "source_url": "https://www.franchisedirect.com/retailfranchises/7-eleven-franchise-07012/ufoc",
+  "source_date": "2026",
+  "note": "Real estate and equipment are covered by the 7-Eleven charge, so not in the total"
+ },
+ "franchise_fee": {
+  "low": 0,
+  "mid": null,
+  "high": 1100000,
+  "unit": "USD",
+  "status": "measured",
+  "source_name": "Franchise Direct summary of 7-Eleven 2026 FDD",
+  "source_url": "https://www.franchisedirect.com/retailfranchises/7-eleven-franchise-07012/ufoc",
+  "source_date": "2026",
+  "note": "Varies by store. Other pages disagree on the top: Entrepreneur and Franchise Payback list $800,000; the 7-Eleven FAQ says $50,000-$750,000, undated"
+ },
+ "inventory_down_payment": {
+  "low": 20000,
+  "mid": 20000,
+  "high": 20000,
+  "unit": "USD",
+  "status": "measured",
+  "source_name": "Franchise Direct summary of 7-Eleven 2026 FDD",
+  "source_url": "https://www.franchisedirect.com/retailfranchises/7-eleven-franchise-07012/ufoc",
+  "source_date": "2026",
+  "note": "7-Eleven's own up-front page also says about $20,000; its FAQ page says about $29,000, so one is out of date"
+ },
+ "liquid_cash_required": {
+  "low": 100000,
+  "mid": 100000,
+  "high": 100000,
+  "unit": "USD",
+  "status": "estimated",
+  "source_name": "Entrepreneur franchise directory, 7-Eleven",
+  "source_url": "https://www.entrepreneur.com/franchises/directory/7-eleven/282052",
+  "source_date": "2026-12",
+  "note": "Minimum liquid assets"
+ },
+ "gross_profit_split": {
+  "how_it_works": "Franchisee and 7-Eleven share gross profit, meaning sales minus cost of goods sold. 7-Eleven's share (the 7-Eleven charge) replaces a normal royalty and covers the land, building and equipment; the franchisee pays staff and other store costs from the rest.",
+  "seven_eleven_share": {
+   "low": null,
+   "mid": null,
+   "high": null,
+   "unit": "share of gross profit",
+   "status": "unknown",
+   "source_name": null,
+   "source_url": null,
+   "source_date": null,
+   "note": "Varies by store; no percentage found on any page opened. Do not assume 50/50"
+  },
+  "sources": [
+   {
+    "name": "7-Eleven franchising FAQ",
+    "url": "https://sites.7-eleven.com/franchise/faq",
+    "date": null,
+    "opened": true
+   },
+   {
+    "name": "Franchise Direct summary of 7-Eleven 2026 FDD",
+    "url": "https://www.franchisedirect.com/retailfranchises/7-eleven-franchise-07012/ufoc",
+    "date": "2026",
+    "opened": true
+   }
+  ]
+ },
+ "other_fees": {
+  "advertising": {
+   "low": 0.01,
+   "mid": 0.01,
+   "high": 0.01,
+   "unit": "share of gross profit",
+   "status": "measured",
+   "source_name": "Franchise Direct summary of 7-Eleven 2026 FDD",
+   "source_url": "https://www.franchisedirect.com/retailfranchises/7-eleven-franchise-07012/ufoc",
+   "source_date": "2026",
+   "note": ""
+  },
+  "maintenance_monthly": {
+   "low": 1100,
+   "mid": null,
+   "high": 2500,
+   "unit": "USD/month",
+   "status": "measured",
+   "source_name": "Franchise Direct summary of 7-Eleven 2026 FDD",
+   "source_url": "https://www.franchisedirect.com/retailfranchises/7-eleven-franchise-07012/ufoc",
+   "source_date": "2026",
+   "note": ""
+  },
+  "renewal": {
+   "low": 50000,
+   "mid": 50000,
+   "high": 50000,
+   "unit": "USD",
+   "status": "measured",
+   "source_name": "Franchise Direct summary of 7-Eleven 2026 FDD",
+   "source_url": "https://www.franchisedirect.com/retailfranchises/7-eleven-franchise-07012/ufoc",
+   "source_date": "2026",
+   "note": ""
+  },
+  "early_termination": {
+   "low": 5000,
+   "mid": 5000,
+   "high": 5000,
+   "unit": "USD",
+   "status": "measured",
+   "source_name": "Franchise Direct summary of 7-Eleven 2026 FDD",
+   "source_url": "https://www.franchisedirect.com/retailfranchises/7-eleven-franchise-07012/ufoc",
+   "source_date": "2026",
+   "note": ""
+  },
+  "financing_apr": {
+   "low": 0.0875,
+   "mid": 0.0875,
+   "high": 0.0875,
+   "unit": "APR",
+   "status": "measured",
+   "source_name": "Franchise Direct summary of 7-Eleven 2026 FDD",
+   "source_url": "https://www.franchisedirect.com/retailfranchises/7-eleven-franchise-07012/ufoc",
+   "source_date": "2026",
+   "note": "Franchisor financing, some cases"
+  }
+ },
+ "term_years": {
+  "low": 15,
+  "mid": 15,
+  "high": 15,
+  "unit": "years",
+  "status": "estimated",
+  "source_name": "Entrepreneur franchise directory, 7-Eleven",
+  "source_url": "https://www.entrepreneur.com/franchises/directory/7-eleven/282052",
+  "source_date": "2026-12",
+  "note": "Renewable"
+ },
+ "average_store_sales": {
+  "low": null,
+  "mid": 1983000,
+  "high": null,
+  "unit": "USD/year",
+  "status": "estimated",
+  "source_name": "SharpSheets 7-Eleven page",
+  "source_url": "https://sharpsheets.io/blog/7-eleven-franchise-fdd-profits-costs-fees/",
+  "source_date": null,
+  "note": "Weak: Franchise Payback shows the same number but says 7-Eleven does not disclose it"
+ },
+ "hours": "24/7 where local law allows (7-Eleven FAQ)",
+ "california_specific": {
+  "low": null,
+  "mid": null,
+  "high": null,
+  "unit": "USD",
+  "status": "unknown",
+  "source_name": null,
+  "source_url": null,
+  "source_date": null,
+  "note": "No California-specific amounts found in the pages opened"
+ },
+ "sources": [
+  {
+   "name": "Franchise Direct summary of 7-Eleven 2026 FDD",
+   "url": "https://www.franchisedirect.com/retailfranchises/7-eleven-franchise-07012/ufoc",
+   "date": "2026",
+   "opened": true
+  },
+  {
+   "name": "Franchise Payback 7-Eleven page (labelled 2026 FDD)",
+   "url": "https://www.franchisepayback.com/franchise/7-eleven",
+   "date": "2026",
+   "opened": true
+  },
+  {
+   "name": "SharpSheets 7-Eleven page",
+   "url": "https://sharpsheets.io/blog/7-eleven-franchise-fdd-profits-costs-fees/",
+   "date": null,
+   "opened": true
+  },
+  {
+   "name": "Entrepreneur franchise directory, 7-Eleven",
+   "url": "https://www.entrepreneur.com/franchises/directory/7-eleven/282052",
+   "date": "2026-12",
+   "opened": true
+  },
+  {
+   "name": "7-Eleven franchising FAQ",
+   "url": "https://sites.7-eleven.com/franchise/faq",
+   "date": null,
+   "opened": true
+  },
+  {
+   "name": "7-Eleven franchising: up-front investment page",
+   "url": "https://sites.7-eleven.com/franchise/the-financials",
+   "date": null,
+   "opened": true
+  },
+  {
+   "name": "7-Eleven store franchise agreement on Justia (undated on page)",
+   "url": "https://contracts.justia.com/companies/7-eleven-inc-68136/contract/811633",
+   "date": null,
+   "opened": true
+  }
+ ]
+}

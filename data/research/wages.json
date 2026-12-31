@@ -1,0 +1,1005 @@
+{
+ "area": "Sacramento-Roseville-Folsom, CA (40900)",
+ "as_of": "2026-12-31",
+ "occupations": [
+  {
+   "soc": "35-3023",
+   "title": "Fast food and counter workers (includes baristas)",
+   "hourly_median": {
+    "low": 16.91,
+    "mid": 20.61,
+    "high": 22.81,
+    "unit": "USD/hour",
+    "status": "measured",
+    "source_name": "BLS OEWS 2025 wage data, shown on O*NET OnLine",
+    "source_url": "https://www.onetonline.org/link/localwages/35-3023.00?st=CA&zip=95814",
+    "source_date": "2025 (BLS May 2025)",
+    "note": "Low and high are the 10th and 90th percentiles"
+   },
+   "percentiles": {
+    "p10": 16.91,
+    "p25": 18.06,
+    "p50": 20.61,
+    "p75": 21.18,
+    "p90": 22.81
+   },
+   "hourly_mean": {
+    "low": null,
+    "mid": null,
+    "high": null,
+    "unit": "USD/hour",
+    "status": "unknown",
+    "source_name": null,
+    "source_url": null,
+    "source_date": null,
+    "note": "Mean not on the pages opened; fetch the series"
+   },
+   "series_ids": {
+    "hourly_mean": "OEUM004090000000035302303",
+    "hourly_median": "OEUM004090000000035302308"
+   },
+   "below_2027_minimum_wage": false
+  },
+  {
+   "soc": "41-2011",
+   "title": "Cashiers",
+   "hourly_median": {
+    "low": 16.99,
+    "mid": 17.69,
+    "high": 23.39,
+    "unit": "USD/hour",
+    "status": "measured",
+    "source_name": "BLS OEWS 2025 wage data, shown on O*NET OnLine",
+    "source_url": "https://www.onetonline.org/link/localwages/41-2011.00?st=CA&zip=95814",
+    "source_date": "2025 (BLS May 2025)",
+    "note": "Low and high are the 10th and 90th percentiles"
+   },
+   "percentiles": {
+    "p10": 16.99,
+    "p25": 17.23,
+    "p50": 17.69,
+    "p75": 19.87,
+    "p90": 23.39
+   },
+   "hourly_mean": {
+    "low": null,
+    "mid": null,
+    "high": null,
+    "unit": "USD/hour",
+    "status": "unknown",
+    "source_name": null,
+    "source_url": null,
+    "source_date": null,
+    "note": "Mean not on the pages opened; fetch the series"
+   },
+   "series_ids": {
+    "hourly_mean": "OEUM004090000000041201103",
+    "hourly_median": "OEUM004090000000041201108"
+   },
+   "below_2027_minimum_wage": false
+  },
+  {
+   "soc": "41-1011",
+   "title": "First-line supervisors, retail",
+   "hourly_median": {
+    "low": 19.02,
+    "mid": 25.29,
+    "high": 36.56,
+    "unit": "USD/hour",
+    "status": "measured",
+    "source_name": "BLS OEWS 2025 wage data, shown on O*NET OnLine",
+    "source_url": "https://www.onetonline.org/link/localwages/41-1011.00?st=CA&zip=95814",
+    "source_date": "2025 (BLS May 2025)",
+    "note": "Low and high are the 10th and 90th percentiles"
+   },
+   "percentiles": {
+    "p10": 19.02,
+    "p25": 21.35,
+    "p50": 25.29,
+    "p75": 30.14,
+    "p90": 36.56
+   },
+   "hourly_mean": {
+    "low": null,
+    "mid": null,
+    "high": null,
+    "unit": "USD/hour",
+    "status": "unknown",
+    "source_name": null,
+    "source_url": null,
+    "source_date": null,
+    "note": "Mean not on the pages opened; fetch the series"
+   },
+   "series_ids": {
+    "hourly_mean": "OEUM004090000000041101103",
+    "hourly_median": "OEUM004090000000041101108"
+   },
+   "below_2027_minimum_wage": false
+  },
+  {
+   "soc": "39-9031",
+   "title": "Exercise trainers and group fitness instructors",
+   "hourly_median": {
+    "low": 17.26,
+    "mid": 24.64,
+    "high": 43.41,
+    "unit": "USD/hour",
+    "status": "measured",
+    "source_name": "BLS OEWS 2025 wage data, shown on O*NET OnLine",
+    "source_url": "https://www.onetonline.org/link/localwages/39-9031.00?st=CA&zip=95814",
+    "source_date": "2025 (BLS May 2025)",
+    "note": "Low and high are the 10th and 90th percentiles"
+   },
+   "percentiles": {
+    "p10": 17.26,
+    "p25": 18.88,
+    "p50": 24.64,
+    "p75": 34.81,
+    "p90": 43.41
+   },
+   "hourly_mean": {
+    "low": null,
+    "mid": null,
+    "high": null,
+    "unit": "USD/hour",
+    "status": "unknown",
+    "source_name": null,
+    "source_url": null,
+    "source_date": null,
+    "note": "Mean not on the pages opened; fetch the series"
+   },
+   "series_ids": {
+    "hourly_mean": "OEUM004090000000039903103",
+    "hourly_median": "OEUM004090000000039903108"
+   },
+   "below_2027_minimum_wage": false
+  },
+  {
+   "soc": "39-5012",
+   "title": "Hairdressers, stylists, cosmetologists",
+   "hourly_median": {
+    "low": 16.64,
+    "mid": 17.69,
+    "high": 29.06,
+    "unit": "USD/hour",
+    "status": "measured",
+    "source_name": "BLS OEWS 2025 wage data, shown on O*NET OnLine",
+    "source_url": "https://www.onetonline.org/link/localwages/39-5012.00?st=CA&zip=95814",
+    "source_date": "2025 (BLS May 2025)",
+    "note": "Low and high are the 10th and 90th percentiles"
+   },
+   "percentiles": {
+    "p10": 16.64,
+    "p25": 17.06,
+    "p50": 17.69,
+    "p75": 21.32,
+    "p90": 29.06
+   },
+   "hourly_mean": {
+    "low": null,
+    "mid": null,
+    "high": null,
+    "unit": "USD/hour",
+    "status": "unknown",
+    "source_name": null,
+    "source_url": null,
+    "source_date": null,
+    "note": "Mean not on the pages opened; fetch the series"
+   },
+   "series_ids": {
+    "hourly_mean": "OEUM004090000000039501203",
+    "hourly_median": "OEUM004090000000039501208"
+   },
+   "below_2027_minimum_wage": false
+  },
+  {
+   "soc": "39-5011",
+   "title": "Barbers",
+   "hourly_median": {
+    "low": null,
+    "mid": null,
+    "high": null,
+    "unit": "USD/hour",
+    "status": "unknown",
+    "source_name": "BLS OEWS 2025 wage data, shown on O*NET OnLine",
+    "source_url": "https://www.onetonline.org/link/localwages/39-5011.00?st=CA&zip=95814",
+    "source_date": "2025 (BLS May 2025)",
+    "note": "BLS publishes no Sacramento figure on this page. California median is $18.45 (10th $17.26, 90th $33.43); label it as statewide if used"
+   },
+   "percentiles": {
+    "p10": null,
+    "p25": null,
+    "p50": null,
+    "p75": null,
+    "p90": null
+   },
+   "hourly_mean": {
+    "low": null,
+    "mid": null,
+    "high": null,
+    "unit": "USD/hour",
+    "status": "unknown",
+    "source_name": null,
+    "source_url": null,
+    "source_date": null,
+    "note": "Mean not on the pages opened; fetch the series"
+   },
+   "series_ids": {
+    "hourly_mean": "OEUM004090000000039501103",
+    "hourly_median": "OEUM004090000000039501108"
+   },
+   "below_2027_minimum_wage": false,
+   "california_fallback_hourly": {
+    "low": 17.26,
+    "mid": 18.45,
+    "high": 33.43,
+    "unit": "USD/hour",
+    "status": "measured",
+    "source_name": "BLS OEWS 2025 via O*NET OnLine",
+    "source_url": "https://www.onetonline.org/link/localwages/39-5011.00?st=CA&zip=95814",
+    "source_date": "2025",
+    "note": "Statewide, not Sacramento"
+   }
+  },
+  {
+   "soc": "39-5092",
+   "title": "Manicurists and pedicurists",
+   "hourly_median": {
+    "low": 16.6,
+    "mid": 16.99,
+    "high": 21.52,
+    "unit": "USD/hour",
+    "status": "measured",
+    "source_name": "BLS OEWS 2025 wage data, shown on O*NET OnLine",
+    "source_url": "https://www.onetonline.org/link/localwages/39-5092.00?st=CA&zip=95814",
+    "source_date": "2025 (BLS May 2025)",
+    "note": "Low and high are the 10th and 90th percentiles"
+   },
+   "percentiles": {
+    "p10": 16.6,
+    "p25": 16.65,
+    "p50": 16.99,
+    "p75": 17.79,
+    "p90": 21.52
+   },
+   "hourly_mean": {
+    "low": null,
+    "mid": null,
+    "high": null,
+    "unit": "USD/hour",
+    "status": "unknown",
+    "source_name": null,
+    "source_url": null,
+    "source_date": null,
+    "note": "Mean not on the pages opened; fetch the series"
+   },
+   "series_ids": {
+    "hourly_mean": "OEUM004090000000039509203",
+    "hourly_median": "OEUM004090000000039509208"
+   },
+   "below_2027_minimum_wage": true
+  },
+  {
+   "soc": "39-5094",
+   "title": "Skincare specialists",
+   "hourly_median": {
+    "low": 17.37,
+    "mid": 18.35,
+    "high": 33.25,
+    "unit": "USD/hour",
+    "status": "measured",
+    "source_name": "BLS OEWS 2025 wage data, shown on O*NET OnLine",
+    "source_url": "https://www.onetonline.org/link/localwages/39-5094.00?st=CA&zip=95814",
+    "source_date": "2025 (BLS May 2025)",
+    "note": "Low and high are the 10th and 90th percentiles"
+   },
+   "percentiles": {
+    "p10": 17.37,
+    "p25": 17.43,
+    "p50": 18.35,
+    "p75": 25.76,
+    "p90": 33.25
+   },
+   "hourly_mean": {
+    "low": null,
+    "mid": null,
+    "high": null,
+    "unit": "USD/hour",
+    "status": "unknown",
+    "source_name": null,
+    "source_url": null,
+    "source_date": null,
+    "note": "Mean not on the pages opened; fetch the series"
+   },
+   "series_ids": {
+    "hourly_mean": "OEUM004090000000039509403",
+    "hourly_median": "OEUM004090000000039509408"
+   },
+   "below_2027_minimum_wage": false
+  },
+  {
+   "soc": "31-9011",
+   "title": "Massage therapists",
+   "hourly_median": {
+    "low": 16.61,
+    "mid": 24.99,
+    "high": 43.04,
+    "unit": "USD/hour",
+    "status": "measured",
+    "source_name": "BLS OEWS 2025 wage data, shown on O*NET OnLine",
+    "source_url": "https://www.onetonline.org/link/localwages/31-9011.00?st=CA&zip=95814",
+    "source_date": "2025 (BLS May 2025)",
+    "note": "Low and high are the 10th and 90th percentiles"
+   },
+   "percentiles": {
+    "p10": 16.61,
+    "p25": 17.66,
+    "p50": 24.99,
+    "p75": 30.36,
+    "p90": 43.04
+   },
+   "hourly_mean": {
+    "low": null,
+    "mid": null,
+    "high": null,
+    "unit": "USD/hour",
+    "status": "unknown",
+    "source_name": null,
+    "source_url": null,
+    "source_date": null,
+    "note": "Mean not on the pages opened; fetch the series"
+   },
+   "series_ids": {
+    "hourly_mean": "OEUM004090000000031901103",
+    "hourly_median": "OEUM004090000000031901108"
+   },
+   "below_2027_minimum_wage": false
+  },
+  {
+   "soc": "39-9011",
+   "title": "Childcare workers",
+   "hourly_median": {
+    "low": 16.89,
+    "mid": 18.46,
+    "high": 23.78,
+    "unit": "USD/hour",
+    "status": "measured",
+    "source_name": "BLS OEWS 2025 wage data, shown on O*NET OnLine",
+    "source_url": "https://www.onetonline.org/link/localwages/39-9011.00?st=CA&zip=95814",
+    "source_date": "2025 (BLS May 2025)",
+    "note": "Low and high are the 10th and 90th percentiles"
+   },
+   "percentiles": {
+    "p10": 16.89,
+    "p25": 17.96,
+    "p50": 18.46,
+    "p75": 21.45,
+    "p90": 23.78
+   },
+   "hourly_mean": {
+    "low": null,
+    "mid": null,
+    "high": null,
+    "unit": "USD/hour",
+    "status": "unknown",
+    "source_name": null,
+    "source_url": null,
+    "source_date": null,
+    "note": "Mean not on the pages opened; fetch the series"
+   },
+   "series_ids": {
+    "hourly_mean": "OEUM004090000000039901103",
+    "hourly_median": "OEUM004090000000039901108"
+   },
+   "below_2027_minimum_wage": false
+  },
+  {
+   "soc": "25-2011",
+   "title": "Preschool teachers",
+   "hourly_median": {
+    "low": 18.16,
+    "mid": 21.28,
+    "high": 29.83,
+    "unit": "USD/hour",
+    "status": "measured",
+    "source_name": "BLS OEWS 2025 wage data, shown on O*NET OnLine",
+    "source_url": "https://www.onetonline.org/link/localwages/25-2011.00?st=CA&zip=95814",
+    "source_date": "2025 (BLS May 2025)",
+    "note": "Low and high are the 10th and 90th percentiles"
+   },
+   "percentiles": {
+    "p10": 18.16,
+    "p25": 18.49,
+    "p50": 21.28,
+    "p75": 22.9,
+    "p90": 29.83
+   },
+   "hourly_mean": {
+    "low": null,
+    "mid": null,
+    "high": null,
+    "unit": "USD/hour",
+    "status": "unknown",
+    "source_name": null,
+    "source_url": null,
+    "source_date": null,
+    "note": "Mean not on the pages opened; fetch the series"
+   },
+   "series_ids": {
+    "hourly_mean": "OEUM004090000000025201103",
+    "hourly_median": "OEUM004090000000025201108"
+   },
+   "below_2027_minimum_wage": false
+  },
+  {
+   "soc": "11-9031",
+   "title": "Preschool and daycare administrators",
+   "hourly_median": {
+    "low": 20.94,
+    "mid": 32.23,
+    "high": 45.76,
+    "unit": "USD/hour",
+    "status": "measured",
+    "source_name": "BLS OEWS 2025 wage data, shown on O*NET OnLine",
+    "source_url": "https://www.onetonline.org/link/localwages/11-9031.00?st=CA&zip=95814",
+    "source_date": "2025 (BLS May 2025)",
+    "note": "Low and high are the 10th and 90th percentiles"
+   },
+   "percentiles": {
+    "p10": 20.94,
+    "p25": 24.22,
+    "p50": 32.23,
+    "p75": 36.63,
+    "p90": 45.76
+   },
+   "hourly_mean": {
+    "low": null,
+    "mid": null,
+    "high": null,
+    "unit": "USD/hour",
+    "status": "unknown",
+    "source_name": null,
+    "source_url": null,
+    "source_date": null,
+    "note": "Mean not on the pages opened; fetch the series"
+   },
+   "series_ids": {
+    "hourly_mean": "OEUM004090000000011903103",
+    "hourly_median": "OEUM004090000000011903108"
+   },
+   "below_2027_minimum_wage": false
+  },
+  {
+   "soc": "25-3041",
+   "title": "Tutors",
+   "hourly_median": {
+    "low": 17.23,
+    "mid": 21.15,
+    "high": 29.96,
+    "unit": "USD/hour",
+    "status": "measured",
+    "source_name": "BLS OEWS 2025 wage data, shown on O*NET OnLine",
+    "source_url": "https://www.onetonline.org/link/localwages/25-3041.00?st=CA&zip=95814",
+    "source_date": "2025 (BLS May 2025)",
+    "note": "Low and high are the 10th and 90th percentiles"
+   },
+   "percentiles": {
+    "p10": 17.23,
+    "p25": 19.12,
+    "p50": 21.15,
+    "p75": 22.73,
+    "p90": 29.96
+   },
+   "hourly_mean": {
+    "low": null,
+    "mid": null,
+    "high": null,
+    "unit": "USD/hour",
+    "status": "unknown",
+    "source_name": null,
+    "source_url": null,
+    "source_date": null,
+    "note": "Mean not on the pages opened; fetch the series"
+   },
+   "series_ids": {
+    "hourly_mean": "OEUM004090000000025304103",
+    "hourly_median": "OEUM004090000000025304108"
+   },
+   "below_2027_minimum_wage": false
+  },
+  {
+   "soc": "51-6011",
+   "title": "Laundry and dry-cleaning workers",
+   "hourly_median": {
+    "low": 17.04,
+    "mid": 18.31,
+    "high": 21.5,
+    "unit": "USD/hour",
+    "status": "measured",
+    "source_name": "BLS OEWS 2025 wage data, shown on O*NET OnLine",
+    "source_url": "https://www.onetonline.org/link/localwages/51-6011.00?st=CA&zip=95814",
+    "source_date": "2025 (BLS May 2025)",
+    "note": "Low and high are the 10th and 90th percentiles"
+   },
+   "percentiles": {
+    "p10": 17.04,
+    "p25": 17.69,
+    "p50": 18.31,
+    "p75": 19.85,
+    "p90": 21.5
+   },
+   "hourly_mean": {
+    "low": null,
+    "mid": null,
+    "high": null,
+    "unit": "USD/hour",
+    "status": "unknown",
+    "source_name": null,
+    "source_url": null,
+    "source_date": null,
+    "note": "Mean not on the pages opened; fetch the series"
+   },
+   "series_ids": {
+    "hourly_mean": "OEUM004090000000051601103",
+    "hourly_median": "OEUM004090000000051601108"
+   },
+   "below_2027_minimum_wage": false
+  },
+  {
+   "soc": "53-7061",
+   "title": "Cleaners of vehicles and equipment",
+   "hourly_median": {
+    "low": 17.13,
+    "mid": 18.12,
+    "high": 23.06,
+    "unit": "USD/hour",
+    "status": "measured",
+    "source_name": "BLS OEWS 2025 wage data, shown on O*NET OnLine",
+    "source_url": "https://www.onetonline.org/link/localwages/53-7061.00?st=CA&zip=95814",
+    "source_date": "2025 (BLS May 2025)",
+    "note": "Low and high are the 10th and 90th percentiles"
+   },
+   "percentiles": {
+    "p10": 17.13,
+    "p25": 17.51,
+    "p50": 18.12,
+    "p75": 20.88,
+    "p90": 23.06
+   },
+   "hourly_mean": {
+    "low": null,
+    "mid": null,
+    "high": null,
+    "unit": "USD/hour",
+    "status": "unknown",
+    "source_name": null,
+    "source_url": null,
+    "source_date": null,
+    "note": "Mean not on the pages opened; fetch the series"
+   },
+   "series_ids": {
+    "hourly_mean": "OEUM004090000000053706103",
+    "hourly_median": "OEUM004090000000053706108"
+   },
+   "below_2027_minimum_wage": false
+  },
+  {
+   "soc": "43-4171",
+   "title": "Receptionists and information clerks",
+   "hourly_median": {
+    "low": 17.01,
+    "mid": 21.7,
+    "high": 36.8,
+    "unit": "USD/hour",
+    "status": "measured",
+    "source_name": "BLS OEWS 2025 wage data, shown on O*NET OnLine",
+    "source_url": "https://www.onetonline.org/link/localwages/43-4171.00?st=CA&zip=95814",
+    "source_date": "2025 (BLS May 2025)",
+    "note": "Low and high are the 10th and 90th percentiles"
+   },
+   "percentiles": {
+    "p10": 17.01,
+    "p25": 18.44,
+    "p50": 21.7,
+    "p75": 26.1,
+    "p90": 36.8
+   },
+   "hourly_mean": {
+    "low": null,
+    "mid": null,
+    "high": null,
+    "unit": "USD/hour",
+    "status": "unknown",
+    "source_name": null,
+    "source_url": null,
+    "source_date": null,
+    "note": "Mean not on the pages opened; fetch the series"
+   },
+   "series_ids": {
+    "hourly_mean": "OEUM004090000000043417103",
+    "hourly_median": "OEUM004090000000043417108"
+   },
+   "below_2027_minimum_wage": false
+  }
+ ],
+ "use_note": "Raise every wage to at least the minimum wage in force. May 2025 wages at the bottom of the range are now below the 2027 minimum of $17.40.",
+ "all_occupations_hourly_mean": {
+  "low": null,
+  "mid": 37.09,
+  "high": null,
+  "unit": "USD/hour",
+  "status": "measured",
+  "source_name": "BLS Western region news release",
+  "source_url": "https://www.bls.gov/regions/west/news-release/2026/occupationalemploymentandwages_sacramento_20260709.htm",
+  "source_date": "2026-07-09",
+  "note": "May 2025"
+ },
+ "series_id_format": {
+  "layout": "OE + U + M + 7-digit area 0040900 + 6-digit industry 000000 + 6-digit occupation + 2-digit data type = 25 characters",
+  "correction": "The pattern in the task, OEUM004090000000<SOC>03, is one zero short. Correct: OEUM0040900000000<SOC>03",
+  "verified": "Field lengths checked against BLS oe.txt. Data types 03 (hourly mean) and 08 (hourly median) are NOT confirmed on a page opened, and no series was fetched: the API refused my fetch tool (robots rule). Check returned values against the medians here in the first GitHub Actions run",
+  "source": [
+   {
+    "name": "BLS OEWS time-series documentation",
+    "url": "https://download.bls.gov/pub/time.series/oe/oe.txt",
+    "date": null,
+    "opened": true
+   }
+  ]
+ },
+ "minimum_wage": {
+  "california_2026": {
+   "low": 16.9,
+   "mid": 16.9,
+   "high": 16.9,
+   "unit": "USD/hour",
+   "status": "measured",
+   "source_name": "California DIR news release 2026-106",
+   "source_url": "https://dir.ca.gov/DIRNews/2026/2026-106.html",
+   "source_date": "2026-12-28",
+   "note": ""
+  },
+  "california_2027": {
+   "low": 17.4,
+   "mid": 17.4,
+   "high": 17.4,
+   "unit": "USD/hour",
+   "status": "measured",
+   "source_name": "California DIR news release 2026-106",
+   "source_url": "https://dir.ca.gov/DIRNews/2026/2026-106.html",
+   "source_date": "2026-12-28",
+   "note": "Effective 2027-01-01"
+  },
+  "exempt_salary_2027": {
+   "low": 72384,
+   "mid": 72384,
+   "high": 72384,
+   "unit": "USD/year",
+   "status": "measured",
+   "source_name": "California DIR news release 2026-106",
+   "source_url": "https://dir.ca.gov/DIRNews/2026/2026-106.html",
+   "source_date": "2026-12-28",
+   "note": ""
+  },
+  "fast_food": {
+   "low": 20,
+   "mid": 20,
+   "high": 20,
+   "unit": "USD/hour",
+   "status": "measured",
+   "source_name": "California DIR fast food minimum wage FAQ",
+   "source_url": "https://www.dir.ca.gov/dlse/Fast-Food-Minimum-Wage-FAQ.htm",
+   "source_date": "2024-09",
+   "note": "Since 2024-04-01. The Council page shows no later increase, but neither page is clearly dated late 2026, so re-check"
+  },
+  "fast_food_applies_to": "Limited-service restaurants in chains of at least 60 locations nationwide, franchisees included, earning over half of revenue from food and drink eaten right away. Coffee shops can be covered if they meet the chain test. A single independent shop is not covered, but competes for the same workers. Some bakeries and in-grocery restaurants are exempt.",
+  "sources": [
+   {
+    "name": "California DIR news release 2026-106",
+    "url": "https://dir.ca.gov/DIRNews/2026/2026-106.html",
+    "date": "2026-12-28",
+    "opened": true
+   },
+   {
+    "name": "California DIR fast food minimum wage FAQ",
+    "url": "https://www.dir.ca.gov/dlse/Fast-Food-Minimum-Wage-FAQ.htm",
+    "date": "2024-09",
+    "opened": true
+   },
+   {
+    "name": "California DIR Fast Food Council page",
+    "url": "https://dir.ca.gov/AB1228/AB1228.html",
+    "date": "2026-03",
+    "opened": true
+   }
+  ]
+ },
+ "employer_payroll_taxes": {
+  "social_security": {
+   "low": 0.062,
+   "mid": 0.062,
+   "high": 0.062,
+   "unit": "share of wages",
+   "status": "measured",
+   "source_name": "IRS Tax Topic 751",
+   "source_url": "https://www.irs.gov/taxtopics/tc751",
+   "source_date": "2026-12-17",
+   "note": "Employer half, up to $192,300 per worker in 2027"
+  },
+  "medicare": {
+   "low": 0.0145,
+   "mid": 0.0145,
+   "high": 0.0145,
+   "unit": "share of wages",
+   "status": "measured",
+   "source_name": "IRS Tax Topic 751",
+   "source_url": "https://www.irs.gov/taxtopics/tc751",
+   "source_date": "2026-12-17",
+   "note": "Employer half"
+  },
+  "california_ui_new_employer": {
+   "low": 0.034,
+   "mid": 0.034,
+   "high": 0.034,
+   "unit": "share of first $7,000 per worker per year",
+   "status": "measured",
+   "source_name": "California EDD rates and withholding",
+   "source_url": "https://edd.ca.gov/en/Payroll_taxes/Rates_and_Withholding/",
+   "source_date": "2026-2027 rates",
+   "note": "New employer rate for 2-3 years; then 1.5%-6.2%"
+  },
+  "california_ett": {
+   "low": 0.001,
+   "mid": 0.001,
+   "high": 0.001,
+   "unit": "share of first $7,000 per worker per year",
+   "status": "measured",
+   "source_name": "California EDD rates and withholding",
+   "source_url": "https://edd.ca.gov/en/Payroll_taxes/Rates_and_Withholding/",
+   "source_date": "2026-2027 rates",
+   "note": ""
+  },
+  "futa_2026_california": {
+   "low": 0.021,
+   "mid": 0.021,
+   "high": 0.021,
+   "unit": "share of first $7,000 per worker per year",
+   "status": "estimated",
+   "source_name": "PayrollOrg: California FUTA credit reduction 2026",
+   "source_url": "https://payroll.org/news-resources/news/news-detail/2026/11/13/california-faces-futa-credit-reduction-for-2026",
+   "source_date": "2026-11-13",
+   "note": "0.6% net rate plus 1.5% credit reduction = $147 per worker; IRS Topic 759 for base rate"
+  },
+  "futa_2027_california": {
+   "low": 0.006,
+   "mid": 0.024,
+   "high": 0.024,
+   "unit": "share of first $7,000 per worker per year",
+   "status": "assumed",
+   "source_name": "IRS Tax Topic 759",
+   "source_url": "https://www.irs.gov/taxtopics/tc759",
+   "source_date": "2026-11-09",
+   "note": "ASSUMED. Not yet set. High assumes the reduction grows by 0.3 points as in a further year of unpaid state loan; low assumes the loan is repaid"
+  },
+  "sdi": {
+   "low": 0.013,
+   "mid": 0.014,
+   "high": 0.014,
+   "unit": "share of wages, WITHHELD FROM WORKERS",
+   "status": "measured",
+   "source_name": "California EDD rates and withholding",
+   "source_url": "https://edd.ca.gov/en/Payroll_taxes/Rates_and_Withholding/",
+   "source_date": "2026-2027 rates",
+   "note": "1.3% in 2026, 1.4% in 2027, no wage cap; not an employer cost"
+  },
+  "combined_estimate": {
+   "low": 0.0873,
+   "mid": 0.0982,
+   "high": 0.12,
+   "unit": "share of wages",
+   "status": "estimated",
+   "source_name": "California EDD rates and withholding",
+   "source_url": "https://edd.ca.gov/en/Payroll_taxes/Rates_and_Withholding/",
+   "source_date": "2026-2027 rates",
+   "note": "Arithmetic: 7.65% plus $392 per worker per year. Low is a full-time worker at $17.40, mid is 20 hours a week; high is judgement for staff turnover, since the $392 restarts with each hire. Excludes workers' compensation"
+  }
+ },
+ "workers_compensation": {
+  "note": "Rates are per $100 of payroll. No current rate by class was opened. The state insurance department publishes base rates by class in Excel files (March 2026 edition listed) that need downloading by hand.",
+  "statewide_average_benchmark": {
+   "low": 1.65,
+   "mid": 1.65,
+   "high": 1.65,
+   "unit": "USD per $100 payroll",
+   "status": "measured",
+   "source_name": "California Insurance Commissioner decision, Sept 1 2026 benchmark",
+   "source_url": "https://www.insurance.ca.gov/0400-news/0100-press-releases/2026/upload/Workers-Comp-Decision-and-Order-7-10-26.pdf",
+   "source_date": "2026-07-10",
+   "note": "All industries, from 2026-09-01; claims cost only, before insurer expenses"
+  },
+  "class_9079_restaurants": {
+   "low": 2.56,
+   "mid": 2.56,
+   "high": 2.56,
+   "unit": "USD per $100 payroll",
+   "status": "measured",
+   "source_name": "WCIRB restaurant industry profile",
+   "source_url": "https://www.wcirb.com/sites/default/files/documents/wcirb-industryprofile-restaurants_0.pdf",
+   "source_date": "rates effective 2021-09-01",
+   "note": "OLD: 2021 advisory rate, claims cost only"
+  },
+  "class_8078_beverage_and_sandwich_shops": {
+   "low": 1.29,
+   "mid": 1.29,
+   "high": 1.29,
+   "unit": "USD per $100 payroll",
+   "status": "measured",
+   "source_name": "WCIRB restaurant industry profile",
+   "source_url": "https://www.wcirb.com/sites/default/files/documents/wcirb-industryprofile-restaurants_0.pdf",
+   "source_date": "rates effective 2021-09-01",
+   "note": "OLD: 2021 advisory rate, claims cost only; closest match for coffee"
+  },
+  "fitness": {
+   "low": null,
+   "mid": null,
+   "high": null,
+   "unit": "USD per $100 payroll",
+   "status": "unknown",
+   "source_name": null,
+   "source_url": null,
+   "source_date": null,
+   "note": "No California rate found; class code to be confirmed with an insurer"
+  },
+  "retail_convenience": {
+   "low": null,
+   "mid": null,
+   "high": null,
+   "unit": "USD per $100 payroll",
+   "status": "unknown",
+   "source_name": null,
+   "source_url": null,
+   "source_date": null,
+   "note": "No California rate found; class code to be confirmed with an insurer"
+  },
+  "salon_barber": {
+   "low": null,
+   "mid": null,
+   "high": null,
+   "unit": "USD per $100 payroll",
+   "status": "unknown",
+   "source_name": null,
+   "source_url": null,
+   "source_date": null,
+   "note": "No California rate found; class code to be confirmed with an insurer"
+  },
+  "spa_massage": {
+   "low": null,
+   "mid": null,
+   "high": null,
+   "unit": "USD per $100 payroll",
+   "status": "unknown",
+   "source_name": null,
+   "source_url": null,
+   "source_date": null,
+   "note": "No California rate found; class code to be confirmed with an insurer"
+  },
+  "childcare": {
+   "low": null,
+   "mid": null,
+   "high": null,
+   "unit": "USD per $100 payroll",
+   "status": "unknown",
+   "source_name": null,
+   "source_url": null,
+   "source_date": null,
+   "note": "No California rate found; class code to be confirmed with an insurer"
+  },
+  "tutoring": {
+   "low": null,
+   "mid": null,
+   "high": null,
+   "unit": "USD per $100 payroll",
+   "status": "unknown",
+   "source_name": null,
+   "source_url": null,
+   "source_date": null,
+   "note": "No California rate found; class code to be confirmed with an insurer"
+  },
+  "laundromat": {
+   "low": null,
+   "mid": null,
+   "high": null,
+   "unit": "USD per $100 payroll",
+   "status": "unknown",
+   "source_name": null,
+   "source_url": null,
+   "source_date": null,
+   "note": "No California rate found; class code to be confirmed with an insurer"
+  },
+  "car_wash": {
+   "low": null,
+   "mid": null,
+   "high": null,
+   "unit": "USD per $100 payroll",
+   "status": "unknown",
+   "source_name": null,
+   "source_url": null,
+   "source_date": null,
+   "note": "No California rate found; class code to be confirmed with an insurer"
+  },
+  "planning_default_all_types": {
+   "low": 1.5,
+   "mid": 3,
+   "high": 6,
+   "unit": "USD per $100 payroll",
+   "status": "assumed",
+   "source_name": "California Insurance Commissioner decision, Sept 1 2026 benchmark",
+   "source_url": "https://www.insurance.ca.gov/0400-news/0100-press-releases/2026/upload/Workers-Comp-Decision-and-Order-7-10-26.pdf",
+   "source_date": "2026-07-10",
+   "note": "ASSUMED. Low is near the statewide claims-only average; mid and high allow for insurer expenses, new-business pricing and physical trades. Get a quote"
+  },
+  "base_rate_files_page": "https://www.insurance.ca.gov/01-consumers/105-type/9-compare-prem/wc-rate/"
+ },
+ "sources": [
+  {
+   "name": "California DIR news release 2026-106",
+   "url": "https://dir.ca.gov/DIRNews/2026/2026-106.html",
+   "date": "2026-12-28",
+   "opened": true
+  },
+  {
+   "name": "California DIR fast food minimum wage FAQ",
+   "url": "https://www.dir.ca.gov/dlse/Fast-Food-Minimum-Wage-FAQ.htm",
+   "date": "2024-09",
+   "opened": true
+  },
+  {
+   "name": "California DIR Fast Food Council page",
+   "url": "https://dir.ca.gov/AB1228/AB1228.html",
+   "date": "2026-03",
+   "opened": true
+  },
+  {
+   "name": "California EDD rates and withholding",
+   "url": "https://edd.ca.gov/en/Payroll_taxes/Rates_and_Withholding/",
+   "date": "2026-2027 rates",
+   "opened": true
+  },
+  {
+   "name": "IRS Tax Topic 751",
+   "url": "https://www.irs.gov/taxtopics/tc751",
+   "date": "2026-12-17",
+   "opened": true
+  },
+  {
+   "name": "IRS Tax Topic 759",
+   "url": "https://www.irs.gov/taxtopics/tc759",
+   "date": "2026-11-09",
+   "opened": true
+  },
+  {
+   "name": "PayrollOrg: California FUTA credit reduction 2026",
+   "url": "https://payroll.org/news-resources/news/news-detail/2026/11/13/california-faces-futa-credit-reduction-for-2026",
+   "date": "2026-11-13",
+   "opened": true
+  },
+  {
+   "name": "California Insurance Commissioner decision, Sept 1 2026 benchmark",
+   "url": "https://www.insurance.ca.gov/0400-news/0100-press-releases/2026/upload/Workers-Comp-Decision-and-Order-7-10-26.pdf",
+   "date": "2026-07-10",
+   "opened": true
+  },
+  {
+   "name": "WCIRB restaurant industry profile",
+   "url": "https://www.wcirb.com/sites/default/files/documents/wcirb-industryprofile-restaurants_0.pdf",
+   "date": "rates effective 2021-09-01",
+   "opened": true
+  },
+  {
+   "name": "BLS OEWS time-series documentation",
+   "url": "https://download.bls.gov/pub/time.series/oe/oe.txt",
+   "date": null,
+   "opened": true
+  }
+ ]
+}

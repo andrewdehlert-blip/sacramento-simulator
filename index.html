@@ -1,30 +1,80 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Sacramento Simulator</title>
-  <style>
-    body {
-      font-family: system-ui, -apple-system, sans-serif;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      margin: 0;
-      background: #0f172a;
-      color: #f8fafc;
-      text-align: center;
-    }
-    main { padding: 2rem; max-width: 560px; }
-    h1 { font-size: 2.25rem; margin-bottom: 0.5rem; }
-    p { color: #cbd5e1; font-size: 1.1rem; line-height: 1.6; }
-  </style>
+  <meta name="description" content="Watch simulated people move through Downtown and Midtown Sacramento, hour by hour. First draft, not tested.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob: https://tiles.openfreemap.org; font-src 'self'; connect-src 'self' https://tiles.openfreemap.org; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" href="lib/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="lib/maplibre-gl.css">
+  <link rel="stylesheet" href="css/app.css">
+  <script src="js/app.js" type="module"></script>
 </head>
 <body>
-  <main>
-    <h1>Sacramento Simulator</h1>
-    <p>Coming soon.</p>
+  <main id="stage">
+    <div id="map" role="application" aria-label="Map of Downtown and Midtown Sacramento"></div>
+    <canvas id="people" aria-hidden="true"></canvas>
+
+    <header id="title">
+      <h1>Sacramento, hour by hour</h1>
+      <p class="draft"><strong>First draft, not tested.</strong> Simulated people, estimates only.</p>
+    </header>
+
+    <aside id="panel" aria-label="Watch">
+      <button id="panel-toggle" aria-expanded="true" aria-controls="panel-body">Watch</button>
+      <div id="panel-body">
+        <section aria-labelledby="who-h">
+          <h2 id="who-h">People in the area now</h2>
+          <ul id="who"></ul>
+          <p class="fine" id="stands"></p>
+        </section>
+        <section aria-labelledby="street-h">
+          <h2 id="street-h">Shade the streets by</h2>
+          <div class="seg" role="radiogroup" aria-labelledby="street-h" id="shade">
+            <button role="radio" aria-checked="true" data-v="foot">Foot traffic</button><button role="radio" aria-checked="false" data-v="car">Cars</button><button role="radio" aria-checked="false" data-v="none">Nothing</button>
+          </div>
+          <div id="key" aria-hidden="true"><i></i><span>Quiet</span><span>Busy</span></div>
+          <p class="fine" id="shade-note"></p>
+        </section>
+        <section id="street" aria-live="polite"><p class="hint">Tap a street to see its day.</p></section>
+        <p class="fine foot"><button id="about-open" class="link">How this works</button> <a href="sources.html">Sources and licenses</a></p>
+      </div>
+    </aside>
+
+    <section id="clock" aria-label="Time of day">
+      <div id="clock-row">
+        <button id="play" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="play-icon" d="M7 4l13 8-13 8z"/></svg></button>
+        <output id="time" for="scrub">7:00 am</output>
+        <div class="seg" role="radiogroup" aria-label="Day" id="day">
+          <button role="radio" aria-checked="true" data-v="weekday">Weekday</button><button role="radio" aria-checked="false" data-v="saturday">Saturday</button>
+        </div>
+        <button id="speed" aria-label="Speed: normal. Change speed">1×</button>
+      </div>
+      <div id="sky">
+        <canvas id="sky-canvas" aria-hidden="true"></canvas>
+        <input id="scrub" type="range" min="240" max="1679" step="1" value="420" aria-label="Time of day">
+      </div>
+    </section>
+    <p id="note" role="status" hidden></p>
   </main>
+
+  <dialog id="about" aria-labelledby="about-h">
+    <h2 id="about-h">How this works</h2>
+    <p>Every resident of Downtown and Midtown is created to match Census totals for their block group. Workers come from Census home-to-work records. Visitors are people from the rest of the region on an errand, a meal or a night out. Each one gets a day, and walks or drives along real streets.</p>
+    <p>The dots are a sample of 2,000 of them. Bright dots are moving. Faint dots are at home, at work or inside a shop.</p>
+    <h3>What is not reliable yet</h3>
+    <ul>
+      <li><strong>Foot traffic is untested.</strong> Of the city’s 25,164 street counts, only 35 recorded anyone on foot, all from 2013 to 2015. That is too few and too old to check against.</li>
+      <li><strong>Cars run low.</strong> Streets rank much as they do in the city’s own counts, but the totals come out at about 40% of them. Compare streets with each other; don’t use the numbers.</li>
+      <li><strong>Habits are assumed.</strong> How often people go out, where they stop and how many work from home are our assumptions. Hotel guests, big events and people passing through from other regions are missing.</li>
+      <li>Race and ethnicity are not used anywhere.</li>
+    </ul>
+    <p>All figures are estimates, not financial advice.</p>
+    <p id="built" class="fine"></p>
+    <form method="dialog"><button>Close</button></form>
+  </dialog>
+  <noscript><p id="noscript">This page needs JavaScript to draw the map.</p></noscript>
 </body>
 </html>

@@ -1,0 +1,202 @@
+import { createMap } from "./map.js";
+import { decode, whereIs } from "./people.js";
+import { lightAt, SUNRISE, SUNSET } from "./light.js";
+
+const $ = (id) => document.getElementById(id);
+const DATA = "data/site/";
+const load = async (f) => { const r = await fetch(DATA + f, { cache: "no-cache" }); if (!r.ok) throw new Error(`${f} did not load (${r.status})`); return r.json(); };
+const COLORS = ["#35c2a6", "#f4b92f", "#ab9bff", "#ff7a5c"], DAYCOLORS = ["#0b8a74", "#c98500", "#6a55d8", "#dd4322"];
+const LABEL = { resident: "Residents", worker: "Workers", student: "Students", visitor: "Visitors" };
+const KINDS = Object.keys(LABEL);
+const START = 240, END = 1680;
+const SPEEDS = [[.5, "½×", "slow"], [1, "1×", "normal"], [3, "3×", "fast"]];
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const S = { t: 420, day: "weekday", playing: !calm, speed: 1, shade: "foot", show: [true, true, true, true], street: null };
+let meta, streets, people = {}, M, dirty = true;
+
+const clockText = (t) => { const h = Math.floor(t / 60) % 24, m = Math.floor(t % 60); return `${h % 12 || 12}:${String(m).padStart(2, "0")} ${h < 12 ? "am" : "pm"}`; };
+const hourText = (h) => `${h % 12 || 12} ${h % 24 < 12 ? "am" : "pm"}`;
+function present(kind, t) {
+  const a = meta.present[S.day][kind], x = ((t / 60 - .5) + 24) % 24, i = Math.floor(x), f = x - i;
+  return a[i] * (1 - f) + a[(i + 1) % 24] * f;
+}
+function note(text) { $("note").textContent = text; $("note").hidden = !text; if (text) setTimeout(() => { $("note").hidden = true; }, 9000); }
+
+// ---------------------------------------------------------------- drawing the people
+const canvas = $("people"), ctx = canvas.getContext("2d");
+const out = { x: 0, y: 0, moving: false, mode: 0 }, was = { x: 0, y: 0, moving: false, mode: 0 };
+function resize() {
+  const d = Math.min(devicePixelRatio || 1, 2);
+  canvas.width = innerWidth * d; canvas.height = innerHeight * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+  drawSky(); dirty = true;
+}
+/** Screen position from map position. A projective fit through the map's own corners is exact and much quicker than asking the map 2,000 times. */
+function projector() {
+  const m = M.map, c = m.getCenter(), at = (lon, lat) => m.project([lon, lat]);
+  const R = Math.PI / 180, X = (l) => (l + 180) / 360, Y = (l) => (1 - Math.asinh(Math.tan(l * R)) / Math.PI) / 2;
+  const s = .004, src = [[c.lng - s, c.lat - s], [c.lng + s, c.lat - s], [c.lng + s, c.lat + s], [c.lng - s, c.lat + s]];
+  const ox = X(c.lng), oy = Y(c.lat), k = 1e5, A = [];
+  for (const [lon, lat] of src) {
+    const p = at(lon, lat), x = (X(lon) - ox) * k, y = (Y(lat) - oy) * k;
+    A.push([x, y, 1, 0, 0, 0, -p.x * x, -p.x * y, p.x], [0, 0, 0, x, y, 1, -p.y * x, -p.y * y, p.y]);
+  }
+  for (let i = 0; i < 8; i++) {
+    let b = i; for (let r = i + 1; r < 8; r++) if (Math.abs(A[r][i]) > Math.abs(A[b][i])) b = r;
+    [A[i], A[b]] = [A[b], A[i]];
+    for (let r = 0; r < 8; r++) if (r !== i) { const f = A[r][i] / A[i][i]; for (let q = i; q < 9; q++) A[r][q] -= f * A[i][q]; }
+  }
+  const h = A.map((r, i) => r[8] / r[i]);
+  return (x, y, o) => { x = (x - ox) * k; y = (y - oy) * k; const w = h[6] * x + h[7] * y + 1; o.sx = (h[0] * x + h[1] * y + h[2]) / w; o.sy = (h[3] * x + h[4] * y + h[5]) / w; };
+}
+function drawPeople(light) {
+  const W = innerWidth, H = innerHeight, P = projector(), z = M.map.getZoom(), dark = light.night > .5, col = dark ? COLORS : DAYCOLORS;
+  const r = Math.max(2.4, Math.min(6.5, 3.3 * 2 ** ((z - 14) * .5)));
+  ctx.clearRect(0, 0, W, H);
+  const still = [[], [], [], []], go = [[], [], [], []];
+  for (const p of people[S.day]) {
+    if (!S.show[p.kind] || !whereIs(p, S.t, out)) continue;
+    P(out.x, out.y, out);
+    if (out.sx < -20 || out.sy < -20 || out.sx > W + 20 || out.sy > H + 20) continue;
+    if (!out.moving) { still[p.kind].push(out.sx, out.sy); continue; }
+    const { sx, sy, mode } = out;
+    let tx = sx, ty = sy;
+    if (whereIs(p, S.t - (mode === 0 ? 1.6 : .22), was) && was.moving) { P(was.x, was.y, was); tx = was.sx; ty = was.sy; }
+    go[p.kind].push(sx, sy, tx, ty, mode);
+  }
+  for (let k = 0; k < 4; k++) {
+    ctx.fillStyle = col[k]; ctx.globalAlpha = dark ? .62 : .5; ctx.beginPath();
+    const s = still[k], q = r * .58;
+    for (let i = 0; i < s.length; i += 2) { ctx.moveTo(s[i] + q, s[i + 1]); ctx.arc(s[i], s[i + 1], q, 0, 6.283); }
+    ctx.fill();
+  }
+  ctx.lineCap = "round";
+  for (let k = 0; k < 4; k++) {
+    const g = go[k];
+    ctx.strokeStyle = col[k]; ctx.globalAlpha = .5; ctx.lineWidth = r * .9; ctx.beginPath();
+    for (let i = 0; i < g.length; i += 5) if (Math.hypot(g[i] - g[i + 2], g[i + 1] - g[i + 3]) < 160) { ctx.moveTo(g[i + 2], g[i + 3]); ctx.lineTo(g[i], g[i + 1]); }
+    ctx.stroke();
+    ctx.globalAlpha = 1; ctx.fillStyle = col[k]; ctx.strokeStyle = dark ? "#0c1b26" : "#fff"; ctx.lineWidth = 1; ctx.beginPath();
+    for (let i = 0; i < g.length; i += 5) {
+      if (g[i + 4] === 0 || g[i + 4] === 3) { ctx.moveTo(g[i] + r, g[i + 1]); ctx.arc(g[i], g[i + 1], r, 0, 6.283); } else ctx.rect(g[i] - r * .95, g[i + 1] - r * .95, r * 1.9, r * 1.9);
+    }
+    ctx.fill(); ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+}
+
+// ---------------------------------------------------------------- the sky clock
+let skyBase = null;
+function drawSky() {
+  if (!meta) return;
+  const c = $("sky-canvas"), d = Math.min(devicePixelRatio || 1, 2), W = c.clientWidth, H = c.clientHeight;
+  if (!W) return;
+  c.width = W * d; c.height = H * d;
+  const g = c.getContext("2d"); g.setTransform(d, 0, 0, d, 0, 0);
+  for (let x = 0; x < W; x++) {
+    const L = lightAt(START + x / W * (END - START)), s = g.createLinearGradient(0, 0, 0, H);
+    s.addColorStop(0, L.skyHigh); s.addColorStop(1, L.skyLow); g.fillStyle = s; g.fillRect(x, 0, 1.5, H);
+  }
+  // how many people are in the area, stacked by who they are, on one scale for both days
+  const all = Object.values(meta.present), max = Math.max(...all.flatMap((p) => p.resident.map((_, h) => KINDS.reduce((s, k) => s + p[k][h], 0))));
+  const n = 144, sum = new Array(n + 1).fill(0);
+  KINDS.forEach((k, j) => {
+    g.beginPath();
+    for (let i = 0; i <= n; i++) g.lineTo(i / n * W, H - sum[i] / max * H * .8);
+    for (let i = n; i >= 0; i--) { sum[i] += present(k, START + i / n * (END - START)); g.lineTo(i / n * W, H - sum[i] / max * H * .8); }
+    g.closePath(); g.fillStyle = COLORS[j]; g.globalAlpha = .9; g.fill(); g.globalAlpha = 1;
+  });
+  g.font = "13px Atkinson, sans-serif"; g.textBaseline = "top";
+  for (const h of W > 560 ? [6, 9, 12, 15, 18, 21, 24] : [6, 12, 18, 24]) {
+    const x = (h * 60 - START) / (END - START) * W, day = lightAt(h * 60).night < .3;
+    g.fillStyle = day ? "#12343b" : "#e9f3f1"; g.textAlign = "center"; g.fillText(hourText(h), x, 3);
+  }
+  skyBase = g.getImageData(0, 0, c.width, c.height);
+  drawHand();
+}
+function drawHand() {
+  if (!skyBase) return;
+  const c = $("sky-canvas"), g = c.getContext("2d"), W = c.clientWidth, H = c.clientHeight, x = (S.t - START) / (END - START) * W;
+  g.putImageData(skyBase, 0, 0);
+  g.fillStyle = "rgba(18,52,59,.9)"; g.fillRect(x - 2.5, 0, 5, H); g.fillStyle = "#fff"; g.fillRect(x - 1, 0, 2, H);
+  const sun = S.t > SUNRISE && S.t < SUNSET;
+  g.beginPath(); g.arc(Math.min(W - 9, Math.max(9, x)), H - 12, 7.5, 0, 6.283); g.fillStyle = sun ? "#ffd84d" : "#f3f6ff"; g.fill(); g.lineWidth = 2; g.strokeStyle = "#12343b"; g.stroke();
+}
+
+// ---------------------------------------------------------------- panel
+function renderWho() {
+  $("who").innerHTML = KINDS.map((k, i) => `<li><button aria-pressed="${S.show[i]}" data-i="${i}"><i class="k${i}"></i><span>${LABEL[k]}</span><b></b></button></li>`).join("");
+  $("who").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; const i = +b.dataset.i; S.show[i] = !S.show[i]; b.setAttribute("aria-pressed", S.show[i]); dirty = true; };
+  $("stands").textContent = `Estimated. Each dot stands for about ${people[S.day].standsFor} people. Circles walk or bike, squares drive or ride transit. Tap a group to hide it.`;
+}
+function updateWho() { [...$("who").querySelectorAll("b")].forEach((b, i) => { const v = `about ${(Math.round(present(KINDS[i], S.t) / 100) * 100).toLocaleString("en-US")}`; if (b.textContent !== v) b.textContent = v; }); }
+const NOTES = {
+  foot: "Estimated and untested. 0 to 100: a street at 80 is busier on foot than 80% of all street-hours between 6 am and 10 pm.",
+  car: "Estimated and untested. Totals run low, so use this only to compare streets.",
+  none: "",
+};
+function chooser(id, key, after) {
+  $(id).addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    S[key] = b.dataset.v; [...$(id).children].forEach((q) => q.setAttribute("aria-checked", q === b)); after(); dirty = true;
+  });
+}
+function renderStreet() {
+  const box = $("street");
+  if (S.street == null) { box.innerHTML = '<p class="hint">Tap a street to see its day.</p>'; return; }
+  const [name, cls, , f1, f2, c1, c2, inc] = streets[S.street], sat = S.day === "saturday", car = S.shade === "car" && c1;
+  const v = car ? (sat ? c2 : c1) : (sat ? f2 : f1), h = Math.floor(S.t / 60) % 24, max = car ? Math.max(...v, 1) : 100, order = Array.from({ length: 24 }, (_, i) => (i + 4) % 24);
+  const peak = order.reduce((a, b) => (v[b] > v[a] ? b : a));
+  const busy = (x) => (x >= 90 ? "very busy" : x >= 70 ? "busy" : x >= 40 ? "steady" : x >= 15 ? "quiet" : "very quiet");
+  const e = document.createElement("div");
+  e.innerHTML = `<h2><span></span><button class="close">Clear</button></h2>
+    <svg id="bars" viewBox="0 0 272 74" role="img" aria-label="${car ? "Cars" : "Foot traffic"} by hour, busiest at ${hourText(peak)}">${order.map((q, i) => `<rect class="bar${q === h ? " now" : ""}" x="${(i * 11.33 + 1).toFixed(1)}" width="9.3" y="${(56 - v[q] / max * 54).toFixed(1)}" height="${Math.max(1, v[q] / max * 54).toFixed(1)}"/>`).join("")}
+    ${[[2, "6 am"], [8, "noon"], [14, "6 pm"], [20, "midnight"]].map(([i, s]) => `<text x="${i * 11.33 + 5.6}" y="70" text-anchor="middle">${s}</text>`).join("")}</svg>
+    <p class="fine">${car ? `Cars at ${hourText(h)}: ${v[h] >= max * .75 ? "near its busiest" : v[h] >= max * .4 ? "moderate" : "light"} for this street. Busiest at ${hourText(peak)}.`
+      : `Foot traffic at ${hourText(h)}: <strong>${v[h]} of 100</strong>, ${busy(v[h])}. Busiest at ${hourText(peak)}.`}${!car && inc ? ` Walkers by household income: ${inc[0]}% under $50,000, ${inc[1]}% $50,000 to $124,999, ${inc[2]}% above.` : ""} Estimated, untested.</p>`;
+  e.querySelector("h2 span").textContent = name || (cls >= 9 ? "Path" : "Unnamed street");
+  e.querySelector(".close").onclick = () => { S.street = null; M.pick(null); renderStreet(); };
+  box.replaceChildren(e);
+}
+
+// ---------------------------------------------------------------- the clock
+function setPlaying(on) {
+  S.playing = on;
+  $("play").setAttribute("aria-label", on ? "Pause" : "Play");
+  $("play-icon").setAttribute("d", on ? "M6 4h4v16H6zM14 4h4v16h-4z" : "M7 4l13 8-13 8z");
+}
+let lastFrame = 0, lastHour = "", lastNight = null;
+function frame(now) {
+  const dt = Math.min(100, now - lastFrame); lastFrame = now;
+  if (S.playing) { S.t += dt / 1000 * 9 * S.speed; if (S.t >= END) S.t = START; dirty = true; }
+  if (dirty) {
+    dirty = false;
+    const light = M.light(S.t), hour = Math.floor(S.t / 60) % 24, night = light.night > .5, key = [S.day, hour, S.shade].join();
+    if (key !== lastHour || night !== lastNight) { M.shade(S.shade, S.day, hour, night); if (key !== lastHour) renderStreet(); lastHour = key; lastNight = night; }
+    drawPeople(light); drawHand(); updateWho();
+    const s = clockText(S.t); if ($("time").textContent !== s) { $("time").textContent = s; $("scrub").value = S.t; $("scrub").setAttribute("aria-valuetext", s); }
+  }
+  requestAnimationFrame(frame);
+}
+
+async function start() {
+  const [a, b, c, d] = await Promise.all(["meta.json", "streets.json", "people_weekday.json", "people_saturday.json"].map(load));
+  meta = a; streets = b.streets;
+  for (const [day, f] of [["weekday", c], ["saturday", d]]) { people[day] = decode(f); people[day].standsFor = f.stands_for; }
+  M = await createMap({ meta, streets, onNote: note, onStreet: (id) => { S.street = id; M.pick(id); renderStreet(); if (id != null && innerWidth <= 720) openPanel(true); } });
+  $("built").textContent = `Data gathered ${meta.built}. Bus and light rail times are for ${meta.transit_dates.weekday} and ${meta.transit_dates.saturday}.`;
+  renderWho(); $("shade-note").textContent = NOTES.foot;
+  chooser("shade", "shade", () => { $("shade-note").textContent = NOTES[S.shade]; $("key").hidden = S.shade === "none"; });
+  chooser("day", "day", () => { drawSky(); renderWho(); });
+  $("play").onclick = () => setPlaying(!S.playing);
+  $("scrub").oninput = (e) => { S.t = +e.target.value; setPlaying(false); dirty = true; };
+  $("speed").onclick = () => { const i = (SPEEDS.findIndex((x) => x[0] === S.speed) + 1) % SPEEDS.length; S.speed = SPEEDS[i][0]; $("speed").textContent = SPEEDS[i][1]; $("speed").setAttribute("aria-label", `Speed: ${SPEEDS[i][2]}. Change speed`); };
+  $("about-open").onclick = () => $("about").showModal();
+  $("panel-toggle").onclick = () => openPanel($("panel-toggle").getAttribute("aria-expanded") !== "true");
+  M.map.on("move", () => { dirty = true; }); addEventListener("resize", resize);
+  openPanel(innerWidth > 720); setPlaying(S.playing); resize();
+  document.documentElement.dataset.ready = "1";
+  document.fonts?.ready.then(drawSky);
+  requestAnimationFrame((t) => { lastFrame = t; frame(t); });
+}
+function openPanel(on) { $("panel-toggle").setAttribute("aria-expanded", on); }
+start().catch((e) => { console.error(e); $("note").textContent = `The simulator could not start: ${e.message}. Reload the page to try again.`; $("note").hidden = false; });

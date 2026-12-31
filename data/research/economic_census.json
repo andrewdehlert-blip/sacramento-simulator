@@ -1,0 +1,1079 @@
+{
+ "note": "No figure for a single trade could be opened. The files are zips this session could not read, and the Census API asks for a key. Run the zip addresses in source_addresses.json (part e) from GitHub Actions to fill the nulls. Sector totals below are real but far too broad to check one type of shop.",
+ "sector_totals_sacramento_county": {
+  "accommodation_and_food_services_sales": {
+   "low": 4736908000,
+   "mid": 4736908000,
+   "high": 4736908000,
+   "unit": "US dollars, 2022",
+   "status": "measured",
+   "source_name": "U.S. Census Bureau QuickFacts (2022 Economic Census)",
+   "source_url": "https://www.census.gov/quickfacts/fact/csv/sacramentocountycalifornia/AFN120222",
+   "source_date": "2022",
+   "note": "All restaurants, bars, coffee and hotels together. Published as 4,736,908 thousand dollars.",
+   "opened": true
+  },
+  "retail_sales": {
+   "low": 26271465000,
+   "mid": 26271465000,
+   "high": 26271465000,
+   "unit": "US dollars, 2022",
+   "status": "measured",
+   "source_name": "U.S. Census Bureau QuickFacts (2022 Economic Census)",
+   "source_url": "https://www.census.gov/quickfacts/fact/csv/sacramentocountycalifornia/AFN120222",
+   "source_date": "2022",
+   "note": "All retail together, cars and groceries included. Published as 26,271,465 thousand dollars.",
+   "opened": true
+  },
+  "health_care_and_social_assistance_receipts": {
+   "low": 20488933000,
+   "mid": 20488933000,
+   "high": 20488933000,
+   "unit": "US dollars, 2022",
+   "status": "measured",
+   "source_name": "U.S. Census Bureau QuickFacts (2022 Economic Census)",
+   "source_url": "https://www.census.gov/quickfacts/fact/csv/sacramentocountycalifornia/AFN120222",
+   "source_date": "2022",
+   "note": "Mostly hospitals and clinics; childcare is a small part. Published as 20,488,933 thousand dollars.",
+   "opened": true
+  }
+ },
+ "county_context": {
+  "employer_establishments": {
+   "low": 34280,
+   "mid": 34280,
+   "high": 34280,
+   "unit": "places with staff",
+   "status": "measured",
+   "source_name": "U.S. Census Bureau QuickFacts",
+   "source_url": "https://www.census.gov/quickfacts/fact/csv/sacramentocountycalifornia/AFN120222",
+   "source_date": "2023",
+   "note": "All trades.",
+   "opened": true
+  },
+  "nonemployer_establishments": {
+   "low": 135917,
+   "mid": 135917,
+   "high": 135917,
+   "unit": "businesses with no staff",
+   "status": "measured",
+   "source_name": "U.S. Census Bureau QuickFacts",
+   "source_url": "https://www.census.gov/quickfacts/fact/csv/sacramentocountycalifornia/AFN120222",
+   "source_date": "2024",
+   "note": "All trades. The Economic Census leaves these out, which matters for salons and barbers.",
+   "opened": true
+  }
+ },
+ "by_naics": [
+  {
+   "naics": "722515",
+   "label": "Coffee and snack bars",
+   "business_types": [
+    "luxury coffee",
+    "budget coffee",
+    "drive-up coffee"
+   ],
+   "file_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector72/EC2272BASIC.zip",
+   "sacramento_county": {
+    "establishments": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "places with staff",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector72/EC2272BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    },
+    "sales": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "US dollars a year",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector72/EC2272BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    },
+    "average_sales_per_establishment": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "US dollars a year",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector72/EC2272BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    }
+   },
+   "sacramento_city": {
+    "establishments": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "places with staff",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector72/EC2272BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    },
+    "sales": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "US dollars a year",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector72/EC2272BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    },
+    "average_sales_per_establishment": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "US dollars a year",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector72/EC2272BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    }
+   }
+  },
+  {
+   "naics": "713940",
+   "label": "Fitness and recreation centers",
+   "business_types": [
+    "gym"
+   ],
+   "file_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector71/EC2271BASIC.zip",
+   "sacramento_county": {
+    "establishments": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "places with staff",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector71/EC2271BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    },
+    "sales": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "US dollars a year",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector71/EC2271BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    },
+    "average_sales_per_establishment": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "US dollars a year",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector71/EC2271BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    }
+   },
+   "sacramento_city": {
+    "establishments": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "places with staff",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector71/EC2271BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    },
+    "sales": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "US dollars a year",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector71/EC2271BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    },
+    "average_sales_per_establishment": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "US dollars a year",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector71/EC2271BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    }
+   }
+  },
+  {
+   "naics": "445131",
+   "label": "Convenience retailers",
+   "business_types": [
+    "convenience store"
+   ],
+   "file_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector44/EC2244BASIC.zip",
+   "sacramento_county": {
+    "establishments": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "places with staff",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector44/EC2244BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    },
+    "sales": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "US dollars a year",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector44/EC2244BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    },
+    "average_sales_per_establishment": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "US dollars a year",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector44/EC2244BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    }
+   },
+   "sacramento_city": {
+    "establishments": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "places with staff",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector44/EC2244BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    },
+    "sales": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "US dollars a year",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector44/EC2244BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    },
+    "average_sales_per_establishment": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "US dollars a year",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector44/EC2244BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    }
+   }
+  },
+  {
+   "naics": "457110",
+   "label": "Gas stations with convenience stores",
+   "business_types": [
+    "convenience store"
+   ],
+   "file_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector44/EC2244BASIC.zip",
+   "sacramento_county": {
+    "establishments": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "places with staff",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector44/EC2244BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    },
+    "sales": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "US dollars a year",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector44/EC2244BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    },
+    "average_sales_per_establishment": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "US dollars a year",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector44/EC2244BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    }
+   },
+   "sacramento_city": {
+    "establishments": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "places with staff",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector44/EC2244BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    },
+    "sales": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "US dollars a year",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector44/EC2244BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    },
+    "average_sales_per_establishment": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "US dollars a year",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector44/EC2244BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    }
+   }
+  },
+  {
+   "naics": "812310",
+   "label": "Coin laundries",
+   "business_types": [
+    "laundromat"
+   ],
+   "file_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector81/EC2281BASIC.zip",
+   "sacramento_county": {
+    "establishments": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "places with staff",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector81/EC2281BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    },
+    "sales": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "US dollars a year",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector81/EC2281BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    },
+    "average_sales_per_establishment": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "US dollars a year",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector81/EC2281BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    }
+   },
+   "sacramento_city": {
+    "establishments": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "places with staff",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector81/EC2281BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    },
+    "sales": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "US dollars a year",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector81/EC2281BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    },
+    "average_sales_per_establishment": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "US dollars a year",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector81/EC2281BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    }
+   }
+  },
+  {
+   "naics": "811192",
+   "label": "Car washes",
+   "business_types": [
+    "car wash"
+   ],
+   "file_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector81/EC2281BASIC.zip",
+   "sacramento_county": {
+    "establishments": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "places with staff",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector81/EC2281BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    },
+    "sales": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "US dollars a year",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector81/EC2281BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    },
+    "average_sales_per_establishment": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "US dollars a year",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector81/EC2281BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    }
+   },
+   "sacramento_city": {
+    "establishments": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "places with staff",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector81/EC2281BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    },
+    "sales": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "US dollars a year",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector81/EC2281BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    },
+    "average_sales_per_establishment": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "US dollars a year",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector81/EC2281BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    }
+   }
+  },
+  {
+   "naics": "812112",
+   "label": "Beauty salons",
+   "business_types": [
+    "salon"
+   ],
+   "file_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector81/EC2281BASIC.zip",
+   "sacramento_county": {
+    "establishments": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "places with staff",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector81/EC2281BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    },
+    "sales": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "US dollars a year",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector81/EC2281BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    },
+    "average_sales_per_establishment": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "US dollars a year",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector81/EC2281BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    }
+   },
+   "sacramento_city": {
+    "establishments": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "places with staff",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector81/EC2281BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    },
+    "sales": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "US dollars a year",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector81/EC2281BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    },
+    "average_sales_per_establishment": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "US dollars a year",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector81/EC2281BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    }
+   }
+  },
+  {
+   "naics": "812111",
+   "label": "Barber shops",
+   "business_types": [
+    "barber"
+   ],
+   "file_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector81/EC2281BASIC.zip",
+   "sacramento_county": {
+    "establishments": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "places with staff",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector81/EC2281BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    },
+    "sales": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "US dollars a year",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector81/EC2281BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    },
+    "average_sales_per_establishment": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "US dollars a year",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector81/EC2281BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    }
+   },
+   "sacramento_city": {
+    "establishments": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "places with staff",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector81/EC2281BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    },
+    "sales": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "US dollars a year",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector81/EC2281BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    },
+    "average_sales_per_establishment": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "US dollars a year",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector81/EC2281BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    }
+   }
+  },
+  {
+   "naics": "812113",
+   "label": "Nail salons",
+   "business_types": [
+    "salon"
+   ],
+   "file_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector81/EC2281BASIC.zip",
+   "sacramento_county": {
+    "establishments": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "places with staff",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector81/EC2281BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    },
+    "sales": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "US dollars a year",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector81/EC2281BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    },
+    "average_sales_per_establishment": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "US dollars a year",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector81/EC2281BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    }
+   },
+   "sacramento_city": {
+    "establishments": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "places with staff",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector81/EC2281BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    },
+    "sales": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "US dollars a year",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector81/EC2281BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    },
+    "average_sales_per_establishment": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "US dollars a year",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector81/EC2281BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    }
+   }
+  },
+  {
+   "naics": "812199",
+   "label": "Other personal care, including day spas",
+   "business_types": [
+    "spa"
+   ],
+   "file_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector81/EC2281BASIC.zip",
+   "sacramento_county": {
+    "establishments": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "places with staff",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector81/EC2281BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    },
+    "sales": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "US dollars a year",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector81/EC2281BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    },
+    "average_sales_per_establishment": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "US dollars a year",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector81/EC2281BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    }
+   },
+   "sacramento_city": {
+    "establishments": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "places with staff",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector81/EC2281BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    },
+    "sales": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "US dollars a year",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector81/EC2281BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    },
+    "average_sales_per_establishment": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "US dollars a year",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector81/EC2281BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    }
+   }
+  },
+  {
+   "naics": "624410",
+   "label": "Child day care",
+   "business_types": [
+    "childcare"
+   ],
+   "file_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector62/EC2262BASIC.zip",
+   "sacramento_county": {
+    "establishments": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "places with staff",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector62/EC2262BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    },
+    "sales": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "US dollars a year",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector62/EC2262BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    },
+    "average_sales_per_establishment": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "US dollars a year",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector62/EC2262BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    }
+   },
+   "sacramento_city": {
+    "establishments": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "places with staff",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector62/EC2262BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    },
+    "sales": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "US dollars a year",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector62/EC2262BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    },
+    "average_sales_per_establishment": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "US dollars a year",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector62/EC2262BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    }
+   }
+  },
+  {
+   "naics": "611691",
+   "label": "Exam prep and tutoring",
+   "business_types": [
+    "tutoring"
+   ],
+   "file_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector61/EC2261BASIC.zip",
+   "sacramento_county": {
+    "establishments": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "places with staff",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector61/EC2261BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    },
+    "sales": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "US dollars a year",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector61/EC2261BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    },
+    "average_sales_per_establishment": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "US dollars a year",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector61/EC2261BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    }
+   },
+   "sacramento_city": {
+    "establishments": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "places with staff",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector61/EC2261BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    },
+    "sales": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "US dollars a year",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector61/EC2261BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    },
+    "average_sales_per_establishment": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "US dollars a year",
+     "status": "unknown",
+     "source_name": "2022 Economic Census",
+     "source_url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector61/EC2261BASIC.zip",
+     "source_date": "2022",
+     "note": "Zip could not be read here.",
+     "opened": false
+    }
+   }
+  }
+ ]
+}

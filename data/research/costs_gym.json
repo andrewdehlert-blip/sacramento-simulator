@@ -1,0 +1,369 @@
+{
+ "type": "gym",
+ "definition": "Small independent gym with member key access around the clock and part-day staff; a coached studio is the smaller, more staff-heavy variant",
+ "size_sqft": {
+  "low": 2500,
+  "mid": 4000,
+  "high": 6000,
+  "unit": "sq ft",
+  "status": "assumed",
+  "source_name": null,
+  "source_url": null,
+  "source_date": null,
+  "note": "ASSUMED. No size opened in a source; judged for a small key-access gym"
+ },
+ "land_sqft_or_site": null,
+ "startup": {
+  "equipment": {
+   "low": 50000,
+   "mid": 110000,
+   "high": 250000,
+   "unit": "USD",
+   "status": "assumed",
+   "source_name": "Franchise Direct summary of Snap Fitness 2026 FDD",
+   "source_url": "https://www.franchisedirect.com/fitnessfranchises/snap-fitness-franchise-06321/ufoc",
+   "source_date": "2026",
+   "note": "ASSUMED. High is Snap Fitness 2026 equipment ($200,000-$250,000, new). Used equipment assumed for low and mid. Leasing moves cost to monthly bills"
+  },
+  "tenant_improvements_second_gen": {
+   "low": 10000,
+   "mid": 30000,
+   "high": 75000,
+   "unit": "USD",
+   "status": "assumed",
+   "source_name": null,
+   "source_url": null,
+   "source_date": null,
+   "note": "ASSUMED. Former gym or open retail: flooring, mirrors, access control. No published figure"
+  },
+  "tenant_improvements_plain_shell": {
+   "low": 175000,
+   "mid": 237500,
+   "high": 300000,
+   "unit": "USD",
+   "status": "measured",
+   "source_name": "Franchise Direct summary of Snap Fitness 2026 FDD",
+   "source_url": "https://www.franchisedirect.com/fitnessfranchises/snap-fitness-franchise-06321/ufoc",
+   "source_date": "2026",
+   "note": "Snap Fitness 2026 leasehold improvements; mid is midpoint. Read through a summary site"
+  },
+  "permits_and_professional_fees": {
+   "low": 5000,
+   "mid": 12000,
+   "high": 30000,
+   "unit": "USD",
+   "status": "estimated",
+   "source_name": "Franchise Direct summary of Snap Fitness 2026 FDD",
+   "source_url": "https://www.franchisedirect.com/fitnessfranchises/snap-fitness-franchise-06321/ufoc",
+   "source_date": "2026",
+   "note": "Snap professional fees $5,000-$30,000; permits not listed separately"
+  },
+  "insurance_first_payment": {
+   "low": 1731,
+   "mid": 2400,
+   "high": 3121,
+   "unit": "USD",
+   "status": "estimated",
+   "source_name": "Franchise Direct summary of Snap Fitness 2026 FDD",
+   "source_url": "https://www.franchisedirect.com/fitnessfranchises/snap-fitness-franchise-06321/ufoc",
+   "source_date": "2026",
+   "note": "Snap 3 months"
+  },
+  "opening_stock": {
+   "low": 500,
+   "mid": 1500,
+   "high": 4000,
+   "unit": "USD",
+   "status": "assumed",
+   "source_name": null,
+   "source_url": null,
+   "source_date": null,
+   "note": "ASSUMED. Drinks, towels, cleaning supplies"
+  },
+  "signage_furniture": {
+   "low": 10000,
+   "mid": 20000,
+   "high": 50000,
+   "unit": "USD",
+   "status": "assumed",
+   "source_name": "Franchise Direct summary of Snap Fitness 2026 FDD",
+   "source_url": "https://www.franchisedirect.com/fitnessfranchises/snap-fitness-franchise-06321/ufoc",
+   "source_date": "2026",
+   "note": "ASSUMED. High is Snap signs plus furniture ($30,000-$50,000); independent assumed lower"
+  },
+  "pre_opening_wages_marketing": {
+   "low": 8000,
+   "mid": 20000,
+   "high": 30000,
+   "unit": "USD",
+   "status": "estimated",
+   "source_name": "Franchise Direct summary of Snap Fitness 2026 FDD",
+   "source_url": "https://www.franchisedirect.com/fitnessfranchises/snap-fitness-franchise-06321/ufoc",
+   "source_date": "2026",
+   "note": "Snap launch marketing $20,000; low and high are judgement"
+  },
+  "other": {
+   "low": 10000,
+   "mid": 18000,
+   "high": 30000,
+   "unit": "USD",
+   "status": "estimated",
+   "source_name": "Franchise Direct summary of Snap Fitness 2026 FDD",
+   "source_url": "https://www.franchisedirect.com/fitnessfranchises/snap-fitness-franchise-06321/ufoc",
+   "source_date": "2026",
+   "note": "Snap technology $15,000-$20,000 plus miscellaneous $5,000-$10,000; low is judgement"
+  }
+ },
+ "published_total_startup": [
+  {
+   "low": 554731,
+   "mid": null,
+   "high": 827621,
+   "unit": "USD",
+   "status": "measured",
+   "source_name": "Franchise Direct summary of Snap Fitness 2026 FDD",
+   "source_url": "https://www.franchisedirect.com/fitnessfranchises/snap-fitness-franchise-06321/ufoc",
+   "source_date": "2026",
+   "note": "Snap Fitness 2026 FDD; includes fee, 3 months rent, deposit and $25,000-$50,000 reserve"
+  },
+  {
+   "low": 539329,
+   "mid": null,
+   "high": 905482,
+   "unit": "USD",
+   "status": "measured",
+   "source_name": "Gymdesk comparison of 14 gym franchise FDDs",
+   "source_url": "https://gymdesk.com/blog/low-cost-gym-franchises",
+   "source_date": "2026 (FDDs Feb-Sep 2026)",
+   "note": "Anytime Fitness, FDD Mar 2026"
+  },
+  {
+   "low": 160449,
+   "mid": null,
+   "high": 390300,
+   "unit": "USD",
+   "status": "measured",
+   "source_name": "Gymdesk comparison of 14 gym franchise FDDs",
+   "source_url": "https://gymdesk.com/blog/low-cost-gym-franchises",
+   "source_date": "2026 (FDDs Feb-Sep 2026)",
+   "note": "9Round small studio, FDD Apr 2026"
+  },
+  {
+   "low": 195850,
+   "mid": null,
+   "high": 391800,
+   "unit": "USD",
+   "status": "measured",
+   "source_name": "Gymdesk comparison of 14 gym franchise FDDs",
+   "source_url": "https://gymdesk.com/blog/low-cost-gym-franchises",
+   "source_date": "2026 (FDDs Feb-Sep 2026)",
+   "note": "Fit Body Boot Camp studio, FDD Apr 2026"
+  }
+ ],
+ "months_signing_to_open": {
+  "low": 3,
+  "mid": 5,
+  "high": 9,
+  "unit": "months",
+  "status": "assumed",
+  "source_name": null,
+  "source_url": null,
+  "source_date": null,
+  "note": "ASSUMED. Change of use, showers or accessibility work push it up"
+ },
+ "ticket": {
+  "low": 35,
+  "mid": 49,
+  "high": 75,
+  "unit": "USD per member per month",
+  "status": "assumed",
+  "source_name": null,
+  "source_url": null,
+  "source_date": null,
+  "note": "ASSUMED. No local price list opened; low-cost chains undercut, studios charge more"
+ },
+ "visits_per_customer_per_month": {
+  "low": 4,
+  "mid": 6,
+  "high": 9,
+  "unit": "visits per member",
+  "status": "assumed",
+  "source_name": null,
+  "source_url": null,
+  "source_date": null,
+  "note": "ASSUMED. No source found"
+ },
+ "capacity": {
+  "low": 400,
+  "mid": 650,
+  "high": 1000,
+  "unit": "members",
+  "status": "assumed",
+  "source_name": null,
+  "source_url": null,
+  "source_date": null,
+  "note": "ASSUMED. About 6 sq ft of gym per member; judgement"
+ },
+ "variable_cost_share_of_sales": {
+  "low": 0.05,
+  "mid": 0.08,
+  "high": 0.12,
+  "unit": "share",
+  "status": "assumed",
+  "source_name": null,
+  "source_url": null,
+  "source_date": null,
+  "note": "ASSUMED. Card fees, towels, resale goods, billing software charged per member"
+ },
+ "staffing": {
+  "open_hours_per_week": {
+   "low": 110,
+   "mid": 168,
+   "high": 168,
+   "unit": "hours",
+   "status": "assumed",
+   "source_name": null,
+   "source_url": null,
+   "source_date": null,
+   "note": "ASSUMED. 24 hours with key access"
+  },
+  "min_staff_on_shift": {
+   "low": 0,
+   "mid": 0,
+   "high": 1,
+   "unit": "people",
+   "status": "assumed",
+   "source_name": null,
+   "source_url": null,
+   "source_date": null,
+   "note": "ASSUMED. None in key-access hours"
+  },
+  "paid_hours_per_week_total": {
+   "low": 35,
+   "mid": 55,
+   "high": 90,
+   "unit": "hours incl. owner's",
+   "status": "assumed",
+   "source_name": null,
+   "source_url": null,
+   "source_date": null,
+   "note": "ASSUMED. Staffed sales, cleaning and coaching hours only"
+  },
+  "licensed_role_required": false,
+  "which_hours_owner_can_replace": "Owner's 20 hours can replace unlicensed paid shifts only; the remaining open hours still need paid staff. Front desk, tours, cleaning, billing: at mid staffing the owner covers over a third.",
+  "unstaffed_hours_possible": true,
+  "roles": [
+   {
+    "title": "Front desk / cleaning",
+    "bls_soc": "43-4171",
+    "hours_per_week": {
+     "low": 25,
+     "mid": 40,
+     "high": 60,
+     "unit": "hours",
+     "status": "assumed",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "ASSUMED. Split of total"
+    }
+   },
+   {
+    "title": "Trainer",
+    "bls_soc": "39-9031",
+    "hours_per_week": {
+     "low": 10,
+     "mid": 15,
+     "high": 30,
+     "unit": "hours",
+     "status": "assumed",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "ASSUMED. Split of total"
+    }
+   }
+  ]
+ },
+ "monthly_other_fixed": {
+  "low": 2500,
+  "mid": 4500,
+  "high": 8000,
+  "unit": "USD/month",
+  "status": "assumed",
+  "source_name": null,
+  "source_url": null,
+  "source_date": null,
+  "note": "ASSUMED. No independent-gym source found; excludes equipment lease payments",
+  "breakdown": "Assumed split: utilities 40%, insurance 15%, member software and access control 12%, repairs 15%, marketing 13%, accounting 5%"
+ },
+ "typical_annual_sales_per_shop": {
+  "low": 120000,
+  "mid": 234451,
+  "high": 446814,
+  "unit": "USD/year",
+  "status": "estimated",
+  "source_name": "Gymdesk comparison of 14 gym franchise FDDs",
+  "source_url": "https://gymdesk.com/blog/low-cost-gym-franchises",
+  "source_date": "2026 (FDDs Feb-Sep 2026)",
+  "note": "Mid is Snap Fitness 2025 median (average $277,584); high is Anytime Fitness average for the year to Feb 2026; low is ASSUMED for an unbranded gym"
+ },
+ "months_to_mature_sales": {
+  "low": 6,
+  "mid": 12,
+  "high": 18,
+  "unit": "months",
+  "status": "assumed",
+  "source_name": null,
+  "source_url": null,
+  "source_date": null,
+  "note": "ASSUMED. The brief's 6 to 18 month build-up; no source found."
+ },
+ "survival_or_failure_evidence": {
+  "low": null,
+  "mid": null,
+  "high": null,
+  "unit": "share surviving 3 years",
+  "status": "unknown",
+  "source_name": null,
+  "source_url": null,
+  "source_date": null,
+  "note": "No type-specific survival rate opened. Use the city's closing dates or BLS California survival rates."
+ },
+ "seasonality": "Judgement: January sign-up peak, summer and December dips.",
+ "trade_area_minutes": {
+  "walk": 10,
+  "drive": 10,
+  "status": "assumed",
+  "note": "Members rarely travel far for a regular habit; use homes and jobs nearby"
+ },
+ "helpful_neighbors": [
+  "apartments",
+  "offices",
+  "grocery stores",
+  "juice and coffee shops",
+  "physical therapy"
+ ],
+ "lease_notes": "Confirm with broker: lease length, personal guarantee, extra charges passed on (tax, insurance, upkeep), free-rent period while permits are pending, and what is owed on early closing. Have a lawyer read it. Check floor load, noise and vibration clauses, showers, 24-hour access rights, parking, and any exclusive held by another gym in the center.",
+ "biggest_risks": [
+  "Low-cost chains with far more equipment at low dues",
+  "Membership takes many months to reach break-even",
+  "Air conditioning and rent on a large space",
+  "Unstaffed hours: injury, theft, and California rules on defibrillators and trained staff, which I did not check",
+  "Equipment lease payments that continue if it closes"
+ ],
+ "sources": [
+  {
+   "name": "Franchise Direct summary of Snap Fitness 2026 FDD",
+   "url": "https://www.franchisedirect.com/fitnessfranchises/snap-fitness-franchise-06321/ufoc",
+   "date": "2026",
+   "opened": true
+  },
+  {
+   "name": "Gymdesk comparison of 14 gym franchise FDDs",
+   "url": "https://gymdesk.com/blog/low-cost-gym-franchises",
+   "date": "2026 (FDDs Feb-Sep 2026)",
+   "opened": true
+  }
+ ]
+}

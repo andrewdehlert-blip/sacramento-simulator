@@ -1,0 +1,357 @@
+{
+ "type": "budget_coffee",
+ "definition": "Independent small, quick-service coffee shop with lower prices and few seats; walk-in, no car lane",
+ "size_sqft": {
+  "low": 700,
+  "mid": 1000,
+  "high": 1400,
+  "unit": "sq ft",
+  "status": "assumed",
+  "source_name": "StartCosts coffee shop page",
+  "source_url": "https://startcosts.com/coffee-shop",
+  "source_date": "2026-12-29",
+  "note": "ASSUMED. Smaller than the 1,000-2,000 standard cafe because few seats"
+ },
+ "land_sqft_or_site": null,
+ "startup": {
+  "equipment": {
+   "low": 13500,
+   "mid": 28000,
+   "high": 45000,
+   "unit": "USD",
+   "status": "estimated",
+   "source_name": "StartCosts coffee shop page",
+   "source_url": "https://startcosts.com/coffee-shop",
+   "source_date": "2026-12-29",
+   "note": "Same lines sum to $13,500-$53,000; budget set in the lower part, some used equipment"
+  },
+  "tenant_improvements_second_gen": {
+   "low": 5000,
+   "mid": 15000,
+   "high": 35000,
+   "unit": "USD",
+   "status": "assumed",
+   "source_name": "StartCosts coffee shop page",
+   "source_url": "https://startcosts.com/coffee-shop",
+   "source_date": "2026-12-29",
+   "note": "ASSUMED. Space already fitted as a cafe; light refresh. No published figure"
+  },
+  "tenant_improvements_plain_shell": {
+   "low": 100000,
+   "mid": 150000,
+   "high": 200000,
+   "unit": "USD",
+   "status": "estimated",
+   "source_name": "StartCosts coffee shop page",
+   "source_url": "https://startcosts.com/coffee-shop",
+   "source_date": "2026-12-29",
+   "note": "$100-$200 per sq ft x 1,000 sq ft. The same page's line item is only $25,000-$120,000"
+  },
+  "permits_and_professional_fees": {
+   "low": 3000,
+   "mid": 8000,
+   "high": 18000,
+   "unit": "USD",
+   "status": "assumed",
+   "source_name": "StartCosts coffee shop page",
+   "source_url": "https://startcosts.com/coffee-shop",
+   "source_date": "2026-12-29",
+   "note": "ASSUMED. Page's $500-$3,000 is national and looks low for Sacramento health plan check plus drawings; replace with the permits file"
+  },
+  "insurance_first_payment": {
+   "low": 750,
+   "mid": 1300,
+   "high": 2000,
+   "unit": "USD",
+   "status": "estimated",
+   "source_name": "StartCosts coffee shop page",
+   "source_url": "https://startcosts.com/coffee-shop",
+   "source_date": "2026-12-29",
+   "note": "One quarter of the page's $3,000-$8,000 first year"
+  },
+  "opening_stock": {
+   "low": 5000,
+   "mid": 7000,
+   "high": 10000,
+   "unit": "USD",
+   "status": "estimated",
+   "source_name": "StartCosts coffee shop page",
+   "source_url": "https://startcosts.com/coffee-shop",
+   "source_date": "2026-12-29",
+   "note": "Page range $5,000-$15,000"
+  },
+  "signage_furniture": {
+   "low": 10000,
+   "mid": 15000,
+   "high": 25000,
+   "unit": "USD",
+   "status": "estimated",
+   "source_name": "StartCosts coffee shop page",
+   "source_url": "https://startcosts.com/coffee-shop",
+   "source_date": "2026-12-29",
+   "note": "Page lines sum to $10,000-$48,000; lower part because few seats"
+  },
+  "pre_opening_wages_marketing": {
+   "low": 3000,
+   "mid": 7000,
+   "high": 14000,
+   "unit": "USD",
+   "status": "assumed",
+   "source_name": null,
+   "source_url": null,
+   "source_date": null,
+   "note": "ASSUMED. About 1-3 weeks of training wages plus launch marketing"
+  },
+  "other": {
+   "low": 2000,
+   "mid": 5000,
+   "high": 10000,
+   "unit": "USD",
+   "status": "assumed",
+   "source_name": null,
+   "source_url": null,
+   "source_date": null,
+   "note": "ASSUMED. Smallwares, utility deposits, contingency"
+  }
+ },
+ "published_total_startup": [
+  {
+   "low": 80000,
+   "mid": 215000,
+   "high": 350000,
+   "unit": "USD",
+   "status": "estimated",
+   "source_name": "StartCosts coffee shop page",
+   "source_url": "https://startcosts.com/coffee-shop",
+   "source_date": "2026-12-29",
+   "note": "INCLUDES 6 months rent/deposit and working capital. Weakly sourced page"
+  },
+  {
+   "low": 80000,
+   "mid": null,
+   "high": 300000,
+   "unit": "USD",
+   "status": "estimated",
+   "source_name": "Toast: cost to open a coffee shop",
+   "source_url": "https://pos.toasttab.com/blog/on-the-line/how-much-does-it-cost-to-open-a-coffee-shop",
+   "source_date": "2026-09-18",
+   "note": "Coffee shop with seating"
+  },
+  {
+   "low": 290000,
+   "mid": 290000,
+   "high": 290000,
+   "unit": "USD",
+   "status": "estimated",
+   "source_name": "Toast: cost to open a coffee shop",
+   "source_url": "https://pos.toasttab.com/blog/on-the-line/how-much-does-it-cost-to-open-a-coffee-shop",
+   "source_date": "2026-09-18",
+   "note": "One California chain's own estimate for a new cafe in an existing building, first reported 2025 by The Business Journal"
+  }
+ ],
+ "months_signing_to_open": {
+  "low": 3,
+  "mid": 5,
+  "high": 9,
+  "unit": "months",
+  "status": "assumed",
+  "source_name": null,
+  "source_url": null,
+  "source_date": null,
+  "note": "ASSUMED. Second-generation space at the low end; health plan check and building permits drive the high end"
+ },
+ "ticket": {
+  "low": 5.5,
+  "mid": 6.5,
+  "high": 8,
+  "unit": "USD per visit",
+  "status": "estimated",
+  "source_name": "StartCosts coffee shop page",
+  "source_url": "https://startcosts.com/coffee-shop",
+  "source_date": "2026-12-29",
+  "note": "Page range $5.50-$8.00"
+ },
+ "visits_per_customer_per_month": {
+  "low": 3,
+  "mid": 6,
+  "high": 12,
+  "unit": "visits",
+  "status": "assumed",
+  "source_name": null,
+  "source_url": null,
+  "source_date": null,
+  "note": "ASSUMED. No source found; commuter habit"
+ },
+ "capacity": {
+  "low": 35,
+  "mid": 55,
+  "high": 80,
+  "unit": "customers per open hour",
+  "status": "assumed",
+  "source_name": null,
+  "source_url": null,
+  "source_date": null,
+  "note": "ASSUMED. Simpler menu, faster service"
+ },
+ "variable_cost_share_of_sales": {
+  "low": 0.28,
+  "mid": 0.33,
+  "high": 0.38,
+  "unit": "share",
+  "status": "estimated",
+  "source_name": "StartCosts coffee shop page",
+  "source_url": "https://startcosts.com/coffee-shop",
+  "source_date": "2026-12-29",
+  "note": "Goods 25-32% on the page, plus about 3% card fees and 0-3% paper goods, both assumed"
+ },
+ "staffing": {
+  "open_hours_per_week": {
+   "low": 63,
+   "mid": 80,
+   "high": 98,
+   "unit": "hours",
+   "status": "assumed",
+   "source_name": null,
+   "source_url": null,
+   "source_date": null,
+   "note": "ASSUMED. Typical 9-14 hour days"
+  },
+  "min_staff_on_shift": {
+   "low": 1,
+   "mid": 1,
+   "high": 2,
+   "unit": "people",
+   "status": "assumed",
+   "source_name": null,
+   "source_url": null,
+   "source_date": null,
+   "note": "ASSUMED. One off-peak, two at peak"
+  },
+  "paid_hours_per_week_total": {
+   "low": 95,
+   "mid": 125,
+   "high": 170,
+   "unit": "hours incl. owner's",
+   "status": "assumed",
+   "source_name": null,
+   "source_url": null,
+   "source_date": null,
+   "note": "ASSUMED. 80 open hours x 1 plus about 45 peak, opening and closing hours"
+  },
+  "licensed_role_required": false,
+  "which_hours_owner_can_replace": "Owner's 20 hours can replace unlicensed paid shifts only; the remaining open hours still need paid staff. Any barista or supervisor shift. A food safety manager certificate is needed by someone (see permits file).",
+  "unstaffed_hours_possible": false,
+  "roles": [
+   {
+    "title": "Barista",
+    "bls_soc": "35-3023",
+    "hours_per_week": {
+     "low": 80,
+     "mid": 105,
+     "high": 145,
+     "unit": "hours",
+     "status": "assumed",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "ASSUMED. Split of total"
+    }
+   },
+   {
+    "title": "Shift lead / supervisor (retail supervisor wage used as proxy)",
+    "bls_soc": "41-1011",
+    "hours_per_week": {
+     "low": 15,
+     "mid": 20,
+     "high": 25,
+     "unit": "hours",
+     "status": "assumed",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "ASSUMED. Split of total"
+    }
+   }
+  ]
+ },
+ "monthly_other_fixed": {
+  "low": 1000,
+  "mid": 2000,
+  "high": 3000,
+  "unit": "USD/month",
+  "status": "estimated",
+  "source_name": "StartCosts coffee shop page",
+  "source_url": "https://startcosts.com/coffee-shop",
+  "source_date": "2026-12-29",
+  "note": "Page's small-cafe total minus goods, labor and rent leaves $1,000-$2,000; high end raised, assumed, for California utilities and insurance",
+  "breakdown": "Assumed split: utilities 35%, insurance 15%, software and phone 12%, repairs 15%, marketing 13%, accounting 10%"
+ },
+ "typical_annual_sales_per_shop": {
+  "low": 200000,
+  "mid": 300000,
+  "high": 500000,
+  "unit": "USD/year",
+  "status": "estimated",
+  "source_name": "StartCosts coffee shop page",
+  "source_url": "https://startcosts.com/coffee-shop",
+  "source_date": "2026-12-29",
+  "note": "Page's 'typical shop' range; mid is judgement. Check against the Economic Census"
+ },
+ "months_to_mature_sales": {
+  "low": 6,
+  "mid": 12,
+  "high": 18,
+  "unit": "months",
+  "status": "assumed",
+  "source_name": null,
+  "source_url": null,
+  "source_date": null,
+  "note": "ASSUMED. The brief's 6 to 18 month build-up; no source found."
+ },
+ "survival_or_failure_evidence": {
+  "low": null,
+  "mid": null,
+  "high": null,
+  "unit": "share surviving 3 years",
+  "status": "unknown",
+  "source_name": null,
+  "source_url": null,
+  "source_date": null,
+  "note": "No type-specific survival rate opened. Use the city's closing dates or BLS California survival rates."
+ },
+ "seasonality": "Judgement: slower in summer heat for hot drinks and when offices or colleges are quiet; cold drinks offset part.",
+ "trade_area_minutes": {
+  "walk": 5,
+  "drive": 5,
+  "status": "assumed",
+  "note": "Convenience purchase; almost all on-the-way stops"
+ },
+ "helpful_neighbors": [
+  "offices",
+  "transit stops",
+  "colleges",
+  "hospitals",
+  "government buildings"
+ ],
+ "lease_notes": "Confirm with broker: lease length, personal guarantee, extra charges passed on (tax, insurance, upkeep), free-rent period while permits are pending, and what is owed on early closing. Have a lawyer read it. Look for existing sinks, floor drains, enough electrical power and a prior food permit. A plain shell breaks this budget.",
+ "biggest_risks": [
+  "Plain-shell plumbing and electrical work costing more than the whole budget",
+  "Wages: California pay on a small ticket",
+  "Strong chains and established local roasters nearby",
+  "Slow first year eating the reserve"
+ ],
+ "sources": [
+  {
+   "name": "StartCosts coffee shop page",
+   "url": "https://startcosts.com/coffee-shop",
+   "date": "2026-12-29",
+   "opened": true
+  },
+  {
+   "name": "Toast: cost to open a coffee shop",
+   "url": "https://pos.toasttab.com/blog/on-the-line/how-much-does-it-cost-to-open-a-coffee-shop",
+   "date": "2026-09-18",
+   "opened": true
+  }
+ ]
+}

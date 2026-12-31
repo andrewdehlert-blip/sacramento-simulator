@@ -1,0 +1,412 @@
+{
+ "type": "tutoring",
+ "definition": "Storefront after-school learning center, monthly plans, small groups, independent. No franchise.",
+ "size_sqft": {
+  "low": 800,
+  "mid": 1200,
+  "high": 1800,
+  "unit": "sq ft",
+  "status": "assumed",
+  "source_name": "assumption by research helper",
+  "source_url": null,
+  "source_date": null,
+  "note": "Franchise pages read did not state a size."
+ },
+ "land_sqft_or_site": null,
+ "startup": {
+  "equipment": {
+   "low": 6000,
+   "mid": 11000,
+   "high": 20000,
+   "unit": "USD",
+   "status": "assumed",
+   "source_name": "Franchise Chatter, Mathnasium Item 7 and 19 (2026 FDD)",
+   "source_url": "https://www.franchisechatter.com/2026/07/21/mathnasium-franchise-review-2026-costs-fees-news-average-revenues-and-or-profits/",
+   "source_date": "2026 FDD, 2025 sales",
+   "note": "Tables, chairs, computers. Mathnasium lists $17,000-$25,000 for furniture, signs, equipment and supplies together; Huntington $45,162-$46,262 for furniture and computers."
+  },
+  "tenant_improvements_second_gen": {
+   "low": 2000,
+   "mid": 6000,
+   "high": 12000,
+   "unit": "USD",
+   "status": "assumed",
+   "source_name": "assumption by research helper",
+   "source_url": null,
+   "source_date": null,
+   "note": "Office or classroom needing paint only. Judgement."
+  },
+  "tenant_improvements_plain_shell": {
+   "low": 8000,
+   "mid": 11250,
+   "high": 14500,
+   "unit": "USD",
+   "status": "estimated",
+   "source_name": "Franchise Chatter, Mathnasium Item 7 and 19 (2026 FDD)",
+   "source_url": "https://www.franchisechatter.com/2026/07/21/mathnasium-franchise-review-2026-costs-fees-news-average-revenues-and-or-profits/",
+   "source_date": "2026 FDD, 2025 sales",
+   "note": "Paint, carpet and improvements, for a finished shell with a restroom. A raw shell would cost far more."
+  },
+  "permits_and_professional_fees": {
+   "low": 1550,
+   "mid": 2300,
+   "high": 6000,
+   "unit": "USD",
+   "status": "estimated",
+   "source_name": "Franchise Chatter, Mathnasium Item 7 and 19 (2026 FDD)",
+   "source_url": "https://www.franchisechatter.com/2026/07/21/mathnasium-franchise-review-2026-costs-fees-news-average-revenues-and-or-profits/",
+   "source_date": "2026 FDD, 2025 sales",
+   "note": "Licence and registration $250-$1,000, professional $1,300-$2,000. High allows for an architect ($3,200 at Huntington)."
+  },
+  "insurance_first_payment": {
+   "low": 1500,
+   "mid": 1625,
+   "high": 2500,
+   "unit": "USD",
+   "status": "estimated",
+   "source_name": "Franchise Chatter, Mathnasium Item 7 and 19 (2026 FDD)",
+   "source_url": "https://www.franchisechatter.com/2026/07/21/mathnasium-franchise-review-2026-costs-fees-news-average-revenues-and-or-profits/",
+   "source_date": "2026 FDD, 2025 sales",
+   "note": "Yearly premium. High is Huntington's low."
+  },
+  "opening_stock": {
+   "low": 1000,
+   "mid": 4000,
+   "high": 10000,
+   "unit": "USD",
+   "status": "assumed",
+   "source_name": "1851 Franchise, Huntington Learning Center Item 7 and 19 (2025 FDD)",
+   "source_url": "https://1851franchise.com/huntington-learning-center-franchise-costs-fees-profit-and-data-2725089",
+   "source_date": "2025 FDD, FY2024 sales",
+   "note": "Books, tests, curriculum. Huntington lists $18,957 for its own materials."
+  },
+  "signage_furniture": {
+   "low": 5000,
+   "mid": 8000,
+   "high": 13000,
+   "unit": "USD",
+   "status": "assumed",
+   "source_name": "assumption by research helper",
+   "source_url": null,
+   "source_date": null,
+   "note": "Signs and waiting area; the rest is under equipment."
+  },
+  "franchise_or_licence_fees": {
+   "low": 0,
+   "mid": 0,
+   "high": 0,
+   "unit": "USD",
+   "status": "assumed",
+   "source_name": "assumption by research helper",
+   "source_url": null,
+   "source_date": null,
+   "note": "Independent. A first Mathnasium adds $49,000, Huntington $36,000 plus $8,000."
+  },
+  "pre_opening_wages_marketing": {
+   "low": 5500,
+   "mid": 9000,
+   "high": 19300,
+   "unit": "USD",
+   "status": "assumed",
+   "source_name": "Franchise Chatter, Mathnasium Item 7 and 19 (2026 FDD)",
+   "source_url": "https://www.franchisechatter.com/2026/07/21/mathnasium-franchise-review-2026-costs-fees-news-average-revenues-and-or-profits/",
+   "source_date": "2026 FDD, 2025 sales",
+   "note": "Low is Mathnasium's pre-opening advertising; high is Huntington's."
+  },
+  "other": {
+   "low": 1000,
+   "mid": 2500,
+   "high": 5000,
+   "unit": "USD",
+   "status": "assumed",
+   "source_name": "assumption by research helper",
+   "source_url": null,
+   "source_date": null,
+   "note": "Cameras, phone, software."
+  }
+ },
+ "published_total_startup": [
+  {
+   "low": 127316,
+   "mid": 146581,
+   "high": 165846,
+   "unit": "USD",
+   "status": "measured",
+   "source_name": "Franchise Chatter, Mathnasium Item 7 and 19 (2026 FDD)",
+   "source_url": "https://www.franchisechatter.com/2026/07/21/mathnasium-franchise-review-2026-costs-fees-news-average-revenues-and-or-profits/",
+   "source_date": "2026 FDD, 2025 sales",
+   "note": "As listed in the franchisor's disclosure document, read on a third-party page, not the document itself. Mid is the midpoint. Includes franchise fee, rent or deposit and a cash reserve, so do not add those again."
+  },
+  {
+   "low": 159367,
+   "mid": 228862,
+   "high": 298357,
+   "unit": "USD",
+   "status": "measured",
+   "source_name": "1851 Franchise, Huntington Learning Center Item 7 and 19 (2025 FDD)",
+   "source_url": "https://1851franchise.com/huntington-learning-center-franchise-costs-fees-profit-and-data-2725089",
+   "source_date": "2025 FDD, FY2024 sales",
+   "note": "As listed in the franchisor's disclosure document, read on a third-party page, not the document itself. Mid is the midpoint. Includes franchise fee, rent or deposit and a cash reserve, so do not add those again. The line items shown on the page sum to only $158,867-$190,360, and the page does not explain the gap."
+  }
+ ],
+ "months_signing_to_open": {
+  "low": 2,
+  "mid": 3,
+  "high": 6,
+  "unit": "months",
+  "status": "assumed",
+  "source_name": "assumption by research helper",
+  "source_url": null,
+  "source_date": null,
+  "note": "Little building work. Opening by August matters."
+ },
+ "ticket": {
+  "low": 200,
+  "mid": 280,
+  "high": 350,
+  "unit": "USD per student per month",
+  "status": "estimated",
+  "source_name": "Cuemath, what Mathnasium parents pay",
+  "source_url": "https://www.cuemath.com/blog/mathnasium-cost/",
+  "source_date": "2026; written by a competitor from parent reports",
+  "note": "Mathnasium's usual plan of about 8 sessions. Written by a competitor from parent reports. $280 matches one Bay Area report. No Sacramento price found."
+ },
+ "visits_per_customer_per_month": {
+  "low": 4,
+  "mid": 8,
+  "high": 12,
+  "unit": "sessions per month",
+  "status": "estimated",
+  "source_name": "Cuemath, what Mathnasium parents pay",
+  "source_url": "https://www.cuemath.com/blog/mathnasium-cost/",
+  "source_date": "2026; written by a competitor from parent reports",
+  "note": "Two a week is standard. Multiply students, not sessions, by the monthly ticket."
+ },
+ "capacity": {
+  "low": 90,
+  "mid": 150,
+  "high": 220,
+  "unit": "students enrolled",
+  "status": "assumed",
+  "source_name": "assumption by research helper",
+  "source_url": null,
+  "source_date": null,
+  "note": "About 15 seats x 25 hours x 4.33 weeks / 8 sessions is 203; 150 allows for uneven afternoons."
+ },
+ "variable_cost_share_of_sales": {
+  "low": 0.05,
+  "mid": 0.1,
+  "high": 0.164,
+  "unit": "share of sales",
+  "status": "estimated",
+  "source_name": "Franchise Chatter, Mathnasium Item 7 and 19 (2026 FDD)",
+  "source_url": "https://www.franchisechatter.com/2026/07/21/mathnasium-franchise-review-2026-costs-fees-news-average-revenues-and-or-profits/",
+  "source_date": "2026 FDD, 2025 sales",
+  "note": "High is Mathnasium's supplies (2.3%) plus other variable costs (14.1%). Mid is judgement. Leaves out payroll and royalties."
+ },
+ "staffing": {
+  "open_hours_per_week": {
+   "low": 20,
+   "mid": 25,
+   "high": 35,
+   "unit": "hours per week",
+   "status": "assumed",
+   "source_name": "assumption by research helper",
+   "source_url": null,
+   "source_date": null,
+   "note": "Weekday afternoons plus Saturday."
+  },
+  "min_staff_on_shift": {
+   "low": 1,
+   "mid": 2,
+   "high": 3,
+   "unit": "people",
+   "status": "assumed",
+   "source_name": "assumption by research helper",
+   "source_url": null,
+   "source_date": null,
+   "note": "Two adults is good practice with children."
+  },
+  "paid_hours_per_week_total": {
+   "low": 40,
+   "mid": 65,
+   "high": 115,
+   "unit": "hours per week",
+   "status": "assumed",
+   "source_name": "Franchise Chatter, Mathnasium Item 7 and 19 (2026 FDD)",
+   "source_url": "https://www.franchisechatter.com/2026/07/21/mathnasium-franchise-review-2026-costs-fees-news-average-revenues-and-or-profits/",
+   "source_date": "2026 FDD, 2025 sales",
+   "note": "Total labour hours needed before the owner's own hours are taken off. Mathnasium centers spend 20.6% of sales on instructors."
+  },
+  "licensed_role_required": false,
+  "which_hours_owner_can_replace": "Almost any: no licence was identified. 20 owner hours can cover most of the director role. Confirm background check rules.",
+  "unstaffed_hours_possible": false,
+  "roles": [
+   {
+    "title": "Tutor or instructor",
+    "bls_soc": "25-3041",
+    "hours_per_week": {
+     "low": 20,
+     "mid": 40,
+     "high": 80,
+     "unit": "hours per week",
+     "status": "assumed",
+     "source_name": "assumption by research helper",
+     "source_url": null,
+     "source_date": null,
+     "note": "Judgement."
+    }
+   },
+   {
+    "title": "Center director or manager",
+    "bls_soc": "11-9039",
+    "hours_per_week": {
+     "low": 20,
+     "mid": 25,
+     "high": 35,
+     "unit": "hours per week",
+     "status": "assumed",
+     "source_name": "assumption by research helper",
+     "source_url": null,
+     "source_date": null,
+     "note": "The owner can fill about 20 of these."
+    }
+   }
+  ]
+ },
+ "monthly_other_fixed": {
+  "low": 1100,
+  "mid": 1950,
+  "high": 3400,
+  "unit": "USD per month",
+  "status": "assumed",
+  "source_name": "Franchise Chatter, Mathnasium Item 7 and 19 (2026 FDD)",
+  "source_url": "https://www.franchisechatter.com/2026/07/21/mathnasium-franchise-review-2026-costs-fees-news-average-revenues-and-or-profits/",
+  "source_date": "2026 FDD, 2025 sales",
+  "note": "Utilities and other fixed ($6,727 a year) and professional fees ($2,942) are Mathnasium averages; the rest is judgement.",
+  "breakdown": "Mid: utilities, phone and other $560, marketing $800, professional fees $245, software $200, insurance $145."
+ },
+ "typical_annual_sales_per_shop": {
+  "low": 90000,
+  "mid": 176000,
+  "high": 326000,
+  "unit": "USD per year",
+  "status": "assumed",
+  "source_name": "Franchise Chatter, Mathnasium Item 7 and 19 (2026 FDD)",
+  "source_url": "https://www.franchisechatter.com/2026/07/21/mathnasium-franchise-review-2026-costs-fees-news-average-revenues-and-or-profits/",
+  "source_date": "2026 FDD, 2025 sales",
+  "note": "Judgement anchored on Mathnasium 2025 results: lowest quarter averaged $176,306, median $326,428, average $384,874. An independent has no brand, so mid uses the lowest quarter. $176,000 is about 52 students at $280."
+ },
+ "months_to_mature_sales": {
+  "low": 10,
+  "mid": 18,
+  "high": 30,
+  "unit": "months",
+  "status": "assumed",
+  "source_name": "assumption by research helper",
+  "source_url": null,
+  "source_date": null,
+  "note": "No ramp by age was found."
+ },
+ "survival_or_failure_evidence": {
+  "low": null,
+  "mid": null,
+  "high": null,
+  "unit": "share surviving 3 years",
+  "status": "unknown",
+  "source_name": null,
+  "source_url": null,
+  "source_date": null,
+  "note": "No type-specific survival rate was found in the pages opened. Use the city business records or BLS survival rates."
+ },
+ "seasonality": "Strong September to May, weak in summer and late December. Summer programs fill part of the gap.",
+ "trade_area_minutes": {
+  "walk": 10,
+  "drive": 12,
+  "status": "assumed",
+  "note": "Parents drive after school."
+ },
+ "helpful_neighbors": [
+  "elementary or middle school",
+  "grocery store",
+  "dance or martial arts studio",
+  "children's dentist",
+  "coffee shop"
+ ],
+ "lease_notes": "A simple office or shop space works. Ask for 2 to 3 years with renewal options, and check that parking works at drop-off time.",
+ "biggest_risks": [
+  "Slow enrolment without a known brand",
+  "Summer drop in students",
+  "Online and AI tutoring",
+  "Parents choosing national chains",
+  "Quality depends on keeping good tutors"
+ ],
+ "variants": {
+  "franchise_sales": {
+   "low": 176306,
+   "mid": 326428,
+   "high": 693314,
+   "unit": "USD per year",
+   "status": "measured",
+   "source_name": "Franchise Chatter, Mathnasium Item 7 and 19 (2026 FDD)",
+   "source_url": "https://www.franchisechatter.com/2026/07/21/mathnasium-franchise-review-2026-costs-fees-news-average-revenues-and-or-profits/",
+   "source_date": "2026 FDD, 2025 sales",
+   "note": "Mathnasium 2025: lowest quarter average, median, top quarter average, 914 centers. After paying 17.4% royalties and marketing fees the average center kept 30.4%, before any owner or director pay that is not listed."
+  },
+  "huntington_sales": {
+   "low": 86373,
+   "mid": 516683,
+   "high": 3249778,
+   "unit": "USD per year",
+   "status": "measured",
+   "source_name": "1851 Franchise, Huntington Learning Center Item 7 and 19 (2025 FDD)",
+   "source_url": "https://1851franchise.com/huntington-learning-center-franchise-costs-fees-profit-and-data-2725089",
+   "source_date": "2025 FDD, FY2024 sales",
+   "note": "Lowest, median and highest of 248 locations, FY2024."
+  }
+ },
+ "startup_total_ex_rent": {
+  "second_gen": {
+   "unit": "USD",
+   "status": "estimated",
+   "note": "Sum of the startup lines, using one of the two improvement lines. Leaves out rent, deposit and reserve. Adding all lows or all highs overstates the spread.",
+   "source_name": "arithmetic from this file",
+   "source_url": null,
+   "source_date": "2026-12-31",
+   "low": 23550,
+   "mid": 44425,
+   "high": 87800
+  },
+  "plain_shell": {
+   "unit": "USD",
+   "status": "estimated",
+   "note": "Sum of the startup lines, using one of the two improvement lines. Leaves out rent, deposit and reserve. Adding all lows or all highs overstates the spread.",
+   "source_name": "arithmetic from this file",
+   "source_url": null,
+   "source_date": "2026-12-31",
+   "low": 29550,
+   "mid": 49675,
+   "high": 90300
+  }
+ },
+ "sources": [
+  {
+   "name": "Franchise Chatter, Mathnasium Item 7 and 19 (2026 FDD)",
+   "url": "https://www.franchisechatter.com/2026/07/21/mathnasium-franchise-review-2026-costs-fees-news-average-revenues-and-or-profits/",
+   "date": "2026 FDD, 2025 sales",
+   "opened": true
+  },
+  {
+   "name": "1851 Franchise, Huntington Learning Center Item 7 and 19 (2025 FDD)",
+   "url": "https://1851franchise.com/huntington-learning-center-franchise-costs-fees-profit-and-data-2725089",
+   "date": "2025 FDD, FY2024 sales",
+   "opened": true
+  },
+  {
+   "name": "Cuemath, what Mathnasium parents pay",
+   "url": "https://www.cuemath.com/blog/mathnasium-cost/",
+   "date": "2026; written by a competitor from parent reports",
+   "opened": true
+  }
+ ]
+}

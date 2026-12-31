@@ -1,0 +1,580 @@
+{
+ "type": "childcare",
+ "definition": "Licensed preschool-age child care center (ages 2 to 5) for 45 children in leased space, no infants. Not home-based.",
+ "size_sqft": {
+  "low": 2200,
+  "mid": 2800,
+  "high": 3600,
+  "unit": "sq ft",
+  "status": "estimated",
+  "source_name": "CDSS, Title 22 space rules (101238.2, 101238.3, 101239)",
+  "source_url": "https://www.cdss.ca.gov/ord/entres/getinfo/pdf/ccc6.pdf",
+  "source_date": "current text; date not shown",
+  "note": "Law requires 35 sq ft of indoor activity space per child (45 x 35 = 1,575), not counting halls, offices, kitchen and restrooms. Those extras are assumed at about 1,200 sq ft."
+ },
+ "land_sqft_or_site": {
+  "low": null,
+  "mid": 3375,
+  "high": null,
+  "unit": "sq ft of outdoor play area",
+  "status": "measured",
+  "source_name": "CDSS, Title 22 space rules (101238.2, 101238.3, 101239)",
+  "source_url": "https://www.cdss.ca.gov/ord/entres/getinfo/pdf/ccc6.pdf",
+  "source_date": "current text; date not shown",
+  "note": "75 sq ft per child x 45. A shop with no yard may not qualify."
+ },
+ "startup": {
+  "equipment": {
+   "low": 65000,
+   "mid": 107500,
+   "high": 150000,
+   "unit": "USD",
+   "status": "estimated",
+   "source_name": "Sharpsheets, Genius Kids franchise costs",
+   "source_url": "https://sharpsheets.io/?p=64456",
+   "source_date": "undated; page title says 2025",
+   "note": "Playground equipment as Genius Kids lists it; mid is the midpoint. A simpler yard could cost less: the Self-Help sample has about $14,600 for outdoor equipment and fencing, undated."
+  },
+  "tenant_improvements_second_gen": {
+   "low": 15000,
+   "mid": 50000,
+   "high": 120000,
+   "unit": "USD",
+   "status": "assumed",
+   "source_name": "assumption by research helper",
+   "source_url": null,
+   "source_date": null,
+   "note": "Former center or school with small restrooms and a yard. Judgement."
+  },
+  "tenant_improvements_plain_shell": {
+   "low": 50000,
+   "mid": 250000,
+   "high": 450000,
+   "unit": "USD",
+   "status": "estimated",
+   "source_name": "Sharpsheets, Genius Kids franchise costs",
+   "source_url": "https://sharpsheets.io/?p=64456",
+   "source_date": "undated; page title says 2025",
+   "note": "Genius Kids range. Building Kidz lists $40,000 to $1,000,000. The rules need 1 toilet and sink per 15 children plus an extra, so 4 of each."
+  },
+  "permits_and_professional_fees": {
+   "low": 5000,
+   "mid": 15000,
+   "high": 35000,
+   "unit": "USD",
+   "status": "assumed",
+   "source_name": "Sharpsheets, Genius Kids franchise costs",
+   "source_url": "https://sharpsheets.io/?p=64456",
+   "source_date": "undated; page title says 2025",
+   "note": "Genius Kids lists $2,500-$8,000. Raised for architect, fire clearance and any planning permit."
+  },
+  "insurance_first_payment": {
+   "low": 2500,
+   "mid": 3750,
+   "high": 5000,
+   "unit": "USD",
+   "status": "estimated",
+   "source_name": "Sharpsheets, Genius Kids franchise costs",
+   "source_url": "https://sharpsheets.io/?p=64456",
+   "source_date": "undated; page title says 2025",
+   "note": "Mid is the midpoint."
+  },
+  "opening_stock": {
+   "low": 3500,
+   "mid": 6000,
+   "high": 9000,
+   "unit": "USD",
+   "status": "estimated",
+   "source_name": "Sharpsheets, Genius Kids franchise costs",
+   "source_url": "https://sharpsheets.io/?p=64456",
+   "source_date": "undated; page title says 2025",
+   "note": "Classroom and other supplies."
+  },
+  "signage_furniture": {
+   "low": 23000,
+   "mid": 31500,
+   "high": 40000,
+   "unit": "USD",
+   "status": "estimated",
+   "source_name": "Sharpsheets, Genius Kids franchise costs",
+   "source_url": "https://sharpsheets.io/?p=64456",
+   "source_date": "undated; page title says 2025",
+   "note": "Furniture and signs."
+  },
+  "franchise_or_licence_fees": {
+   "low": 0,
+   "mid": 0,
+   "high": 0,
+   "unit": "USD",
+   "status": "assumed",
+   "source_name": "assumption by research helper",
+   "source_url": null,
+   "source_date": null,
+   "note": "Independent. State licence fee is for the permits helper. Franchises charge $50,000-$85,000."
+  },
+  "pre_opening_wages_marketing": {
+   "low": 19500,
+   "mid": 35000,
+   "high": 51000,
+   "unit": "USD",
+   "status": "estimated",
+   "source_name": "Sharpsheets, Genius Kids franchise costs",
+   "source_url": "https://sharpsheets.io/?p=64456",
+   "source_date": "undated; page title says 2025",
+   "note": "Three months of staff $10,500-$36,000 plus marketing $9,000-$15,000."
+  },
+  "other": {
+   "low": 10000,
+   "mid": 20000,
+   "high": 30000,
+   "unit": "USD",
+   "status": "estimated",
+   "source_name": "Sharpsheets, Genius Kids franchise costs",
+   "source_url": "https://sharpsheets.io/?p=64456",
+   "source_date": "undated; page title says 2025",
+   "note": "Computers and security."
+  }
+ },
+ "published_total_startup": [
+  {
+   "low": 276300,
+   "mid": 592650,
+   "high": 909000,
+   "unit": "USD",
+   "status": "measured",
+   "source_name": "Sharpsheets, Genius Kids franchise costs",
+   "source_url": "https://sharpsheets.io/?p=64456",
+   "source_date": "undated; page title says 2025",
+   "note": "As listed in the franchisor's disclosure document, read on a third-party page, not the document itself. Mid is the midpoint. Includes franchise fee, rent or deposit and a cash reserve, so do not add those again. FDD year not stated. Lines on the page sum to this."
+  },
+  {
+   "low": 309500,
+   "mid": 923750,
+   "high": 1538000,
+   "unit": "USD",
+   "status": "measured",
+   "source_name": "Franchise Chatter, Building Kidz School Item 7 and 19 (2025 FDD)",
+   "source_url": "https://www.franchisechatter.com/2026/05/20/building-kidz-school-franchise-review-2026-costs-fees-news-average-revenues-and-or-profits/",
+   "source_date": "2025 FDD, 2024 sales",
+   "note": "As listed in the franchisor's disclosure document, read on a third-party page, not the document itself. Mid is the midpoint. Includes franchise fee, rent or deposit and a cash reserve, so do not add those again."
+  },
+  {
+   "low": null,
+   "mid": 95485,
+   "high": null,
+   "unit": "USD",
+   "status": "estimated",
+   "source_name": "Self-Help, sample child care center start-up budget",
+   "source_url": "https://self-help.org/docs/default-source/PDFs/child-care-pdfs/start-up-costs-for-child-care-center-sample.pdf?sfvrsn=0",
+   "source_date": "undated",
+   "note": "Sample for 76 children, undated and probably old. LEAVES OUT renovation, which it says could be $55,000 or more. Not a California figure."
+  },
+  {
+   "low": 69000,
+   "mid": 348450,
+   "high": 690000,
+   "unit": "USD",
+   "status": "estimated",
+   "source_name": "StartCosts, daycare in California",
+   "source_url": "https://startcosts.com/daycare/california",
+   "source_date": "2026-11-09, mostly national estimates",
+   "note": "California page, but built mostly from national estimates. Mid is its example plan."
+  }
+ ],
+ "months_signing_to_open": {
+  "low": 8,
+  "mid": 12,
+  "high": 18,
+  "unit": "months",
+  "status": "assumed",
+  "source_name": "StartCosts, daycare in California",
+  "source_url": "https://startcosts.com/daycare/california",
+  "source_date": "2026-11-09, mostly national estimates",
+  "note": "Building work plus state licensing. StartCosts gives 3 to 12 months for all daycare, homes included."
+ },
+ "ticket": {
+  "low": 1123,
+  "mid": 1321,
+  "high": 1759,
+  "unit": "USD per child per month (tuition)",
+  "status": "estimated",
+  "source_name": "Playground, California tuition by county (from US Dept of Labor childcare price data)",
+  "source_url": "https://www.tryplayground.com/blog/child-care-daycare-tuition-prices-california",
+  "source_date": "2026-05-29, adjusted to 2026 dollars",
+  "note": "Sacramento County centers: preschool $15,852 a year (mid), toddler $13,472 (low), infant $21,110 (high). 2026 dollars, divided by 12. Toddler below preschool is odd, so check local rates."
+ },
+ "visits_per_customer_per_month": {
+  "low": 12,
+  "mid": 20,
+  "high": 22,
+  "unit": "days per month",
+  "status": "assumed",
+  "source_name": "assumption by research helper",
+  "source_url": null,
+  "source_date": null,
+  "note": "Charged monthly whatever the attendance."
+ },
+ "capacity": {
+  "low": 24,
+  "mid": 45,
+  "high": 60,
+  "unit": "licensed children",
+  "status": "estimated",
+  "source_name": "CDSS, Title 22 space rules (101238.2, 101238.3, 101239)",
+  "source_url": "https://www.cdss.ca.gov/ord/entres/getinfo/pdf/ccc6.pdf",
+  "source_date": "current text; date not shown",
+  "note": "Set by floor area, yard and restrooms. 45 is a design choice."
+ },
+ "variable_cost_share_of_sales": {
+  "low": 0.07,
+  "mid": 0.11,
+  "high": 0.16,
+  "unit": "share of sales",
+  "status": "assumed",
+  "source_name": "assumption by research helper",
+  "source_url": null,
+  "source_date": null,
+  "note": "Food, classroom supplies, payment fees."
+ },
+ "staffing": {
+  "open_hours_per_week": {
+   "low": 50,
+   "mid": 55,
+   "high": 60,
+   "unit": "hours per week",
+   "status": "assumed",
+   "source_name": "assumption by research helper",
+   "source_url": null,
+   "source_date": null,
+   "note": "About 7am to 6pm, five days."
+  },
+  "min_staff_on_shift": {
+   "low": 2,
+   "mid": 2,
+   "high": 3,
+   "unit": "people",
+   "status": "assumed",
+   "source_name": "assumption by research helper",
+   "source_url": null,
+   "source_date": null,
+   "note": "Two adults at all times is a practical minimum; the ratio alone could allow one."
+  },
+  "paid_hours_per_week_total": {
+   "low": 150,
+   "mid": 220,
+   "high": 290,
+   "unit": "hours per week",
+   "status": "estimated",
+   "source_name": "California Title 22 section 101216.3, center ratios",
+   "source_url": "https://regulations.justia.com/states/california/title-22/division-12/chapter-1/article-6/section-101216-3",
+   "source_date": "current text; date not shown",
+   "note": "Total labour hours needed before the owner's own hours are taken off. Mid: 36 children, 3 groups of 12 for 45 hours, 2 teachers for the other 10 hours, 25 hours of break cover and a 40-hour director. Hours rise in steps with each new group and barely fall when a group is part full."
+  },
+  "licensed_role_required": true,
+  "which_hours_owner_can_replace": "Office work, food, cleaning and marketing only. The director and teachers need child development units and experience the owner lacks.",
+  "unstaffed_hours_possible": false,
+  "roles": [
+   {
+    "title": "Center director",
+    "bls_soc": "11-9031",
+    "hours_per_week": {
+     "low": 40,
+     "mid": 40,
+     "high": 40,
+     "unit": "hours per week",
+     "status": "assumed",
+     "source_name": "assumption by research helper",
+     "source_url": null,
+     "source_date": null,
+     "note": "Counts toward the ratio only while teaching."
+    }
+   },
+   {
+    "title": "Preschool teacher",
+    "bls_soc": "25-2011",
+    "hours_per_week": {
+     "low": 85,
+     "mid": 120,
+     "high": 160,
+     "unit": "hours per week",
+     "status": "assumed",
+     "source_name": "assumption by research helper",
+     "source_url": null,
+     "source_date": null,
+     "note": "Judgement."
+    }
+   },
+   {
+    "title": "Teacher aide or child care worker",
+    "bls_soc": "39-9011",
+    "hours_per_week": {
+     "low": 25,
+     "mid": 60,
+     "high": 90,
+     "unit": "hours per week",
+     "status": "assumed",
+     "source_name": "assumption by research helper",
+     "source_url": null,
+     "source_date": null,
+     "note": "Includes break cover."
+    }
+   }
+  ],
+  "ratio_rules": [
+   {
+    "low": 12,
+    "mid": 12,
+    "high": 12,
+    "unit": "preschool children per teacher",
+    "status": "measured",
+    "source_name": "California Title 22 section 101216.3, center ratios",
+    "source_url": "https://regulations.justia.com/states/california/title-22/division-12/chapter-1/article-6/section-101216-3",
+    "source_date": "current text; date not shown",
+    "note": "15 with one teacher plus an aide; 18 with a fully qualified teacher plus a qualified aide."
+   },
+   {
+    "low": 4,
+    "mid": 4,
+    "high": 4,
+    "unit": "infants per teacher",
+    "status": "measured",
+    "source_name": "CDSS, Title 22 infant center rules (101415, 101416.5)",
+    "source_url": "https://cdss.ca.gov/getinfo/pdf/ccc7.pdf",
+    "source_date": "current text; date not shown",
+    "note": "An assistant director is also needed at 25 or more infants."
+   }
+  ],
+  "ratio_effect_on_wages": {
+   "staff_hours_per_child_per_month_infant": {
+    "low": null,
+    "mid": 59.6,
+    "high": null,
+    "unit": "hours",
+    "status": "estimated",
+    "source_name": "CDSS, Title 22 infant center rules (101415, 101416.5)",
+    "source_url": "https://cdss.ca.gov/getinfo/pdf/ccc7.pdf",
+    "source_date": "current text; date not shown",
+    "note": "55 hours a week x 52 / 12, divided by 4."
+   },
+   "staff_hours_per_child_per_month_preschool": {
+    "low": null,
+    "mid": 19.9,
+    "high": null,
+    "unit": "hours",
+    "status": "estimated",
+    "source_name": "California Title 22 section 101216.3, center ratios",
+    "source_url": "https://regulations.justia.com/states/california/title-22/division-12/chapter-1/article-6/section-101216-3",
+    "source_date": "current text; date not shown",
+    "note": "Same, divided by 12."
+   },
+   "tuition_per_required_staff_hour_infant": {
+    "low": null,
+    "mid": 29.5,
+    "high": null,
+    "unit": "USD",
+    "status": "estimated",
+    "source_name": "Playground, California tuition by county (from US Dept of Labor childcare price data)",
+    "source_url": "https://www.tryplayground.com/blog/child-care-daycare-tuition-prices-california",
+    "source_date": "2026-05-29, adjusted to 2026 dollars",
+    "note": "Monthly infant tuition / staff hours. Compare with the full hourly cost of a teacher from the wage file; whatever is left must cover rent and everything else."
+   },
+   "tuition_per_required_staff_hour_preschool": {
+    "low": null,
+    "mid": 66.5,
+    "high": null,
+    "unit": "USD",
+    "status": "estimated",
+    "source_name": "Playground, California tuition by county (from US Dept of Labor childcare price data)",
+    "source_url": "https://www.tryplayground.com/blog/child-care-daycare-tuition-prices-california",
+    "source_date": "2026-05-29, adjusted to 2026 dollars",
+    "note": "Monthly preschool tuition / staff hours, with full groups."
+   }
+  }
+ },
+ "monthly_other_fixed": {
+  "low": 3000,
+  "mid": 4700,
+  "high": 7500,
+  "unit": "USD per month",
+  "status": "assumed",
+  "source_name": "assumption by research helper",
+  "source_url": null,
+  "source_date": null,
+  "note": "No line-item running budget found for a California center.",
+  "breakdown": "Mid: insurance $1,000, utilities $1,100, repairs and cleaning supplies $900, marketing $600, software and internet $400, accounting and payroll service $400, training and licences $300."
+ },
+ "typical_annual_sales_per_shop": {
+  "low": 363852,
+  "mid": 570672,
+  "high": 656273,
+  "unit": "USD per year",
+  "status": "estimated",
+  "source_name": "Playground, California tuition by county (from US Dept of Labor childcare price data)",
+  "source_url": "https://www.tryplayground.com/blog/child-care-daycare-tuition-prices-california",
+  "source_date": "2026-05-29, adjusted to 2026 dollars",
+  "note": "Children enrolled (27, 36, 41) x tuition x 12. Building Kidz schools: median $811,356, bottom third $532,486, probably with more children."
+ },
+ "realistic_enrolment": {
+  "low": 27,
+  "mid": 36,
+  "high": 41,
+  "unit": "children of 45",
+  "status": "assumed",
+  "source_name": "StartCosts, daycare in California",
+  "source_url": "https://startcosts.com/daycare/california",
+  "source_date": "2026-11-09, mostly national estimates",
+  "note": "60%, 80% and 92% full. StartCosts suggests aiming for 85% or more."
+ },
+ "months_to_mature_sales": {
+  "low": 12,
+  "mid": 18,
+  "high": 30,
+  "unit": "months",
+  "status": "assumed",
+  "source_name": "StartCosts, daycare in California",
+  "source_url": "https://startcosts.com/daycare/california",
+  "source_date": "2026-11-09, mostly national estimates",
+  "note": "StartCosts gives 1 to 3 years to steady profit."
+ },
+ "survival_or_failure_evidence": {
+  "low": null,
+  "mid": null,
+  "high": null,
+  "unit": "share surviving 3 years",
+  "status": "unknown",
+  "source_name": null,
+  "source_url": null,
+  "source_date": null,
+  "note": "No type-specific survival rate was found in the pages opened. Use the city business records or BLS survival rates."
+ },
+ "seasonality": "Enrolment turns over in August and September when older children start school; summers can dip.",
+ "trade_area_minutes": {
+  "walk": 10,
+  "drive": 12,
+  "status": "assumed",
+  "note": "Close to home or on the way to work. Compare with licensed places nearby."
+ },
+ "helpful_neighbors": [
+  "elementary school",
+  "large employers",
+  "apartments with families",
+  "medical offices",
+  "grocery store"
+ ],
+ "lease_notes": "Do not commit before checking zoning, yard, exits, fire clearance and restrooms. Ask for the lease to depend on getting the state licence, and for free rent during licensing.",
+ "biggest_risks": [
+  "Costs well above $150,000 unless the space is already a center",
+  "Months of rent before the licence arrives",
+  "A qualified director must be hired before opening",
+  "Teacher wages stay fixed when groups are part full",
+  "Free public transitional kindergarten takes 4-year-olds (not checked here)"
+ ],
+ "variants": {
+  "infant_program": {
+   "note": "Higher tuition ($1,759 a month) but three times the staff per child."
+  },
+  "subsidy_rates": {
+   "low": null,
+   "mid": null,
+   "high": null,
+   "unit": "USD",
+   "status": "unknown",
+   "source_name": "California Legislative Analyst's Office, child care funding rates",
+   "source_url": "https://lao.ca.gov/handouts/education/2025/Child-Care-Funding-Rates-021925.pdf",
+   "source_date": "2025-02-19",
+   "note": "State subsidy ceilings are set by county from a market survey at the 75th percentile (2018 survey as of February 2025). Sacramento's amounts were not on the pages I could read. The 2021 survey report sampled 293 of 484 licensed centers in the county."
+  }
+ },
+ "startup_total_ex_rent": {
+  "second_gen": {
+   "unit": "USD",
+   "status": "estimated",
+   "note": "Sum of the startup lines, using one of the two improvement lines. Leaves out rent, deposit and reserve. Adding all lows or all highs overstates the spread.",
+   "source_name": "arithmetic from this file",
+   "source_url": null,
+   "source_date": "2026-12-31",
+   "low": 143500,
+   "mid": 268750,
+   "high": 440000
+  },
+  "plain_shell": {
+   "unit": "USD",
+   "status": "estimated",
+   "note": "Sum of the startup lines, using one of the two improvement lines. Leaves out rent, deposit and reserve. Adding all lows or all highs overstates the spread.",
+   "source_name": "arithmetic from this file",
+   "source_url": null,
+   "source_date": "2026-12-31",
+   "low": 178500,
+   "mid": 468750,
+   "high": 770000
+  }
+ },
+ "sources": [
+  {
+   "name": "Sharpsheets, Genius Kids franchise costs",
+   "url": "https://sharpsheets.io/?p=64456",
+   "date": "undated; page title says 2025",
+   "opened": true
+  },
+  {
+   "name": "Franchise Chatter, Building Kidz School Item 7 and 19 (2025 FDD)",
+   "url": "https://www.franchisechatter.com/2026/05/20/building-kidz-school-franchise-review-2026-costs-fees-news-average-revenues-and-or-profits/",
+   "date": "2025 FDD, 2024 sales",
+   "opened": true
+  },
+  {
+   "name": "Self-Help, sample child care center start-up budget",
+   "url": "https://self-help.org/docs/default-source/PDFs/child-care-pdfs/start-up-costs-for-child-care-center-sample.pdf?sfvrsn=0",
+   "date": "undated",
+   "opened": true
+  },
+  {
+   "name": "StartCosts, daycare in California",
+   "url": "https://startcosts.com/daycare/california",
+   "date": "2026-11-09, mostly national estimates",
+   "opened": true
+  },
+  {
+   "name": "Playground, California tuition by county (from US Dept of Labor childcare price data)",
+   "url": "https://www.tryplayground.com/blog/child-care-daycare-tuition-prices-california",
+   "date": "2026-05-29, adjusted to 2026 dollars",
+   "opened": true
+  },
+  {
+   "name": "California Title 22 section 101216.3, center ratios",
+   "url": "https://regulations.justia.com/states/california/title-22/division-12/chapter-1/article-6/section-101216-3",
+   "date": "current text; date not shown",
+   "opened": true
+  },
+  {
+   "name": "CDSS, Title 22 infant center rules (101415, 101416.5)",
+   "url": "https://cdss.ca.gov/getinfo/pdf/ccc7.pdf",
+   "date": "current text; date not shown",
+   "opened": true
+  },
+  {
+   "name": "CDSS, Title 22 space rules (101238.2, 101238.3, 101239)",
+   "url": "https://www.cdss.ca.gov/ord/entres/getinfo/pdf/ccc6.pdf",
+   "date": "current text; date not shown",
+   "opened": true
+  },
+  {
+   "name": "Palomar College summary of licensing qualifications",
+   "url": "https://www.palomar.edu/childdevelopment/summary-of-licensing-rules-and-regulations",
+   "date": "undated",
+   "opened": true
+  },
+  {
+   "name": "California Legislative Analyst's Office, child care funding rates",
+   "url": "https://lao.ca.gov/handouts/education/2025/Child-Care-Funding-Rates-021925.pdf",
+   "date": "2025-02-19",
+   "opened": true
+  },
+  {
+   "name": "California Regional Market Rate survey 2021 (Sacramento table not reached)",
+   "url": "https://ca-times.brightspotcdn.com/df/ee/531311624940a7da89ef94e6332c/regional-market-survey-2021.pdf",
+   "date": "2022-06",
+   "opened": true
+  }
+ ]
+}

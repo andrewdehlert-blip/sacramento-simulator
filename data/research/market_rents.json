@@ -1,0 +1,92 @@
+{
+ "generated": "2026-12-31",
+ "kidder_mathews_check": {
+  "result": "Confirmed: the Q3 2026 report gives $1.55. It does not say whether that is NNN, and has no submarket table.",
+  "q3_2026": {
+   "low": null,
+   "mid": 1.55,
+   "high": null,
+   "unit": "USD per sqft per month",
+   "status": "estimated",
+   "source_name": "Kidder Mathews Sacramento Retail 3Q 2026",
+   "source_url": "https://kidder.com/wp-content/uploads/market_report/retail-market-research-sacramento-2026-3q.pdf",
+   "source_date": "2026 Q3",
+   "note": "market-wide average asking rent, NNN basis not stated",
+   "opened": true
+  },
+  "q3_2025": {
+   "low": null,
+   "mid": 1.49,
+   "high": null,
+   "unit": "USD per sqft per month",
+   "status": "estimated",
+   "source_name": "Kidder Mathews Sacramento Retail 3Q 2026",
+   "source_url": "https://kidder.com/wp-content/uploads/market_report/retail-market-research-sacramento-2026-3q.pdf",
+   "source_date": "2025 Q3",
+   "note": "year-earlier figure in the same report",
+   "opened": true
+  }
+ },
+ "nnn_charges": {
+  "typical": {
+   "low": 0.34,
+   "mid": 0.52,
+   "high": 0.65,
+   "unit": "USD per sqft per month",
+   "status": "estimated",
+   "source_name": "Listing pages in spaces.csv",
+   "source_url": null,
+   "source_date": "2026-12-31",
+   "note": "median, lowest and highest of only 4 properties that state a charge; no published market-wide figure found",
+   "opened": true,
+   "count": 4
+  },
+  "by_property": {
+   "1020 11th Street, Sacramento, CA 95814": 0.45,
+   "930 Alhambra Blvd, Sacramento, CA 95816": 0.59,
+   "1381-1399 Florin Road, Sacramento, CA 95822": 0.34,
+   "7810 Stockton Blvd, Sacramento, CA 95823": 0.65
+  }
+ },
+ "our_listings_sample": {
+  "all_nnn": {
+   "low": 0.69,
+   "mid": 2.0,
+   "high": 4.0,
+   "unit": "USD per sqft per month",
+   "status": "estimated",
+   "source_name": "Our spaces.csv",
+   "source_url": null,
+   "source_date": "2026-12-31",
+   "note": "all NNN rows with a rent: median, lowest and highest of 31 asking rents, not weighted by size; many pages do not state the period and were read as monthly",
+   "opened": true,
+   "count": 31
+  },
+  "downtown_midtown_nnn": {
+   "low": 1.0,
+   "mid": 2.39,
+   "high": 4.0,
+   "unit": "USD per sqft per month",
+   "status": "estimated",
+   "source_name": "Our spaces.csv",
+   "source_url": null,
+   "source_date": "2026-12-31",
+   "note": "Downtown, Midtown, Southside: median, lowest and highest of 19 asking rents, not weighted by size; many pages do not state the period and were read as monthly",
+   "opened": true,
+   "count": 19
+  },
+  "rest_of_city_nnn": {
+   "low": 0.69,
+   "mid": 1.42,
+   "high": 2.25,
+   "unit": "USD per sqft per month",
+   "status": "estimated",
+   "source_name": "Our spaces.csv",
+   "source_url": null,
+   "source_date": "2026-12-31",
+   "note": "rest of the city: median, lowest and highest of 12 asking rents, not weighted by size; many pages do not state the period and were read as monthly",
+   "opened": true,
+   "count": 12
+  }
+ }
+}

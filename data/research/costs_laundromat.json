@@ -1,0 +1,479 @@
+{
+ "type": "laundromat",
+ "definition": "Self-service laundromat, about 2,000 sq ft and 22 washers plus dryers, mostly unstaffed. Independent. Main figures are for a new store; buying an existing one is under variants.",
+ "size_sqft": {
+  "low": 1000,
+  "mid": 2000,
+  "high": 5000,
+  "unit": "sq ft",
+  "status": "estimated",
+  "source_name": "Coin Laundry Association, industry overview",
+  "source_url": "https://laundryassociation.org/for-investors/industry-overview/",
+  "source_date": "page modified 2026-10-30; store size figure is from 2014",
+  "note": "Trade group gives 1,000 to 5,000 sq ft and a 2014 average of 2,170. Mid rounded to 2,000."
+ },
+ "land_sqft_or_site": null,
+ "startup": {
+  "equipment": {
+   "low": 150000,
+   "mid": 300000,
+   "high": 500000,
+   "unit": "USD",
+   "status": "assumed",
+   "source_name": "1851 Franchise, LaundroLab Item 7 and 19 (2025 FDD)",
+   "source_url": "https://1851franchise.com/franchise-deep-dive-laundrolabs-franchise-costs-fees-profit-and-data-2723992",
+   "source_date": "2025 FDD; page updated June 2026",
+   "note": "22 washers plus dryers, payment system and water heating. Scaled down from LaundroLab's $358,000-$750,000 laundry equipment plus about $50,000 ancillary, because franchise stores are likely larger. The low end means used or fewer machines."
+  },
+  "tenant_improvements_second_gen": {
+   "low": 20000,
+   "mid": 60000,
+   "high": 150000,
+   "unit": "USD",
+   "status": "assumed",
+   "source_name": "assumption by research helper",
+   "source_url": null,
+   "source_date": null,
+   "note": "Space that was already a laundromat with working drains, gas and power. No source gives this; judgement."
+  },
+  "tenant_improvements_plain_shell": {
+   "low": 200000,
+   "mid": 350000,
+   "high": 640000,
+   "unit": "USD",
+   "status": "assumed",
+   "source_name": "1851 Franchise, LaundroLab Item 7 and 19 (2025 FDD)",
+   "source_url": "https://1851franchise.com/franchise-deep-dive-laundrolabs-franchise-costs-fees-profit-and-data-2723992",
+   "source_date": "2025 FDD; page updated June 2026",
+   "note": "High is LaundroLab's top leasehold figure; its low is $391,680. Low and mid scaled down for a smaller store. Speed Queen lists $375,000-$687,500."
+  },
+  "permits_and_professional_fees": {
+   "low": 33000,
+   "mid": 42000,
+   "high": 91500,
+   "unit": "USD",
+   "status": "estimated",
+   "source_name": "1851 Franchise, LaundroLab Item 7 and 19 (2025 FDD)",
+   "source_url": "https://1851franchise.com/franchise-deep-dive-laundrolabs-franchise-costs-fees-profit-and-data-2723992",
+   "source_date": "2025 FDD; page updated June 2026",
+   "note": "Architect $30,000-$39,500, licences $1,000-$2,000, legal and tap fees up to $50,000. Sacramento's own sewer and water connection charge for a laundromat was not found and could be higher."
+  },
+  "insurance_first_payment": {
+   "low": 7500,
+   "mid": 10000,
+   "high": 12500,
+   "unit": "USD",
+   "status": "estimated",
+   "source_name": "1851 Franchise, LaundroLab Item 7 and 19 (2025 FDD)",
+   "source_url": "https://1851franchise.com/franchise-deep-dive-laundrolabs-franchise-costs-fees-profit-and-data-2723992",
+   "source_date": "2025 FDD; page updated June 2026",
+   "note": "Prepaid premium."
+  },
+  "opening_stock": {
+   "low": 2000,
+   "mid": 3000,
+   "high": 4000,
+   "unit": "USD",
+   "status": "estimated",
+   "source_name": "1851 Franchise, LaundroLab Item 7 and 19 (2025 FDD)",
+   "source_url": "https://1851franchise.com/franchise-deep-dive-laundrolabs-franchise-costs-fees-profit-and-data-2723992",
+   "source_date": "2025 FDD; page updated June 2026",
+   "note": "Opening inventory."
+  },
+  "signage_furniture": {
+   "low": 10500,
+   "mid": 25000,
+   "high": 41500,
+   "unit": "USD",
+   "status": "estimated",
+   "source_name": "1851 Franchise, LaundroLab Item 7 and 19 (2025 FDD)",
+   "source_url": "https://1851franchise.com/franchise-deep-dive-laundrolabs-franchise-costs-fees-profit-and-data-2723992",
+   "source_date": "2025 FDD; page updated June 2026",
+   "note": "Signs, furniture, televisions, office equipment. Security is under other."
+  },
+  "franchise_or_licence_fees": {
+   "low": 0,
+   "mid": 0,
+   "high": 0,
+   "unit": "USD",
+   "status": "assumed",
+   "source_name": "assumption by research helper",
+   "source_url": null,
+   "source_date": null,
+   "note": "Independent. A LaundroLab franchise would add $49,500 plus $18,000."
+  },
+  "pre_opening_wages_marketing": {
+   "low": 5000,
+   "mid": 12000,
+   "high": 30000,
+   "unit": "USD",
+   "status": "assumed",
+   "source_name": "1851 Franchise, LaundroLab Item 7 and 19 (2025 FDD)",
+   "source_url": "https://1851franchise.com/franchise-deep-dive-laundrolabs-franchise-costs-fees-profit-and-data-2723992",
+   "source_date": "2025 FDD; page updated June 2026",
+   "note": "LaundroLab lists $25,000-$30,000 of opening advertising; an independent can spend less."
+  },
+  "other": {
+   "low": 10000,
+   "mid": 15000,
+   "high": 20000,
+   "unit": "USD",
+   "status": "estimated",
+   "source_name": "1851 Franchise, LaundroLab Item 7 and 19 (2025 FDD)",
+   "source_url": "https://1851franchise.com/franchise-deep-dive-laundrolabs-franchise-costs-fees-profit-and-data-2723992",
+   "source_date": "2025 FDD; page updated June 2026",
+   "note": "Cameras and security."
+  }
+ },
+ "published_total_startup": [
+  {
+   "low": 1032785,
+   "mid": 1453375,
+   "high": 1873965,
+   "unit": "USD",
+   "status": "measured",
+   "source_name": "1851 Franchise, LaundroLab Item 7 and 19 (2025 FDD)",
+   "source_url": "https://1851franchise.com/franchise-deep-dive-laundrolabs-franchise-costs-fees-profit-and-data-2723992",
+   "source_date": "2025 FDD; page updated June 2026",
+   "note": "As listed in the franchisor's disclosure document, read on a third-party page, not the document itself. Mid is the midpoint. Includes franchise fee, rent or deposit and a cash reserve, so do not add those again."
+  },
+  {
+   "low": 1163500,
+   "mid": 1551750,
+   "high": 1940000,
+   "unit": "USD",
+   "status": "measured",
+   "source_name": "Sharpsheets, Speed Queen franchise costs",
+   "source_url": "https://sharpsheets.io/?p=54267",
+   "source_date": "undated; page title says 2025",
+   "note": "As listed in the franchisor's disclosure document, read on a third-party page, not the document itself. Mid is the midpoint. Includes franchise fee, rent or deposit and a cash reserve, so do not add those again. FDD year not stated."
+  },
+  {
+   "low": 200000,
+   "mid": 350000,
+   "high": 500000,
+   "unit": "USD",
+   "status": "estimated",
+   "source_name": "NerdWallet, cost to open a laundromat",
+   "source_url": "https://www.nerdwallet.com/article/small-business/how-much-does-it-cost-to-open-a-laundromat",
+   "source_date": "2020-10-18",
+   "note": "To open or buy an average store. Dated 2020, so likely low for a 2026 new build."
+  }
+ ],
+ "months_signing_to_open": {
+  "low": 6,
+  "mid": 10,
+  "high": 15,
+  "unit": "months",
+  "status": "assumed",
+  "source_name": "assumption by research helper",
+  "source_url": null,
+  "source_date": null,
+  "note": "Permits, utility upgrades and plumbing. A former laundromat could be quicker. No source gave a duration."
+ },
+ "ticket": {
+  "low": 8,
+  "mid": 15,
+  "high": 26,
+  "unit": "USD per visit",
+  "status": "assumed",
+  "source_name": "American Coin-Op reader survey, part 3 (turns, vend prices, utilities)",
+  "source_url": "https://americancoinop.com/node/132609",
+  "source_date": "2026-04-07",
+  "note": "2 wash loads at about $5 (most common 30 lb price) plus drying at 50% of wash income. Loads per visit are assumed."
+ },
+ "visits_per_customer_per_month": {
+  "low": 2,
+  "mid": 3,
+  "high": 4.3,
+  "unit": "visits per month",
+  "status": "assumed",
+  "source_name": "assumption by research helper",
+  "source_url": null,
+  "source_date": null,
+  "note": "Weekly to fortnightly use by a household without a washer."
+ },
+ "capacity": {
+  "low": 2000,
+  "mid": 2675,
+  "high": 3300,
+  "unit": "visits per month",
+  "status": "estimated",
+  "source_name": "Coin Laundry Association, industry overview",
+  "source_url": "https://laundryassociation.org/for-investors/industry-overview/",
+  "source_date": "page modified 2026-10-30; store size figure is from 2014",
+  "note": "22 washers x 8 turns a day x 30.4 days / 2 loads per visit. 8 turns is the top of the trade group's 3 to 8+ range. Washer count and loads per visit are assumed."
+ },
+ "variable_cost_share_of_sales": {
+  "low": 0.18,
+  "mid": 0.235,
+  "high": 0.32,
+  "unit": "share of sales",
+  "status": "estimated",
+  "source_name": "American Coin-Op reader survey, part 3 (turns, vend prices, utilities)",
+  "source_url": "https://americancoinop.com/node/132609",
+  "source_date": "2026-04-07",
+  "note": "Utilities 19.5% of sales on average (up from 18.2%) plus about 4% assumed for card fees and supplies. UTILITIES ARE COUNTED HERE, not in monthly_other_fixed."
+ },
+ "staffing": {
+  "open_hours_per_week": {
+   "low": 98,
+   "mid": 112,
+   "high": 126,
+   "unit": "hours per week",
+   "status": "estimated",
+   "source_name": "Coin Laundry Association, industry overview",
+   "source_url": "https://laundryassociation.org/for-investors/industry-overview/",
+   "source_date": "page modified 2026-10-30; store size figure is from 2014",
+   "note": "About 6am to 10pm daily."
+  },
+  "min_staff_on_shift": {
+   "low": 0,
+   "mid": 0,
+   "high": 1,
+   "unit": "people",
+   "status": "assumed",
+   "source_name": "American Coin-Op reader survey, part 1",
+   "source_url": "https://americancoinop.com/node/132584",
+   "source_date": "2026-03-31",
+   "note": "27% of surveyed stores are unattended, 27% fully attended and about 35% partly attended."
+  },
+  "paid_hours_per_week_total": {
+   "low": 14,
+   "mid": 35,
+   "high": 112,
+   "unit": "hours per week",
+   "status": "assumed",
+   "source_name": "assumption by research helper",
+   "source_url": null,
+   "source_date": null,
+   "note": "Total labour hours needed before the owner's own hours are taken off. Mid is a partly attended store."
+  },
+  "licensed_role_required": false,
+  "which_hours_owner_can_replace": "All of them: cleaning, collecting, customer help. Repairs need skill or a paid technician.",
+  "unstaffed_hours_possible": true,
+  "roles": [
+   {
+    "title": "Laundry attendant and cleaner",
+    "bls_soc": "51-6011",
+    "hours_per_week": {
+     "low": 12,
+     "mid": 32,
+     "high": 108,
+     "unit": "hours per week",
+     "status": "assumed",
+     "source_name": "assumption by research helper",
+     "source_url": null,
+     "source_date": null,
+     "note": "Judgement."
+    }
+   },
+   {
+    "title": "Repair technician",
+    "bls_soc": "49-9071",
+    "hours_per_week": {
+     "low": 2,
+     "mid": 3,
+     "high": 4,
+     "unit": "hours per week",
+     "status": "assumed",
+     "source_name": "assumption by research helper",
+     "source_url": null,
+     "source_date": null,
+     "note": "Judgement."
+    }
+   }
+  ]
+ },
+ "monthly_other_fixed": {
+  "low": 1300,
+  "mid": 2200,
+  "high": 3800,
+  "unit": "USD per month",
+  "status": "assumed",
+  "source_name": "assumption by research helper",
+  "source_url": null,
+  "source_date": null,
+  "note": "Leaves out utilities (counted as variable), rent and wages. Insurance uses LaundroLab's prepaid $7,500-$12,500 as a year's premium.",
+  "breakdown": "Mid: insurance $830, repairs parts $700, software and card system $200, marketing $200, accounting $150, internet and alarm $120."
+ },
+ "typical_annual_sales_per_shop": {
+  "low": 193442,
+  "mid": 271000,
+  "high": 537787,
+  "unit": "USD per year",
+  "status": "estimated",
+  "source_name": "1851 Franchise, LaundroLab Item 7 and 19 (2025 FDD)",
+  "source_url": "https://1851franchise.com/franchise-deep-dive-laundrolabs-franchise-costs-fees-profit-and-data-2723992",
+  "source_date": "2025 FDD; page updated June 2026",
+  "note": "Low is the weakest and high the average of 10 LaundroLab stores. Mid is my arithmetic: 22 washers x 4.5 turns x $5 x 365, plus 50% for dryers. Speed Queen reports $466,000 and BizBuySell $632,181 (2021, all laundromat types). Those stores are probably larger."
+ },
+ "months_to_mature_sales": {
+  "low": 9,
+  "mid": 15,
+  "high": 24,
+  "unit": "months",
+  "status": "assumed",
+  "source_name": "assumption by research helper",
+  "source_url": null,
+  "source_date": null,
+  "note": "No published ramp was found."
+ },
+ "survival_or_failure_evidence": {
+  "low": null,
+  "mid": null,
+  "high": null,
+  "unit": "share surviving 3 years",
+  "status": "unknown",
+  "source_name": null,
+  "source_url": null,
+  "source_date": null,
+  "note": "No type-specific survival rate was found in the pages opened. Use the city business records or BLS survival rates."
+ },
+ "seasonality": "Fairly steady. Assumed small dip in summer and near student areas when classes are out.",
+ "trade_area_minutes": {
+  "walk": 10,
+  "drive": 7,
+  "status": "assumed",
+  "note": "Depends on renters nearby who lack a washer."
+ },
+ "helpful_neighbors": [
+  "grocery store",
+  "discount store",
+  "taqueria or fast food",
+  "coffee shop",
+  "apartment buildings"
+ ],
+ "lease_notes": "The trade group describes leases of 10 to 25 years. Equipment is hard to move, so a long lease with renewal options matters, but it raises what is owed on closing early. Confirm gas, water, sewer and electrical size in writing before signing.",
+ "biggest_risks": [
+  "A new build costs several times a $150,000 budget",
+  "Utility bills near a fifth of sales",
+  "Hidden plumbing, gas or sewer costs",
+  "Old machines when buying an existing store",
+  "Long lease still owed if it closes"
+ ],
+ "variants": {
+  "buy_existing": {
+   "definition": "Buying a running laundromat with its lease and machines.",
+   "price": {
+    "low": 50000,
+    "mid": null,
+    "high": 1000000,
+    "unit": "USD",
+    "status": "measured",
+    "source_name": "Coin Laundry Association, industry overview",
+    "source_url": "https://laundryassociation.org/for-investors/industry-overview/",
+    "source_date": "page modified 2026-10-30; store size figure is from 2014",
+    "note": "Trade group's market value range is $50,000 to more than $1 million. No typical price is given."
+   },
+   "price_multiple_of_yearly_net_cash_flow": {
+    "low": 3,
+    "mid": 4,
+    "high": 5,
+    "unit": "times net cash flow",
+    "status": "estimated",
+    "source_name": "Coin Laundry Association, industry overview",
+    "source_url": "https://laundryassociation.org/for-investors/industry-overview/",
+    "source_date": "page modified 2026-10-30; store size figure is from 2014",
+    "note": "Rule of thumb: 3 to 5 times yearly net cash flow."
+   },
+   "yearly_cash_flow": {
+    "low": 15000,
+    "mid": null,
+    "high": 300000,
+    "unit": "USD per year",
+    "status": "estimated",
+    "source_name": "Coin Laundry Association, industry overview",
+    "source_url": "https://laundryassociation.org/for-investors/industry-overview/",
+    "source_date": "page modified 2026-10-30; store size figure is from 2014",
+    "note": "National range."
+   },
+   "example_for_150k_budget": {
+    "low": 20000,
+    "mid": 25000,
+    "high": 33000,
+    "unit": "USD of yearly cash flow that $100,000 buys",
+    "status": "estimated",
+    "source_name": "Coin Laundry Association, industry overview",
+    "source_url": "https://laundryassociation.org/for-investors/industry-overview/",
+    "source_date": "page modified 2026-10-30; store size figure is from 2014",
+    "note": "Arithmetic: $100,000 / 5, 4 and 3."
+   },
+   "note": "Several Sacramento listings appear in search, but their prices were not opened or recorded. Check utility bills, tax returns, machine ages (top loaders 5-8 years, front loaders and dryers 10-15) and lease years left."
+  }
+ },
+ "startup_total_ex_rent": {
+  "second_gen": {
+   "unit": "USD",
+   "status": "estimated",
+   "note": "Sum of the startup lines, using one of the two improvement lines. Leaves out rent, deposit and reserve. Adding all lows or all highs overstates the spread.",
+   "source_name": "arithmetic from this file",
+   "source_url": null,
+   "source_date": "2026-12-31",
+   "low": 238000,
+   "mid": 467000,
+   "high": 849500
+  },
+  "plain_shell": {
+   "unit": "USD",
+   "status": "estimated",
+   "note": "Sum of the startup lines, using one of the two improvement lines. Leaves out rent, deposit and reserve. Adding all lows or all highs overstates the spread.",
+   "source_name": "arithmetic from this file",
+   "source_url": null,
+   "source_date": "2026-12-31",
+   "low": 418000,
+   "mid": 757000,
+   "high": 1339500
+  }
+ },
+ "sources": [
+  {
+   "name": "1851 Franchise, LaundroLab Item 7 and 19 (2025 FDD)",
+   "url": "https://1851franchise.com/franchise-deep-dive-laundrolabs-franchise-costs-fees-profit-and-data-2723992",
+   "date": "2025 FDD; page updated June 2026",
+   "opened": true
+  },
+  {
+   "name": "Sharpsheets, Speed Queen franchise costs",
+   "url": "https://sharpsheets.io/?p=54267",
+   "date": "undated; page title says 2025",
+   "opened": true
+  },
+  {
+   "name": "NerdWallet, cost to open a laundromat",
+   "url": "https://www.nerdwallet.com/article/small-business/how-much-does-it-cost-to-open-a-laundromat",
+   "date": "2020-10-18",
+   "opened": true
+  },
+  {
+   "name": "Coin Laundry Association, industry overview",
+   "url": "https://laundryassociation.org/for-investors/industry-overview/",
+   "date": "page modified 2026-10-30; store size figure is from 2014",
+   "opened": true
+  },
+  {
+   "name": "American Coin-Op reader survey, part 1",
+   "url": "https://americancoinop.com/node/132584",
+   "date": "2026-03-31",
+   "opened": true
+  },
+  {
+   "name": "American Coin-Op reader survey, part 3 (turns, vend prices, utilities)",
+   "url": "https://americancoinop.com/node/132609",
+   "date": "2026-04-07",
+   "opened": true
+  },
+  {
+   "name": "BizBuySell laundromat benchmarks",
+   "url": "https://www.bizbuysell.com/learning-center/revenue-profit-benchmarks/laundromats-and-coin-laundry/",
+   "date": "2021 data",
+   "opened": true
+  },
+  {
+   "name": "Buildermuse, laundromat buildout cost",
+   "url": "https://buildermuse.com/commercial/laundromat-buildout-cost-2026/",
+   "date": "2026 page, RSMeans 2019 figures",
+   "opened": true
+  }
+ ]
+}

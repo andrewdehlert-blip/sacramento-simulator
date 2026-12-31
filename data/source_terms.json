@@ -1,0 +1,308 @@
+[
+ {
+  "source": "US Census Bureau: American Community Survey (summary files on www2.census.gov)",
+  "what_for": "Income, age, households, cars, commute times",
+  "licence_or_terms": "US government data. The Census pages opened ask only to be cited as the source; none states a bar on commercial use, and none states a copyright position in so many words. Federal works are generally in the public domain.",
+  "terms_url": "https://census.gov/about/policies/citation.html",
+  "opened": true,
+  "may_sell_work_based_on_it": "yes with conditions",
+  "conditions": "Cite the Census Bureau for the original figures only, not for your own estimates. Do not imply it endorses the tool. Never try to identify a person or household. The API-only notice (\"uses the Census Bureau Data API but is not endorsed...\") is needed only if the API is used; the bulk files are not the API.",
+  "attribution_text": "Source: U.S. Census Bureau, American Community Survey 5-year estimates, 2020-2024. Not endorsed by the Census Bureau."
+ },
+ {
+  "source": "US Census Bureau: TIGER/Line shapes",
+  "what_for": "Block group, block and place outlines",
+  "licence_or_terms": "US government data, same Census policy. The separate TIGER/Line legal page was not opened.",
+  "terms_url": "https://census.gov/about/policies/citation.html",
+  "opened": true,
+  "may_sell_work_based_on_it": "yes with conditions",
+  "conditions": "Cite the source. TIGER/Line is a Census Bureau trademark (from general knowledge, not checked), so use the name only to describe the source.",
+  "attribution_text": "Source: U.S. Census Bureau, TIGER/Line Shapefiles, 2026."
+ },
+ {
+  "source": "US Census Bureau: LEHD LODES",
+  "what_for": "Jobs by workplace, home-to-work pairs",
+  "licence_or_terms": "US government data. The LODES page opened gives a citation form and no licence or restriction.",
+  "terms_url": "https://lehd.ces.census.gov/data/",
+  "opened": true,
+  "may_sell_work_based_on_it": "yes with conditions",
+  "conditions": "Cite as shown with the version from the version file. The figures are partly modelled, so say \"estimated from administrative records\".",
+  "attribution_text": "Source: U.S. Census Bureau, [file name], LEHD Origin-Destination Employment Statistics, [version], https://lehd.ces.census.gov/data/lodes, accessed on [date]."
+ },
+ {
+  "source": "US Census Bureau: Economic Census, QuickFacts and Business Dynamics Statistics",
+  "what_for": "Check of average sales per shop; closing rates by trade",
+  "licence_or_terms": "US government data, same Census policy.",
+  "terms_url": "https://census.gov/about/policies/citation.html",
+  "opened": true,
+  "may_sell_work_based_on_it": "yes with conditions",
+  "conditions": "Cite the source; no implied endorsement; do not try to work out the figures of one named business where the Census hides them.",
+  "attribution_text": "Source: U.S. Census Bureau, 2022 Economic Census / 2023 Business Dynamics Statistics."
+ },
+ {
+  "source": "US Bureau of Labor Statistics: API (public data API)",
+  "what_for": "Spending, wages, time use series",
+  "licence_or_terms": "Public domain, apart from some older photographs and drawings.",
+  "terms_url": "https://www.bls.gov/bls/linksite.htm",
+  "opened": true,
+  "may_sell_work_based_on_it": "yes",
+  "conditions": "Cite BLS as the source. Do not use the BLS emblem, a registered trademark. The API is limited to 25 requests a day without a key (figure from the brief), so save the answers.",
+  "attribution_text": "Source: U.S. Bureau of Labor Statistics, [series ID], accessed [date]."
+ },
+ {
+  "source": "US Bureau of Labor Statistics: Consumer Expenditure Survey",
+  "what_for": "Household spending by income fifth",
+  "licence_or_terms": "Public domain, apart from some older photographs and drawings.",
+  "terms_url": "https://www.bls.gov/bls/linksite.htm",
+  "opened": true,
+  "may_sell_work_based_on_it": "yes",
+  "conditions": "Cite BLS as the source. Do not use the BLS emblem, a registered trademark. The API is limited to 25 requests a day without a key (figure from the brief), so save the answers.",
+  "attribution_text": "Source: U.S. Bureau of Labor Statistics, Consumer Expenditure Surveys, 2025."
+ },
+ {
+  "source": "US Bureau of Labor Statistics: Occupational Employment and Wage Statistics",
+  "what_for": "Wages in the Sacramento area",
+  "licence_or_terms": "Public domain, apart from some older photographs and drawings.",
+  "terms_url": "https://www.bls.gov/bls/linksite.htm",
+  "opened": true,
+  "may_sell_work_based_on_it": "yes",
+  "conditions": "Cite BLS as the source. Do not use the BLS emblem, a registered trademark. The API is limited to 25 requests a day without a key (figure from the brief), so save the answers.",
+  "attribution_text": "Source: U.S. Bureau of Labor Statistics, Occupational Employment and Wage Statistics, [period]."
+ },
+ {
+  "source": "US Bureau of Labor Statistics: American Time Use Survey",
+  "what_for": "Share of people working, shopping, eating and at leisure by hour",
+  "licence_or_terms": "Public domain, apart from some older photographs and drawings.",
+  "terms_url": "https://www.bls.gov/bls/linksite.htm",
+  "opened": true,
+  "may_sell_work_based_on_it": "yes",
+  "conditions": "Cite BLS as the source. Do not use the BLS emblem, a registered trademark. The API is limited to 25 requests a day without a key (figure from the brief), so save the answers.",
+  "attribution_text": "Source: U.S. Bureau of Labor Statistics, American Time Use Survey, 2025."
+ },
+ {
+  "source": "US Bureau of Labor Statistics: Business Employment Dynamics survival tables",
+  "what_for": "How long new places stay open",
+  "licence_or_terms": "Public domain, apart from some older photographs and drawings.",
+  "terms_url": "https://www.bls.gov/bls/linksite.htm",
+  "opened": true,
+  "may_sell_work_based_on_it": "yes",
+  "conditions": "Cite BLS as the source. Do not use the BLS emblem, a registered trademark. The API is limited to 25 requests a day without a key (figure from the brief), so save the answers.",
+  "attribution_text": "Source: U.S. Bureau of Labor Statistics, Business Employment Dynamics, data to March 2026."
+ },
+ {
+  "source": "City of Sacramento open data: Business Operation Tax Information",
+  "what_for": "Today's businesses, and closed ones for survival checks",
+  "licence_or_terms": "The item now points to the City Open Data Policy and says the data is for information only. A copy of the item stored on 28 October 2026 had no licence text, so it seems to have been added about 25 November 2026. The citywide Open Data Terms of Use cover it.",
+  "terms_url": "https://www.cityofsacramento.gov/content/dam/portal/it/gis/open-data/OpenDataTermsOfUse.pdf",
+  "opened": true,
+  "may_sell_work_based_on_it": "unclear",
+  "conditions": "The file holds owners' first and last names, phone numbers and mailing addresses: request only the fields needed, never outFields=*, and never save or log those columns. The City's Open Data Terms apply to anything taken from its portal and to work derived from it. They neither allow nor forbid selling. No warranty. By downloading, the user agrees to defend the City and cover its costs if someone makes a claim over the use of the data. The City may change the terms at any time and may claim rights in the data. Practical reading (a judgement, not legal advice): publish results, not the raw file, and ask the City's GIS team in writing before selling.",
+  "attribution_text": "Source: City of Sacramento Open Data Portal, Business Operation Tax Information, accessed [date]. Provided as is, for information only.",
+  "item_url": "https://www.arcgis.com/sharing/rest/content/items/f4ee567a01fb4b1d95303c8446a999fa?f=json"
+ },
+ {
+  "source": "City of Sacramento open data: Traffic Counts",
+  "what_for": "Car counts; a few pedestrian counts",
+  "licence_or_terms": "The item has no licence text of its own (blank). The citywide Open Data Terms of Use cover it.",
+  "terms_url": "https://www.cityofsacramento.gov/content/dam/portal/it/gis/open-data/OpenDataTermsOfUse.pdf",
+  "opened": true,
+  "may_sell_work_based_on_it": "unclear",
+  "conditions": "The City's Open Data Terms apply to anything taken from its portal and to work derived from it. They neither allow nor forbid selling. No warranty. By downloading, the user agrees to defend the City and cover its costs if someone makes a claim over the use of the data. The City may change the terms at any time and may claim rights in the data. Practical reading (a judgement, not legal advice): publish results, not the raw file, and ask the City's GIS team in writing before selling.",
+  "attribution_text": "Source: City of Sacramento Open Data Portal, Traffic Counts, accessed [date]. Provided as is, for information only.",
+  "item_url": "https://www.arcgis.com/sharing/rest/content/items/9ac2cb84a2784228a097d4f3ddf9a24f?f=json"
+ },
+ {
+  "source": "City of Sacramento open data: Zoning",
+  "what_for": "What is allowed where",
+  "licence_or_terms": "The item has its own disclaimer instead of a licence: the City takes no responsibility for errors, it is not for surveying or engineering, and the Zoning Code or public counter must be checked for current rules. The citywide Open Data Terms of Use cover it.",
+  "terms_url": "https://www.cityofsacramento.gov/content/dam/portal/it/gis/open-data/OpenDataTermsOfUse.pdf",
+  "opened": true,
+  "may_sell_work_based_on_it": "unclear",
+  "conditions": "Tell the user to confirm zoning with the City planning counter. The City's Open Data Terms apply to anything taken from its portal and to work derived from it. They neither allow nor forbid selling. No warranty. By downloading, the user agrees to defend the City and cover its costs if someone makes a claim over the use of the data. The City may change the terms at any time and may claim rights in the data. Practical reading (a judgement, not legal advice): publish results, not the raw file, and ask the City's GIS team in writing before selling.",
+  "attribution_text": "Source: City of Sacramento Open Data Portal, Zoning, accessed [date]. Provided as is, for information only.",
+  "item_url": "https://www.arcgis.com/sharing/rest/content/items/13a456d86b0d47459a61e2dacfc8f609?f=json"
+ },
+ {
+  "source": "City of Sacramento open data: Sacramento Report Data (police crime reports)",
+  "what_for": "Crime reports as facts near each space",
+  "licence_or_terms": "The item points to the City Open Data Policy and says the data is for information only. The citywide Open Data Terms of Use cover it.",
+  "terms_url": "https://www.cityofsacramento.gov/content/dam/portal/it/gis/open-data/OpenDataTermsOfUse.pdf",
+  "opened": true,
+  "may_sell_work_based_on_it": "unclear",
+  "conditions": "Places are given only to the block (for example \"14XX FLORIN RD\"). Show counts, never imply a named person or business is involved. The City's Open Data Terms apply to anything taken from its portal and to work derived from it. They neither allow nor forbid selling. No warranty. By downloading, the user agrees to defend the City and cover its costs if someone makes a claim over the use of the data. The City may change the terms at any time and may claim rights in the data. Practical reading (a judgement, not legal advice): publish results, not the raw file, and ask the City's GIS team in writing before selling.",
+  "attribution_text": "Source: City of Sacramento Open Data Portal, Sacramento Report Data (police crime reports), accessed [date]. Provided as is, for information only.",
+  "item_url": "https://www.arcgis.com/sharing/rest/content/items/760ff58e4d6842f1876c26717b0b5ade?f=json"
+ },
+ {
+  "source": "City of Sacramento open data: City Boundary",
+  "what_for": "City line for the list of spaces",
+  "licence_or_terms": "The item has no licence text of its own (blank). It is on the City server but not in the portal catalogue saved by the earlier session. The citywide Open Data Terms of Use cover it.",
+  "terms_url": "https://www.cityofsacramento.gov/content/dam/portal/it/gis/open-data/OpenDataTermsOfUse.pdf",
+  "opened": true,
+  "may_sell_work_based_on_it": "unclear",
+  "conditions": "The layer notes describe a boundary last updated in 2013. The Census 2026 place outline is newer and has clearer terms. The City's Open Data Terms apply to anything taken from its portal and to work derived from it. They neither allow nor forbid selling. No warranty. By downloading, the user agrees to defend the City and cover its costs if someone makes a claim over the use of the data. The City may change the terms at any time and may claim rights in the data. Practical reading (a judgement, not legal advice): publish results, not the raw file, and ask the City's GIS team in writing before selling.",
+  "attribution_text": "Source: City of Sacramento Open Data Portal, City Boundary, accessed [date]. Provided as is, for information only.",
+  "item_url": "https://www.arcgis.com/sharing/rest/content/items/d88904920ea54e1b872f03417d6d2088?f=json"
+ },
+ {
+  "source": "City of Sacramento open data: Neighborhoods",
+  "what_for": "Neighborhood names",
+  "licence_or_terms": "The item points to the City Open Data Policy and says the data is for information only. Credit line on the item: City of Sacramento - GIS. The citywide Open Data Terms of Use cover it.",
+  "terms_url": "https://www.cityofsacramento.gov/content/dam/portal/it/gis/open-data/OpenDataTermsOfUse.pdf",
+  "opened": true,
+  "may_sell_work_based_on_it": "unclear",
+  "conditions": "The City's Open Data Terms apply to anything taken from its portal and to work derived from it. They neither allow nor forbid selling. No warranty. By downloading, the user agrees to defend the City and cover its costs if someone makes a claim over the use of the data. The City may change the terms at any time and may claim rights in the data. Practical reading (a judgement, not legal advice): publish results, not the raw file, and ask the City's GIS team in writing before selling.",
+  "attribution_text": "Source: City of Sacramento Open Data Portal, Neighborhoods, accessed [date]. Provided as is, for information only.",
+  "item_url": "https://www.arcgis.com/sharing/rest/content/items/49f20f1612ae4f0a9292eb65f8bd4013?f=json"
+ },
+ {
+  "source": "California Department of Social Services: Community Care Licensing Facilities (data.chhs.ca.gov)",
+  "what_for": "Licensed child care places and their capacity",
+  "licence_or_terms": "Creative Commons Attribution (CC BY), as listed on data.gov. The state portal page itself did not open.",
+  "terms_url": "https://catalog.data.gov/dataset/community-care-licensing-facilities",
+  "opened": true,
+  "may_sell_work_based_on_it": "yes with conditions",
+  "conditions": "Credit the department and say you changed or combined the data. Remove any administrator or licensee names and phone numbers. Leave family child care homes as counts by area, because their addresses are private homes.",
+  "attribution_text": "Source: California Department of Social Services, Community Care Licensing Facilities, data.chhs.ca.gov, CC BY, changed by us."
+ },
+ {
+  "source": "OpenStreetMap data (ODbL 1.0)",
+  "what_for": "Streets, buildings, shops, parking",
+  "licence_or_terms": "Open Database License 1.0. Section 3.1 covers commercial use.",
+  "terms_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "opened": true,
+  "may_sell_work_based_on_it": "yes with conditions",
+  "conditions": "In plain words. (1) A PRODUCED WORK is something people look at, not a data file: a map picture, a printed map, a chart, or a written result. You may sell it and choose its licence, but it must carry a notice saying the content came from OpenStreetMap and that the data is under the ODbL. (2) A DERIVATIVE DATABASE is OpenStreetMap data you changed or built on and saved as data, for example the cleaned shop list, the street network with walk times, or a file where OSM shops and the city register were merged into one list. If the public can use it, or can use a produced work made from it, that database must be under the ODbL and people must be able to get it free, or get a file or the method explaining the changes. (3) A COLLECTIVE DATABASE is separate files side by side. Census figures, rents and spaces kept in their own files stay under their own terms. The official guideline tests intent: if the result is published so the original data can be pulled out, treat it as a database. GeoJSON or JSON files beside the page are data, so treat them as databases. Practical rule: keep OSM-derived files separate, license them ODbL, publish the script, and never merge private client data (rents, spaces) into them. The per-cell scores mix sources; whether they are a database or a produced work is a grey area, so sharing the scores file under ODbL is the safe choice. Internal use inside one company does not trigger sharing.",
+  "attribution_text": "(c) OpenStreetMap contributors, data available under the Open Database License: https://www.openstreetmap.org/copyright"
+ },
+ {
+  "source": "OpenStreetMap: produced work guideline",
+  "what_for": "Which results must be shared",
+  "licence_or_terms": "Guideline of the OpenStreetMap Foundation; not the licence itself.",
+  "terms_url": "https://osmfoundation.org/wiki/Licence/Community_Guidelines/Produced_Work_-_Guideline",
+  "opened": true,
+  "may_sell_work_based_on_it": "yes with conditions",
+  "conditions": "PNG, JPG, PDF, SVG and printed maps are usually produced works; database dumps are databases. A derived database behind a produced work still has to be shared.",
+  "attribution_text": "See OpenStreetMap data."
+ },
+ {
+  "source": "Geofabrik extracts (download.geofabrik.de)",
+  "what_for": "Northern California OSM file",
+  "licence_or_terms": "ODbL 1.0; any purpose allowed with credit to OpenStreetMap; derived databases keep the licence. No charge, usually updated daily.",
+  "terms_url": "https://www.geofabrik.de/data/download.html",
+  "opened": true,
+  "may_sell_work_based_on_it": "yes with conditions",
+  "conditions": "Same as OpenStreetMap. No download limit is stated; once a week is modest. GitHub Actions could not reach this server on 30 December 2026.",
+  "attribution_text": "(c) OpenStreetMap contributors (ODbL). Extract by Geofabrik GmbH."
+ },
+ {
+  "source": "BBBike extracts (download.bbbike.org, extract.bbbike.org)",
+  "what_for": "Sacramento OSM file that worked from GitHub Actions",
+  "licence_or_terms": "The data is ODbL. The custom-extract service is free for end users under a fair-use policy, and commercial use of that service is offered as a paid plan.",
+  "terms_url": "https://extract.bbbike.org/extract.html",
+  "opened": true,
+  "may_sell_work_based_on_it": "yes with conditions",
+  "conditions": "The data can be used commercially. The free service is less clear: for a product you sell, prefer Geofabrik or ask BBBike. The terms page opened is for custom extracts, not for the ready-made city files. Download at most weekly.",
+  "attribution_text": "(c) OpenStreetMap contributors (ODbL). Extract by BBBike.org."
+ },
+ {
+  "source": "Overpass: overpass-api.de (main server, run by FOSSGIS)",
+  "what_for": "Small OSM checks",
+  "licence_or_terms": "The OSM wiki says the server is for the OSM community and that commercial apps and websites break its policy in nearly all cases. The FOSSGIS policy page itself was not opened.",
+  "terms_url": "https://wiki.openstreetmap.org/wiki/Overpass_API",
+  "opened": true,
+  "may_sell_work_based_on_it": "no",
+  "conditions": "Do not build the weekly refresh or a paid product on this server. The restriction is on the server; data already obtained is still ODbL. It also refused connections from GitHub Actions on 30 December 2026.",
+  "attribution_text": "See OpenStreetMap data."
+ },
+ {
+  "source": "Overpass: overpass.private.coffee (formerly overpass.kumi.systems)",
+  "what_for": "OSM shops when no extract is used",
+  "licence_or_terms": "Free for any project, no rate limit stated; big projects should tell the operators first (as described on the OSM wiki).",
+  "terms_url": "https://wiki.openstreetmap.org/wiki/Overpass_API",
+  "opened": true,
+  "may_sell_work_based_on_it": "yes with conditions",
+  "conditions": "Data is ODbL. Keep queries small and cached. The two addresses are one service under an old and a new name, so do not count them as two backups.",
+  "attribution_text": "See OpenStreetMap data."
+ },
+ {
+  "source": "SacRT timetable (GTFS)",
+  "what_for": "Transit stops and departures",
+  "licence_or_terms": "SacRT grants a non-exclusive, limited and revocable right to use, copy and pass on its data.",
+  "terms_url": "https://www.sacrt.com/transit-data-portal/",
+  "opened": true,
+  "may_sell_work_based_on_it": "yes with conditions",
+  "conditions": "Commercial use is not mentioned either way. No SacRT logos, names or look-alikes as branding. No warranty. SacRT can end the right or the feed at any time, so the page must work without it.",
+  "attribution_text": "Transit data: Sacramento Regional Transit District (SacRT), provided as is, accessed [date]."
+ },
+ {
+  "source": "OpenFreeMap public tiles",
+  "what_for": "Background map",
+  "licence_or_terms": "Code is MIT; tiles come from OpenMapTiles and OpenStreetMap. The home page says commercial use is allowed, with no key, sign-up or cap on views.",
+  "terms_url": "https://openfreemap.org/",
+  "opened": true,
+  "may_sell_work_based_on_it": "yes with conditions",
+  "conditions": "No uptime promise and it may stop without notice (terms: https://openfreemap.org/tos/). The user must be 18 or able to contract. No automated bulk collection of tiles. Keep a fallback drawn from saved OSM shapes, and self-host for a paid product.",
+  "attribution_text": "OpenFreeMap (c) OpenMapTiles, Data from OpenStreetMap"
+ },
+ {
+  "source": "Protomaps basemap (PMTiles)",
+  "what_for": "Fallback background map hosted beside the page",
+  "licence_or_terms": "The basemap is treated as an ODbL produced work; OpenStreetMap credit required. Project code BSD.",
+  "terms_url": "https://docs.protomaps.com/basemaps/downloads",
+  "opened": true,
+  "may_sell_work_based_on_it": "yes with conditions",
+  "conditions": "Linking straight to their files is discouraged and addresses change: cut a Sacramento extract and host it yourself. The page does not mention commercial use; ODbL does allow it.",
+  "attribution_text": "Protomaps (c) OpenStreetMap contributors"
+ },
+ {
+  "source": "MapLibre GL JS",
+  "what_for": "Map drawing code",
+  "licence_or_terms": "BSD 3-Clause, with BSD and MIT-style parts inside.",
+  "terms_url": "https://github.com/maplibre/maplibre-gl-js/blob/main/LICENSE.txt",
+  "opened": true,
+  "may_sell_work_based_on_it": "yes",
+  "conditions": "Keep the copyright notice and licence text with the copy you ship. Do not use the MapLibre name to endorse the product. No visible credit on the map is required by the licence.",
+  "attribution_text": "MapLibre GL JS, (c) MapLibre contributors, BSD-3-Clause"
+ },
+ {
+  "source": "GitHub Pages (hosting)",
+  "what_for": "Where the page is served",
+  "licence_or_terms": "GitHub limits page: not allowed as free hosting for an online business, a shop, or a site mainly for selling or for commercial software as a service.",
+  "terms_url": "https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits",
+  "opened": true,
+  "may_sell_work_based_on_it": "no",
+  "conditions": "A free public demo is a reasonable fit; charging clients to use the page there is not. Move to another host before selling access. Limits: site 1 GB, about 100 GB of traffic a month, 10-minute deployments. No passwords or card details on the page.",
+  "attribution_text": "None needed."
+ },
+ {
+  "source": "Caltrans traffic volumes",
+  "what_for": "Cars on state highways",
+  "licence_or_terms": "The conditions of use say site information is generally public domain unless marked otherwise. The map layer itself carries a State of California copyright line and no licence.",
+  "terms_url": "https://dot.ca.gov/conditions-of-use",
+  "opened": true,
+  "may_sell_work_based_on_it": "yes with conditions",
+  "conditions": "Use the spreadsheet from dot.ca.gov, whose terms are clearer than the layer. No warranty. Credit Caltrans as good practice.",
+  "attribution_text": "Source: Caltrans Traffic Census Program, 2024 traffic volumes."
+ },
+ {
+  "source": "California Department of Education: California Public Schools 2025-26",
+  "what_for": "Student trips",
+  "licence_or_terms": "No licence text on the item or the data.gov page.",
+  "terms_url": "https://www.arcgis.com/sharing/rest/content/items/0cab44bcfd9a44eb88197147e4d37e8b?f=json",
+  "opened": true,
+  "may_sell_work_based_on_it": "unclear",
+  "conditions": "Published openly by a state agency with no stated terms. Use school totals only and drop the race and ethnicity columns, which the brief bars from any score. Ask the department before selling.",
+  "attribution_text": "Source: California Department of Education, California Public Schools 2025-26, accessed [date]."
+ },
+ {
+  "source": "NCES Postsecondary School Locations",
+  "what_for": "College and university points",
+  "licence_or_terms": "The data.gov entry links to the federal open-licences page.",
+  "terms_url": "https://catalog.data.gov/dataset/postsecondary-school-locations-current",
+  "opened": true,
+  "may_sell_work_based_on_it": "yes",
+  "conditions": "Credit NCES.",
+  "attribution_text": "Source: National Center for Education Statistics, EDGE Postsecondary School Locations."
+ }
+]

@@ -1,0 +1,594 @@
+{
+ "type": "salon_barber",
+ "definition": "Salon or barber shop with 6 chairs rented to licensed, self-employed stylists or barbers. The owner is the landlord of the chairs and cuts no hair. The version with employees is under variants.",
+ "size_sqft": {
+  "low": 800,
+  "mid": 1100,
+  "high": 1600,
+  "unit": "sq ft",
+  "status": "assumed",
+  "source_name": "assumption by research helper",
+  "source_url": null,
+  "source_date": null,
+  "note": "About 150 to 200 sq ft per chair including wash area and restroom."
+ },
+ "land_sqft_or_site": null,
+ "startup": {
+  "equipment": {
+   "low": 15000,
+   "mid": 33000,
+   "high": 50000,
+   "unit": "USD",
+   "status": "assumed",
+   "source_name": "Franchise Chatter, Cost Cutters Item 7 and 19 (2025 FDD)",
+   "source_url": "https://www.franchisechatter.com/2026/03/14/cost-cutters-franchise-review-2026-costs-fees-news-average-revenues-and-or-profits/",
+   "source_date": "2025 FDD; page 2026-03-14",
+   "note": "Chairs, mirrors, wash stations. Cost Cutters lists $25,000-$50,000 and The Barbershop $33,500-$44,600. Low assumes used equipment."
+  },
+  "tenant_improvements_second_gen": {
+   "low": 5000,
+   "mid": 15000,
+   "high": 40000,
+   "unit": "USD",
+   "status": "assumed",
+   "source_name": "assumption by research helper",
+   "source_url": null,
+   "source_date": null,
+   "note": "Former salon with working wash plumbing. Judgement."
+  },
+  "tenant_improvements_plain_shell": {
+   "low": 60000,
+   "mid": 110000,
+   "high": 170000,
+   "unit": "USD",
+   "status": "estimated",
+   "source_name": "Franchise Chatter, Cost Cutters Item 7 and 19 (2025 FDD)",
+   "source_url": "https://www.franchisechatter.com/2026/03/14/cost-cutters-franchise-review-2026-costs-fees-news-average-revenues-and-or-profits/",
+   "source_date": "2025 FDD; page 2026-03-14",
+   "note": "Low is Cost Cutters' low; high is The Barbershop's high ($80,000-$170,000)."
+  },
+  "permits_and_professional_fees": {
+   "low": 2000,
+   "mid": 5000,
+   "high": 12000,
+   "unit": "USD",
+   "status": "assumed",
+   "source_name": "Franchise Chatter, Cost Cutters Item 7 and 19 (2025 FDD)",
+   "source_url": "https://www.franchisechatter.com/2026/03/14/cost-cutters-franchise-review-2026-costs-fees-news-average-revenues-and-or-profits/",
+   "source_date": "2025 FDD; page 2026-03-14",
+   "note": "Cost Cutters lists $6,000-$12,000 of professional fees. An independent reusing a salon needs less."
+  },
+  "insurance_first_payment": {
+   "low": 600,
+   "mid": 1000,
+   "high": 1500,
+   "unit": "USD",
+   "status": "estimated",
+   "source_name": "Sharpsheets, The Barbershop franchise costs",
+   "source_url": "https://sharpsheets.io/blog/the-barbershop-franchise-fdd-profits-costs/",
+   "source_date": "page updated July 2026; FDD year not stated",
+   "note": "One quarter."
+  },
+  "opening_stock": {
+   "low": 500,
+   "mid": 1000,
+   "high": 3000,
+   "unit": "USD",
+   "status": "assumed",
+   "source_name": "assumption by research helper",
+   "source_url": null,
+   "source_date": null,
+   "note": "Renters bring their own products."
+  },
+  "signage_furniture": {
+   "low": 5000,
+   "mid": 8000,
+   "high": 12000,
+   "unit": "USD",
+   "status": "estimated",
+   "source_name": "Franchise Chatter, Cost Cutters Item 7 and 19 (2025 FDD)",
+   "source_url": "https://www.franchisechatter.com/2026/03/14/cost-cutters-franchise-review-2026-costs-fees-news-average-revenues-and-or-profits/",
+   "source_date": "2025 FDD; page 2026-03-14",
+   "note": "The two franchises list signs at $5,000-$12,000."
+  },
+  "franchise_or_licence_fees": {
+   "low": 0,
+   "mid": 0,
+   "high": 0,
+   "unit": "USD",
+   "status": "assumed",
+   "source_name": "assumption by research helper",
+   "source_url": null,
+   "source_date": null,
+   "note": "Independent."
+  },
+  "pre_opening_wages_marketing": {
+   "low": 2000,
+   "mid": 5000,
+   "high": 10000,
+   "unit": "USD",
+   "status": "assumed",
+   "source_name": "assumption by research helper",
+   "source_url": null,
+   "source_date": null,
+   "note": "Mostly finding renters."
+  },
+  "other": {
+   "low": 1000,
+   "mid": 2500,
+   "high": 5000,
+   "unit": "USD",
+   "status": "assumed",
+   "source_name": "assumption by research helper",
+   "source_url": null,
+   "source_date": null,
+   "note": "Booking or door system, cameras."
+  }
+ },
+ "published_total_startup": [
+  {
+   "low": 180990,
+   "mid": 261665,
+   "high": 342340,
+   "unit": "USD",
+   "status": "measured",
+   "source_name": "Franchise Chatter, Cost Cutters Item 7 and 19 (2025 FDD)",
+   "source_url": "https://www.franchisechatter.com/2026/03/14/cost-cutters-franchise-review-2026-costs-fees-news-average-revenues-and-or-profits/",
+   "source_date": "2025 FDD; page 2026-03-14",
+   "note": "As listed in the franchisor's disclosure document, read on a third-party page, not the document itself. Mid is the midpoint. Includes franchise fee, rent or deposit and a cash reserve, so do not add those again. For the employee version."
+  },
+  {
+   "low": 207000,
+   "mid": 279800,
+   "high": 352600,
+   "unit": "USD",
+   "status": "measured",
+   "source_name": "Sharpsheets, The Barbershop franchise costs",
+   "source_url": "https://sharpsheets.io/blog/the-barbershop-franchise-fdd-profits-costs/",
+   "source_date": "page updated July 2026; FDD year not stated",
+   "note": "As listed in the franchisor's disclosure document, read on a third-party page, not the document itself. Mid is the midpoint. Includes franchise fee, rent or deposit and a cash reserve, so do not add those again. For the employee version. FDD year not stated."
+  }
+ ],
+ "months_signing_to_open": {
+  "low": 2,
+  "mid": 4,
+  "high": 8,
+  "unit": "months",
+  "status": "assumed",
+  "source_name": "assumption by research helper",
+  "source_url": null,
+  "source_date": null,
+  "note": "Low is a former salon; high needs plumbing permits."
+ },
+ "ticket": {
+  "low": 542,
+  "mid": 690,
+  "high": 944,
+  "unit": "USD per chair per month (paid by the renter)",
+  "status": "estimated",
+  "source_name": "SalonRenter, Sacramento chair rental listings",
+  "source_url": "https://salonrenter.com/salon-chair-rental-in-sacramento/",
+  "source_date": "seen 2026-12-31; listings undated",
+  "note": "Quartiles of 16 advertised rents within or presumed within the city, taken as midpoints and turned into months. Left out two priced by the day and six listings in Carmichael, Rancho Cordova and Elk Grove. Asking prices, undated; a few may be private suites."
+ },
+ "visits_per_customer_per_month": {
+  "low": 1,
+  "mid": 1,
+  "high": 1,
+  "unit": "rent payments per month",
+  "status": "assumed",
+  "source_name": "assumption by research helper",
+  "source_url": null,
+  "source_date": null,
+  "note": "The customer is the chair renter. Client visits are under client_demand."
+ },
+ "capacity": {
+  "low": 4,
+  "mid": 6,
+  "high": 8,
+  "unit": "chairs",
+  "status": "assumed",
+  "source_name": "assumption by research helper",
+  "source_url": null,
+  "source_date": null,
+  "note": "Limit on income: chairs x rent."
+ },
+ "variable_cost_share_of_sales": {
+  "low": 0.02,
+  "mid": 0.04,
+  "high": 0.07,
+  "unit": "share of sales",
+  "status": "assumed",
+  "source_name": "assumption by research helper",
+  "source_url": null,
+  "source_date": null,
+  "note": "Card fees and shared supplies."
+ },
+ "staffing": {
+  "open_hours_per_week": {
+   "low": 50,
+   "mid": 60,
+   "high": 72,
+   "unit": "hours per week",
+   "status": "assumed",
+   "source_name": "assumption by research helper",
+   "source_url": null,
+   "source_date": null,
+   "note": "Renters set their own hours within these."
+  },
+  "min_staff_on_shift": {
+   "low": 0,
+   "mid": 0,
+   "high": 1,
+   "unit": "people",
+   "status": "assumed",
+   "source_name": "assumption by research helper",
+   "source_url": null,
+   "source_date": null,
+   "note": "The owner has no paid staff. California may require a licence holder in charge whenever the shop is open; the permits helper should confirm."
+  },
+  "paid_hours_per_week_total": {
+   "low": 4,
+   "mid": 8,
+   "high": 20,
+   "unit": "hours per week",
+   "status": "assumed",
+   "source_name": "assumption by research helper",
+   "source_url": null,
+   "source_date": null,
+   "note": "Total labour hours needed before the owner's own hours are taken off. Cleaning, supplies, rent collection."
+  },
+  "licensed_role_required": true,
+  "which_hours_owner_can_replace": "All management and cleaning. Not haircutting, colouring or shaving, which need a state licence.",
+  "unstaffed_hours_possible": false,
+  "roles": [
+   {
+    "title": "Cleaner",
+    "bls_soc": "37-2011",
+    "hours_per_week": {
+     "low": 2,
+     "mid": 5,
+     "high": 10,
+     "unit": "hours per week",
+     "status": "assumed",
+     "source_name": "assumption by research helper",
+     "source_url": null,
+     "source_date": null,
+     "note": "Judgement."
+    }
+   },
+   {
+    "title": "Manager or bookkeeper",
+    "bls_soc": "43-3031",
+    "hours_per_week": {
+     "low": 2,
+     "mid": 3,
+     "high": 10,
+     "unit": "hours per week",
+     "status": "assumed",
+     "source_name": "assumption by research helper",
+     "source_url": null,
+     "source_date": null,
+     "note": "Judgement."
+    }
+   }
+  ]
+ },
+ "monthly_other_fixed": {
+  "low": 600,
+  "mid": 1050,
+  "high": 1900,
+  "unit": "USD per month",
+  "status": "assumed",
+  "source_name": "assumption by research helper",
+  "source_url": null,
+  "source_date": null,
+  "note": "No published shop budget found.",
+  "breakdown": "Mid: utilities $450, insurance $200, repairs $150, software and internet $100, marketing $100, accounting $50."
+ },
+ "typical_annual_sales_per_shop": {
+  "low": 23414,
+  "mid": 39744,
+  "high": 64570,
+  "unit": "USD per year",
+  "status": "estimated",
+  "source_name": "SalonRenter, Sacramento chair rental listings",
+  "source_url": "https://salonrenter.com/salon-chair-rental-in-sacramento/",
+  "source_date": "seen 2026-12-31; listings undated",
+  "note": "6 chairs x rent x share of chairs filled (60%, 80%, 95%, assumed) x 12. This is chair rent only, not what clients pay the stylists."
+ },
+ "months_to_mature_sales": {
+  "low": 4,
+  "mid": 9,
+  "high": 18,
+  "unit": "months",
+  "status": "assumed",
+  "source_name": "assumption by research helper",
+  "source_url": null,
+  "source_date": null,
+  "note": "Time to fill the chairs."
+ },
+ "survival_or_failure_evidence": {
+  "low": null,
+  "mid": null,
+  "high": null,
+  "unit": "share surviving 3 years",
+  "status": "unknown",
+  "source_name": null,
+  "source_url": null,
+  "source_date": null,
+  "note": "No type-specific survival rate was found in the pages opened. Use the city business records or BLS survival rates."
+ },
+ "seasonality": "Chair rent is steady. Client visits rise before holidays and in late spring.",
+ "trade_area_minutes": {
+  "walk": 10,
+  "drive": 12,
+  "status": "assumed",
+  "note": "For clients. Renters bring many of their own clients."
+ },
+ "helpful_neighbors": [
+  "coffee shop",
+  "gym",
+  "nail salon",
+  "clothing shop",
+  "offices"
+ ],
+ "lease_notes": "Get written permission to rent chairs, because some leases treat it as subletting. Look for a former salon with plumbing in place.",
+ "biggest_risks": [
+  "Empty chairs with full rent still due",
+  "Total chair rent may barely cover the shop's own rent",
+  "Renters leave and take their clients",
+  "Renters treated as employees by the state",
+  "No licence holder on site"
+ ],
+ "client_demand": {
+  "ticket": {
+   "low": 30,
+   "mid": 50,
+   "high": 90,
+   "unit": "USD per client visit",
+   "status": "assumed",
+   "source_name": "assumption by research helper",
+   "source_url": null,
+   "source_date": null,
+   "note": "No Sacramento price source opened."
+  },
+  "visits_per_client_per_month": {
+   "low": 0.4,
+   "mid": 0.8,
+   "high": 1.5,
+   "unit": "visits per month",
+   "status": "assumed",
+   "source_name": "assumption by research helper",
+   "source_url": null,
+   "source_date": null,
+   "note": "Use this to test whether chairs would fill."
+  },
+  "client_visits_per_chair_per_week": {
+   "low": 20,
+   "mid": 30,
+   "high": 45,
+   "unit": "visits",
+   "status": "assumed",
+   "source_name": "assumption by research helper",
+   "source_url": null,
+   "source_date": null,
+   "note": "Judgement."
+  }
+ },
+ "variants": {
+  "employee_salon": {
+   "definition": "6-chair salon with licensed employees and a paid licensed manager.",
+   "typical_annual_sales": {
+    "low": 147912,
+    "mid": 279898,
+    "high": 431670,
+    "unit": "USD per year",
+    "status": "measured",
+    "source_name": "Franchise Chatter, Cost Cutters Item 7 and 19 (2025 FDD)",
+    "source_url": "https://www.franchisechatter.com/2026/03/14/cost-cutters-franchise-review-2026-costs-fees-news-average-revenues-and-or-profits/",
+    "source_date": "2025 FDD; page 2026-03-14",
+    "note": "323 Cost Cutters salons, July 2024 to June 2025: bottom third, all, top third. The Barbershop reports $474,000."
+   },
+   "opening_stock": {
+    "low": 2000,
+    "mid": 5000,
+    "high": 10000,
+    "unit": "USD",
+    "status": "estimated",
+    "source_name": "Franchise Chatter, Cost Cutters Item 7 and 19 (2025 FDD)",
+    "source_url": "https://www.franchisechatter.com/2026/03/14/cost-cutters-franchise-review-2026-costs-fees-news-average-revenues-and-or-profits/",
+    "source_date": "2025 FDD; page 2026-03-14",
+    "note": "The two franchises list $2,000-$10,000."
+   },
+   "ticket": {
+    "low": 25,
+    "mid": 38,
+    "high": 60,
+    "unit": "USD per visit",
+    "status": "assumed",
+    "source_name": "assumption by research helper",
+    "source_url": null,
+    "source_date": null,
+    "note": "No source opened."
+   },
+   "visits_per_customer_per_month": {
+    "low": 0.4,
+    "mid": 0.8,
+    "high": 1.3,
+    "unit": "visits per month",
+    "status": "assumed",
+    "source_name": "assumption by research helper",
+    "source_url": null,
+    "source_date": null,
+    "note": "Judgement."
+   },
+   "variable_cost_share_of_sales": {
+    "low": 0.08,
+    "mid": 0.12,
+    "high": 0.16,
+    "unit": "share of sales",
+    "status": "assumed",
+    "source_name": "assumption by research helper",
+    "source_url": null,
+    "source_date": null,
+    "note": "Product, card fees."
+   },
+   "staffing": {
+    "open_hours_per_week": {
+     "low": 50,
+     "mid": 60,
+     "high": 72,
+     "unit": "hours per week",
+     "status": "assumed",
+     "source_name": "assumption by research helper",
+     "source_url": null,
+     "source_date": null,
+     "note": "Six or seven days."
+    },
+    "min_staff_on_shift": {
+     "low": 1,
+     "mid": 2,
+     "high": 3,
+     "unit": "people",
+     "status": "assumed",
+     "source_name": "assumption by research helper",
+     "source_url": null,
+     "source_date": null,
+     "note": "At least one licensed."
+    },
+    "paid_hours_per_week_total": {
+     "low": 110,
+     "mid": 170,
+     "high": 260,
+     "unit": "hours per week",
+     "status": "assumed",
+     "source_name": "assumption by research helper",
+     "source_url": null,
+     "source_date": null,
+     "note": "Total labour hours needed before the owner's own hours are taken off. "
+    },
+    "licensed_role_required": true,
+    "which_hours_owner_can_replace": "Front desk and cleaning only, since the owner holds no licence.",
+    "unstaffed_hours_possible": false,
+    "roles": [
+     {
+      "title": "Hairdresser or stylist",
+      "bls_soc": "39-5012",
+      "hours_per_week": {
+       "low": 80,
+       "mid": 115,
+       "high": 170,
+       "unit": "hours per week",
+       "status": "assumed",
+       "source_name": "assumption by research helper",
+       "source_url": null,
+       "source_date": null,
+       "note": "Judgement."
+      }
+     },
+     {
+      "title": "Barber (instead of stylist)",
+      "bls_soc": "39-5011",
+      "hours_per_week": {
+       "low": 0,
+       "mid": 0,
+       "high": 170,
+       "unit": "hours per week",
+       "status": "assumed",
+       "source_name": "assumption by research helper",
+       "source_url": null,
+       "source_date": null,
+       "note": "Alternative to the stylist row; do not add both."
+      }
+     },
+     {
+      "title": "Licensed shop manager",
+      "bls_soc": "39-1022",
+      "hours_per_week": {
+       "low": 20,
+       "mid": 30,
+       "high": 40,
+       "unit": "hours per week",
+       "status": "assumed",
+       "source_name": "assumption by research helper",
+       "source_url": null,
+       "source_date": null,
+       "note": "Judgement."
+      }
+     },
+     {
+      "title": "Receptionist",
+      "bls_soc": "43-4171",
+      "hours_per_week": {
+       "low": 10,
+       "mid": 25,
+       "high": 50,
+       "unit": "hours per week",
+       "status": "assumed",
+       "source_name": "assumption by research helper",
+       "source_url": null,
+       "source_date": null,
+       "note": "Judgement."
+      }
+     }
+    ]
+   },
+   "monthly_other_fixed": {
+    "low": 1200,
+    "mid": 2000,
+    "high": 3500,
+    "unit": "USD per month",
+    "status": "assumed",
+    "source_name": "assumption by research helper",
+    "source_url": null,
+    "source_date": null,
+    "note": "Judgement."
+   }
+  }
+ },
+ "startup_total_ex_rent": {
+  "second_gen": {
+   "unit": "USD",
+   "status": "estimated",
+   "note": "Sum of the startup lines, using one of the two improvement lines. Leaves out rent, deposit and reserve. Adding all lows or all highs overstates the spread.",
+   "source_name": "arithmetic from this file",
+   "source_url": null,
+   "source_date": "2026-12-31",
+   "low": 31100,
+   "mid": 70500,
+   "high": 133500
+  },
+  "plain_shell": {
+   "unit": "USD",
+   "status": "estimated",
+   "note": "Sum of the startup lines, using one of the two improvement lines. Leaves out rent, deposit and reserve. Adding all lows or all highs overstates the spread.",
+   "source_name": "arithmetic from this file",
+   "source_url": null,
+   "source_date": "2026-12-31",
+   "low": 86100,
+   "mid": 165500,
+   "high": 263500
+  }
+ },
+ "sources": [
+  {
+   "name": "Franchise Chatter, Cost Cutters Item 7 and 19 (2025 FDD)",
+   "url": "https://www.franchisechatter.com/2026/03/14/cost-cutters-franchise-review-2026-costs-fees-news-average-revenues-and-or-profits/",
+   "date": "2025 FDD; page 2026-03-14",
+   "opened": true
+  },
+  {
+   "name": "Sharpsheets, The Barbershop franchise costs",
+   "url": "https://sharpsheets.io/blog/the-barbershop-franchise-fdd-profits-costs/",
+   "date": "page updated July 2026; FDD year not stated",
+   "opened": true
+  },
+  {
+   "name": "SalonRenter, Sacramento chair rental listings",
+   "url": "https://salonrenter.com/salon-chair-rental-in-sacramento/",
+   "date": "seen 2026-12-31; listings undated",
+   "opened": true
+  }
+ ]
+}

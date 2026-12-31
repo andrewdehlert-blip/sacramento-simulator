@@ -1,0 +1,503 @@
+{
+ "type": "car_wash",
+ "definition": "Cheapest real site: 4 self-serve wand bays with vacuums, open air, unstaffed most hours. Independent, on leased land. In-bay automatic and express tunnel are under variants.",
+ "size_sqft": {
+  "low": 1200,
+  "mid": 2000,
+  "high": 2800,
+  "unit": "sq ft",
+  "status": "assumed",
+  "source_name": "assumption by research helper",
+  "source_url": null,
+  "source_date": null,
+  "note": "4 bays plus an equipment room."
+ },
+ "land_sqft_or_site": {
+  "low": 10000,
+  "mid": 15000,
+  "high": 25000,
+  "unit": "sq ft of land",
+  "status": "assumed",
+  "source_name": "assumption by research helper",
+  "source_url": null,
+  "source_date": null,
+  "note": "Corner or drive-through lot for 4 bays, vacuums and waiting cars. No source gave a self-serve lot size."
+ },
+ "startup": {
+  "equipment": {
+   "low": 60000,
+   "mid": 90000,
+   "high": 120000,
+   "unit": "USD",
+   "status": "estimated",
+   "source_name": "iRecruit car wash construction cost guide",
+   "source_url": "https://www.irecruit.co/guides/car-wash-construction-cost",
+   "source_date": "2025-2026 figures, sources retrieved Sept 2026",
+   "note": "$15,000-$30,000 per bay x 4."
+  },
+  "tenant_improvements_second_gen": {
+   "low": 20000,
+   "mid": 60000,
+   "high": 140000,
+   "unit": "USD",
+   "status": "assumed",
+   "source_name": "assumption by research helper",
+   "source_url": null,
+   "source_date": null,
+   "note": "Repairing an existing or closed wash: drains, paving, lights. Judgement."
+  },
+  "tenant_improvements_plain_shell": {
+   "low": 80000,
+   "mid": 180000,
+   "high": 280000,
+   "unit": "USD",
+   "status": "estimated",
+   "source_name": "iRecruit car wash construction cost guide",
+   "source_url": "https://www.irecruit.co/guides/car-wash-construction-cost",
+   "source_date": "2025-2026 figures, sources retrieved Sept 2026",
+   "note": "Construction of $20,000-$70,000 per bay x 4 on bare land. National trade estimate, so Sacramento may be higher."
+  },
+  "permits_and_professional_fees": {
+   "low": 25000,
+   "mid": 60000,
+   "high": 150000,
+   "unit": "USD",
+   "status": "estimated",
+   "source_name": "Dojo Business, car wash investment requirements",
+   "source_url": "https://dojobusiness.com/blogs/news/car-wash-investment-requirements",
+   "source_date": "undated",
+   "note": "Design, legal, permits and impact fees, all car wash formats. A planning permit and sewer charges are likely; the city's own fee was not found here."
+  },
+  "insurance_first_payment": {
+   "low": 2000,
+   "mid": 4000,
+   "high": 8000,
+   "unit": "USD",
+   "status": "assumed",
+   "source_name": "assumption by research helper",
+   "source_url": null,
+   "source_date": null,
+   "note": "No self-serve quote found."
+  },
+  "opening_stock": {
+   "low": 1000,
+   "mid": 2500,
+   "high": 5000,
+   "unit": "USD",
+   "status": "assumed",
+   "source_name": "assumption by research helper",
+   "source_url": null,
+   "source_date": null,
+   "note": "Soaps, wax, vending goods."
+  },
+  "signage_furniture": {
+   "low": 5000,
+   "mid": 12000,
+   "high": 30000,
+   "unit": "USD",
+   "status": "assumed",
+   "source_name": "assumption by research helper",
+   "source_url": null,
+   "source_date": null,
+   "note": "Price signs, bay menus, bins."
+  },
+  "franchise_or_licence_fees": {
+   "low": 0,
+   "mid": 0,
+   "high": 0,
+   "unit": "USD",
+   "status": "assumed",
+   "source_name": "assumption by research helper",
+   "source_url": null,
+   "source_date": null,
+   "note": "Independent."
+  },
+  "pre_opening_wages_marketing": {
+   "low": 2000,
+   "mid": 5000,
+   "high": 12000,
+   "unit": "USD",
+   "status": "assumed",
+   "source_name": "assumption by research helper",
+   "source_url": null,
+   "source_date": null,
+   "note": "Judgement."
+  },
+  "other": {
+   "low": 15000,
+   "mid": 50000,
+   "high": 100000,
+   "unit": "USD",
+   "status": "estimated",
+   "source_name": "iRecruit car wash construction cost guide",
+   "source_url": "https://www.irecruit.co/guides/car-wash-construction-cost",
+   "source_date": "2025-2026 figures, sources retrieved Sept 2026",
+   "note": "Water recycling: $50,000-$100,000 here, $15,000-$50,000 on Dojo Business. May be optional; confirm with the city."
+  }
+ },
+ "published_total_startup": [
+  {
+   "low": 150000,
+   "mid": 375000,
+   "high": 600000,
+   "unit": "USD",
+   "status": "estimated",
+   "source_name": "iRecruit car wash construction cost guide",
+   "source_url": "https://www.irecruit.co/guides/car-wash-construction-cost",
+   "source_date": "2025-2026 figures, sources retrieved Sept 2026",
+   "note": "4 to 6 bay site in a smaller market. The same guide gives $35,000-$100,000 per bay. Mid is the midpoint."
+  },
+  {
+   "low": 150000,
+   "mid": 275000,
+   "high": 400000,
+   "unit": "USD",
+   "status": "estimated",
+   "source_name": "Dojo Business, car wash investment requirements",
+   "source_url": "https://dojobusiness.com/blogs/news/car-wash-investment-requirements",
+   "source_date": "undated",
+   "note": "2 to 4 bays. Says land is 20-40% of this. Page does not tie the figure to a source."
+  },
+  {
+   "low": null,
+   "mid": null,
+   "high": null,
+   "unit": "USD",
+   "status": "unknown",
+   "source_name": "Fox Blocks, cost to build a car wash",
+   "source_url": "https://www.foxblocks.com/blog/how-much-does-it-cost-to-open-a-car-wash",
+   "source_date": "undated; 2026 copyright",
+   "note": "Says only that self-serve starts in the low six figures. Supports the range, gives no number."
+  }
+ ],
+ "months_signing_to_open": {
+  "low": 6,
+  "mid": 12,
+  "high": 20,
+  "unit": "months",
+  "status": "assumed",
+  "source_name": "assumption by research helper",
+  "source_url": null,
+  "source_date": null,
+  "note": "Site approval, utilities and construction. An existing wash could reopen in 2 to 4 months."
+ },
+ "ticket": {
+  "low": 5,
+  "mid": 8,
+  "high": 12,
+  "unit": "USD per visit",
+  "status": "assumed",
+  "source_name": "assumption by research helper",
+  "source_url": null,
+  "source_date": null,
+  "note": "No published self-serve ticket found."
+ },
+ "visits_per_customer_per_month": {
+  "low": 0.7,
+  "mid": 1.5,
+  "high": 3,
+  "unit": "visits per month",
+  "status": "assumed",
+  "source_name": "assumption by research helper",
+  "source_url": null,
+  "source_date": null,
+  "note": "No source found."
+ },
+ "capacity": {
+  "low": 12,
+  "mid": 16,
+  "high": 20,
+  "unit": "cars per hour",
+  "status": "assumed",
+  "source_name": "assumption by research helper",
+  "source_url": null,
+  "source_date": null,
+  "note": "4 bays x 3 to 5 cars an hour each."
+ },
+ "variable_cost_share_of_sales": {
+  "low": 0.08,
+  "mid": 0.12,
+  "high": 0.18,
+  "unit": "share of sales",
+  "status": "assumed",
+  "source_name": "Sharpsheets, car wash profits and costs",
+  "source_url": "https://sharpsheets.io/?p=11227",
+  "source_date": "2024 data, page undated",
+  "note": "Chemicals about $0.64 per car (8% of an $8 ticket) plus card fees. Water, sewer and power are in monthly_other_fixed."
+ },
+ "staffing": {
+  "open_hours_per_week": {
+   "low": 112,
+   "mid": 168,
+   "high": 168,
+   "unit": "hours per week",
+   "status": "assumed",
+   "source_name": "assumption by research helper",
+   "source_url": null,
+   "source_date": null,
+   "note": "Often open all hours; the city or lease may limit this."
+  },
+  "min_staff_on_shift": {
+   "low": 0,
+   "mid": 0,
+   "high": 1,
+   "unit": "people",
+   "status": "assumed",
+   "source_name": "assumption by research helper",
+   "source_url": null,
+   "source_date": null,
+   "note": "Self-serve bays run without staff."
+  },
+  "paid_hours_per_week_total": {
+   "low": 7,
+   "mid": 14,
+   "high": 28,
+   "unit": "hours per week",
+   "status": "assumed",
+   "source_name": "assumption by research helper",
+   "source_url": null,
+   "source_date": null,
+   "note": "Total labour hours needed before the owner's own hours are taken off. Cleaning, coin collection, small repairs."
+  },
+  "licensed_role_required": false,
+  "which_hours_owner_can_replace": "All of them, though repairs need skill.",
+  "unstaffed_hours_possible": true,
+  "roles": [
+   {
+    "title": "Site cleaner and attendant",
+    "bls_soc": "53-7061",
+    "hours_per_week": {
+     "low": 5,
+     "mid": 11,
+     "high": 23,
+     "unit": "hours per week",
+     "status": "assumed",
+     "source_name": "assumption by research helper",
+     "source_url": null,
+     "source_date": null,
+     "note": "Judgement."
+    }
+   },
+   {
+    "title": "Repair technician",
+    "bls_soc": "49-9071",
+    "hours_per_week": {
+     "low": 2,
+     "mid": 3,
+     "high": 5,
+     "unit": "hours per week",
+     "status": "assumed",
+     "source_name": "assumption by research helper",
+     "source_url": null,
+     "source_date": null,
+     "note": "Judgement."
+    }
+   }
+  ]
+ },
+ "monthly_other_fixed": {
+  "low": 2300,
+  "mid": 3750,
+  "high": 6500,
+  "unit": "USD per month",
+  "status": "assumed",
+  "source_name": "Dojo Business, car wash investment requirements",
+  "source_url": "https://dojobusiness.com/blogs/news/car-wash-investment-requirements",
+  "source_date": "undated",
+  "note": "Water and sewer $450-$1,500 and power $450-$1,000 come from Dojo Business (all formats). The rest is judgement.",
+  "breakdown": "Mid: water, sewer and power $1,500; repairs $900; insurance $800; marketing and software $300; accounting and other $250."
+ },
+ "typical_annual_sales_per_shop": {
+  "low": 72000,
+  "mid": 103440,
+  "high": 160000,
+  "unit": "USD per year",
+  "status": "estimated",
+  "source_name": "Car Wash Forum thread quoting the 2026 Auto Laundry self-service survey",
+  "source_url": "https://www.carwashforum.com/threads/average-revenue-per-bay-for-self-serve-washes.27699/",
+  "source_date": "2026-08",
+  "note": "Mid is 4 bays x $2,155 a month x 12. That average is from a 2026 trade survey, but I only saw it quoted in an owners' forum, where the poster thought it high. Low uses a rural owner's $1,500 slow-month figure. High uses $40,000 per bay a year from Sharpsheets."
+ },
+ "months_to_mature_sales": {
+  "low": 6,
+  "mid": 12,
+  "high": 24,
+  "unit": "months",
+  "status": "assumed",
+  "source_name": "assumption by research helper",
+  "source_url": null,
+  "source_date": null,
+  "note": "No source found."
+ },
+ "survival_or_failure_evidence": {
+  "low": null,
+  "mid": null,
+  "high": null,
+  "unit": "share surviving 3 years",
+  "status": "unknown",
+  "source_name": null,
+  "source_url": null,
+  "source_date": null,
+  "note": "No type-specific survival rate was found in the pages opened. Use the city business records or BLS survival rates."
+ },
+ "seasonality": "Assumed weakest in the rainy months (about November to March) and strongest in dry, dusty and pollen periods.",
+ "trade_area_minutes": {
+  "walk": null,
+  "drive": 8,
+  "status": "assumed",
+  "note": "Almost all customers pass by car."
+ },
+ "helpful_neighbors": [
+  "gas station",
+  "auto parts store",
+  "tire or repair shop",
+  "fast food",
+  "convenience store"
+ ],
+ "lease_notes": "Needs a pad or corner lot, not a shop unit. A ground lease is usually long. Agree in writing who owns the bays at the end and who pays for soil or drain cleanup.",
+ "biggest_risks": [
+  "Few cheap sites exist and zoning may block them",
+  "Construction or drain costs run over",
+  "Low sales per bay leave little after rent",
+  "Express tunnels with cheap memberships nearby",
+  "Vandalism and breakdowns when unstaffed"
+ ],
+ "variants": {
+  "in_bay_automatic": {
+   "total_startup": {
+    "low": 500000,
+    "mid": 850000,
+    "high": 1200000,
+    "unit": "USD",
+    "status": "estimated",
+    "source_name": "iRecruit car wash construction cost guide",
+    "source_url": "https://www.irecruit.co/guides/car-wash-construction-cost",
+    "source_date": "2025-2026 figures, sources retrieved Sept 2026",
+    "note": "Everything included. Touchless equipment alone can reach $400,000-$450,000."
+   },
+   "typical_annual_sales": {
+    "low": 200000,
+    "mid": 350000,
+    "high": 500000,
+    "unit": "USD per year",
+    "status": "estimated",
+    "source_name": "Sharpsheets, car wash profits and costs",
+    "source_url": "https://sharpsheets.io/?p=11227",
+    "source_date": "2024 data, page undated",
+    "note": "Range for automatic drive-through washes; method not explained."
+   },
+   "budget_label": "over budget"
+  },
+  "express_tunnel": {
+   "total_startup": {
+    "low": 4980000,
+    "mid": 6750000,
+    "high": 8520000,
+    "unit": "USD",
+    "status": "measured",
+    "source_name": "iRecruit car wash construction cost guide",
+    "source_url": "https://www.irecruit.co/guides/car-wash-construction-cost",
+    "source_date": "2025-2026 figures, sources retrieved Sept 2026",
+    "note": "Tommy's Express 2025 FDD, lowest and highest across three tunnel lengths, land included. Quoted by the guide, not read directly."
+   },
+   "land_acres": {
+    "low": 1,
+    "mid": 1.25,
+    "high": 1.5,
+    "unit": "acres",
+    "status": "estimated",
+    "source_name": "iRecruit car wash construction cost guide",
+    "source_url": "https://www.irecruit.co/guides/car-wash-construction-cost",
+    "source_date": "2025-2026 figures, sources retrieved Sept 2026",
+    "note": "High-traffic corner."
+   },
+   "budget_label": "over budget"
+  },
+  "all_car_washes_average_sales": {
+   "low": null,
+   "mid": 871809,
+   "high": null,
+   "unit": "USD per year",
+   "status": "estimated",
+   "source_name": "BizBuySell car wash benchmarks",
+   "source_url": "https://www.bizbuysell.com/learning-center/revenue-profit-benchmarks/car-washes",
+   "source_date": "2021 data",
+   "note": "2021 US average for all car washes; not comparable with a self-serve site."
+  }
+ },
+ "extra_notes": "SacSewer lists commercial impact fees of $4,716 (relief area) and $24,404 (expansion area) effective July 2023, with an unclear billing unit. Ask SacSewer for a quote for any car wash or laundromat.",
+ "startup_total_ex_rent": {
+  "second_gen": {
+   "unit": "USD",
+   "status": "estimated",
+   "note": "Sum of the startup lines, using one of the two improvement lines. Leaves out rent, deposit and reserve. Adding all lows or all highs overstates the spread.",
+   "source_name": "arithmetic from this file",
+   "source_url": null,
+   "source_date": "2026-12-31",
+   "low": 130000,
+   "mid": 283500,
+   "high": 565000
+  },
+  "plain_shell": {
+   "unit": "USD",
+   "status": "estimated",
+   "note": "Sum of the startup lines, using one of the two improvement lines. Leaves out rent, deposit and reserve. Adding all lows or all highs overstates the spread.",
+   "source_name": "arithmetic from this file",
+   "source_url": null,
+   "source_date": "2026-12-31",
+   "low": 190000,
+   "mid": 403500,
+   "high": 705000
+  }
+ },
+ "sources": [
+  {
+   "name": "iRecruit car wash construction cost guide",
+   "url": "https://www.irecruit.co/guides/car-wash-construction-cost",
+   "date": "2025-2026 figures, sources retrieved Sept 2026",
+   "opened": true
+  },
+  {
+   "name": "Dojo Business, car wash investment requirements",
+   "url": "https://dojobusiness.com/blogs/news/car-wash-investment-requirements",
+   "date": "undated",
+   "opened": true
+  },
+  {
+   "name": "Fox Blocks, cost to build a car wash",
+   "url": "https://www.foxblocks.com/blog/how-much-does-it-cost-to-open-a-car-wash",
+   "date": "undated; 2026 copyright",
+   "opened": true
+  },
+  {
+   "name": "Car Wash Forum thread quoting the 2026 Auto Laundry self-service survey",
+   "url": "https://www.carwashforum.com/threads/average-revenue-per-bay-for-self-serve-washes.27699/",
+   "date": "2026-08",
+   "opened": true
+  },
+  {
+   "name": "Sharpsheets, car wash profits and costs",
+   "url": "https://sharpsheets.io/?p=11227",
+   "date": "2024 data, page undated",
+   "opened": true
+  },
+  {
+   "name": "International Carwash Association magazine, self-serve preview",
+   "url": "https://www.carwash.org/car-wash-magazine-previews/self-serve-surge-preview",
+   "date": "2025-12-11",
+   "opened": true
+  },
+  {
+   "name": "BizBuySell car wash benchmarks",
+   "url": "https://www.bizbuysell.com/learning-center/revenue-profit-benchmarks/car-washes",
+   "date": "2021 data",
+   "opened": true
+  },
+  {
+   "name": "SacSewer business rates and fees",
+   "url": "https://www.sacsewer.com/?p=10030",
+   "date": "impact fees effective 2023-07-01; monthly rates to 2026-07-01",
+   "opened": true
+  }
+ ]
+}

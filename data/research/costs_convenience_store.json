@@ -1,0 +1,376 @@
+{
+ "type": "convenience_store",
+ "definition": "Independent neighborhood shop without fuel; snacks, drinks, basics, maybe tobacco or beer and wine if licensed",
+ "size_sqft": {
+  "low": 1000,
+  "mid": 2000,
+  "high": 3000,
+  "unit": "sq ft",
+  "status": "assumed",
+  "source_name": "Toast: cost to open a convenience store",
+  "source_url": "https://pos.toasttab.com/blog/on-the-line/cost-to-open-a-convenience-store",
+  "source_date": null,
+  "note": "ASSUMED. Toast's example is 1,000 sq ft; mid judged"
+ },
+ "land_sqft_or_site": null,
+ "startup": {
+  "equipment": {
+   "low": 25000,
+   "mid": 42000,
+   "high": 80000,
+   "unit": "USD",
+   "status": "estimated",
+   "source_name": "Financial Models Lab convenience store startup costs",
+   "source_url": "https://financialmodelslab.com/blogs/startup-costs/convenience-store",
+   "source_date": "2026-12-19",
+   "note": "Source lists cooling $20,000, coffee $5,000, shelving $10,000 = $35,000; till, cameras and safe added as judgement"
+  },
+  "tenant_improvements_second_gen": {
+   "low": 5000,
+   "mid": 20000,
+   "high": 45000,
+   "unit": "USD",
+   "status": "assumed",
+   "source_name": "Financial Models Lab convenience store startup costs",
+   "source_url": "https://financialmodelslab.com/blogs/startup-costs/convenience-store",
+   "source_date": "2026-12-19",
+   "note": "ASSUMED. Former shop or store. High equals the source's fit-out and electrical line ($45,000)"
+  },
+  "tenant_improvements_plain_shell": {
+   "low": 56000,
+   "mid": 112000,
+   "high": 200000,
+   "unit": "USD",
+   "status": "estimated",
+   "source_name": "Toast: cost to open a convenience store",
+   "source_url": "https://pos.toasttab.com/blog/on-the-line/cost-to-open-a-convenience-store",
+   "source_date": null,
+   "note": "$56 per sq ft national finish cost x 1,000 / 2,000 sq ft; high is judgement for Sacramento"
+  },
+  "permits_and_professional_fees": {
+   "low": 3000,
+   "mid": 10000,
+   "high": 20000,
+   "unit": "USD",
+   "status": "assumed",
+   "source_name": "Toast: cost to open a convenience store",
+   "source_url": "https://pos.toasttab.com/blog/on-the-line/cost-to-open-a-convenience-store",
+   "source_date": null,
+   "note": "ASSUMED. Toast says licenses can pass $10,000 and professionals $1,000-$5,000. Buying an existing alcohol license is NOT included and can cost far more"
+  },
+  "insurance_first_payment": {
+   "low": 750,
+   "mid": 1500,
+   "high": 3500,
+   "unit": "USD",
+   "status": "assumed",
+   "source_name": null,
+   "source_url": null,
+   "source_date": null,
+   "note": "ASSUMED. No independent-store premium found"
+  },
+  "opening_stock": {
+   "low": 20000,
+   "mid": 30000,
+   "high": 60000,
+   "unit": "USD",
+   "status": "estimated",
+   "source_name": "Financial Models Lab convenience store startup costs",
+   "source_url": "https://financialmodelslab.com/blogs/startup-costs/convenience-store",
+   "source_date": "2026-12-19",
+   "note": "Source $27,033 for 20 days of stock; high is near the low end of 7-Eleven's opening stock ($20,000 down plus $53,400)"
+  },
+  "signage_furniture": {
+   "low": 3000,
+   "mid": 8000,
+   "high": 18000,
+   "unit": "USD",
+   "status": "assumed",
+   "source_name": "Toast: cost to open a convenience store",
+   "source_url": "https://pos.toasttab.com/blog/on-the-line/cost-to-open-a-convenience-store",
+   "source_date": null,
+   "note": "ASSUMED. Toast: sign from a few hundred to a few thousand dollars, exterior $1,000-$4,000"
+  },
+  "pre_opening_wages_marketing": {
+   "low": 3000,
+   "mid": 7000,
+   "high": 14000,
+   "unit": "USD",
+   "status": "assumed",
+   "source_name": "Toast: cost to open a convenience store",
+   "source_url": "https://pos.toasttab.com/blog/on-the-line/cost-to-open-a-convenience-store",
+   "source_date": null,
+   "note": "ASSUMED. Toast gives $1,000-$5,000 startup branding; training wages added"
+  },
+  "other": {
+   "low": 5000,
+   "mid": 12000,
+   "high": 18798,
+   "unit": "USD",
+   "status": "estimated",
+   "source_name": "Financial Models Lab convenience store startup costs",
+   "source_url": "https://financialmodelslab.com/blogs/startup-costs/convenience-store",
+   "source_date": "2026-12-19",
+   "note": "High is the source's grouped other opening costs"
+  }
+ },
+ "published_total_startup": [
+  {
+   "low": null,
+   "mid": 311556,
+   "high": null,
+   "unit": "USD",
+   "status": "estimated",
+   "source_name": "Financial Models Lab convenience store startup costs",
+   "source_url": "https://financialmodelslab.com/blogs/startup-costs/convenience-store",
+   "source_date": "2026-12-19",
+   "note": "Model store; INCLUDES a $185,726 three-month reserve, so $125,830 without it"
+  },
+  {
+   "low": 50000,
+   "mid": null,
+   "high": 100000,
+   "unit": "USD",
+   "status": "estimated",
+   "source_name": "Toast: cost to open a convenience store",
+   "source_url": "https://pos.toasttab.com/blog/on-the-line/cost-to-open-a-convenience-store",
+   "source_date": null,
+   "note": "'$50,000 to $100,000 or more', also $50-$100 per sq ft; undated"
+  },
+  {
+   "low": 162900,
+   "mid": null,
+   "high": 1656800,
+   "unit": "USD",
+   "status": "measured",
+   "source_name": "Franchise Direct summary of 7-Eleven 2026 FDD",
+   "source_url": "https://www.franchisedirect.com/retailfranchises/7-eleven-franchise-07012/ufoc",
+   "source_date": "2026",
+   "note": "7-Eleven franchise, for comparison only"
+  }
+ ],
+ "months_signing_to_open": {
+  "low": 2,
+  "mid": 4,
+  "high": 8,
+  "unit": "months",
+  "status": "assumed",
+  "source_name": null,
+  "source_url": null,
+  "source_date": null,
+  "note": "ASSUMED. Alcohol or tobacco approvals and any use permit push it up"
+ },
+ "ticket": {
+  "low": 8,
+  "mid": 11,
+  "high": 15,
+  "unit": "USD per visit",
+  "status": "assumed",
+  "source_name": null,
+  "source_url": null,
+  "source_date": null,
+  "note": "ASSUMED. No basket figure opened. No-fuel shop"
+ },
+ "visits_per_customer_per_month": {
+  "low": 3,
+  "mid": 6,
+  "high": 12,
+  "unit": "visits",
+  "status": "assumed",
+  "source_name": null,
+  "source_url": null,
+  "source_date": null,
+  "note": "ASSUMED. No source found"
+ },
+ "capacity": {
+  "low": 40,
+  "mid": 60,
+  "high": 90,
+  "unit": "transactions per hour",
+  "status": "assumed",
+  "source_name": null,
+  "source_url": null,
+  "source_date": null,
+  "note": "ASSUMED. One till; two at the high end"
+ },
+ "variable_cost_share_of_sales": {
+  "low": 0.62,
+  "mid": 0.66,
+  "high": 0.72,
+  "unit": "share",
+  "status": "estimated",
+  "source_name": "Financial Models Lab convenience store startup costs",
+  "source_url": "https://financialmodelslab.com/blogs/startup-costs/convenience-store",
+  "source_date": "2026-12-19",
+  "note": "Source: goods 60% of sales plus 1.5% loss; card fees (2-3%) and heavier tobacco/beer mix added as judgement"
+ },
+ "staffing": {
+  "open_hours_per_week": {
+   "low": 98,
+   "mid": 112,
+   "high": 126,
+   "unit": "hours",
+   "status": "assumed",
+   "source_name": null,
+   "source_url": null,
+   "source_date": null,
+   "note": "ASSUMED. 14-18 hour days"
+  },
+  "min_staff_on_shift": {
+   "low": 1,
+   "mid": 1,
+   "high": 2,
+   "unit": "people",
+   "status": "assumed",
+   "source_name": null,
+   "source_url": null,
+   "source_date": null,
+   "note": "ASSUMED. One clerk; two late at night is safer"
+  },
+  "paid_hours_per_week_total": {
+   "low": 105,
+   "mid": 130,
+   "high": 180,
+   "unit": "hours incl. owner's",
+   "status": "assumed",
+   "source_name": null,
+   "source_url": null,
+   "source_date": null,
+   "note": "ASSUMED. 112 open hours x 1 plus stocking and handover"
+  },
+  "licensed_role_required": false,
+  "which_hours_owner_can_replace": "Owner's 20 hours can replace unlicensed paid shifts only; the remaining open hours still need paid staff. Any clerk or ordering shift.",
+  "unstaffed_hours_possible": false,
+  "roles": [
+   {
+    "title": "Cashier / clerk",
+    "bls_soc": "41-2011",
+    "hours_per_week": {
+     "low": 90,
+     "mid": 110,
+     "high": 150,
+     "unit": "hours",
+     "status": "assumed",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "ASSUMED. Split of total"
+    }
+   },
+   {
+    "title": "Lead clerk / supervisor",
+    "bls_soc": "41-1011",
+    "hours_per_week": {
+     "low": 15,
+     "mid": 20,
+     "high": 30,
+     "unit": "hours",
+     "status": "assumed",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "ASSUMED. Split of total"
+    }
+   }
+  ]
+ },
+ "monthly_other_fixed": {
+  "low": 2000,
+  "mid": 3500,
+  "high": 6350,
+  "unit": "USD/month",
+  "status": "assumed",
+  "source_name": "Financial Models Lab convenience store startup costs",
+  "source_url": "https://financialmodelslab.com/blogs/startup-costs/convenience-store",
+  "source_date": "2026-12-19",
+  "note": "ASSUMED. High is the source's $76,200 yearly fixed expenses / 12, which may include rent",
+  "breakdown": "Assumed split: utilities (coolers) 45%, insurance 20%, software and phone 8%, repairs 12%, marketing 7%, accounting 8%"
+ },
+ "typical_annual_sales_per_shop": {
+  "low": 400000,
+  "mid": 791208,
+  "high": 2245106,
+  "unit": "USD/year",
+  "status": "assumed",
+  "source_name": "Financial Models Lab convenience store startup costs",
+  "source_url": "https://financialmodelslab.com/blogs/startup-costs/convenience-store",
+  "source_date": "2026-12-19",
+  "note": "ASSUMED. Mid is Financial Models Lab's model store, not a counted sales figure. High is arithmetic: NACS $341.2 billion 2025 in-store sales / 151,975 stores = $2,245,106, an average dominated by chains with fuel. Low is judgement"
+ },
+ "months_to_mature_sales": {
+  "low": 6,
+  "mid": 12,
+  "high": 18,
+  "unit": "months",
+  "status": "assumed",
+  "source_name": null,
+  "source_url": null,
+  "source_date": null,
+  "note": "ASSUMED. The brief's 6 to 18 month build-up; no source found."
+ },
+ "survival_or_failure_evidence": {
+  "low": null,
+  "mid": null,
+  "high": null,
+  "unit": "share surviving 3 years",
+  "status": "unknown",
+  "source_name": null,
+  "source_url": null,
+  "source_date": null,
+  "note": "No type-specific survival rate opened. Use the city's closing dates or BLS California survival rates."
+ },
+ "seasonality": "Judgement: cold drinks lift summer sales; winter is slower.",
+ "trade_area_minutes": {
+  "walk": 5,
+  "drive": 5,
+  "status": "assumed",
+  "note": "Closest shop usually wins"
+ },
+ "helpful_neighbors": [
+  "apartments",
+  "transit stops",
+  "schools (note tobacco and alcohol distance rules)",
+  "bars and restaurants",
+  "laundromats"
+ ],
+ "lease_notes": "Confirm with broker: lease length, personal guarantee, extra charges passed on (tax, insurance, upkeep), free-rent period while permits are pending, and what is owed on early closing. Have a lawyer read it. Check whether alcohol and tobacco sales are allowed at the address, exclusives held by other tenants, cooler power supply and night-time hours.",
+ "biggest_risks": [
+  "Thin margin: about a third of sales left before wages and rent",
+  "Long hours: 20 owner hours cover under a fifth of shifts",
+  "Theft, robbery and late-night safety",
+  "No alcohol or tobacco license, or one that costs too much",
+  "Chains, gas stations and dollar stores nearby"
+ ],
+ "sources": [
+  {
+   "name": "Financial Models Lab convenience store startup costs",
+   "url": "https://financialmodelslab.com/blogs/startup-costs/convenience-store",
+   "date": "2026-12-19",
+   "opened": true
+  },
+  {
+   "name": "Toast: cost to open a convenience store",
+   "url": "https://pos.toasttab.com/blog/on-the-line/cost-to-open-a-convenience-store",
+   "date": null,
+   "opened": true
+  },
+  {
+   "name": "NACS: 2025 convenience in-store sales",
+   "url": "https://www.convenience.org/stay-current/News/2026/April/15/U-S-Convenience-In-Store-Sales-Top-$340-Billion",
+   "date": "2026-04-15",
+   "opened": true
+  },
+  {
+   "name": "NACS/NIQ store count",
+   "url": "https://www.convenience.org/stay-current/news/2026/january/26/2026-sees-slight-decrease-c-store-count_research",
+   "date": "2026-01-26",
+   "opened": true
+  },
+  {
+   "name": "Franchise Direct summary of 7-Eleven 2026 FDD",
+   "url": "https://www.franchisedirect.com/retailfranchises/7-eleven-franchise-07012/ufoc",
+   "date": "2026",
+   "opened": true
+  }
+ ]
+}

@@ -1,0 +1,380 @@
+{
+ "type": "drive_up_coffee",
+ "definition": "Independent coffee stand with a real car lane on a pad or corner site. Kiosks without a lane and walk-up windows are excluded",
+ "size_sqft": {
+  "low": 400,
+  "mid": 650,
+  "high": 800,
+  "unit": "sq ft building",
+  "status": "estimated",
+  "source_name": "Vetted Biz drive-thru coffee comparison",
+  "source_url": "https://www.vettedbiz.com/resources/the-drive-thru-coffee-franchise-wars",
+  "source_date": "2026-08-07",
+  "note": "Scooter's kiosk about 650; low and high from StartCosts' 400-800 drive-thru range"
+ },
+ "land_sqft_or_site": {
+  "low": 12000,
+  "mid": 20000,
+  "high": 30000,
+  "unit": "sq ft of land",
+  "status": "assumed",
+  "source_name": null,
+  "source_url": null,
+  "source_date": null,
+  "note": "ASSUMED. Needs a stacking lane, exit and a few parking stalls; check city stacking rules"
+ },
+ "startup": {
+  "equipment": {
+   "low": 50000,
+   "mid": 100000,
+   "high": 191300,
+   "unit": "USD",
+   "status": "assumed",
+   "source_name": "Franchise Chatter summary of Scooter's Coffee 2026 FDD (kiosk store)",
+   "source_url": "https://www.franchisechatter.com/2026/09/26/scooters-coffee-franchise-review-2026-costs-fees-news-average-revenues-and-or-profits/",
+   "source_date": "2026-09-26",
+   "note": "ASSUMED. High end is Scooter's 2026 kiosk equipment and furniture ($181,750-$191,300); an independent buying used can be lower"
+  },
+  "tenant_improvements_second_gen": {
+   "low": 25000,
+   "mid": 75000,
+   "high": 150000,
+   "unit": "USD",
+   "status": "assumed",
+   "source_name": null,
+   "source_url": null,
+   "source_date": null,
+   "note": "ASSUMED. Taking over an existing drive-through building with working plumbing and lane; no published figure"
+  },
+  "tenant_improvements_plain_shell": {
+   "low": 725200,
+   "mid": 750000,
+   "high": 772000,
+   "unit": "USD",
+   "status": "estimated",
+   "source_name": "Franchise Chatter summary of Scooter's Coffee 2026 FDD (kiosk store)",
+   "source_url": "https://www.franchisechatter.com/2026/09/26/scooters-coffee-franchise-review-2026-costs-fees-news-average-revenues-and-or-profits/",
+   "source_date": "2026-09-26",
+   "note": "New building and site work on bare pad, land excluded; franchise figure, mid is midpoint rounded"
+  },
+  "permits_and_professional_fees": {
+   "low": 8000,
+   "mid": 25000,
+   "high": 60000,
+   "unit": "USD",
+   "status": "assumed",
+   "source_name": null,
+   "source_url": null,
+   "source_date": null,
+   "note": "ASSUMED. Drive-through use permit, plans, traffic review; replace with the permits file"
+  },
+  "insurance_first_payment": {
+   "low": 750,
+   "mid": 1500,
+   "high": 2500,
+   "unit": "USD",
+   "status": "estimated",
+   "source_name": "StartCosts coffee shop page",
+   "source_url": "https://startcosts.com/coffee-shop",
+   "source_date": "2026-12-29",
+   "note": "One quarter of $3,000-$8,000 a year; high end raised, assumed, for vehicles on site"
+  },
+  "opening_stock": {
+   "low": 5000,
+   "mid": 12000,
+   "high": 31800,
+   "unit": "USD",
+   "status": "estimated",
+   "source_name": "Franchise Chatter summary of Scooter's Coffee 2026 FDD (kiosk store)",
+   "source_url": "https://www.franchisechatter.com/2026/09/26/scooters-coffee-franchise-review-2026-costs-fees-news-average-revenues-and-or-profits/",
+   "source_date": "2026-09-26",
+   "note": "High is Scooter's stock, supplies and smallwares ($27,800-$31,800); low is StartCosts' cafe figure"
+  },
+  "signage_furniture": {
+   "low": 10000,
+   "mid": 25000,
+   "high": 58400,
+   "unit": "USD",
+   "status": "assumed",
+   "source_name": "Franchise Chatter summary of Scooter's Coffee 2026 FDD (kiosk store)",
+   "source_url": "https://www.franchisechatter.com/2026/09/26/scooters-coffee-franchise-review-2026-costs-fees-news-average-revenues-and-or-profits/",
+   "source_date": "2026-09-26",
+   "note": "ASSUMED. High is Scooter's signs ($52,500-$58,400); independent menu board and signs assumed lower"
+  },
+  "pre_opening_wages_marketing": {
+   "low": 5000,
+   "mid": 10000,
+   "high": 20000,
+   "unit": "USD",
+   "status": "assumed",
+   "source_name": null,
+   "source_url": null,
+   "source_date": null,
+   "note": "ASSUMED. Training wages plus launch marketing"
+  },
+  "other": {
+   "low": 5000,
+   "mid": 12000,
+   "high": 30000,
+   "unit": "USD",
+   "status": "assumed",
+   "source_name": null,
+   "source_url": null,
+   "source_date": null,
+   "note": "ASSUMED. Smallwares, utility deposits, contingency"
+  }
+ },
+ "published_total_startup": [
+  {
+   "low": 1163650,
+   "mid": null,
+   "high": 1345750,
+   "unit": "USD",
+   "status": "measured",
+   "source_name": "Franchise Chatter summary of Scooter's Coffee 2026 FDD (kiosk store)",
+   "source_url": "https://www.franchisechatter.com/2026/09/26/scooters-coffee-franchise-review-2026-costs-fees-news-average-revenues-and-or-profits/",
+   "source_date": "2026-09-26",
+   "note": "Scooter's 2026 FDD kiosk store, land excluded, franchise fee included. Read through a summary site, not the FDD"
+  },
+  {
+   "low": 894000,
+   "mid": null,
+   "high": 2178500,
+   "unit": "USD",
+   "status": "estimated",
+   "source_name": "Vetted Biz drive-thru coffee comparison",
+   "source_url": "https://www.vettedbiz.com/resources/the-drive-thru-coffee-franchise-wars",
+   "source_date": "2026-08-07",
+   "note": "7 Brew"
+  },
+  {
+   "low": 954650,
+   "mid": null,
+   "high": 1523400,
+   "unit": "USD",
+   "status": "estimated",
+   "source_name": "Vetted Biz drive-thru coffee comparison",
+   "source_url": "https://www.vettedbiz.com/resources/the-drive-thru-coffee-franchise-wars",
+   "source_date": "2026-08-07",
+   "note": "Scooter's per this site; differs from the 2026 FDD figure above, perhaps an older year"
+  }
+ ],
+ "months_signing_to_open": {
+  "low": 4,
+  "mid": 10,
+  "high": 18,
+  "unit": "months",
+  "status": "assumed",
+  "source_name": null,
+  "source_url": null,
+  "source_date": null,
+  "note": "ASSUMED. Low is takeover of an existing drive-through; new pad needs entitlement and construction"
+ },
+ "ticket": {
+  "low": 6.5,
+  "mid": 8,
+  "high": 10,
+  "unit": "USD per car",
+  "status": "assumed",
+  "source_name": "StartCosts coffee shop page",
+  "source_url": "https://startcosts.com/coffee-shop",
+  "source_date": "2026-12-29",
+  "note": "ASSUMED. StartCosts gives $5.50-$8.00 per coffee ticket; cars often hold more than one drink"
+ },
+ "visits_per_customer_per_month": {
+  "low": 3,
+  "mid": 6,
+  "high": 12,
+  "unit": "visits",
+  "status": "assumed",
+  "source_name": null,
+  "source_url": null,
+  "source_date": null,
+  "note": "ASSUMED. No source found"
+ },
+ "capacity": {
+  "low": 35,
+  "mid": 55,
+  "high": 90,
+  "unit": "cars per hour",
+  "status": "assumed",
+  "source_name": null,
+  "source_url": null,
+  "source_date": null,
+  "note": "ASSUMED. One lane; peak-hour limit is window speed and lane length"
+ },
+ "variable_cost_share_of_sales": {
+  "low": 0.33,
+  "mid": 0.38,
+  "high": 0.42,
+  "unit": "share",
+  "status": "estimated",
+  "source_name": "Franchise Chatter summary of Scooter's Coffee 2026 FDD (kiosk store)",
+  "source_url": "https://www.franchisechatter.com/2026/09/26/scooters-coffee-franchise-review-2026-costs-fees-news-average-revenues-and-or-profits/",
+  "source_date": "2026-09-26",
+  "note": "Scooter's 2025 kiosk average goods cost 34.9% of net sales (621 stores), plus about 3% card fees assumed"
+ },
+ "staffing": {
+  "open_hours_per_week": {
+   "low": 84,
+   "mid": 98,
+   "high": 112,
+   "unit": "hours",
+   "status": "assumed",
+   "source_name": null,
+   "source_url": null,
+   "source_date": null,
+   "note": "ASSUMED. 12-16 hour days"
+  },
+  "min_staff_on_shift": {
+   "low": 2,
+   "mid": 2,
+   "high": 3,
+   "unit": "people",
+   "status": "assumed",
+   "source_name": null,
+   "source_url": null,
+   "source_date": null,
+   "note": "ASSUMED. Window plus bar"
+  },
+  "paid_hours_per_week_total": {
+   "low": 190,
+   "mid": 240,
+   "high": 320,
+   "unit": "hours incl. owner's",
+   "status": "assumed",
+   "source_name": "Franchise Chatter summary of Scooter's Coffee 2026 FDD (kiosk store)",
+   "source_url": "https://www.franchisechatter.com/2026/09/26/scooters-coffee-franchise-review-2026-costs-fees-news-average-revenues-and-or-profits/",
+   "source_date": "2026-09-26",
+   "note": "ASSUMED. 98 open hours x 2 plus peaks, opening and closing. Scooter's 2025 labor averaged 27.2% of net sales as a check"
+  },
+  "licensed_role_required": false,
+  "which_hours_owner_can_replace": "Owner's 20 hours can replace unlicensed paid shifts only; the remaining open hours still need paid staff. Any barista shift.",
+  "unstaffed_hours_possible": false,
+  "roles": [
+   {
+    "title": "Barista",
+    "bls_soc": "35-3023",
+    "hours_per_week": {
+     "low": 155,
+     "mid": 200,
+     "high": 275,
+     "unit": "hours",
+     "status": "assumed",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "ASSUMED. Split of total"
+    }
+   },
+   {
+    "title": "Shift lead / supervisor (retail supervisor wage used as proxy)",
+    "bls_soc": "41-1011",
+    "hours_per_week": {
+     "low": 35,
+     "mid": 40,
+     "high": 45,
+     "unit": "hours",
+     "status": "assumed",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "ASSUMED. Split of total"
+    }
+   }
+  ]
+ },
+ "monthly_other_fixed": {
+  "low": 2500,
+  "mid": 4000,
+  "high": 6500,
+  "unit": "USD/month",
+  "status": "assumed",
+  "source_name": "StartCosts coffee shop page",
+  "source_url": "https://startcosts.com/coffee-shop",
+  "source_date": "2026-12-29",
+  "note": "ASSUMED. Above a full cafe's $2,000-$4,000 remainder because of longer hours and site upkeep",
+  "breakdown": "Assumed split: utilities 35%, insurance 15%, site upkeep and repairs 25%, software 8%, marketing 10%, accounting 7%"
+ },
+ "typical_annual_sales_per_shop": {
+  "low": 400000,
+  "mid": 700000,
+  "high": 966739,
+  "unit": "USD/year",
+  "status": "assumed",
+  "source_name": "Franchise Chatter summary of Scooter's Coffee 2026 FDD (kiosk store)",
+  "source_url": "https://www.franchisechatter.com/2026/09/26/scooters-coffee-franchise-review-2026-costs-fees-news-average-revenues-and-or-profits/",
+  "source_date": "2026-09-26",
+  "note": "ASSUMED. High is Scooter's 2025 median kiosk ($966,739; average $999,869), a branded chain; an independent is assumed lower. Vetted Biz puts Scooter's median nearer $880,000-$885,000"
+ },
+ "months_to_mature_sales": {
+  "low": 6,
+  "mid": 12,
+  "high": 18,
+  "unit": "months",
+  "status": "assumed",
+  "source_name": null,
+  "source_url": null,
+  "source_date": null,
+  "note": "ASSUMED. The brief's 6 to 18 month build-up; no source found."
+ },
+ "survival_or_failure_evidence": {
+  "low": null,
+  "mid": null,
+  "high": null,
+  "unit": "share surviving 3 years",
+  "status": "unknown",
+  "source_name": null,
+  "source_url": null,
+  "source_date": null,
+  "note": "No type-specific survival rate opened. Use the city's closing dates or BLS California survival rates."
+ },
+ "seasonality": "Judgement: strong for iced drinks in hot summers; rain has less effect than on walk-in shops.",
+ "trade_area_minutes": {
+  "walk": null,
+  "drive": 5,
+  "status": "assumed",
+  "note": "On-the-way purchase: use passing cars on the site's side of the road, not foot traffic"
+ },
+ "helpful_neighbors": [
+  "commuter arterials and freeway ramps",
+  "schools",
+  "gas stations",
+  "grocery stores",
+  "hospitals"
+ ],
+ "lease_notes": "Confirm with broker: lease length, personal guarantee, extra charges passed on (tax, insurance, upkeep), free-rent period while permits are pending, and what is owed on early closing. Have a lawyer read it. Pads are often ground leases of 10+ years. Confirm drive-through zoning and any special permit, right of access from both directions, and lane length before signing.",
+ "biggest_risks": [
+  "A new build costs roughly eight times the budget",
+  "Drive-through permit refused, delayed or conditioned",
+  "Large chains such as Dutch Bros nearby",
+  "Few existing drive-through buildings come up for lease",
+  "Long ground lease with a personal guarantee"
+ ],
+ "sources": [
+  {
+   "name": "Franchise Chatter summary of Scooter's Coffee 2026 FDD (kiosk store)",
+   "url": "https://www.franchisechatter.com/2026/09/26/scooters-coffee-franchise-review-2026-costs-fees-news-average-revenues-and-or-profits/",
+   "date": "2026-09-26",
+   "opened": true
+  },
+  {
+   "name": "Vetted Biz drive-thru coffee comparison",
+   "url": "https://www.vettedbiz.com/resources/the-drive-thru-coffee-franchise-wars",
+   "date": "2026-08-07",
+   "opened": true
+  },
+  {
+   "name": "Toast: cost to open a coffee shop",
+   "url": "https://pos.toasttab.com/blog/on-the-line/how-much-does-it-cost-to-open-a-coffee-shop",
+   "date": "2026-09-18",
+   "opened": true
+  },
+  {
+   "name": "StartCosts coffee shop page",
+   "url": "https://startcosts.com/coffee-shop",
+   "date": "2026-12-29",
+   "opened": true
+  }
+ ]
+}

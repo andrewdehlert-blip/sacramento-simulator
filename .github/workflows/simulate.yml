@@ -1,0 +1,54 @@
+name: Run the simulation
+
+on:
+  workflow_dispatch:
+  workflow_call:
+  push:
+    branches: [main]
+    paths:
+      - scripts/simulate.py
+      - data/settings.json
+      - .github/workflows/simulate.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: simulate
+
+jobs:
+  simulate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Get the reduced inputs
+        run: |
+          git fetch -q --depth 1 origin inputs-cache
+          mkdir -p data/inputs
+          git archive FETCH_HEAD | tar x -C data/inputs
+      - name: Create the people and move them
+        run: python -u scripts/simulate.py
+      - name: Keep the full street-by-hour results on their own branch (latest copy only)
+        run: |
+          mkdir /tmp/model && cp data/model/* /tmp/model/
+          cd /tmp/model && git init -q -b model-cache
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "Who passes on each street by hour, income group, on foot or by car (latest copy only)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" model-cache
+      - name: Update the page's data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/site
+          git diff --cached --quiet || git commit -m "Update the simulated people and streets"
+          git pull --rebase origin main
+          git push origin HEAD:main

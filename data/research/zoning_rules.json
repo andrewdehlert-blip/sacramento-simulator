@@ -1,0 +1,4034 @@
+{
+ "meta": {
+  "code": "City of Sacramento Title 17, Planning and Development Code",
+  "host": "American Legal Publishing, the City code host",
+  "supplement": "2026 S-4",
+  "checked": "2026-12-31",
+  "caution": "The host says the online code may lag new ordinances. Pages were read through a fetch tool that summarises stored copies from Oct to Dec 2026 (a few undated). A \"permitted\" use still needs building permits and may need site plan and design review. \"ZA\" = zoning administrator.",
+  "status_labels": "measured = stated in the code; use_category matches marked medium are our reading",
+  "childcare_definition": "A childcare center is care for 15 or more children (17.108.040). 14 or fewer is in-home family day care, a different use.",
+  "light_rail_measure": "Measured from the centre of the platform"
+ },
+ "zones": {
+  "C-1": {
+   "luxury_coffee": {
+    "status": "permitted",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": "17.216.610",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35216",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": ""
+   },
+   "budget_coffee": {
+    "status": "permitted",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": "17.216.610",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35216",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": ""
+   },
+   "drive_up_coffee": {
+    "status": "not allowed",
+    "use_category": "drive-through restaurant",
+    "match_confidence": "high",
+    "section": "17.216.610",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35216",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": "Not in the zone use list; the code says unlisted uses are prohibited."
+   },
+   "gym": {
+    "status": "permitted",
+    "use_category": "athletic club; fitness studio",
+    "match_confidence": "high",
+    "section": "17.216.610",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35216",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": ""
+   },
+   "convenience_store": {
+    "status": "permitted",
+    "use_category": "retail store",
+    "match_confidence": "medium: the retail store definition does not name convenience stores",
+    "section": "17.216.610",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35216",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": "By right up to 40,000 sq ft; larger needs a conditional use permit (Planning and Design Commission). Beer/wine to go needs its own conditional use permit (17.228.108) and tobacco in a store of 15,000 sq ft or less needs a zoning administrator permit."
+   },
+   "laundromat": {
+    "status": "permitted",
+    "use_category": "laundromat, self-service",
+    "match_confidence": "high",
+    "section": "17.216.610",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35216",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": ""
+   },
+   "car_wash": {
+    "status": "not allowed",
+    "use_category": "auto-service, repair (the code definition includes car wash and detailing)",
+    "match_confidence": "high",
+    "section": "17.216.610",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35216",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": "Not in the zone use list; the code says unlisted uses are prohibited."
+   },
+   "salon_barber": {
+    "status": "permitted",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code defines commercial service only as serving the public and does not name salons; confirm with Planning",
+    "section": "17.216.610",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35216",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": ""
+   },
+   "spa": {
+    "status": "permitted",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code has no massage use; matched to commercial service by our reading; confirm with Planning",
+    "section": "17.216.610",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35216",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": ""
+   },
+   "childcare": {
+    "status": "permitted",
+    "use_category": "childcare center",
+    "match_confidence": "high",
+    "section": "17.216.610",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35216",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": "Special rules in 17.228.113 (wall next to homes, fenced play area)."
+   },
+   "tutoring": {
+    "status": "permitted",
+    "use_category": "commercial service (or school, vocational)",
+    "match_confidence": "medium: the code does not name tutoring; matched to commercial service by our reading; confirm with Planning",
+    "section": "17.216.610",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35216",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": ""
+   },
+   "_zone": {
+    "name": "Limited Commercial",
+    "note": ""
+   }
+  },
+  "C-2": {
+   "luxury_coffee": {
+    "status": "permitted",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": "17.216.710",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35259",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": ""
+   },
+   "budget_coffee": {
+    "status": "permitted",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": "17.216.710",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35259",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": ""
+   },
+   "drive_up_coffee": {
+    "status": "conditional use permit",
+    "use_category": "drive-through restaurant",
+    "match_confidence": "high",
+    "section": "17.216.710",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35259",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": "Planning and Design Commission permit. Only on sites more than 1/4 mile from a light rail platform; from 1/4 to 1/2 mile extra findings apply (17.228.127). Lane rules in 17.228.109. Barred in the Central City unless within 500 ft of a freeway right-of-way."
+   },
+   "gym": {
+    "status": "permitted",
+    "use_category": "athletic club; fitness studio",
+    "match_confidence": "high",
+    "section": "17.216.710",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35259",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": ""
+   },
+   "convenience_store": {
+    "status": "permitted",
+    "use_category": "retail store",
+    "match_confidence": "medium: the retail store definition does not name convenience stores",
+    "section": "17.216.710",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35259",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": "By right up to 40,000 sq ft; larger needs a conditional use permit (Planning and Design Commission). Beer/wine to go needs its own conditional use permit (17.228.108) and tobacco in a store of 15,000 sq ft or less needs a zoning administrator permit."
+   },
+   "laundromat": {
+    "status": "permitted",
+    "use_category": "laundromat, self-service",
+    "match_confidence": "high",
+    "section": "17.216.710",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35259",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": ""
+   },
+   "car_wash": {
+    "status": "conditional use permit",
+    "use_category": "auto-service, repair (the code definition includes car wash and detailing)",
+    "match_confidence": "high",
+    "section": "17.216.710",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35259",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": "Planning and Design Commission permit; only more than 1/4 mile from a light rail platform (extra findings from 1/4 to 1/2 mile). Business must be inside a building; within 300 ft of homes, work only 6 am to 10 pm."
+   },
+   "salon_barber": {
+    "status": "permitted",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code defines commercial service only as serving the public and does not name salons; confirm with Planning",
+    "section": "17.216.710",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35259",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": ""
+   },
+   "spa": {
+    "status": "permitted",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code has no massage use; matched to commercial service by our reading; confirm with Planning",
+    "section": "17.216.710",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35259",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": ""
+   },
+   "childcare": {
+    "status": "permitted",
+    "use_category": "childcare center",
+    "match_confidence": "high",
+    "section": "17.216.710",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35259",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": "Special rules in 17.228.113 (wall next to homes, fenced play area)."
+   },
+   "tutoring": {
+    "status": "permitted",
+    "use_category": "commercial service (or school, vocational)",
+    "match_confidence": "medium: the code does not name tutoring; matched to commercial service by our reading; confirm with Planning",
+    "section": "17.216.710",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35259",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": ""
+   },
+   "_zone": {
+    "name": "General Commercial",
+    "note": "Check whether the site is in a special planning district: several ban drive-throughs or auto service."
+   }
+  },
+  "C-3": {
+   "luxury_coffee": {
+    "status": "permitted",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": "17.216.810",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35305",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": ""
+   },
+   "budget_coffee": {
+    "status": "permitted",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": "17.216.810",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35305",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": ""
+   },
+   "drive_up_coffee": {
+    "status": "not allowed",
+    "use_category": "drive-through restaurant",
+    "match_confidence": "high",
+    "section": "17.216.810",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35305",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": "Not in the zone use list; the code says unlisted uses are prohibited."
+   },
+   "gym": {
+    "status": "permitted",
+    "use_category": "athletic club; fitness studio",
+    "match_confidence": "high",
+    "section": "17.216.810",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35305",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": ""
+   },
+   "convenience_store": {
+    "status": "permitted",
+    "use_category": "retail store",
+    "match_confidence": "medium: the retail store definition does not name convenience stores",
+    "section": "17.216.810",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35305",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": "By right up to 125,000 sq ft; larger needs a conditional use permit (Planning and Design Commission). Beer/wine to go needs its own conditional use permit (17.228.108) and tobacco in a store of 15,000 sq ft or less needs a zoning administrator permit."
+   },
+   "laundromat": {
+    "status": "permitted",
+    "use_category": "laundromat, self-service",
+    "match_confidence": "high",
+    "section": "17.216.810",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35305",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": ""
+   },
+   "car_wash": {
+    "status": "conditional use permit",
+    "use_category": "auto-service, repair (the code definition includes car wash and detailing)",
+    "match_confidence": "high",
+    "section": "17.216.810",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35305",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": "Planning and Design Commission permit; only more than 1/4 mile from a light rail platform and fully inside a building. Much of the zone may be closer than that: measure it."
+   },
+   "salon_barber": {
+    "status": "permitted",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code defines commercial service only as serving the public and does not name salons; confirm with Planning",
+    "section": "17.216.810",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35305",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": ""
+   },
+   "spa": {
+    "status": "permitted",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code has no massage use; matched to commercial service by our reading; confirm with Planning",
+    "section": "17.216.810",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35305",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": ""
+   },
+   "childcare": {
+    "status": "permitted",
+    "use_category": "childcare center",
+    "match_confidence": "high",
+    "section": "17.216.810",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35305",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": "Special rules in 17.228.113 (wall next to homes, fenced play area)."
+   },
+   "tutoring": {
+    "status": "permitted",
+    "use_category": "commercial service (or school, vocational)",
+    "match_confidence": "medium: the code does not name tutoring; matched to commercial service by our reading; confirm with Planning",
+    "section": "17.216.810",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35305",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": ""
+   },
+   "_zone": {
+    "name": "Central Business District",
+    "note": "On mapped blocks 50% or 75% of ground-floor frontage must be retail-type uses (17.216.820). Restaurant, retail, commercial service and fitness count; childcare and laundromat are not in that list."
+   }
+  },
+  "C-4": {
+   "luxury_coffee": {
+    "status": "permitted",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": "17.216.910",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35389",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": ""
+   },
+   "budget_coffee": {
+    "status": "permitted",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": "17.216.910",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35389",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": ""
+   },
+   "drive_up_coffee": {
+    "status": "conditional use permit",
+    "use_category": "drive-through restaurant",
+    "match_confidence": "high",
+    "section": "17.216.910",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35389",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": "Planning and Design Commission permit. Only on sites more than 1/4 mile from a light rail platform; from 1/4 to 1/2 mile extra findings apply (17.228.127). Lane rules in 17.228.109. Barred in the Central City unless within 500 ft of a freeway right-of-way."
+   },
+   "gym": {
+    "status": "permitted",
+    "use_category": "athletic club; fitness studio",
+    "match_confidence": "high",
+    "section": "17.216.910",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35389",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": ""
+   },
+   "convenience_store": {
+    "status": "permitted",
+    "use_category": "retail store",
+    "match_confidence": "medium: the retail store definition does not name convenience stores",
+    "section": "17.216.910",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35389",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": "By right up to 40,000 sq ft; larger needs a conditional use permit (zoning administrator). Beer/wine to go needs its own conditional use permit (17.228.108) and tobacco in a store of 15,000 sq ft or less needs a zoning administrator permit."
+   },
+   "laundromat": {
+    "status": "permitted",
+    "use_category": "laundromat, self-service",
+    "match_confidence": "high",
+    "section": "17.216.910",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35389",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": ""
+   },
+   "car_wash": {
+    "status": "limited",
+    "use_category": "auto-service, repair (the code definition includes car wash and detailing)",
+    "match_confidence": "high",
+    "section": "17.216.910",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35389",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": "By right only if more than 1/2 mile from a light rail platform. From 1/4 to 1/2 mile: Planning and Design Commission permit. Within 1/4 mile: not allowed (no listed path)."
+   },
+   "salon_barber": {
+    "status": "permitted",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code defines commercial service only as serving the public and does not name salons; confirm with Planning",
+    "section": "17.216.910",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35389",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": "By right up to 40,000 sq ft."
+   },
+   "spa": {
+    "status": "permitted",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code has no massage use; matched to commercial service by our reading; confirm with Planning",
+    "section": "17.216.910",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35389",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": "By right up to 40,000 sq ft."
+   },
+   "childcare": {
+    "status": "permitted",
+    "use_category": "childcare center",
+    "match_confidence": "high",
+    "section": "17.216.910",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35389",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": "Special rules in 17.228.113 (wall next to homes, fenced play area)."
+   },
+   "tutoring": {
+    "status": "permitted",
+    "use_category": "commercial service (or school, vocational)",
+    "match_confidence": "medium: the code does not name tutoring; matched to commercial service by our reading; confirm with Planning",
+    "section": "17.216.910",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35389",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": "By right up to 40,000 sq ft."
+   },
+   "_zone": {
+    "name": "Heavy Commercial",
+    "note": ""
+   }
+  },
+  "SC": {
+   "luxury_coffee": {
+    "status": "permitted",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": "17.216.510",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35174",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0011",
+    "opened": true,
+    "note": ""
+   },
+   "budget_coffee": {
+    "status": "permitted",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": "17.216.510",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35174",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0011",
+    "opened": true,
+    "note": ""
+   },
+   "drive_up_coffee": {
+    "status": "conditional use permit",
+    "use_category": "drive-through restaurant",
+    "match_confidence": "high",
+    "section": "17.216.510",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35174",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0011",
+    "opened": true,
+    "note": "Planning and Design Commission permit. Only on sites more than 1/4 mile from a light rail platform; from 1/4 to 1/2 mile extra findings apply (17.228.127). Lane rules in 17.228.109."
+   },
+   "gym": {
+    "status": "permitted",
+    "use_category": "athletic club; fitness studio",
+    "match_confidence": "high",
+    "section": "17.216.510",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35174",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0011",
+    "opened": true,
+    "note": ""
+   },
+   "convenience_store": {
+    "status": "permitted",
+    "use_category": "retail store",
+    "match_confidence": "medium: the retail store definition does not name convenience stores",
+    "section": "17.216.510",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35174",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0011",
+    "opened": true,
+    "note": "By right up to 60,000 sq ft; larger needs a conditional use permit (Planning and Design Commission). Beer/wine to go needs its own conditional use permit (17.228.108) and tobacco in a store of 15,000 sq ft or less needs a zoning administrator permit."
+   },
+   "laundromat": {
+    "status": "permitted",
+    "use_category": "laundromat, self-service",
+    "match_confidence": "high",
+    "section": "17.216.510",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35174",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0011",
+    "opened": true,
+    "note": ""
+   },
+   "car_wash": {
+    "status": "not allowed",
+    "use_category": "auto-service, repair (the code definition includes car wash and detailing)",
+    "match_confidence": "high",
+    "section": "17.216.510",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35174",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0011",
+    "opened": true,
+    "note": "Auto service is not in the use list, and unlisted uses are prohibited. The same page still sets hours for auto service, so ask Planning about existing car wash sites."
+   },
+   "salon_barber": {
+    "status": "permitted",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code defines commercial service only as serving the public and does not name salons; confirm with Planning",
+    "section": "17.216.510",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35174",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0011",
+    "opened": true,
+    "note": ""
+   },
+   "spa": {
+    "status": "permitted",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code has no massage use; matched to commercial service by our reading; confirm with Planning",
+    "section": "17.216.510",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35174",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0011",
+    "opened": true,
+    "note": ""
+   },
+   "childcare": {
+    "status": "permitted",
+    "use_category": "childcare center",
+    "match_confidence": "high",
+    "section": "17.216.510",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35174",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0011",
+    "opened": true,
+    "note": "Special rules in 17.228.113 (wall next to homes, fenced play area)."
+   },
+   "tutoring": {
+    "status": "permitted",
+    "use_category": "commercial service (or school, vocational)",
+    "match_confidence": "medium: the code does not name tutoring; matched to commercial service by our reading; confirm with Planning",
+    "section": "17.216.510",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35174",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0011",
+    "opened": true,
+    "note": ""
+   },
+   "_zone": {
+    "name": "Shopping Center",
+    "note": ""
+   }
+  },
+  "HC": {
+   "luxury_coffee": {
+    "status": "permitted",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": "17.224.410",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35976",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0001",
+    "opened": true,
+    "note": ""
+   },
+   "budget_coffee": {
+    "status": "permitted",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": "17.224.410",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35976",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0001",
+    "opened": true,
+    "note": ""
+   },
+   "drive_up_coffee": {
+    "status": "permitted",
+    "use_category": "drive-through restaurant",
+    "match_confidence": "high",
+    "section": "17.224.410",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35976",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0001",
+    "opened": true,
+    "note": "By right, subject to the lane rules in 17.228.109. The only zone found where no conditional use permit is listed."
+   },
+   "gym": {
+    "status": "not allowed",
+    "use_category": "athletic club; fitness studio",
+    "match_confidence": "high",
+    "section": "17.224.410",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35976",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0001",
+    "opened": true,
+    "note": "Not in the zone use list; the code says unlisted uses are prohibited."
+   },
+   "convenience_store": {
+    "status": "limited",
+    "use_category": "retail store",
+    "match_confidence": "medium: the retail store definition does not name convenience stores",
+    "section": "17.224.410",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35976",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0001",
+    "opened": true,
+    "note": "Retail store limited to 5,000 sq ft. Off-premises alcohol sales are not in the use list."
+   },
+   "laundromat": {
+    "status": "not allowed",
+    "use_category": "laundromat, self-service",
+    "match_confidence": "high",
+    "section": "17.224.410",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35976",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0001",
+    "opened": true,
+    "note": "Not in the zone use list; the code says unlisted uses are prohibited."
+   },
+   "car_wash": {
+    "status": "permitted",
+    "use_category": "auto-service, repair (the code definition includes car wash and detailing)",
+    "match_confidence": "high",
+    "section": "17.224.410",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35976",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0001",
+    "opened": true,
+    "note": ""
+   },
+   "salon_barber": {
+    "status": "permitted",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code defines commercial service only as serving the public and does not name salons; confirm with Planning",
+    "section": "17.224.410",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35976",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0001",
+    "opened": true,
+    "note": ""
+   },
+   "spa": {
+    "status": "permitted",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code has no massage use; matched to commercial service by our reading; confirm with Planning",
+    "section": "17.224.410",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35976",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0001",
+    "opened": true,
+    "note": ""
+   },
+   "childcare": {
+    "status": "permitted",
+    "use_category": "childcare center",
+    "match_confidence": "high",
+    "section": "17.224.410",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35976",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0001",
+    "opened": true,
+    "note": "Special rules in 17.228.113 (wall next to homes, fenced play area)."
+   },
+   "tutoring": {
+    "status": "permitted",
+    "use_category": "commercial service (or school, vocational)",
+    "match_confidence": "medium: the code does not name tutoring; matched to commercial service by our reading; confirm with Planning",
+    "section": "17.224.410",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35976",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0001",
+    "opened": true,
+    "note": "As commercial service. If the city calls it a vocational or arts school it is not allowed here."
+   },
+   "_zone": {
+    "name": "Highway Commercial",
+    "note": ""
+   }
+  },
+  "RMX": {
+   "luxury_coffee": {
+    "status": "permitted",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": "17.212.110",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-34759",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0011",
+    "opened": true,
+    "note": "By right up to 6,400 sq ft; larger needs a Planning and Design Commission permit."
+   },
+   "budget_coffee": {
+    "status": "permitted",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": "17.212.110",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-34759",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0011",
+    "opened": true,
+    "note": "By right up to 6,400 sq ft; larger needs a Planning and Design Commission permit."
+   },
+   "drive_up_coffee": {
+    "status": "not allowed",
+    "use_category": "drive-through restaurant",
+    "match_confidence": "high",
+    "section": "17.212.110",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-34759",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0011",
+    "opened": true,
+    "note": "Not in the zone use list; the code says unlisted uses are prohibited."
+   },
+   "gym": {
+    "status": "permitted",
+    "use_category": "athletic club; fitness studio",
+    "match_confidence": "high",
+    "section": "17.212.110",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-34759",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0011",
+    "opened": true,
+    "note": ""
+   },
+   "convenience_store": {
+    "status": "permitted",
+    "use_category": "retail store",
+    "match_confidence": "medium: the retail store definition does not name convenience stores",
+    "section": "17.212.110",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-34759",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0011",
+    "opened": true,
+    "note": "By right up to 40,000 sq ft; larger needs a conditional use permit (Planning and Design Commission). Beer/wine to go needs its own conditional use permit (17.228.108) and tobacco in a store of 15,000 sq ft or less needs a zoning administrator permit."
+   },
+   "laundromat": {
+    "status": "permitted",
+    "use_category": "laundromat, self-service",
+    "match_confidence": "high",
+    "section": "17.212.110",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-34759",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0011",
+    "opened": true,
+    "note": ""
+   },
+   "car_wash": {
+    "status": "not allowed",
+    "use_category": "auto-service, repair (the code definition includes car wash and detailing)",
+    "match_confidence": "high",
+    "section": "17.212.110",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-34759",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0011",
+    "opened": true,
+    "note": "Not in the zone use list; the code says unlisted uses are prohibited."
+   },
+   "salon_barber": {
+    "status": "permitted",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code defines commercial service only as serving the public and does not name salons; confirm with Planning",
+    "section": "17.212.110",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-34759",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0011",
+    "opened": true,
+    "note": ""
+   },
+   "spa": {
+    "status": "permitted",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code has no massage use; matched to commercial service by our reading; confirm with Planning",
+    "section": "17.212.110",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-34759",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0011",
+    "opened": true,
+    "note": ""
+   },
+   "childcare": {
+    "status": "permitted",
+    "use_category": "childcare center",
+    "match_confidence": "high",
+    "section": "17.212.110",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-34759",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0011",
+    "opened": true,
+    "note": "Special rules in 17.228.113 (wall next to homes, fenced play area)."
+   },
+   "tutoring": {
+    "status": "permitted",
+    "use_category": "commercial service (or school, vocational)",
+    "match_confidence": "medium: the code does not name tutoring; matched to commercial service by our reading; confirm with Planning",
+    "section": "17.212.110",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-34759",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0011",
+    "opened": true,
+    "note": ""
+   },
+   "_zone": {
+    "name": "Residential Mixed Use",
+    "note": ""
+   }
+  },
+  "OB": {
+   "luxury_coffee": {
+    "status": "limited",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": "17.216.110",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-34931",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0001",
+    "opened": true,
+    "note": "By right only in a building where at least 50% of the floor area is offices or homes."
+   },
+   "budget_coffee": {
+    "status": "limited",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": "17.216.110",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-34931",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0001",
+    "opened": true,
+    "note": "By right only in a building where at least 50% of the floor area is offices or homes."
+   },
+   "drive_up_coffee": {
+    "status": "not allowed",
+    "use_category": "drive-through restaurant",
+    "match_confidence": "high",
+    "section": "17.216.110",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-34931",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0001",
+    "opened": true,
+    "note": "Drive-through restaurant is not listed. Only an accessory drive-through (for example a bank) is allowed."
+   },
+   "gym": {
+    "status": "limited",
+    "use_category": "athletic club; fitness studio",
+    "match_confidence": "high",
+    "section": "17.216.110",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-34931",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0001",
+    "opened": true,
+    "note": "By right only in a building where at least 50% of the floor area is offices or homes."
+   },
+   "convenience_store": {
+    "status": "limited",
+    "use_category": "retail store",
+    "match_confidence": "medium: the retail store definition does not name convenience stores",
+    "section": "17.216.110",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-34931",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0001",
+    "opened": true,
+    "note": "By right only in a building where at least 50% of the floor area is offices or homes. Up to 40,000 sq ft. Beer/wine to go needs its own conditional use permit (17.228.108) and tobacco in a store of 15,000 sq ft or less needs a zoning administrator permit."
+   },
+   "laundromat": {
+    "status": "limited",
+    "use_category": "laundromat, self-service",
+    "match_confidence": "high",
+    "section": "17.216.110",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-34931",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0001",
+    "opened": true,
+    "note": "By right only in a building where at least 50% of the floor area is offices or homes."
+   },
+   "car_wash": {
+    "status": "not allowed",
+    "use_category": "auto-service, repair (the code definition includes car wash and detailing)",
+    "match_confidence": "high",
+    "section": "17.216.110",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-34931",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0001",
+    "opened": true,
+    "note": "Not in the zone use list; the code says unlisted uses are prohibited."
+   },
+   "salon_barber": {
+    "status": "limited",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code defines commercial service only as serving the public and does not name salons; confirm with Planning",
+    "section": "17.216.110",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-34931",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0001",
+    "opened": true,
+    "note": "By right only in a building where at least 50% of the floor area is offices or homes."
+   },
+   "spa": {
+    "status": "limited",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code has no massage use; matched to commercial service by our reading; confirm with Planning",
+    "section": "17.216.110",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-34931",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0001",
+    "opened": true,
+    "note": "By right only in a building where at least 50% of the floor area is offices or homes."
+   },
+   "childcare": {
+    "status": "permitted",
+    "use_category": "childcare center",
+    "match_confidence": "high",
+    "section": "17.216.110",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-34931",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0001",
+    "opened": true,
+    "note": "Special rules in 17.228.113 (wall next to homes, fenced play area)."
+   },
+   "tutoring": {
+    "status": "limited",
+    "use_category": "commercial service (or school, vocational)",
+    "match_confidence": "medium: the code does not name tutoring; matched to commercial service by our reading; confirm with Planning",
+    "section": "17.216.110",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-34931",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0001",
+    "opened": true,
+    "note": "By right only in a building where at least 50% of the floor area is offices or homes."
+   },
+   "_zone": {
+    "name": "Office Building",
+    "note": ""
+   }
+  },
+  "OB-2": {
+   "luxury_coffee": {
+    "status": "limited",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": "17.216.210",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-34972",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0001",
+    "opened": true,
+    "note": "By right only in a building where at least 50% of the floor area is offices or homes."
+   },
+   "budget_coffee": {
+    "status": "limited",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": "17.216.210",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-34972",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0001",
+    "opened": true,
+    "note": "By right only in a building where at least 50% of the floor area is offices or homes."
+   },
+   "drive_up_coffee": {
+    "status": "not allowed",
+    "use_category": "drive-through restaurant",
+    "match_confidence": "high",
+    "section": "17.216.210",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-34972",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0001",
+    "opened": true,
+    "note": "Drive-through restaurant is not listed. Only an accessory drive-through (for example a bank) is allowed."
+   },
+   "gym": {
+    "status": "limited",
+    "use_category": "athletic club; fitness studio",
+    "match_confidence": "high",
+    "section": "17.216.210",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-34972",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0001",
+    "opened": true,
+    "note": "By right only in a building where at least 50% of the floor area is offices or homes."
+   },
+   "convenience_store": {
+    "status": "limited",
+    "use_category": "retail store",
+    "match_confidence": "medium: the retail store definition does not name convenience stores",
+    "section": "17.216.210",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-34972",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0001",
+    "opened": true,
+    "note": "By right only in a building where at least 50% of the floor area is offices or homes. Up to 40,000 sq ft. Beer/wine to go needs its own conditional use permit (17.228.108) and tobacco in a store of 15,000 sq ft or less needs a zoning administrator permit."
+   },
+   "laundromat": {
+    "status": "limited",
+    "use_category": "laundromat, self-service",
+    "match_confidence": "high",
+    "section": "17.216.210",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-34972",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0001",
+    "opened": true,
+    "note": "By right only in a building where at least 50% of the floor area is offices or homes."
+   },
+   "car_wash": {
+    "status": "not allowed",
+    "use_category": "auto-service, repair (the code definition includes car wash and detailing)",
+    "match_confidence": "high",
+    "section": "17.216.210",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-34972",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0001",
+    "opened": true,
+    "note": "Not in the zone use list; the code says unlisted uses are prohibited."
+   },
+   "salon_barber": {
+    "status": "limited",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code defines commercial service only as serving the public and does not name salons; confirm with Planning",
+    "section": "17.216.210",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-34972",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0001",
+    "opened": true,
+    "note": "By right only in a building where at least 50% of the floor area is offices or homes."
+   },
+   "spa": {
+    "status": "limited",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code has no massage use; matched to commercial service by our reading; confirm with Planning",
+    "section": "17.216.210",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-34972",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0001",
+    "opened": true,
+    "note": "By right only in a building where at least 50% of the floor area is offices or homes."
+   },
+   "childcare": {
+    "status": "limited",
+    "use_category": "childcare center",
+    "match_confidence": "high",
+    "section": "17.216.210",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-34972",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0001",
+    "opened": true,
+    "note": "By right only in a building where at least 50% of the floor area is offices or homes. Special rules in 17.228.113 (wall next to homes, fenced play area)."
+   },
+   "tutoring": {
+    "status": "limited",
+    "use_category": "commercial service (or school, vocational)",
+    "match_confidence": "medium: the code does not name tutoring; matched to commercial service by our reading; confirm with Planning",
+    "section": "17.216.210",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-34972",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0001",
+    "opened": true,
+    "note": "By right only in a building where at least 50% of the floor area is offices or homes."
+   },
+   "_zone": {
+    "name": "Office Building 2",
+    "note": ""
+   }
+  },
+  "EC": {
+   "luxury_coffee": {
+    "status": "limited",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": "17.216.420",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35084",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0001",
+    "opened": true,
+    "note": "Allowed as support retail. Support retail is capped at 10% of a planned unit development net acreage, not counting space inside a main-use building."
+   },
+   "budget_coffee": {
+    "status": "limited",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": "17.216.420",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35084",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0001",
+    "opened": true,
+    "note": "Allowed as support retail. Support retail is capped at 10% of a planned unit development net acreage, not counting space inside a main-use building."
+   },
+   "drive_up_coffee": {
+    "status": "conditional use permit",
+    "use_category": "drive-through restaurant",
+    "match_confidence": "high",
+    "section": "17.216.420",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35084",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0001",
+    "opened": true,
+    "note": "Drive-through as an incidental part of a permitted use: commission permit in EC-30, EC-40 and EC-45. Not allowed in EC-50, EC-65 and EC-80, apart from one North Natomas exception."
+   },
+   "gym": {
+    "status": "limited",
+    "use_category": "athletic club; fitness studio",
+    "match_confidence": "high",
+    "section": "17.216.420",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35084",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0001",
+    "opened": true,
+    "note": "Listed as health club. Allowed as support retail. Support retail is capped at 10% of a planned unit development net acreage, not counting space inside a main-use building."
+   },
+   "convenience_store": {
+    "status": "limited",
+    "use_category": "retail store",
+    "match_confidence": "medium: the retail store definition does not name convenience stores",
+    "section": "17.216.420",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35084",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0001",
+    "opened": true,
+    "note": "Up to 10,000 sq ft per store and 30,000 sq ft total. Allowed as support retail. Support retail is capped at 10% of a planned unit development net acreage, not counting space inside a main-use building. Alcohol and tobacco sales are not listed."
+   },
+   "laundromat": {
+    "status": "not allowed",
+    "use_category": "laundromat, self-service",
+    "match_confidence": "high",
+    "section": "17.216.420",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35084",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0001",
+    "opened": true,
+    "note": "Not in the zone use list; the code says unlisted uses are prohibited."
+   },
+   "car_wash": {
+    "status": "unknown",
+    "use_category": "auto-service, repair (the code definition includes car wash and detailing)",
+    "match_confidence": "high",
+    "section": "17.216.420",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35084",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0001",
+    "opened": true,
+    "note": "The use table and the text of the section disagree on auto service. Ask Planning."
+   },
+   "salon_barber": {
+    "status": "unknown",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code defines commercial service only as serving the public and does not name salons; confirm with Planning",
+    "section": "17.216.420",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35084",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0001",
+    "opened": true,
+    "note": "Commercial service is not listed by that name. Ask Planning."
+   },
+   "spa": {
+    "status": "unknown",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code has no massage use; matched to commercial service by our reading; confirm with Planning",
+    "section": "17.216.420",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35084",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0001",
+    "opened": true,
+    "note": "Commercial service is not listed by that name. Ask Planning."
+   },
+   "childcare": {
+    "status": "permitted",
+    "use_category": "childcare center",
+    "match_confidence": "high",
+    "section": "17.216.420",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35084",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0001",
+    "opened": true,
+    "note": "Listed as a primary use."
+   },
+   "tutoring": {
+    "status": "unknown",
+    "use_category": "commercial service (or school, vocational)",
+    "match_confidence": "medium: the code does not name tutoring; matched to commercial service by our reading; confirm with Planning",
+    "section": "17.216.420",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35084",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0001",
+    "opened": true,
+    "note": "May fit the listed education, vocational and training use. Ask Planning."
+   },
+   "_zone": {
+    "name": "Employment Center",
+    "note": "Zone suffix (EC-30, EC-65 and so on) changes the rule."
+   }
+  },
+  "TC": {
+   "luxury_coffee": {
+    "status": "conditional use permit",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": "17.224.310",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35946",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2020-0021",
+    "opened": true,
+    "note": "Planning and Design Commission permit."
+   },
+   "budget_coffee": {
+    "status": "conditional use permit",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": "17.224.310",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35946",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2020-0021",
+    "opened": true,
+    "note": "Planning and Design Commission permit."
+   },
+   "drive_up_coffee": {
+    "status": "conditional use permit",
+    "use_category": "drive-through restaurant",
+    "match_confidence": "high",
+    "section": "17.224.310",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35946",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2020-0021",
+    "opened": true,
+    "note": "Not listed. In this zone unlisted uses can be allowed with a zoning administrator permit."
+   },
+   "gym": {
+    "status": "conditional use permit",
+    "use_category": "athletic club; fitness studio",
+    "match_confidence": "high",
+    "section": "17.224.310",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35946",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2020-0021",
+    "opened": true,
+    "note": "Not listed. In this zone unlisted uses can be allowed with a zoning administrator permit."
+   },
+   "convenience_store": {
+    "status": "conditional use permit",
+    "use_category": "retail store",
+    "match_confidence": "medium: the retail store definition does not name convenience stores",
+    "section": "17.224.310",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35946",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2020-0021",
+    "opened": true,
+    "note": "Planning and Design Commission permit."
+   },
+   "laundromat": {
+    "status": "conditional use permit",
+    "use_category": "laundromat, self-service",
+    "match_confidence": "high",
+    "section": "17.224.310",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35946",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2020-0021",
+    "opened": true,
+    "note": "Not listed. In this zone unlisted uses can be allowed with a zoning administrator permit."
+   },
+   "car_wash": {
+    "status": "conditional use permit",
+    "use_category": "auto-service, repair (the code definition includes car wash and detailing)",
+    "match_confidence": "high",
+    "section": "17.224.310",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35946",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2020-0021",
+    "opened": true,
+    "note": "Not listed. In this zone unlisted uses can be allowed with a zoning administrator permit."
+   },
+   "salon_barber": {
+    "status": "conditional use permit",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code defines commercial service only as serving the public and does not name salons; confirm with Planning",
+    "section": "17.224.310",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35946",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2020-0021",
+    "opened": true,
+    "note": "Not listed. In this zone unlisted uses can be allowed with a zoning administrator permit."
+   },
+   "spa": {
+    "status": "conditional use permit",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code has no massage use; matched to commercial service by our reading; confirm with Planning",
+    "section": "17.224.310",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35946",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2020-0021",
+    "opened": true,
+    "note": "Not listed. In this zone unlisted uses can be allowed with a zoning administrator permit."
+   },
+   "childcare": {
+    "status": "conditional use permit",
+    "use_category": "childcare center",
+    "match_confidence": "high",
+    "section": "17.224.310",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35946",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2020-0021",
+    "opened": true,
+    "note": "Zoning administrator permit unless accessory to an assembly use."
+   },
+   "tutoring": {
+    "status": "conditional use permit",
+    "use_category": "commercial service (or school, vocational)",
+    "match_confidence": "medium: the code does not name tutoring; matched to commercial service by our reading; confirm with Planning",
+    "section": "17.224.310",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35946",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2020-0021",
+    "opened": true,
+    "note": "Not listed. In this zone unlisted uses can be allowed with a zoning administrator permit."
+   },
+   "_zone": {
+    "name": "Transportation Corridor",
+    "note": "The copy read was undated; recheck before relying on it."
+   }
+  },
+  "M-1": {
+   "luxury_coffee": {
+    "status": "permitted",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": "17.220.110",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35496",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": ""
+   },
+   "budget_coffee": {
+    "status": "permitted",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": "17.220.110",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35496",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": ""
+   },
+   "drive_up_coffee": {
+    "status": "conditional use permit",
+    "use_category": "drive-through restaurant",
+    "match_confidence": "high",
+    "section": "17.220.110",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35496",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": "Planning and Design Commission permit. Only on sites more than 1/4 mile from a light rail platform; from 1/4 to 1/2 mile extra findings apply (17.228.127). Lane rules in 17.228.109. Barred in the Central City unless within 500 ft of a freeway right-of-way."
+   },
+   "gym": {
+    "status": "permitted",
+    "use_category": "athletic club; fitness studio",
+    "match_confidence": "high",
+    "section": "17.220.110",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35496",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": ""
+   },
+   "convenience_store": {
+    "status": "permitted",
+    "use_category": "retail store",
+    "match_confidence": "medium: the retail store definition does not name convenience stores",
+    "section": "17.220.110",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35496",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": "By right up to 40,000 sq ft; larger needs a conditional use permit (zoning administrator). Beer/wine to go needs its own conditional use permit (17.228.108) and tobacco in a store of 15,000 sq ft or less needs a zoning administrator permit."
+   },
+   "laundromat": {
+    "status": "permitted",
+    "use_category": "laundromat, self-service",
+    "match_confidence": "high",
+    "section": "17.220.110",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35496",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": ""
+   },
+   "car_wash": {
+    "status": "limited",
+    "use_category": "auto-service, repair (the code definition includes car wash and detailing)",
+    "match_confidence": "high",
+    "section": "17.220.110",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35496",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": "By right only if more than 1/2 mile from a light rail platform. From 1/4 to 1/2 mile: Planning and Design Commission permit. Within 1/4 mile: not allowed (no listed path)."
+   },
+   "salon_barber": {
+    "status": "permitted",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code defines commercial service only as serving the public and does not name salons; confirm with Planning",
+    "section": "17.220.110",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35496",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": "By right up to 40,000 sq ft."
+   },
+   "spa": {
+    "status": "permitted",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code has no massage use; matched to commercial service by our reading; confirm with Planning",
+    "section": "17.220.110",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35496",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": "By right up to 40,000 sq ft."
+   },
+   "childcare": {
+    "status": "permitted",
+    "use_category": "childcare center",
+    "match_confidence": "high",
+    "section": "17.220.110",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35496",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": "Special rules in 17.228.113 (wall next to homes, fenced play area)."
+   },
+   "tutoring": {
+    "status": "permitted",
+    "use_category": "commercial service (or school, vocational)",
+    "match_confidence": "medium: the code does not name tutoring; matched to commercial service by our reading; confirm with Planning",
+    "section": "17.220.110",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35496",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": "By right up to 40,000 sq ft."
+   },
+   "_zone": {
+    "name": "Light Industrial",
+    "note": ""
+   }
+  },
+  "M-1(S)": {
+   "luxury_coffee": {
+    "status": "unknown",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": "17.220.210",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35542",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2021-0024",
+    "opened": true,
+    "note": "The undated copy read has no restaurant row, although unlisted uses are prohibited and M-1, M-2 and M-2(S) all list it by right. The copy may be old. Ask Planning."
+   },
+   "budget_coffee": {
+    "status": "unknown",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": "17.220.210",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35542",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2021-0024",
+    "opened": true,
+    "note": "The undated copy read has no restaurant row, although unlisted uses are prohibited and M-1, M-2 and M-2(S) all list it by right. The copy may be old. Ask Planning."
+   },
+   "drive_up_coffee": {
+    "status": "conditional use permit",
+    "use_category": "drive-through restaurant",
+    "match_confidence": "high",
+    "section": "17.220.210",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35542",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2021-0024",
+    "opened": true,
+    "note": "Planning and Design Commission permit. Only on sites more than 1/4 mile from a light rail platform; from 1/4 to 1/2 mile extra findings apply (17.228.127). Lane rules in 17.228.109. Barred in the Central City unless within 500 ft of a freeway right-of-way."
+   },
+   "gym": {
+    "status": "permitted",
+    "use_category": "athletic club; fitness studio",
+    "match_confidence": "high",
+    "section": "17.220.210",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35542",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2021-0024",
+    "opened": true,
+    "note": ""
+   },
+   "convenience_store": {
+    "status": "permitted",
+    "use_category": "retail store",
+    "match_confidence": "medium: the retail store definition does not name convenience stores",
+    "section": "17.220.210",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35542",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2021-0024",
+    "opened": true,
+    "note": "By right up to 40,000 sq ft; larger needs a conditional use permit (review body not shown on page). Beer/wine to go needs its own conditional use permit (17.228.108) and tobacco in a store of 15,000 sq ft or less needs a zoning administrator permit."
+   },
+   "laundromat": {
+    "status": "permitted",
+    "use_category": "laundromat, self-service",
+    "match_confidence": "high",
+    "section": "17.220.210",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35542",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2021-0024",
+    "opened": true,
+    "note": ""
+   },
+   "car_wash": {
+    "status": "limited",
+    "use_category": "auto-service, repair (the code definition includes car wash and detailing)",
+    "match_confidence": "high",
+    "section": "17.220.210",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35542",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2021-0024",
+    "opened": true,
+    "note": "By right only if more than 1/2 mile from a light rail platform. From 1/4 to 1/2 mile: Planning and Design Commission permit. Within 1/4 mile: not allowed (no listed path)."
+   },
+   "salon_barber": {
+    "status": "permitted",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code defines commercial service only as serving the public and does not name salons; confirm with Planning",
+    "section": "17.220.210",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35542",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2021-0024",
+    "opened": true,
+    "note": "By right up to 40,000 sq ft."
+   },
+   "spa": {
+    "status": "permitted",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code has no massage use; matched to commercial service by our reading; confirm with Planning",
+    "section": "17.220.210",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35542",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2021-0024",
+    "opened": true,
+    "note": "By right up to 40,000 sq ft."
+   },
+   "childcare": {
+    "status": "permitted",
+    "use_category": "childcare center",
+    "match_confidence": "high",
+    "section": "17.220.210",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35542",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2021-0024",
+    "opened": true,
+    "note": "Special rules in 17.228.113 (wall next to homes, fenced play area)."
+   },
+   "tutoring": {
+    "status": "permitted",
+    "use_category": "commercial service (or school, vocational)",
+    "match_confidence": "medium: the code does not name tutoring; matched to commercial service by our reading; confirm with Planning",
+    "section": "17.220.210",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35542",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2021-0024",
+    "opened": true,
+    "note": "By right up to 40,000 sq ft."
+   },
+   "_zone": {
+    "name": "Light Industrial (S)",
+    "note": "The copy read was undated and shows no amendment after 2021; recheck."
+   }
+  },
+  "M-2": {
+   "luxury_coffee": {
+    "status": "permitted",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": "17.220.310",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35590",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": ""
+   },
+   "budget_coffee": {
+    "status": "permitted",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": "17.220.310",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35590",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": ""
+   },
+   "drive_up_coffee": {
+    "status": "conditional use permit",
+    "use_category": "drive-through restaurant",
+    "match_confidence": "high",
+    "section": "17.220.310",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35590",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": "Planning and Design Commission permit. Only on sites more than 1/4 mile from a light rail platform; from 1/4 to 1/2 mile extra findings apply (17.228.127). Lane rules in 17.228.109. Barred in the Central City unless within 500 ft of a freeway right-of-way."
+   },
+   "gym": {
+    "status": "permitted",
+    "use_category": "athletic club; fitness studio",
+    "match_confidence": "high",
+    "section": "17.220.310",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35590",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": ""
+   },
+   "convenience_store": {
+    "status": "permitted",
+    "use_category": "retail store",
+    "match_confidence": "medium: the retail store definition does not name convenience stores",
+    "section": "17.220.310",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35590",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": "By right up to 40,000 sq ft; larger needs a conditional use permit (Planning and Design Commission). Beer/wine to go needs its own conditional use permit (17.228.108) and tobacco in a store of 15,000 sq ft or less needs a zoning administrator permit."
+   },
+   "laundromat": {
+    "status": "permitted",
+    "use_category": "laundromat, self-service",
+    "match_confidence": "high",
+    "section": "17.220.310",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35590",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": ""
+   },
+   "car_wash": {
+    "status": "limited",
+    "use_category": "auto-service, repair (the code definition includes car wash and detailing)",
+    "match_confidence": "high",
+    "section": "17.220.310",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35590",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": "By right only if more than 1/2 mile from a light rail platform. From 1/4 to 1/2 mile: Planning and Design Commission permit. Within 1/4 mile: not allowed (no listed path)."
+   },
+   "salon_barber": {
+    "status": "permitted",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code defines commercial service only as serving the public and does not name salons; confirm with Planning",
+    "section": "17.220.310",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35590",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": "By right up to 40,000 sq ft."
+   },
+   "spa": {
+    "status": "permitted",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code has no massage use; matched to commercial service by our reading; confirm with Planning",
+    "section": "17.220.310",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35590",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": "By right up to 40,000 sq ft."
+   },
+   "childcare": {
+    "status": "permitted",
+    "use_category": "childcare center",
+    "match_confidence": "high",
+    "section": "17.220.310",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35590",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": "Special rules in 17.228.113 (wall next to homes, fenced play area)."
+   },
+   "tutoring": {
+    "status": "permitted",
+    "use_category": "commercial service (or school, vocational)",
+    "match_confidence": "medium: the code does not name tutoring; matched to commercial service by our reading; confirm with Planning",
+    "section": "17.220.310",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35590",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": "By right up to 40,000 sq ft."
+   },
+   "_zone": {
+    "name": "Heavy Industrial",
+    "note": ""
+   }
+  },
+  "M-2(S)": {
+   "luxury_coffee": {
+    "status": "permitted",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": "17.220.410",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35636",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": ""
+   },
+   "budget_coffee": {
+    "status": "permitted",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": "17.220.410",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35636",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": ""
+   },
+   "drive_up_coffee": {
+    "status": "conditional use permit",
+    "use_category": "drive-through restaurant",
+    "match_confidence": "high",
+    "section": "17.220.410",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35636",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": "Planning and Design Commission permit. Only on sites more than 1/4 mile from a light rail platform; from 1/4 to 1/2 mile extra findings apply (17.228.127). Lane rules in 17.228.109. Barred in the Central City unless within 500 ft of a freeway right-of-way."
+   },
+   "gym": {
+    "status": "permitted",
+    "use_category": "athletic club; fitness studio",
+    "match_confidence": "high",
+    "section": "17.220.410",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35636",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": ""
+   },
+   "convenience_store": {
+    "status": "permitted",
+    "use_category": "retail store",
+    "match_confidence": "medium: the retail store definition does not name convenience stores",
+    "section": "17.220.410",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35636",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": "By right up to 40,000 sq ft; larger needs a conditional use permit (zoning administrator). Beer/wine to go needs its own conditional use permit (17.228.108) and tobacco in a store of 15,000 sq ft or less needs a zoning administrator permit."
+   },
+   "laundromat": {
+    "status": "permitted",
+    "use_category": "laundromat, self-service",
+    "match_confidence": "high",
+    "section": "17.220.410",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35636",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": ""
+   },
+   "car_wash": {
+    "status": "limited",
+    "use_category": "auto-service, repair (the code definition includes car wash and detailing)",
+    "match_confidence": "high",
+    "section": "17.220.410",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35636",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": "By right only if more than 1/2 mile from a light rail platform. From 1/4 to 1/2 mile: Planning and Design Commission permit. Within 1/4 mile: not allowed (no listed path)."
+   },
+   "salon_barber": {
+    "status": "permitted",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code defines commercial service only as serving the public and does not name salons; confirm with Planning",
+    "section": "17.220.410",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35636",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": "By right up to 40,000 sq ft."
+   },
+   "spa": {
+    "status": "permitted",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code has no massage use; matched to commercial service by our reading; confirm with Planning",
+    "section": "17.220.410",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35636",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": "By right up to 40,000 sq ft."
+   },
+   "childcare": {
+    "status": "permitted",
+    "use_category": "childcare center",
+    "match_confidence": "high",
+    "section": "17.220.410",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35636",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": "Special rules in 17.228.113 (wall next to homes, fenced play area)."
+   },
+   "tutoring": {
+    "status": "permitted",
+    "use_category": "commercial service (or school, vocational)",
+    "match_confidence": "medium: the code does not name tutoring; matched to commercial service by our reading; confirm with Planning",
+    "section": "17.220.410",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35636",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0025",
+    "opened": true,
+    "note": "By right up to 40,000 sq ft."
+   },
+   "_zone": {
+    "name": "Heavy Industrial (S)",
+    "note": ""
+   }
+  },
+  "MRD": {
+   "luxury_coffee": {
+    "status": "permitted",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": "17.220.610",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35747",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0010",
+    "opened": true,
+    "note": ""
+   },
+   "budget_coffee": {
+    "status": "permitted",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": "17.220.610",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35747",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0010",
+    "opened": true,
+    "note": ""
+   },
+   "drive_up_coffee": {
+    "status": "conditional use permit",
+    "use_category": "drive-through restaurant",
+    "match_confidence": "high",
+    "section": "17.220.610",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35747",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0010",
+    "opened": true,
+    "note": "Planning and Design Commission permit. Only on sites more than 1/4 mile from a light rail platform; from 1/4 to 1/2 mile extra findings apply (17.228.127). Lane rules in 17.228.109."
+   },
+   "gym": {
+    "status": "permitted",
+    "use_category": "athletic club; fitness studio",
+    "match_confidence": "high",
+    "section": "17.220.610",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35747",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0010",
+    "opened": true,
+    "note": ""
+   },
+   "convenience_store": {
+    "status": "permitted",
+    "use_category": "retail store",
+    "match_confidence": "medium: the retail store definition does not name convenience stores",
+    "section": "17.220.610",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35747",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0010",
+    "opened": true,
+    "note": "By right up to 40,000 sq ft; larger needs a commission permit. Tobacco retailing is not listed, so prohibited. Alcohol to go needs a commission permit."
+   },
+   "laundromat": {
+    "status": "not allowed",
+    "use_category": "laundromat, self-service",
+    "match_confidence": "high",
+    "section": "17.220.610",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35747",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0010",
+    "opened": true,
+    "note": "Not in the zone use list; the code says unlisted uses are prohibited."
+   },
+   "car_wash": {
+    "status": "not allowed",
+    "use_category": "auto-service, repair (the code definition includes car wash and detailing)",
+    "match_confidence": "high",
+    "section": "17.220.610",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35747",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0010",
+    "opened": true,
+    "note": "Not in the zone use list; the code says unlisted uses are prohibited."
+   },
+   "salon_barber": {
+    "status": "permitted",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code defines commercial service only as serving the public and does not name salons; confirm with Planning",
+    "section": "17.220.610",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35747",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0010",
+    "opened": true,
+    "note": ""
+   },
+   "spa": {
+    "status": "permitted",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code has no massage use; matched to commercial service by our reading; confirm with Planning",
+    "section": "17.220.610",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35747",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0010",
+    "opened": true,
+    "note": ""
+   },
+   "childcare": {
+    "status": "permitted",
+    "use_category": "childcare center",
+    "match_confidence": "high",
+    "section": "17.220.610",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35747",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0010",
+    "opened": true,
+    "note": "Special rules in 17.228.113 (wall next to homes, fenced play area)."
+   },
+   "tutoring": {
+    "status": "permitted",
+    "use_category": "commercial service (or school, vocational)",
+    "match_confidence": "medium: the code does not name tutoring; matched to commercial service by our reading; confirm with Planning",
+    "section": "17.220.610",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35747",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0010",
+    "opened": true,
+    "note": "As commercial service. If called a vocational school it needs a zoning administrator permit; arts schools are not listed."
+   },
+   "_zone": {
+    "name": "Manufacturing, Research and Development",
+    "note": ""
+   }
+  },
+  "MIP": {
+   "luxury_coffee": {
+    "status": "unknown",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": "17.220.510",
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "The use table page could not be reached. Look up 17.220.510 or ask Planning."
+   },
+   "budget_coffee": {
+    "status": "unknown",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": "17.220.510",
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "The use table page could not be reached. Look up 17.220.510 or ask Planning."
+   },
+   "drive_up_coffee": {
+    "status": "unknown",
+    "use_category": "drive-through restaurant",
+    "match_confidence": "high",
+    "section": "17.220.510",
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "The use table page could not be reached. Look up 17.220.510 or ask Planning."
+   },
+   "gym": {
+    "status": "unknown",
+    "use_category": "athletic club; fitness studio",
+    "match_confidence": "high",
+    "section": "17.220.510",
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "The use table page could not be reached. Look up 17.220.510 or ask Planning."
+   },
+   "convenience_store": {
+    "status": "unknown",
+    "use_category": "retail store",
+    "match_confidence": "medium: the retail store definition does not name convenience stores",
+    "section": "17.220.510",
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "The use table page could not be reached. Look up 17.220.510 or ask Planning."
+   },
+   "laundromat": {
+    "status": "unknown",
+    "use_category": "laundromat, self-service",
+    "match_confidence": "high",
+    "section": "17.220.510",
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "The use table page could not be reached. Look up 17.220.510 or ask Planning."
+   },
+   "car_wash": {
+    "status": "unknown",
+    "use_category": "auto-service, repair (the code definition includes car wash and detailing)",
+    "match_confidence": "high",
+    "section": "17.220.510",
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "The use table page could not be reached. Look up 17.220.510 or ask Planning."
+   },
+   "salon_barber": {
+    "status": "unknown",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code defines commercial service only as serving the public and does not name salons; confirm with Planning",
+    "section": "17.220.510",
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "The use table page could not be reached. Look up 17.220.510 or ask Planning."
+   },
+   "spa": {
+    "status": "unknown",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code has no massage use; matched to commercial service by our reading; confirm with Planning",
+    "section": "17.220.510",
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "The use table page could not be reached. Look up 17.220.510 or ask Planning."
+   },
+   "childcare": {
+    "status": "unknown",
+    "use_category": "childcare center",
+    "match_confidence": "high",
+    "section": "17.220.510",
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "The use table page could not be reached. Look up 17.220.510 or ask Planning."
+   },
+   "tutoring": {
+    "status": "unknown",
+    "use_category": "commercial service (or school, vocational)",
+    "match_confidence": "medium: the code does not name tutoring; matched to commercial service by our reading; confirm with Planning",
+    "section": "17.220.510",
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "The use table page could not be reached. Look up 17.220.510 or ask Planning."
+   },
+   "_zone": {
+    "name": "Manufacturing Industrial Park",
+    "note": ""
+   }
+  },
+  "A-OS": {
+   "luxury_coffee": {
+    "status": "unknown",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": "Chapter 17.200",
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Not looked up. Ask Planning."
+   },
+   "budget_coffee": {
+    "status": "unknown",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": "Chapter 17.200",
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Not looked up. Ask Planning."
+   },
+   "drive_up_coffee": {
+    "status": "unknown",
+    "use_category": "drive-through restaurant",
+    "match_confidence": "high",
+    "section": "Chapter 17.200",
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Not looked up. Ask Planning."
+   },
+   "gym": {
+    "status": "unknown",
+    "use_category": "athletic club; fitness studio",
+    "match_confidence": "high",
+    "section": "Chapter 17.200",
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Not looked up. Ask Planning."
+   },
+   "convenience_store": {
+    "status": "unknown",
+    "use_category": "retail store",
+    "match_confidence": "medium: the retail store definition does not name convenience stores",
+    "section": "Chapter 17.200",
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Not looked up. Ask Planning."
+   },
+   "laundromat": {
+    "status": "unknown",
+    "use_category": "laundromat, self-service",
+    "match_confidence": "high",
+    "section": "Chapter 17.200",
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Not looked up. Ask Planning."
+   },
+   "car_wash": {
+    "status": "unknown",
+    "use_category": "auto-service, repair (the code definition includes car wash and detailing)",
+    "match_confidence": "high",
+    "section": "Chapter 17.200",
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Not looked up. Ask Planning."
+   },
+   "salon_barber": {
+    "status": "unknown",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code defines commercial service only as serving the public and does not name salons; confirm with Planning",
+    "section": "Chapter 17.200",
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Not looked up. Ask Planning."
+   },
+   "spa": {
+    "status": "unknown",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code has no massage use; matched to commercial service by our reading; confirm with Planning",
+    "section": "Chapter 17.200",
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Not looked up. Ask Planning."
+   },
+   "childcare": {
+    "status": "unknown",
+    "use_category": "childcare center",
+    "match_confidence": "high",
+    "section": "Chapter 17.200",
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Not looked up. Ask Planning."
+   },
+   "tutoring": {
+    "status": "unknown",
+    "use_category": "commercial service (or school, vocational)",
+    "match_confidence": "medium: the code does not name tutoring; matched to commercial service by our reading; confirm with Planning",
+    "section": "Chapter 17.200",
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Not looked up. Ask Planning."
+   },
+   "_zone": {
+    "name": "Agriculture-Open Space",
+    "note": ""
+   }
+  },
+  "H": {
+   "luxury_coffee": {
+    "status": "not allowed",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": "17.224.110",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35880",
+    "date": "Code supplement 2026 S-4; latest listed amendment 2026 S-4 page; amendment not noted",
+    "opened": true,
+    "note": "Not in the zone use list; the code says unlisted uses are prohibited."
+   },
+   "budget_coffee": {
+    "status": "not allowed",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": "17.224.110",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35880",
+    "date": "Code supplement 2026 S-4; latest listed amendment 2026 S-4 page; amendment not noted",
+    "opened": true,
+    "note": "Not in the zone use list; the code says unlisted uses are prohibited."
+   },
+   "drive_up_coffee": {
+    "status": "not allowed",
+    "use_category": "drive-through restaurant",
+    "match_confidence": "high",
+    "section": "17.224.110",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35880",
+    "date": "Code supplement 2026 S-4; latest listed amendment 2026 S-4 page; amendment not noted",
+    "opened": true,
+    "note": "Not in the zone use list; the code says unlisted uses are prohibited."
+   },
+   "gym": {
+    "status": "conditional use permit",
+    "use_category": "athletic club; fitness studio",
+    "match_confidence": "high",
+    "section": "17.224.110",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35880",
+    "date": "Code supplement 2026 S-4; latest listed amendment 2026 S-4 page; amendment not noted",
+    "opened": true,
+    "note": "Planning and Design Commission permit."
+   },
+   "convenience_store": {
+    "status": "not allowed",
+    "use_category": "retail store",
+    "match_confidence": "medium: the retail store definition does not name convenience stores",
+    "section": "17.224.110",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35880",
+    "date": "Code supplement 2026 S-4; latest listed amendment 2026 S-4 page; amendment not noted",
+    "opened": true,
+    "note": "Not in the zone use list; the code says unlisted uses are prohibited."
+   },
+   "laundromat": {
+    "status": "not allowed",
+    "use_category": "laundromat, self-service",
+    "match_confidence": "high",
+    "section": "17.224.110",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35880",
+    "date": "Code supplement 2026 S-4; latest listed amendment 2026 S-4 page; amendment not noted",
+    "opened": true,
+    "note": "Not in the zone use list; the code says unlisted uses are prohibited."
+   },
+   "car_wash": {
+    "status": "not allowed",
+    "use_category": "auto-service, repair (the code definition includes car wash and detailing)",
+    "match_confidence": "high",
+    "section": "17.224.110",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35880",
+    "date": "Code supplement 2026 S-4; latest listed amendment 2026 S-4 page; amendment not noted",
+    "opened": true,
+    "note": "Not in the zone use list; the code says unlisted uses are prohibited."
+   },
+   "salon_barber": {
+    "status": "not allowed",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code defines commercial service only as serving the public and does not name salons; confirm with Planning",
+    "section": "17.224.110",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35880",
+    "date": "Code supplement 2026 S-4; latest listed amendment 2026 S-4 page; amendment not noted",
+    "opened": true,
+    "note": "Not in the zone use list; the code says unlisted uses are prohibited."
+   },
+   "spa": {
+    "status": "not allowed",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code has no massage use; matched to commercial service by our reading; confirm with Planning",
+    "section": "17.224.110",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35880",
+    "date": "Code supplement 2026 S-4; latest listed amendment 2026 S-4 page; amendment not noted",
+    "opened": true,
+    "note": "Not in the zone use list; the code says unlisted uses are prohibited."
+   },
+   "childcare": {
+    "status": "permitted",
+    "use_category": "childcare center",
+    "match_confidence": "high",
+    "section": "17.224.110",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35880",
+    "date": "Code supplement 2026 S-4; latest listed amendment 2026 S-4 page; amendment not noted",
+    "opened": true,
+    "note": "Special rules in 17.228.113 (wall next to homes, fenced play area)."
+   },
+   "tutoring": {
+    "status": "not allowed",
+    "use_category": "commercial service (or school, vocational)",
+    "match_confidence": "medium: the code does not name tutoring; matched to commercial service by our reading; confirm with Planning",
+    "section": "17.224.110",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35880",
+    "date": "Code supplement 2026 S-4; latest listed amendment 2026 S-4 page; amendment not noted",
+    "opened": true,
+    "note": "Not in the zone use list; the code says unlisted uses are prohibited."
+   },
+   "_zone": {
+    "name": "Hospital",
+    "note": ""
+   }
+  },
+  "R-3A": {
+   "luxury_coffee": {
+    "status": "not allowed",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": "17.208.410",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-34512",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2024-0054",
+    "opened": true,
+    "note": "Not in the zone use list; the code says unlisted uses are prohibited."
+   },
+   "budget_coffee": {
+    "status": "not allowed",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": "17.208.410",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-34512",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2024-0054",
+    "opened": true,
+    "note": "Not in the zone use list; the code says unlisted uses are prohibited."
+   },
+   "drive_up_coffee": {
+    "status": "not allowed",
+    "use_category": "drive-through restaurant",
+    "match_confidence": "high",
+    "section": "17.208.410",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-34512",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2024-0054",
+    "opened": true,
+    "note": "Not in the zone use list; the code says unlisted uses are prohibited."
+   },
+   "gym": {
+    "status": "not allowed",
+    "use_category": "athletic club; fitness studio",
+    "match_confidence": "high",
+    "section": "17.208.410",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-34512",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2024-0054",
+    "opened": true,
+    "note": "Not in the zone use list; the code says unlisted uses are prohibited."
+   },
+   "convenience_store": {
+    "status": "not allowed",
+    "use_category": "retail store",
+    "match_confidence": "medium: the retail store definition does not name convenience stores",
+    "section": "17.208.410",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-34512",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2024-0054",
+    "opened": true,
+    "note": "Not in the zone use list; the code says unlisted uses are prohibited."
+   },
+   "laundromat": {
+    "status": "not allowed",
+    "use_category": "laundromat, self-service",
+    "match_confidence": "high",
+    "section": "17.208.410",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-34512",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2024-0054",
+    "opened": true,
+    "note": "Not in the zone use list; the code says unlisted uses are prohibited."
+   },
+   "car_wash": {
+    "status": "not allowed",
+    "use_category": "auto-service, repair (the code definition includes car wash and detailing)",
+    "match_confidence": "high",
+    "section": "17.208.410",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-34512",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2024-0054",
+    "opened": true,
+    "note": "Not in the zone use list; the code says unlisted uses are prohibited."
+   },
+   "salon_barber": {
+    "status": "not allowed",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code defines commercial service only as serving the public and does not name salons; confirm with Planning",
+    "section": "17.208.410",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-34512",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2024-0054",
+    "opened": true,
+    "note": "Not in the zone use list; the code says unlisted uses are prohibited."
+   },
+   "spa": {
+    "status": "not allowed",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code has no massage use; matched to commercial service by our reading; confirm with Planning",
+    "section": "17.208.410",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-34512",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2024-0054",
+    "opened": true,
+    "note": "Not in the zone use list; the code says unlisted uses are prohibited."
+   },
+   "childcare": {
+    "status": "conditional use permit",
+    "use_category": "childcare center",
+    "match_confidence": "high",
+    "section": "17.208.410",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-34512",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2024-0054",
+    "opened": true,
+    "note": "Zoning administrator permit. Special rules in 17.228.113 (wall next to homes, fenced play area)."
+   },
+   "tutoring": {
+    "status": "not allowed",
+    "use_category": "commercial service (or school, vocational)",
+    "match_confidence": "medium: the code does not name tutoring; matched to commercial service by our reading; confirm with Planning",
+    "section": "17.208.410",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-34512",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2024-0054",
+    "opened": true,
+    "note": "Not in the zone use list; the code says unlisted uses are prohibited."
+   },
+   "_zone": {
+    "name": "Multi-Unit Dwelling",
+    "note": ""
+   }
+  },
+  "R-5": {
+   "luxury_coffee": {
+    "status": "limited",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": "17.208.710",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-34681",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0001",
+    "opened": true,
+    "note": "By right, but together with similar uses capped at 25% of the building floor area or 6,400 sq ft, whichever is greater."
+   },
+   "budget_coffee": {
+    "status": "limited",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": "17.208.710",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-34681",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0001",
+    "opened": true,
+    "note": "By right, but together with similar uses capped at 25% of the building floor area or 6,400 sq ft, whichever is greater."
+   },
+   "drive_up_coffee": {
+    "status": "not allowed",
+    "use_category": "drive-through restaurant",
+    "match_confidence": "high",
+    "section": "17.208.710",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-34681",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0001",
+    "opened": true,
+    "note": "Drive-through restaurant not listed; only an accessory drive-through."
+   },
+   "gym": {
+    "status": "limited",
+    "use_category": "athletic club; fitness studio",
+    "match_confidence": "high",
+    "section": "17.208.710",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-34681",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0001",
+    "opened": true,
+    "note": "By right, but together with similar uses capped at 25% of the building floor area or 6,400 sq ft, whichever is greater."
+   },
+   "convenience_store": {
+    "status": "limited",
+    "use_category": "retail store",
+    "match_confidence": "medium: the retail store definition does not name convenience stores",
+    "section": "17.208.710",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-34681",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0001",
+    "opened": true,
+    "note": "By right, but together with similar uses capped at 25% of the building floor area or 6,400 sq ft, whichever is greater. Alcohol and tobacco status not checked."
+   },
+   "laundromat": {
+    "status": "limited",
+    "use_category": "laundromat, self-service",
+    "match_confidence": "high",
+    "section": "17.208.710",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-34681",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0001",
+    "opened": true,
+    "note": "By right, but together with similar uses capped at 25% of the building floor area or 6,400 sq ft, whichever is greater."
+   },
+   "car_wash": {
+    "status": "not allowed",
+    "use_category": "auto-service, repair (the code definition includes car wash and detailing)",
+    "match_confidence": "high",
+    "section": "17.208.710",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-34681",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0001",
+    "opened": true,
+    "note": "Not in the zone use list; the code says unlisted uses are prohibited."
+   },
+   "salon_barber": {
+    "status": "limited",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code defines commercial service only as serving the public and does not name salons; confirm with Planning",
+    "section": "17.208.710",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-34681",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0001",
+    "opened": true,
+    "note": "By right, but together with similar uses capped at 25% of the building floor area or 6,400 sq ft, whichever is greater."
+   },
+   "spa": {
+    "status": "limited",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code has no massage use; matched to commercial service by our reading; confirm with Planning",
+    "section": "17.208.710",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-34681",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0001",
+    "opened": true,
+    "note": "By right, but together with similar uses capped at 25% of the building floor area or 6,400 sq ft, whichever is greater."
+   },
+   "childcare": {
+    "status": "limited",
+    "use_category": "childcare center",
+    "match_confidence": "high",
+    "section": "17.208.710",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-34681",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0001",
+    "opened": true,
+    "note": "By right, but together with similar uses capped at 25% of the building floor area or 6,400 sq ft, whichever is greater. Special rules in 17.228.113 (wall next to homes, fenced play area)."
+   },
+   "tutoring": {
+    "status": "limited",
+    "use_category": "commercial service (or school, vocational)",
+    "match_confidence": "medium: the code does not name tutoring; matched to commercial service by our reading; confirm with Planning",
+    "section": "17.208.710",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-34681",
+    "date": "Code supplement 2026 S-4; latest listed amendment Ord. 2026-0001",
+    "opened": true,
+    "note": "By right, but together with similar uses capped at 25% of the building floor area or 6,400 sq ft, whichever is greater."
+   },
+   "_zone": {
+    "name": "Multi-Unit Dwelling (high density)",
+    "note": ""
+   }
+  },
+  "R-1": {
+   "luxury_coffee": {
+    "status": "unknown",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "budget_coffee": {
+    "status": "unknown",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "drive_up_coffee": {
+    "status": "unknown",
+    "use_category": "drive-through restaurant",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "gym": {
+    "status": "unknown",
+    "use_category": "athletic club; fitness studio",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "convenience_store": {
+    "status": "unknown",
+    "use_category": "retail store",
+    "match_confidence": "medium: the retail store definition does not name convenience stores",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "laundromat": {
+    "status": "unknown",
+    "use_category": "laundromat, self-service",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "car_wash": {
+    "status": "unknown",
+    "use_category": "auto-service, repair (the code definition includes car wash and detailing)",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "salon_barber": {
+    "status": "unknown",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code defines commercial service only as serving the public and does not name salons; confirm with Planning",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "spa": {
+    "status": "unknown",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code has no massage use; matched to commercial service by our reading; confirm with Planning",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "childcare": {
+    "status": "unknown",
+    "use_category": "childcare center",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "tutoring": {
+    "status": "unknown",
+    "use_category": "commercial service (or school, vocational)",
+    "match_confidence": "medium: the code does not name tutoring; matched to commercial service by our reading; confirm with Planning",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "_zone": {
+    "name": "R-1",
+    "note": ""
+   }
+  },
+  "R-1A": {
+   "luxury_coffee": {
+    "status": "unknown",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "budget_coffee": {
+    "status": "unknown",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "drive_up_coffee": {
+    "status": "unknown",
+    "use_category": "drive-through restaurant",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "gym": {
+    "status": "unknown",
+    "use_category": "athletic club; fitness studio",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "convenience_store": {
+    "status": "unknown",
+    "use_category": "retail store",
+    "match_confidence": "medium: the retail store definition does not name convenience stores",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "laundromat": {
+    "status": "unknown",
+    "use_category": "laundromat, self-service",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "car_wash": {
+    "status": "unknown",
+    "use_category": "auto-service, repair (the code definition includes car wash and detailing)",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "salon_barber": {
+    "status": "unknown",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code defines commercial service only as serving the public and does not name salons; confirm with Planning",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "spa": {
+    "status": "unknown",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code has no massage use; matched to commercial service by our reading; confirm with Planning",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "childcare": {
+    "status": "unknown",
+    "use_category": "childcare center",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "tutoring": {
+    "status": "unknown",
+    "use_category": "commercial service (or school, vocational)",
+    "match_confidence": "medium: the code does not name tutoring; matched to commercial service by our reading; confirm with Planning",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "_zone": {
+    "name": "R-1A",
+    "note": ""
+   }
+  },
+  "R-1B": {
+   "luxury_coffee": {
+    "status": "unknown",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "budget_coffee": {
+    "status": "unknown",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "drive_up_coffee": {
+    "status": "unknown",
+    "use_category": "drive-through restaurant",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "gym": {
+    "status": "unknown",
+    "use_category": "athletic club; fitness studio",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "convenience_store": {
+    "status": "unknown",
+    "use_category": "retail store",
+    "match_confidence": "medium: the retail store definition does not name convenience stores",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "laundromat": {
+    "status": "unknown",
+    "use_category": "laundromat, self-service",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "car_wash": {
+    "status": "unknown",
+    "use_category": "auto-service, repair (the code definition includes car wash and detailing)",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "salon_barber": {
+    "status": "unknown",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code defines commercial service only as serving the public and does not name salons; confirm with Planning",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "spa": {
+    "status": "unknown",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code has no massage use; matched to commercial service by our reading; confirm with Planning",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "childcare": {
+    "status": "unknown",
+    "use_category": "childcare center",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "tutoring": {
+    "status": "unknown",
+    "use_category": "commercial service (or school, vocational)",
+    "match_confidence": "medium: the code does not name tutoring; matched to commercial service by our reading; confirm with Planning",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "_zone": {
+    "name": "R-1B",
+    "note": ""
+   }
+  },
+  "R-2": {
+   "luxury_coffee": {
+    "status": "unknown",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "budget_coffee": {
+    "status": "unknown",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "drive_up_coffee": {
+    "status": "unknown",
+    "use_category": "drive-through restaurant",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "gym": {
+    "status": "unknown",
+    "use_category": "athletic club; fitness studio",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "convenience_store": {
+    "status": "unknown",
+    "use_category": "retail store",
+    "match_confidence": "medium: the retail store definition does not name convenience stores",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "laundromat": {
+    "status": "unknown",
+    "use_category": "laundromat, self-service",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "car_wash": {
+    "status": "unknown",
+    "use_category": "auto-service, repair (the code definition includes car wash and detailing)",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "salon_barber": {
+    "status": "unknown",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code defines commercial service only as serving the public and does not name salons; confirm with Planning",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "spa": {
+    "status": "unknown",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code has no massage use; matched to commercial service by our reading; confirm with Planning",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "childcare": {
+    "status": "unknown",
+    "use_category": "childcare center",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "tutoring": {
+    "status": "unknown",
+    "use_category": "commercial service (or school, vocational)",
+    "match_confidence": "medium: the code does not name tutoring; matched to commercial service by our reading; confirm with Planning",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "_zone": {
+    "name": "R-2",
+    "note": ""
+   }
+  },
+  "R-2A": {
+   "luxury_coffee": {
+    "status": "unknown",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "budget_coffee": {
+    "status": "unknown",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "drive_up_coffee": {
+    "status": "unknown",
+    "use_category": "drive-through restaurant",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "gym": {
+    "status": "unknown",
+    "use_category": "athletic club; fitness studio",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "convenience_store": {
+    "status": "unknown",
+    "use_category": "retail store",
+    "match_confidence": "medium: the retail store definition does not name convenience stores",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "laundromat": {
+    "status": "unknown",
+    "use_category": "laundromat, self-service",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "car_wash": {
+    "status": "unknown",
+    "use_category": "auto-service, repair (the code definition includes car wash and detailing)",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "salon_barber": {
+    "status": "unknown",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code defines commercial service only as serving the public and does not name salons; confirm with Planning",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "spa": {
+    "status": "unknown",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code has no massage use; matched to commercial service by our reading; confirm with Planning",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "childcare": {
+    "status": "unknown",
+    "use_category": "childcare center",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "tutoring": {
+    "status": "unknown",
+    "use_category": "commercial service (or school, vocational)",
+    "match_confidence": "medium: the code does not name tutoring; matched to commercial service by our reading; confirm with Planning",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "_zone": {
+    "name": "R-2A",
+    "note": ""
+   }
+  },
+  "R-2B": {
+   "luxury_coffee": {
+    "status": "unknown",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "budget_coffee": {
+    "status": "unknown",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "drive_up_coffee": {
+    "status": "unknown",
+    "use_category": "drive-through restaurant",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "gym": {
+    "status": "unknown",
+    "use_category": "athletic club; fitness studio",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "convenience_store": {
+    "status": "unknown",
+    "use_category": "retail store",
+    "match_confidence": "medium: the retail store definition does not name convenience stores",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "laundromat": {
+    "status": "unknown",
+    "use_category": "laundromat, self-service",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "car_wash": {
+    "status": "unknown",
+    "use_category": "auto-service, repair (the code definition includes car wash and detailing)",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "salon_barber": {
+    "status": "unknown",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code defines commercial service only as serving the public and does not name salons; confirm with Planning",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "spa": {
+    "status": "unknown",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code has no massage use; matched to commercial service by our reading; confirm with Planning",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "childcare": {
+    "status": "unknown",
+    "use_category": "childcare center",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "tutoring": {
+    "status": "unknown",
+    "use_category": "commercial service (or school, vocational)",
+    "match_confidence": "medium: the code does not name tutoring; matched to commercial service by our reading; confirm with Planning",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "_zone": {
+    "name": "R-2B",
+    "note": ""
+   }
+  },
+  "R-3": {
+   "luxury_coffee": {
+    "status": "unknown",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "budget_coffee": {
+    "status": "unknown",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "drive_up_coffee": {
+    "status": "unknown",
+    "use_category": "drive-through restaurant",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "gym": {
+    "status": "unknown",
+    "use_category": "athletic club; fitness studio",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "convenience_store": {
+    "status": "unknown",
+    "use_category": "retail store",
+    "match_confidence": "medium: the retail store definition does not name convenience stores",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "laundromat": {
+    "status": "unknown",
+    "use_category": "laundromat, self-service",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "car_wash": {
+    "status": "unknown",
+    "use_category": "auto-service, repair (the code definition includes car wash and detailing)",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "salon_barber": {
+    "status": "unknown",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code defines commercial service only as serving the public and does not name salons; confirm with Planning",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "spa": {
+    "status": "unknown",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code has no massage use; matched to commercial service by our reading; confirm with Planning",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "childcare": {
+    "status": "unknown",
+    "use_category": "childcare center",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "tutoring": {
+    "status": "unknown",
+    "use_category": "commercial service (or school, vocational)",
+    "match_confidence": "medium: the code does not name tutoring; matched to commercial service by our reading; confirm with Planning",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "_zone": {
+    "name": "R-3",
+    "note": ""
+   }
+  },
+  "R-4": {
+   "luxury_coffee": {
+    "status": "unknown",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "budget_coffee": {
+    "status": "unknown",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "drive_up_coffee": {
+    "status": "unknown",
+    "use_category": "drive-through restaurant",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "gym": {
+    "status": "unknown",
+    "use_category": "athletic club; fitness studio",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "convenience_store": {
+    "status": "unknown",
+    "use_category": "retail store",
+    "match_confidence": "medium: the retail store definition does not name convenience stores",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "laundromat": {
+    "status": "unknown",
+    "use_category": "laundromat, self-service",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "car_wash": {
+    "status": "unknown",
+    "use_category": "auto-service, repair (the code definition includes car wash and detailing)",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "salon_barber": {
+    "status": "unknown",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code defines commercial service only as serving the public and does not name salons; confirm with Planning",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "spa": {
+    "status": "unknown",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code has no massage use; matched to commercial service by our reading; confirm with Planning",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "childcare": {
+    "status": "unknown",
+    "use_category": "childcare center",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "tutoring": {
+    "status": "unknown",
+    "use_category": "commercial service (or school, vocational)",
+    "match_confidence": "medium: the code does not name tutoring; matched to commercial service by our reading; confirm with Planning",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "_zone": {
+    "name": "R-4",
+    "note": ""
+   }
+  },
+  "R-4A": {
+   "luxury_coffee": {
+    "status": "unknown",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "budget_coffee": {
+    "status": "unknown",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "drive_up_coffee": {
+    "status": "unknown",
+    "use_category": "drive-through restaurant",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "gym": {
+    "status": "unknown",
+    "use_category": "athletic club; fitness studio",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "convenience_store": {
+    "status": "unknown",
+    "use_category": "retail store",
+    "match_confidence": "medium: the retail store definition does not name convenience stores",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "laundromat": {
+    "status": "unknown",
+    "use_category": "laundromat, self-service",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "car_wash": {
+    "status": "unknown",
+    "use_category": "auto-service, repair (the code definition includes car wash and detailing)",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "salon_barber": {
+    "status": "unknown",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code defines commercial service only as serving the public and does not name salons; confirm with Planning",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "spa": {
+    "status": "unknown",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code has no massage use; matched to commercial service by our reading; confirm with Planning",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "childcare": {
+    "status": "unknown",
+    "use_category": "childcare center",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "tutoring": {
+    "status": "unknown",
+    "use_category": "commercial service (or school, vocational)",
+    "match_confidence": "medium: the code does not name tutoring; matched to commercial service by our reading; confirm with Planning",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "_zone": {
+    "name": "R-4A",
+    "note": ""
+   }
+  },
+  "RO": {
+   "luxury_coffee": {
+    "status": "unknown",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "budget_coffee": {
+    "status": "unknown",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "drive_up_coffee": {
+    "status": "unknown",
+    "use_category": "drive-through restaurant",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "gym": {
+    "status": "unknown",
+    "use_category": "athletic club; fitness studio",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "convenience_store": {
+    "status": "unknown",
+    "use_category": "retail store",
+    "match_confidence": "medium: the retail store definition does not name convenience stores",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "laundromat": {
+    "status": "unknown",
+    "use_category": "laundromat, self-service",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "car_wash": {
+    "status": "unknown",
+    "use_category": "auto-service, repair (the code definition includes car wash and detailing)",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "salon_barber": {
+    "status": "unknown",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code defines commercial service only as serving the public and does not name salons; confirm with Planning",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "spa": {
+    "status": "unknown",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code has no massage use; matched to commercial service by our reading; confirm with Planning",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "childcare": {
+    "status": "unknown",
+    "use_category": "childcare center",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "tutoring": {
+    "status": "unknown",
+    "use_category": "commercial service (or school, vocational)",
+    "match_confidence": "medium: the code does not name tutoring; matched to commercial service by our reading; confirm with Planning",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "_zone": {
+    "name": "RO",
+    "note": ""
+   }
+  },
+  "OB-3": {
+   "luxury_coffee": {
+    "status": "unknown",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "budget_coffee": {
+    "status": "unknown",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "drive_up_coffee": {
+    "status": "unknown",
+    "use_category": "drive-through restaurant",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "gym": {
+    "status": "unknown",
+    "use_category": "athletic club; fitness studio",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "convenience_store": {
+    "status": "unknown",
+    "use_category": "retail store",
+    "match_confidence": "medium: the retail store definition does not name convenience stores",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "laundromat": {
+    "status": "unknown",
+    "use_category": "laundromat, self-service",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "car_wash": {
+    "status": "unknown",
+    "use_category": "auto-service, repair (the code definition includes car wash and detailing)",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "salon_barber": {
+    "status": "unknown",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code defines commercial service only as serving the public and does not name salons; confirm with Planning",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "spa": {
+    "status": "unknown",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code has no massage use; matched to commercial service by our reading; confirm with Planning",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "childcare": {
+    "status": "unknown",
+    "use_category": "childcare center",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "tutoring": {
+    "status": "unknown",
+    "use_category": "commercial service (or school, vocational)",
+    "match_confidence": "medium: the code does not name tutoring; matched to commercial service by our reading; confirm with Planning",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "_zone": {
+    "name": "OB-3",
+    "note": ""
+   }
+  },
+  "SPX": {
+   "luxury_coffee": {
+    "status": "unknown",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "budget_coffee": {
+    "status": "unknown",
+    "use_category": "restaurant",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "drive_up_coffee": {
+    "status": "unknown",
+    "use_category": "drive-through restaurant",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "gym": {
+    "status": "unknown",
+    "use_category": "athletic club; fitness studio",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "convenience_store": {
+    "status": "unknown",
+    "use_category": "retail store",
+    "match_confidence": "medium: the retail store definition does not name convenience stores",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "laundromat": {
+    "status": "unknown",
+    "use_category": "laundromat, self-service",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "car_wash": {
+    "status": "unknown",
+    "use_category": "auto-service, repair (the code definition includes car wash and detailing)",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "salon_barber": {
+    "status": "unknown",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code defines commercial service only as serving the public and does not name salons; confirm with Planning",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "spa": {
+    "status": "unknown",
+    "use_category": "commercial service",
+    "match_confidence": "medium: the code has no massage use; matched to commercial service by our reading; confirm with Planning",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "childcare": {
+    "status": "unknown",
+    "use_category": "childcare center",
+    "match_confidence": "high",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "tutoring": {
+    "status": "unknown",
+    "use_category": "commercial service (or school, vocational)",
+    "match_confidence": "medium: the code does not name tutoring; matched to commercial service by our reading; confirm with Planning",
+    "section": null,
+    "url": null,
+    "date": null,
+    "opened": false,
+    "note": "Use table not read in this pass. Ask Planning. Do not assume the R-3A or R-5 rules apply."
+   },
+   "_zone": {
+    "name": "SPX",
+    "note": ""
+   }
+  }
+ },
+ "overlays": [
+  {
+   "name": "Central City SPD, C-2",
+   "section": "17.444.090",
+   "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-38041",
+   "rule": "Within 1/2 mile of a light rail platform or the mapped streetcar line: no drive-through restaurant and no accessory drive-through; also no gas station.",
+   "blocks_types": [
+    "drive_up_coffee"
+   ],
+   "date": "Ord. 2018-0013",
+   "opened": true
+  },
+  {
+   "name": "Central City SPD, RMX",
+   "section": "17.444.120",
+   "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-38109",
+   "rule": "Within 1/2 mile of a light rail platform or the mapped streetcar line: no drive-through restaurant and no accessory drive-through; also no gas station.",
+   "blocks_types": [
+    "drive_up_coffee"
+   ],
+   "date": "copy undated",
+   "opened": true
+  },
+  {
+   "name": "Central City SPD, C-4",
+   "section": "17.444.110",
+   "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-38089",
+   "rule": "Within 1/2 mile of a light rail platform or the mapped streetcar line: no drive-through restaurant and no accessory drive-through; also no gas station.",
+   "blocks_types": [
+    "drive_up_coffee"
+   ],
+   "date": "Ord. 2018-0013",
+   "opened": true
+  },
+  {
+   "name": "Central City SPD, M-1",
+   "section": "17.444.130",
+   "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-38136",
+   "rule": "Not opened; a search for drive-through bans returned it. Treat as the same ban until confirmed.",
+   "blocks_types": [
+    "drive_up_coffee"
+   ],
+   "date": null,
+   "opened": false
+  },
+  {
+   "name": "C-3 ground-floor retail blocks",
+   "section": "17.216.820",
+   "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35313",
+   "rule": "On mapped blocks 50% or 75% of street frontage must be retail-type uses. The street list is only in a map image (Exhibit A), which was not read.",
+   "blocks_types": [],
+   "date": "Ord. 2017-0061",
+   "opened": true
+  },
+  {
+   "name": "Northgate SPD, RMX and C-2",
+   "section": "17.416.030",
+   "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-37369",
+   "rule": "No drive-through restaurant and no auto service or repair, which includes car wash.",
+   "blocks_types": [
+    "drive_up_coffee",
+    "car_wash"
+   ],
+   "date": "Ord. 2013-0020",
+   "opened": true
+  },
+  {
+   "name": "Broadway-Stockton SPD, all zones",
+   "section": "17.404.030",
+   "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-37233",
+   "rule": "No auto service or repair (includes car wash). No off-premises alcohol sales in stores of 15,000 sq ft or less.",
+   "blocks_types": [
+    "car_wash"
+   ],
+   "date": "Ord. 2019-0032",
+   "opened": true
+  },
+  {
+   "name": "Freeport SPD, all zones",
+   "section": "17.448.040",
+   "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-38207",
+   "rule": "No drive-through service facilities and no auto service or repair. Retail over 15,000 sq ft needs a commission permit.",
+   "blocks_types": [
+    "drive_up_coffee",
+    "car_wash"
+   ],
+   "date": "2026 S-4 page",
+   "opened": true
+  },
+  {
+   "name": "Del Paso Blvd/Arden Way SPD, C-2",
+   "section": "17.424.060",
+   "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-37440",
+   "rule": "C-2 rules apply to our eleven types. Tobacco retailing needs a zoning administrator permit.",
+   "blocks_types": [],
+   "date": "2013 to 2020 ordinances",
+   "opened": true
+  },
+  {
+   "name": "Railyards SPD, C-2 (17.440.070)",
+   "section": "17.440",
+   "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-37682",
+   "rule": "Not opened; may restrict drive-throughs. Check before use.",
+   "blocks_types": [],
+   "date": null,
+   "opened": false
+  },
+  {
+   "name": "Other districts not checked",
+   "section": "17.340, 17.408, 17.409, 17.412, 17.420, 17.428, 17.432, 17.436, 17.442, planned unit developments",
+   "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-32996",
+   "rule": "Transit overlay, Folsom Blvd West/East, McClellan Heights, Alhambra Corridor, Del Paso Nuevo, Army Depot, River District, Entertainment and Sports Center and PUDs were not read. Sites there need a manual check.",
+   "blocks_types": [],
+   "date": null,
+   "opened": true
+  }
+ ],
+ "drive_through": {
+  "status_now": "A conditional use permit from the Planning and Design Commission is needed in C-2, C-4, SC, M-1, M-1(S), M-2, M-2(S) and MRD, and in EC-30/40/45 as an incidental use. Listed by right only in HC. Not allowed in C-1, C-3, RMX, OB, OB-2, H, R-3A or R-5. TC: unlisted uses can seek a permit. MIP: unknown.",
+  "light_rail": "Under the zone tables no path within 1/4 mile of a light rail platform. From 1/4 to 1/2 mile the extra findings in 17.228.127 apply, such as walkways, street-facing glass and parking not in front. HC lists no distance rule.",
+  "central_city": "The C-2, C-4 and M zone tables bar drive-throughs in the Central City unless the site is within 500 ft of a freeway right-of-way. The Central City district also bars them within 1/2 mile of light rail or the streetcar line in C-2, C-4 and RMX. Treat Downtown and Midtown as closed to drive-up coffee.",
+  "central_city_boundary": "American River, Broadway, Sacramento River and Alhambra Blvd, plus the far side of Broadway and Alhambra (17.108.040)",
+  "central_city_boundary_url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-33301",
+  "site_standards": [
+   {
+    "rule": "Queue: at least 180 ft of stacking to each pick-up window",
+    "section": "17.228.109",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-36188"
+   },
+   {
+    "rule": "Room for 4 cars before each order point and 4 between order point and window",
+    "section": "17.228.109",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-36188"
+   },
+   {
+    "rule": "Lane at least 11 ft wide; lane entrance at least 25 ft from driveways",
+    "section": "17.228.109",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-36188"
+   },
+   {
+    "rule": "Next to homes: 7 am to 10 pm only unless the decision-maker approves other hours. This blocks a 5 or 6 am coffee opening.",
+    "section": "17.228.109",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-36188"
+   },
+   {
+    "rule": "Council members can call the decision up for a new hearing within 15 business days",
+    "section": "17.228.109",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-36188"
+   }
+  ],
+  "residential_distance": "No fixed minimum distance to homes was found; the limit is on hours and on noise and light.",
+  "standards_date": "Ord. 2021-0032, code supplement 2026 S-4",
+  "kiosk_note": "The code defines a drive-through restaurant as one designed to serve food or drink to people in their vehicles, so a drive-up coffee stand falls under it. Definition: https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-33346",
+  "permit_cost": {
+   "low": 21405,
+   "mid": 24371,
+   "high": 31169,
+   "unit": "USD",
+   "status": "estimated",
+   "source_name": "City commission fee worksheet CDD-0088",
+   "source_url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Planning/planning-forms/CDD-0088-COMMISSION-FEE-WORKSHEET.pdf",
+   "source_date": "2026-07-12",
+   "note": "Our sum. Low = $16,503 permit + 10% technology fee + deposits (Public Works drive-through $2,200, Utilities $616, Fire $436). Mid adds $2,696 design review. High uses $3,222 minor commercial review and a $5,654 hearing fee. Excludes environmental review, traffic study and any extra billed staff time."
+  },
+  "permit_wait": {
+   "low": 120,
+   "mid": 150,
+   "high": 183,
+   "unit": "days",
+   "status": "estimated",
+   "source_name": "City Housing Element Table H 5-9",
+   "source_url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Planning/Long-Range/Housing-Element/H5_Sac-HE_Amended_Final_Constraints_Dec142021.pdf",
+   "source_date": "2020",
+   "note": "City estimate of 4 to 6 months, written for housing projects; 2020 data"
+  },
+  "recent_and_pending": [
+   {
+    "what": "2040 General Plan, adopted 2024-02-27. City boards say policy LUP-4.12 would prohibit new drive-through restaurants within a 1/2-mile walk of an existing light rail station or high-frequency transit stop, and within 1/4 mile of a proposed station. That is wider than today's code because it adds bus stops.",
+    "status": "Policy adopted; code change still a draft. Plan text itself was not opened. Staff may already apply it when judging a permit: ask.",
+    "url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Planning/Major-Projects/2040-gp-zoning-consistency/2026_06.25_T17U_FINAL%20Outreach%20Boards.pdf",
+    "date": "2026-06-25"
+   },
+   {
+    "what": "Title 17 update: Planning commission 2027-01-14, committee 2027-02-09, council publication 2027-03-02, council adoption hearing 2027-03-16.",
+    "status": "not adopted; a drive-up permit filed now could be decided after the new rules",
+    "url": "https://www.cityofsacramento.gov/community-development/planning/major-projects/2040GPZoningConsistency",
+    "date": "retrieved 2026-12-29"
+   }
+  ]
+ },
+ "parking": "No minimum off-street car parking for any land use citywide (17.608.030, latest amendment Ord. 2025-0007). Maximum of 1 space per 400 sq ft for restaurant, retail and commercial service in the Central Business and Arts & Entertainment parking districts; none in Urban, Traditional or Suburban districts, but the Central City C-2 and RMX sections still show a maximum of 1 per 250 sq ft there. Bicycle parking is still required. A drive-through lane may not be used to cut required parking. Source: https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-39254",
+ "pending_change": "The Title 17 update would merge 13 residential and mixed-use zones into 4 and allow small shops on some residential corner lots. Adoption hearing planned 2027-03-16. Rerun this file after that. https://www.cityofsacramento.gov/community-development/planning/major-projects/2040GPZoningConsistency"
+}

@@ -1,0 +1,3672 @@
+{
+ "luxury_coffee": {
+  "permits": [
+   {
+    "name": "Food facility plan check",
+    "agency": "Sacramento County Environmental Management",
+    "needed_when": "New food shop or a remodel of one",
+    "cost": {
+     "low": 567,
+     "mid": 2561,
+     "high": 2940,
+     "unit": "USD",
+     "status": "measured",
+     "source_name": "Sacramento County EMD fees 2026-27",
+     "source_url": "https://emd.saccounty.gov/content/emd/us/en/program-fees/Environmental-Health-Division-2026-2027-Fees.html",
+     "source_date": "2026-27",
+     "note": "$567 minor remodel with no inspection; $1,469 for 25 to 50% remodel; $2,561 new or over 50% remodel under 2,000 sq ft; $2,940 for 2,000 to 6,000 sq ft"
+    },
+    "wait_days": {
+     "low": null,
+     "mid": 28,
+     "high": 28,
+     "unit": "days",
+     "status": "measured",
+     "source_name": "Sacramento County EMD guide",
+     "source_url": "https://emd.saccounty.gov/EH/Documents/How%20to%20Obtain%20Plan%20Approval%20and%20Health%20Permit%20for%20a%20Food%20Facility.pdf",
+     "source_date": "copy undated",
+     "note": "Up to 20 working days for a complete first submission; resubmittals add time. A 2-working-day rush review exists for an extra fee, if staff allow."
+    },
+    "url": "https://emd.saccounty.gov/content/emd/us/en/program-fees/Environmental-Health-Division-2026-2027-Fees.html",
+    "opened": true
+   },
+   {
+    "name": "Annual health permit",
+    "agency": "Sacramento County Environmental Management",
+    "needed_when": "Before opening, then yearly",
+    "cost": {
+     "low": 1149,
+     "mid": 1551,
+     "high": 1900,
+     "unit": "USD",
+     "status": "measured",
+     "source_name": "Sacramento County EMD fees 2026-27",
+     "source_url": "https://emd.saccounty.gov/content/emd/us/en/program-fees/Environmental-Health-Division-2026-2027-Fees.html",
+     "source_date": "2026-27",
+     "note": "Per year. $1,551 restaurant; $1,149 food preparation establishment; $1,900 open-concept restaurant. The county decides the class."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "Issued after the final inspection; construction must be finished first"
+    },
+    "url": "https://emd.saccounty.gov/content/emd/us/en/program-fees/Environmental-Health-Division-2026-2027-Fees.html",
+    "opened": true
+   },
+   {
+    "name": "Certified food manager and food handler cards",
+    "agency": "State law, checked by the County",
+    "needed_when": "A certified person in charge plus cards for staff who handle food",
+    "cost": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "USD",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "Providers set the price; not looked up"
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.cdph.ca.gov/Programs/CEH/DFDCS/CDPH%20Document%20Library/FDB/FoodSafetyProgram/RetailFood/RetailFoodSafetyTraining.pdf",
+    "opened": true
+   },
+   {
+    "name": "Seller's permit",
+    "agency": "California CDTFA",
+    "needed_when": "Selling goods, food or drinks",
+    "cost": {
+     "low": 0,
+     "mid": 0,
+     "high": 0,
+     "unit": "USD",
+     "status": "measured",
+     "source_name": "CDTFA FAQ",
+     "source_url": "https://cdtfa.ca.gov/taxes-and-fees/faqseller.htm",
+     "source_date": "retrieved 2026-12-31",
+     "note": "No fee, but the state may ask for a security deposit set at application"
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://cdtfa.ca.gov/taxes-and-fees/faqseller.htm",
+    "opened": true
+   },
+   {
+    "name": "Sewer impact fees",
+    "agency": "SacSewer (Sacramento Area Sewer District) and City Utilities",
+    "needed_when": "When a shop in a non-food space adds sewer load compared with the last use",
+    "cost": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "USD",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "The SacSewer fee page refused the request. City sewer fee is $2,670.74 per ESD, or $5,936.84 per ESD in the combined sewer area (City form CDD-0403, 2026-07-01), but the number of ESDs for this use was not found. This could be one of the largest costs: get a written quote before signing. SacSewer permit services can quote it."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.sacsewer.com/business-rates-and-fees/",
+    "opened": false
+   },
+   {
+    "name": "Business Operations Tax certificate",
+    "agency": "City of Sacramento Revenue",
+    "needed_when": "Every business; includes a zoning check",
+    "cost": {
+     "low": 66,
+     "mid": 146,
+     "high": 346,
+     "unit": "USD per year",
+     "status": "estimated",
+     "source_name": "City Code 3.08, Article IV",
+     "source_url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-4819",
+     "source_date": "copy undated",
+     "note": "Formula: $30 + $0.0004 per dollar of sales over $10,000, capped at $5,000. Shown for sales of $100,000, $300,000 and $800,000. Any new-business flat fee or state add-on was not found."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.cityofsacramento.gov/finance/revenue/business-operations-tax",
+    "opened": true
+   },
+   {
+    "name": "Building permit for repairs or tenant improvements",
+    "agency": "City of Sacramento Building",
+    "needed_when": "Any construction, plumbing, electrical or layout change",
+    "cost": {
+     "low": null,
+     "mid": 1078,
+     "high": 1417,
+     "unit": "USD",
+     "status": "estimated",
+     "source_name": "City form CDD-0216",
+     "source_url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+     "source_date": "2026-07-12",
+     "note": "Mid = permit fee at $100,000 of work; high = at $150,000 ($1,078 + $0.006787 per dollar over $100,000). Below $100,000 a table applies that was not read. Plan review, technology and other fees are extra and can exceed the permit fee."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "City reports meeting its plan review targets but gives no days"
+    },
+    "url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+    "opened": true
+   },
+   {
+    "name": "Fire plan review and inspection",
+    "agency": "Sacramento Fire Department",
+    "needed_when": "With tenant improvements, alarms, sprinklers or hoods",
+    "cost": {
+     "low": 294,
+     "mid": 554,
+     "high": 814,
+     "unit": "USD",
+     "status": "estimated",
+     "source_name": "City form CDD-0216",
+     "source_url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+     "source_date": "2026-07-12",
+     "note": "$0.08 per sq ft inspection with a $294 minimum; mid and high add 1 and 2 hours of review at $260 (hours assumed). Annual operating permit fees not found."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+    "opened": true
+   },
+   {
+    "name": "Certificate of occupancy / change of use",
+    "agency": "City of Sacramento Building",
+    "needed_when": "When the building use or occupancy type changes",
+    "cost": {
+     "low": 0,
+     "mid": 0,
+     "high": 540,
+     "unit": "USD",
+     "status": "measured",
+     "source_name": "City form CDD-0216",
+     "source_url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+     "source_date": "2026-07-12",
+     "note": "No charge for the standard certificate; $540 if a temporary one is needed. Upgrades a change of use can trigger are the real cost and depend on the building."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+    "opened": true
+   },
+   {
+    "name": "Sign permit",
+    "agency": "City of Sacramento Building",
+    "needed_when": "Any new outdoor sign",
+    "cost": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "USD",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "City lists the fee types but not the amounts on the page read"
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.cityofsacramento.gov/community-development/building/building-fees/fees-by-project/signs",
+    "opened": true
+   },
+   {
+    "name": "Employer identification number",
+    "agency": "IRS (federal)",
+    "needed_when": "Hiring staff or forming a company",
+    "cost": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "USD",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "IRS page seen only as a search result; confirm that it is free"
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number",
+    "opened": false
+   }
+  ],
+  "license_holder_required": false,
+  "who_must_hold_it": "No professional license. Someone in charge must hold a food manager certificate and staff need food handler cards; the owner can earn these.",
+  "can_owner_hire_someone_who_does": true,
+  "typical_total_wait_weeks": {
+   "low": 6,
+   "mid": 14,
+   "high": 26,
+   "unit": "weeks",
+   "status": "assumed",
+   "source_name": "Our estimate built from the waits listed here",
+   "source_url": null,
+   "source_date": "2026-12-31",
+   "note": "Plan check about 4 weeks plus building permit, inspections and fixes. Excludes construction."
+  },
+  "distance_or_location_rules": [
+   {
+    "rule": "Zone must allow a restaurant; see zoning_rules.json",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35259"
+   }
+  ],
+  "notes": "Look for a space that was already a food shop: it cuts plan check, plumbing and sewer cost. A January 2026 city document says restaurant tenant improvements covered by AB 671 must be decided in 20 business days: https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/programs/SS_PAT_1_27_26%20CC_Final.pdf"
+ },
+ "budget_coffee": {
+  "permits": [
+   {
+    "name": "Food facility plan check",
+    "agency": "Sacramento County Environmental Management",
+    "needed_when": "New food shop or a remodel of one",
+    "cost": {
+     "low": 567,
+     "mid": 2561,
+     "high": 2940,
+     "unit": "USD",
+     "status": "measured",
+     "source_name": "Sacramento County EMD fees 2026-27",
+     "source_url": "https://emd.saccounty.gov/content/emd/us/en/program-fees/Environmental-Health-Division-2026-2027-Fees.html",
+     "source_date": "2026-27",
+     "note": "$567 minor remodel with no inspection; $1,469 for 25 to 50% remodel; $2,561 new or over 50% remodel under 2,000 sq ft; $2,940 for 2,000 to 6,000 sq ft"
+    },
+    "wait_days": {
+     "low": null,
+     "mid": 28,
+     "high": 28,
+     "unit": "days",
+     "status": "measured",
+     "source_name": "Sacramento County EMD guide",
+     "source_url": "https://emd.saccounty.gov/EH/Documents/How%20to%20Obtain%20Plan%20Approval%20and%20Health%20Permit%20for%20a%20Food%20Facility.pdf",
+     "source_date": "copy undated",
+     "note": "Up to 20 working days for a complete first submission; resubmittals add time. A 2-working-day rush review exists for an extra fee, if staff allow."
+    },
+    "url": "https://emd.saccounty.gov/content/emd/us/en/program-fees/Environmental-Health-Division-2026-2027-Fees.html",
+    "opened": true
+   },
+   {
+    "name": "Annual health permit",
+    "agency": "Sacramento County Environmental Management",
+    "needed_when": "Before opening, then yearly",
+    "cost": {
+     "low": 1149,
+     "mid": 1551,
+     "high": 1900,
+     "unit": "USD",
+     "status": "measured",
+     "source_name": "Sacramento County EMD fees 2026-27",
+     "source_url": "https://emd.saccounty.gov/content/emd/us/en/program-fees/Environmental-Health-Division-2026-2027-Fees.html",
+     "source_date": "2026-27",
+     "note": "Per year. $1,551 restaurant; $1,149 food preparation establishment; $1,900 open-concept restaurant. The county decides the class."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "Issued after the final inspection; construction must be finished first"
+    },
+    "url": "https://emd.saccounty.gov/content/emd/us/en/program-fees/Environmental-Health-Division-2026-2027-Fees.html",
+    "opened": true
+   },
+   {
+    "name": "Certified food manager and food handler cards",
+    "agency": "State law, checked by the County",
+    "needed_when": "A certified person in charge plus cards for staff who handle food",
+    "cost": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "USD",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "Providers set the price; not looked up"
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.cdph.ca.gov/Programs/CEH/DFDCS/CDPH%20Document%20Library/FDB/FoodSafetyProgram/RetailFood/RetailFoodSafetyTraining.pdf",
+    "opened": true
+   },
+   {
+    "name": "Seller's permit",
+    "agency": "California CDTFA",
+    "needed_when": "Selling goods, food or drinks",
+    "cost": {
+     "low": 0,
+     "mid": 0,
+     "high": 0,
+     "unit": "USD",
+     "status": "measured",
+     "source_name": "CDTFA FAQ",
+     "source_url": "https://cdtfa.ca.gov/taxes-and-fees/faqseller.htm",
+     "source_date": "retrieved 2026-12-31",
+     "note": "No fee, but the state may ask for a security deposit set at application"
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://cdtfa.ca.gov/taxes-and-fees/faqseller.htm",
+    "opened": true
+   },
+   {
+    "name": "Sewer impact fees",
+    "agency": "SacSewer (Sacramento Area Sewer District) and City Utilities",
+    "needed_when": "When a shop in a non-food space adds sewer load compared with the last use",
+    "cost": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "USD",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "The SacSewer fee page refused the request. City sewer fee is $2,670.74 per ESD, or $5,936.84 per ESD in the combined sewer area (City form CDD-0403, 2026-07-01), but the number of ESDs for this use was not found. This could be one of the largest costs: get a written quote before signing. SacSewer permit services can quote it."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.sacsewer.com/business-rates-and-fees/",
+    "opened": false
+   },
+   {
+    "name": "Business Operations Tax certificate",
+    "agency": "City of Sacramento Revenue",
+    "needed_when": "Every business; includes a zoning check",
+    "cost": {
+     "low": 66,
+     "mid": 146,
+     "high": 346,
+     "unit": "USD per year",
+     "status": "estimated",
+     "source_name": "City Code 3.08, Article IV",
+     "source_url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-4819",
+     "source_date": "copy undated",
+     "note": "Formula: $30 + $0.0004 per dollar of sales over $10,000, capped at $5,000. Shown for sales of $100,000, $300,000 and $800,000. Any new-business flat fee or state add-on was not found."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.cityofsacramento.gov/finance/revenue/business-operations-tax",
+    "opened": true
+   },
+   {
+    "name": "Building permit for repairs or tenant improvements",
+    "agency": "City of Sacramento Building",
+    "needed_when": "Any construction, plumbing, electrical or layout change",
+    "cost": {
+     "low": null,
+     "mid": 1078,
+     "high": 1417,
+     "unit": "USD",
+     "status": "estimated",
+     "source_name": "City form CDD-0216",
+     "source_url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+     "source_date": "2026-07-12",
+     "note": "Mid = permit fee at $100,000 of work; high = at $150,000 ($1,078 + $0.006787 per dollar over $100,000). Below $100,000 a table applies that was not read. Plan review, technology and other fees are extra and can exceed the permit fee."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "City reports meeting its plan review targets but gives no days"
+    },
+    "url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+    "opened": true
+   },
+   {
+    "name": "Fire plan review and inspection",
+    "agency": "Sacramento Fire Department",
+    "needed_when": "With tenant improvements, alarms, sprinklers or hoods",
+    "cost": {
+     "low": 294,
+     "mid": 554,
+     "high": 814,
+     "unit": "USD",
+     "status": "estimated",
+     "source_name": "City form CDD-0216",
+     "source_url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+     "source_date": "2026-07-12",
+     "note": "$0.08 per sq ft inspection with a $294 minimum; mid and high add 1 and 2 hours of review at $260 (hours assumed). Annual operating permit fees not found."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+    "opened": true
+   },
+   {
+    "name": "Certificate of occupancy / change of use",
+    "agency": "City of Sacramento Building",
+    "needed_when": "When the building use or occupancy type changes",
+    "cost": {
+     "low": 0,
+     "mid": 0,
+     "high": 540,
+     "unit": "USD",
+     "status": "measured",
+     "source_name": "City form CDD-0216",
+     "source_url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+     "source_date": "2026-07-12",
+     "note": "No charge for the standard certificate; $540 if a temporary one is needed. Upgrades a change of use can trigger are the real cost and depend on the building."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+    "opened": true
+   },
+   {
+    "name": "Sign permit",
+    "agency": "City of Sacramento Building",
+    "needed_when": "Any new outdoor sign",
+    "cost": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "USD",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "City lists the fee types but not the amounts on the page read"
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.cityofsacramento.gov/community-development/building/building-fees/fees-by-project/signs",
+    "opened": true
+   },
+   {
+    "name": "Employer identification number",
+    "agency": "IRS (federal)",
+    "needed_when": "Hiring staff or forming a company",
+    "cost": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "USD",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "IRS page seen only as a search result; confirm that it is free"
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number",
+    "opened": false
+   }
+  ],
+  "license_holder_required": false,
+  "who_must_hold_it": "No professional license. Someone in charge must hold a food manager certificate and staff need food handler cards; the owner can earn these.",
+  "can_owner_hire_someone_who_does": true,
+  "typical_total_wait_weeks": {
+   "low": 6,
+   "mid": 14,
+   "high": 26,
+   "unit": "weeks",
+   "status": "assumed",
+   "source_name": "Our estimate built from the waits listed here",
+   "source_url": null,
+   "source_date": "2026-12-31",
+   "note": "Plan check about 4 weeks plus building permit, inspections and fixes. Excludes construction."
+  },
+  "distance_or_location_rules": [
+   {
+    "rule": "Zone must allow a restaurant; see zoning_rules.json",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35259"
+   }
+  ],
+  "notes": "Look for a space that was already a food shop: it cuts plan check, plumbing and sewer cost. A January 2026 city document says restaurant tenant improvements covered by AB 671 must be decided in 20 business days: https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/programs/SS_PAT_1_27_26%20CC_Final.pdf"
+ },
+ "drive_up_coffee": {
+  "permits": [
+   {
+    "name": "Conditional use permit (Planning and Design Commission)",
+    "agency": "City of Sacramento Planning",
+    "needed_when": "Any drive-through outside the HC zone",
+    "cost": {
+     "low": 21405,
+     "mid": 24371,
+     "high": 31169,
+     "unit": "USD",
+     "status": "estimated",
+     "source_name": "City commission fee worksheet CDD-0088",
+     "source_url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Planning/planning-forms/CDD-0088-COMMISSION-FEE-WORKSHEET.pdf",
+     "source_date": "2026-07-12",
+     "note": "Our sum. Low = $16,503 permit + 10% technology fee + deposits (Public Works drive-through $2,200, Utilities $616, Fire $436). Mid adds $2,696 design review. High uses $3,222 minor commercial review and a $5,654 hearing fee. Excludes environmental review, traffic study and any extra billed staff time."
+    },
+    "wait_days": {
+     "low": 120,
+     "mid": 150,
+     "high": 183,
+     "unit": "days",
+     "status": "estimated",
+     "source_name": "City Housing Element Table H 5-9",
+     "source_url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Planning/Long-Range/Housing-Element/H5_Sac-HE_Amended_Final_Constraints_Dec142021.pdf",
+     "source_date": "2020",
+     "note": "City estimate of 4 to 6 months, written for housing projects; 2020 data"
+    },
+    "url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Planning/planning-forms/CDD-0088-COMMISSION-FEE-WORKSHEET.pdf",
+    "opened": true
+   },
+   {
+    "name": "Food facility plan check",
+    "agency": "Sacramento County Environmental Management",
+    "needed_when": "New food shop or a remodel of one",
+    "cost": {
+     "low": 567,
+     "mid": 2561,
+     "high": 2940,
+     "unit": "USD",
+     "status": "measured",
+     "source_name": "Sacramento County EMD fees 2026-27",
+     "source_url": "https://emd.saccounty.gov/content/emd/us/en/program-fees/Environmental-Health-Division-2026-2027-Fees.html",
+     "source_date": "2026-27",
+     "note": "$567 minor remodel with no inspection; $1,469 for 25 to 50% remodel; $2,561 new or over 50% remodel under 2,000 sq ft; $2,940 for 2,000 to 6,000 sq ft"
+    },
+    "wait_days": {
+     "low": null,
+     "mid": 28,
+     "high": 28,
+     "unit": "days",
+     "status": "measured",
+     "source_name": "Sacramento County EMD guide",
+     "source_url": "https://emd.saccounty.gov/EH/Documents/How%20to%20Obtain%20Plan%20Approval%20and%20Health%20Permit%20for%20a%20Food%20Facility.pdf",
+     "source_date": "copy undated",
+     "note": "Up to 20 working days for a complete first submission; resubmittals add time. A 2-working-day rush review exists for an extra fee, if staff allow."
+    },
+    "url": "https://emd.saccounty.gov/content/emd/us/en/program-fees/Environmental-Health-Division-2026-2027-Fees.html",
+    "opened": true
+   },
+   {
+    "name": "Annual health permit",
+    "agency": "Sacramento County Environmental Management",
+    "needed_when": "Before opening, then yearly",
+    "cost": {
+     "low": 1149,
+     "mid": 1551,
+     "high": 1900,
+     "unit": "USD",
+     "status": "measured",
+     "source_name": "Sacramento County EMD fees 2026-27",
+     "source_url": "https://emd.saccounty.gov/content/emd/us/en/program-fees/Environmental-Health-Division-2026-2027-Fees.html",
+     "source_date": "2026-27",
+     "note": "Per year. $1,551 restaurant; $1,149 food preparation establishment; $1,900 open-concept restaurant. The county decides the class."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "Issued after the final inspection; construction must be finished first"
+    },
+    "url": "https://emd.saccounty.gov/content/emd/us/en/program-fees/Environmental-Health-Division-2026-2027-Fees.html",
+    "opened": true
+   },
+   {
+    "name": "Certified food manager and food handler cards",
+    "agency": "State law, checked by the County",
+    "needed_when": "A certified person in charge plus cards for staff who handle food",
+    "cost": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "USD",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "Providers set the price; not looked up"
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.cdph.ca.gov/Programs/CEH/DFDCS/CDPH%20Document%20Library/FDB/FoodSafetyProgram/RetailFood/RetailFoodSafetyTraining.pdf",
+    "opened": true
+   },
+   {
+    "name": "Seller's permit",
+    "agency": "California CDTFA",
+    "needed_when": "Selling goods, food or drinks",
+    "cost": {
+     "low": 0,
+     "mid": 0,
+     "high": 0,
+     "unit": "USD",
+     "status": "measured",
+     "source_name": "CDTFA FAQ",
+     "source_url": "https://cdtfa.ca.gov/taxes-and-fees/faqseller.htm",
+     "source_date": "retrieved 2026-12-31",
+     "note": "No fee, but the state may ask for a security deposit set at application"
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://cdtfa.ca.gov/taxes-and-fees/faqseller.htm",
+    "opened": true
+   },
+   {
+    "name": "Sewer impact fees",
+    "agency": "SacSewer (Sacramento Area Sewer District) and City Utilities",
+    "needed_when": "When the new building adds sewer load compared with the last use",
+    "cost": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "USD",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "The SacSewer fee page refused the request. City sewer fee is $2,670.74 per ESD, or $5,936.84 per ESD in the combined sewer area (City form CDD-0403, 2026-07-01), but the number of ESDs for this use was not found. This could be one of the largest costs: get a written quote before signing. SacSewer permit services can quote it."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.sacsewer.com/business-rates-and-fees/",
+    "opened": false
+   },
+   {
+    "name": "City water connection or larger meter",
+    "agency": "City of Sacramento Utilities",
+    "needed_when": "Only if the site needs a new or bigger water service",
+    "cost": {
+     "low": 0,
+     "mid": 10954,
+     "high": 35852,
+     "unit": "USD",
+     "status": "measured",
+     "source_name": "City form CDD-0403",
+     "source_url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0403_DOU-Commercial-Fee-Info.pdf",
+     "source_date": "2026-07-01",
+     "note": "$0 if the meter is reused; $10,953.50 for a 1-inch meter; $35,851.67 for a 2-inch meter. The city credits an existing connection. Installation is extra."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0403_DOU-Commercial-Fee-Info.pdf",
+    "opened": true
+   },
+   {
+    "name": "Business Operations Tax certificate",
+    "agency": "City of Sacramento Revenue",
+    "needed_when": "Every business; includes a zoning check",
+    "cost": {
+     "low": 66,
+     "mid": 146,
+     "high": 346,
+     "unit": "USD per year",
+     "status": "estimated",
+     "source_name": "City Code 3.08, Article IV",
+     "source_url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-4819",
+     "source_date": "copy undated",
+     "note": "Formula: $30 + $0.0004 per dollar of sales over $10,000, capped at $5,000. Shown for sales of $100,000, $300,000 and $800,000. Any new-business flat fee or state add-on was not found."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.cityofsacramento.gov/finance/revenue/business-operations-tax",
+    "opened": true
+   },
+   {
+    "name": "Building permit for repairs or tenant improvements",
+    "agency": "City of Sacramento Building",
+    "needed_when": "Any construction, plumbing, electrical or layout change",
+    "cost": {
+     "low": null,
+     "mid": 1078,
+     "high": 1417,
+     "unit": "USD",
+     "status": "estimated",
+     "source_name": "City form CDD-0216",
+     "source_url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+     "source_date": "2026-07-12",
+     "note": "Mid = permit fee at $100,000 of work; high = at $150,000 ($1,078 + $0.006787 per dollar over $100,000). Below $100,000 a table applies that was not read. Plan review, technology and other fees are extra and can exceed the permit fee."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "City reports meeting its plan review targets but gives no days"
+    },
+    "url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+    "opened": true
+   },
+   {
+    "name": "Fire plan review and inspection",
+    "agency": "Sacramento Fire Department",
+    "needed_when": "With tenant improvements, alarms, sprinklers or hoods",
+    "cost": {
+     "low": 294,
+     "mid": 554,
+     "high": 814,
+     "unit": "USD",
+     "status": "estimated",
+     "source_name": "City form CDD-0216",
+     "source_url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+     "source_date": "2026-07-12",
+     "note": "$0.08 per sq ft inspection with a $294 minimum; mid and high add 1 and 2 hours of review at $260 (hours assumed). Annual operating permit fees not found."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+    "opened": true
+   },
+   {
+    "name": "Certificate of occupancy / change of use",
+    "agency": "City of Sacramento Building",
+    "needed_when": "When the building use or occupancy type changes",
+    "cost": {
+     "low": 0,
+     "mid": 0,
+     "high": 540,
+     "unit": "USD",
+     "status": "measured",
+     "source_name": "City form CDD-0216",
+     "source_url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+     "source_date": "2026-07-12",
+     "note": "No charge for the standard certificate; $540 if a temporary one is needed. Upgrades a change of use can trigger are the real cost and depend on the building."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+    "opened": true
+   },
+   {
+    "name": "Sign permit",
+    "agency": "City of Sacramento Building",
+    "needed_when": "Any new outdoor sign",
+    "cost": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "USD",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "City lists the fee types but not the amounts on the page read"
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.cityofsacramento.gov/community-development/building/building-fees/fees-by-project/signs",
+    "opened": true
+   },
+   {
+    "name": "Employer identification number",
+    "agency": "IRS (federal)",
+    "needed_when": "Hiring staff or forming a company",
+    "cost": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "USD",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "IRS page seen only as a search result; confirm that it is free"
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number",
+    "opened": false
+   }
+  ],
+  "license_holder_required": false,
+  "who_must_hold_it": "No professional license. Someone in charge must hold a food manager certificate and staff need food handler cards; the owner can earn these.",
+  "can_owner_hire_someone_who_does": true,
+  "typical_total_wait_weeks": {
+   "low": 26,
+   "mid": 40,
+   "high": 60,
+   "unit": "weeks",
+   "status": "assumed",
+   "source_name": "Our estimate built from the waits listed here",
+   "source_url": null,
+   "source_date": "2026-12-31",
+   "note": "Commission permit 4 to 6 months, then food plan check and building permit, partly in sequence. Excludes construction."
+  },
+  "distance_or_location_rules": [
+   {
+    "rule": "No drive-through within 1/4 mile of a light rail platform; extra findings from 1/4 to 1/2 mile",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35259"
+   },
+   {
+    "rule": "Not in the Central City unless within 500 ft of a freeway; district rules also bar it within 1/2 mile of light rail",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-38041"
+   },
+   {
+    "rule": "Not in the Northgate district (C-2, RMX) or Freeport district",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-37369"
+   },
+   {
+    "rule": "180 ft queue per window, 11 ft lane, 25 ft from driveways",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-36188"
+   },
+   {
+    "rule": "Next to homes: 7 am to 10 pm unless approved otherwise",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-36188"
+   },
+   {
+    "rule": "Pending: ban within a 1/2-mile walk of light rail or frequent bus stops",
+    "url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Planning/Major-Projects/2040-gp-zoning-consistency/2026_06.25_T17U_FINAL%20Outreach%20Boards.pdf"
+   }
+  ],
+  "notes": "Best chance is a site with an existing, legally approved drive-through lane. Ask Planning whether that permit is still valid and covers coffee. New rules are due for a council vote on 2027-03-16."
+ },
+ "gym": {
+  "permits": [
+   {
+    "name": "Health studio contract rules (no license found)",
+    "agency": "State law, Civil Code 1812.80 onward",
+    "needed_when": "Selling memberships",
+    "cost": {
+     "low": 0,
+     "mid": 0,
+     "high": 0,
+     "unit": "USD",
+     "status": "assumed",
+     "source_name": "California DCA legal guide W-10",
+     "source_url": "https://www.dca.ca.gov/publications/legal_guides/w_10.shtml",
+     "source_date": "2012-04",
+     "note": "The guide lists contract rules, not a license. It is old and does not cover bonds: have a lawyer check the current law."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "Not a permit"
+    },
+    "url": "https://www.dca.ca.gov/publications/legal_guides/w_10.shtml",
+    "opened": true
+   },
+   {
+    "name": "Pool or spa health permit",
+    "agency": "Sacramento County Environmental Management",
+    "needed_when": "Only if there is a pool ($720) or spa ($657)",
+    "cost": {
+     "low": 0,
+     "mid": 0,
+     "high": 1377,
+     "unit": "USD",
+     "status": "measured",
+     "source_name": "Sacramento County EMD fees 2026-27",
+     "source_url": "https://emd.saccounty.gov/content/emd/us/en/program-fees/Environmental-Health-Division-2026-2027-Fees.html",
+     "source_date": "2026-27",
+     "note": "Per year; $0 without a pool or hot tub"
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://emd.saccounty.gov/content/emd/us/en/program-fees/Environmental-Health-Division-2026-2027-Fees.html",
+    "opened": true
+   },
+   {
+    "name": "Business Operations Tax certificate",
+    "agency": "City of Sacramento Revenue",
+    "needed_when": "Every business; includes a zoning check",
+    "cost": {
+     "low": 66,
+     "mid": 146,
+     "high": 346,
+     "unit": "USD per year",
+     "status": "estimated",
+     "source_name": "City Code 3.08, Article IV",
+     "source_url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-4819",
+     "source_date": "copy undated",
+     "note": "Formula: $30 + $0.0004 per dollar of sales over $10,000, capped at $5,000. Shown for sales of $100,000, $300,000 and $800,000. Any new-business flat fee or state add-on was not found."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.cityofsacramento.gov/finance/revenue/business-operations-tax",
+    "opened": true
+   },
+   {
+    "name": "Building permit for repairs or tenant improvements",
+    "agency": "City of Sacramento Building",
+    "needed_when": "Any construction, plumbing, electrical or layout change",
+    "cost": {
+     "low": null,
+     "mid": 1078,
+     "high": 1417,
+     "unit": "USD",
+     "status": "estimated",
+     "source_name": "City form CDD-0216",
+     "source_url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+     "source_date": "2026-07-12",
+     "note": "Mid = permit fee at $100,000 of work; high = at $150,000 ($1,078 + $0.006787 per dollar over $100,000). Below $100,000 a table applies that was not read. Plan review, technology and other fees are extra and can exceed the permit fee."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "City reports meeting its plan review targets but gives no days"
+    },
+    "url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+    "opened": true
+   },
+   {
+    "name": "Fire plan review and inspection",
+    "agency": "Sacramento Fire Department",
+    "needed_when": "With tenant improvements, alarms, sprinklers or hoods",
+    "cost": {
+     "low": 294,
+     "mid": 554,
+     "high": 814,
+     "unit": "USD",
+     "status": "estimated",
+     "source_name": "City form CDD-0216",
+     "source_url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+     "source_date": "2026-07-12",
+     "note": "$0.08 per sq ft inspection with a $294 minimum; mid and high add 1 and 2 hours of review at $260 (hours assumed). Annual operating permit fees not found."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+    "opened": true
+   },
+   {
+    "name": "Certificate of occupancy / change of use",
+    "agency": "City of Sacramento Building",
+    "needed_when": "When the building use or occupancy type changes",
+    "cost": {
+     "low": 0,
+     "mid": 0,
+     "high": 540,
+     "unit": "USD",
+     "status": "measured",
+     "source_name": "City form CDD-0216",
+     "source_url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+     "source_date": "2026-07-12",
+     "note": "No charge for the standard certificate; $540 if a temporary one is needed. Upgrades a change of use can trigger are the real cost and depend on the building."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+    "opened": true
+   },
+   {
+    "name": "Sign permit",
+    "agency": "City of Sacramento Building",
+    "needed_when": "Any new outdoor sign",
+    "cost": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "USD",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "City lists the fee types but not the amounts on the page read"
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.cityofsacramento.gov/community-development/building/building-fees/fees-by-project/signs",
+    "opened": true
+   },
+   {
+    "name": "Employer identification number",
+    "agency": "IRS (federal)",
+    "needed_when": "Hiring staff or forming a company",
+    "cost": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "USD",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "IRS page seen only as a search result; confirm that it is free"
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number",
+    "opened": false
+   }
+  ],
+  "license_holder_required": false,
+  "who_must_hold_it": "No license found for a gym owner or staff.",
+  "can_owner_hire_someone_who_does": null,
+  "typical_total_wait_weeks": {
+   "low": 3,
+   "mid": 10,
+   "high": 20,
+   "unit": "weeks",
+   "status": "assumed",
+   "source_name": "Our estimate built from the waits listed here",
+   "source_url": null,
+   "source_date": "2026-12-31",
+   "note": "Assumes the same kind of business was in the space before. Longer if the building use changes."
+  },
+  "distance_or_location_rules": [
+   {
+    "rule": "Not allowed in the HC zone; commission permit in H",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35976"
+   }
+  ],
+  "notes": "Contract rules: five-business-day right to cancel, three-year limit on contracts. Massage in a gym must stay a side service under the zoning code. can_owner_hire is null because no license is needed."
+ },
+ "convenience_store": {
+  "permits": [
+   {
+    "name": "Food market plan check",
+    "agency": "Sacramento County Environmental Management",
+    "needed_when": "New store or remodel",
+    "cost": {
+     "low": 1180,
+     "mid": 1180,
+     "high": 2561,
+     "unit": "USD",
+     "status": "measured",
+     "source_name": "Sacramento County EMD fees 2026-27",
+     "source_url": "https://emd.saccounty.gov/content/emd/us/en/program-fees/Environmental-Health-Division-2026-2027-Fees.html",
+     "source_date": "2026-27",
+     "note": "$1,180 prepackaged only; $2,561 if food is prepared and under 2,000 sq ft"
+    },
+    "wait_days": {
+     "low": null,
+     "mid": 28,
+     "high": 28,
+     "unit": "days",
+     "status": "measured",
+     "source_name": "Sacramento County EMD guide",
+     "source_url": "https://emd.saccounty.gov/EH/Documents/How%20to%20Obtain%20Plan%20Approval%20and%20Health%20Permit%20for%20a%20Food%20Facility.pdf",
+     "source_date": "copy undated",
+     "note": "Up to 20 working days for a complete first submission; resubmittals add time. A 2-working-day rush review exists for an extra fee, if staff allow."
+    },
+    "url": "https://emd.saccounty.gov/content/emd/us/en/program-fees/Environmental-Health-Division-2026-2027-Fees.html",
+    "opened": true
+   },
+   {
+    "name": "Annual health permit (retail market)",
+    "agency": "Sacramento County Environmental Management",
+    "needed_when": "Before opening, then yearly",
+    "cost": {
+     "low": 401,
+     "mid": 652,
+     "high": 1044,
+     "unit": "USD",
+     "status": "measured",
+     "source_name": "Sacramento County EMD fees 2026-27",
+     "source_url": "https://emd.saccounty.gov/content/emd/us/en/program-fees/Environmental-Health-Division-2026-2027-Fees.html",
+     "source_date": "2026-27",
+     "note": "Per year. $401 for 25 to 300 sq ft prepackaged; $652 under 6,000 sq ft; $1,044 up to 14,999 sq ft"
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://emd.saccounty.gov/content/emd/us/en/program-fees/Environmental-Health-Division-2026-2027-Fees.html",
+    "opened": true
+   },
+   {
+    "name": "Seller's permit",
+    "agency": "California CDTFA",
+    "needed_when": "Selling goods, food or drinks",
+    "cost": {
+     "low": 0,
+     "mid": 0,
+     "high": 0,
+     "unit": "USD",
+     "status": "measured",
+     "source_name": "CDTFA FAQ",
+     "source_url": "https://cdtfa.ca.gov/taxes-and-fees/faqseller.htm",
+     "source_date": "retrieved 2026-12-31",
+     "note": "No fee, but the state may ask for a security deposit set at application"
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://cdtfa.ca.gov/taxes-and-fees/faqseller.htm",
+    "opened": true
+   },
+   {
+    "name": "Beer and wine to go (type 20): new license",
+    "agency": "California ABC",
+    "needed_when": "Selling beer or wine",
+    "cost": {
+     "low": 920,
+     "mid": 1635,
+     "high": 1635,
+     "unit": "USD",
+     "status": "measured",
+     "source_name": "ABC 2026 fee schedules",
+     "source_url": "https://www.abc.ca.gov/licensing/license-fees/application-fee-schedules/",
+     "source_date": "2026-01-01",
+     "note": "$1,135 application + $500 first-year fee. Low = transfer of an existing license ($420 + $500), not counting the price paid to the seller. $500 every year after."
+    },
+    "wait_days": {
+     "low": 75,
+     "mid": 90,
+     "high": null,
+     "unit": "days",
+     "status": "measured",
+     "source_name": "ABC application requirements",
+     "source_url": "https://www.abc.ca.gov/licensing/apply-for-a-new-license/license-application-requirements/",
+     "source_date": "retrieved 2026-12-18",
+     "note": "ABC averages: about 75 days for a transfer, 90 for a new license; delays are common"
+    },
+    "url": "https://www.abc.ca.gov/licensing/license-fees/application-fee-schedules/",
+    "opened": true
+   },
+   {
+    "name": "Conditional use permit (Planning and Design Commission)",
+    "agency": "City of Sacramento Planning",
+    "needed_when": "Selling beer or wine to go in a store that is not over 15,000 sq ft with alcohol on 10% or less of shelves",
+    "cost": {
+     "low": 18153,
+     "mid": 20965,
+     "high": 30729,
+     "unit": "USD",
+     "status": "estimated",
+     "source_name": "City commission fee worksheet CDD-0088",
+     "source_url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Planning/planning-forms/CDD-0088-COMMISSION-FEE-WORKSHEET.pdf",
+     "source_date": "2026-07-12",
+     "note": "Our sum. Low = $16,503 permit + 10% technology fee. Mid adds deposits ($1,760 + $616 + $436). High adds $3,222 design review and a $5,654 hearing fee. Excludes environmental review."
+    },
+    "wait_days": {
+     "low": 120,
+     "mid": 150,
+     "high": 183,
+     "unit": "days",
+     "status": "estimated",
+     "source_name": "City Housing Element Table H 5-9",
+     "source_url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Planning/Long-Range/Housing-Element/H5_Sac-HE_Amended_Final_Constraints_Dec142021.pdf",
+     "source_date": "2020",
+     "note": "City estimate of 4 to 6 months, written for housing projects; 2020 data"
+    },
+    "url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Planning/planning-forms/CDD-0088-COMMISSION-FEE-WORKSHEET.pdf",
+    "opened": true
+   },
+   {
+    "name": "State cigarette and tobacco retailer license",
+    "agency": "California CDTFA",
+    "needed_when": "Selling tobacco",
+    "cost": {
+     "low": 450,
+     "mid": 450,
+     "high": 450,
+     "unit": "USD",
+     "status": "measured",
+     "source_name": "CDTFA retailer guide",
+     "source_url": "https://cdtfa.ca.gov/taxes-and-fees/cigarette-and-tobacco-guides/retailer/",
+     "source_date": "2026-07-01",
+     "note": "Per location, new and renewal; raised to $450 on 2026-07-01"
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://cdtfa.ca.gov/taxes-and-fees/cigarette-and-tobacco-guides/retailer/",
+    "opened": true
+   },
+   {
+    "name": "City tobacco retailer license",
+    "agency": "City of Sacramento Code Compliance",
+    "needed_when": "Selling tobacco",
+    "cost": {
+     "low": 370,
+     "mid": 370,
+     "high": 370,
+     "unit": "USD",
+     "status": "measured",
+     "source_name": "City TRL requirements sheet",
+     "source_url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Code-Compliance/Business/TRL-Requirements.pdf",
+     "source_date": "copy undated",
+     "note": "Confirm the current amount"
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Code-Compliance/Business/TRL-Requirements.pdf",
+    "opened": true
+   },
+   {
+    "name": "County tobacco inspection program",
+    "agency": "Sacramento County Environmental Management",
+    "needed_when": "May apply to tobacco sellers; ask whether it applies inside the city",
+    "cost": {
+     "low": 0,
+     "mid": 100,
+     "high": 100,
+     "unit": "USD",
+     "status": "measured",
+     "source_name": "Sacramento County EMD fees 2026-27",
+     "source_url": "https://emd.saccounty.gov/content/emd/us/en/program-fees/Environmental-Health-Division-2026-2027-Fees.html",
+     "source_date": "2026-27",
+     "note": "$100 listed"
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://emd.saccounty.gov/content/emd/us/en/program-fees/Environmental-Health-Division-2026-2027-Fees.html",
+    "opened": true
+   },
+   {
+    "name": "Conditional use permit for tobacco (zoning administrator)",
+    "agency": "City of Sacramento Planning",
+    "needed_when": "Selling tobacco in a store of 15,000 sq ft or less",
+    "cost": {
+     "low": 8028,
+     "mid": 10840,
+     "high": 16482,
+     "unit": "USD",
+     "status": "estimated",
+     "source_name": "City director-level fee worksheet CDD-0091",
+     "source_url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Planning/planning-forms/CDD-0091-DIRECTOR-FEE-WORKSHEET.pdf",
+     "source_date": "2026-07-12",
+     "note": "Our sum. Low = $7,298 permit + 10% technology fee. Mid adds deposits ($1,760 + $616 + $436). High adds a $5,129 hearing fee. We read the director-level fee as the zoning administrator fee; confirm."
+    },
+    "wait_days": {
+     "low": 60,
+     "mid": 75,
+     "high": 92,
+     "unit": "days",
+     "status": "estimated",
+     "source_name": "City Housing Element Table H 5-9",
+     "source_url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Planning/Long-Range/Housing-Element/H5_Sac-HE_Amended_Final_Constraints_Dec142021.pdf",
+     "source_date": "2020",
+     "note": "City estimate of 2 to 3 months, written for housing projects; 2020 data"
+    },
+    "url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Planning/planning-forms/CDD-0091-DIRECTOR-FEE-WORKSHEET.pdf",
+    "opened": true
+   },
+   {
+    "name": "Business Operations Tax certificate",
+    "agency": "City of Sacramento Revenue",
+    "needed_when": "Every business; includes a zoning check",
+    "cost": {
+     "low": 66,
+     "mid": 146,
+     "high": 346,
+     "unit": "USD per year",
+     "status": "estimated",
+     "source_name": "City Code 3.08, Article IV",
+     "source_url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-4819",
+     "source_date": "copy undated",
+     "note": "Formula: $30 + $0.0004 per dollar of sales over $10,000, capped at $5,000. Shown for sales of $100,000, $300,000 and $800,000. Any new-business flat fee or state add-on was not found."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.cityofsacramento.gov/finance/revenue/business-operations-tax",
+    "opened": true
+   },
+   {
+    "name": "Building permit for repairs or tenant improvements",
+    "agency": "City of Sacramento Building",
+    "needed_when": "Any construction, plumbing, electrical or layout change",
+    "cost": {
+     "low": null,
+     "mid": 1078,
+     "high": 1417,
+     "unit": "USD",
+     "status": "estimated",
+     "source_name": "City form CDD-0216",
+     "source_url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+     "source_date": "2026-07-12",
+     "note": "Mid = permit fee at $100,000 of work; high = at $150,000 ($1,078 + $0.006787 per dollar over $100,000). Below $100,000 a table applies that was not read. Plan review, technology and other fees are extra and can exceed the permit fee."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "City reports meeting its plan review targets but gives no days"
+    },
+    "url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+    "opened": true
+   },
+   {
+    "name": "Fire plan review and inspection",
+    "agency": "Sacramento Fire Department",
+    "needed_when": "With tenant improvements, alarms, sprinklers or hoods",
+    "cost": {
+     "low": 294,
+     "mid": 554,
+     "high": 814,
+     "unit": "USD",
+     "status": "estimated",
+     "source_name": "City form CDD-0216",
+     "source_url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+     "source_date": "2026-07-12",
+     "note": "$0.08 per sq ft inspection with a $294 minimum; mid and high add 1 and 2 hours of review at $260 (hours assumed). Annual operating permit fees not found."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+    "opened": true
+   },
+   {
+    "name": "Certificate of occupancy / change of use",
+    "agency": "City of Sacramento Building",
+    "needed_when": "When the building use or occupancy type changes",
+    "cost": {
+     "low": 0,
+     "mid": 0,
+     "high": 540,
+     "unit": "USD",
+     "status": "measured",
+     "source_name": "City form CDD-0216",
+     "source_url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+     "source_date": "2026-07-12",
+     "note": "No charge for the standard certificate; $540 if a temporary one is needed. Upgrades a change of use can trigger are the real cost and depend on the building."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+    "opened": true
+   },
+   {
+    "name": "Sign permit",
+    "agency": "City of Sacramento Building",
+    "needed_when": "Any new outdoor sign",
+    "cost": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "USD",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "City lists the fee types but not the amounts on the page read"
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.cityofsacramento.gov/community-development/building/building-fees/fees-by-project/signs",
+    "opened": true
+   },
+   {
+    "name": "Employer identification number",
+    "agency": "IRS (federal)",
+    "needed_when": "Hiring staff or forming a company",
+    "cost": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "USD",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "IRS page seen only as a search result; confirm that it is free"
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number",
+    "opened": false
+   }
+  ],
+  "license_holder_required": true,
+  "who_must_hold_it": "The business itself must hold the alcohol and tobacco licenses in the name of the owner or company. No trade training license is needed.",
+  "can_owner_hire_someone_who_does": false,
+  "typical_total_wait_weeks": {
+   "low": 10,
+   "mid": 26,
+   "high": 40,
+   "unit": "weeks",
+   "status": "assumed",
+   "source_name": "Our estimate built from the waits listed here",
+   "source_url": null,
+   "source_date": "2026-12-31",
+   "note": "High case: new alcohol permit (4 to 6 months), then the ABC decision. Low case: licensed store taken over, or no alcohol or tobacco."
+  },
+  "distance_or_location_rules": [
+   {
+    "rule": "No new tobacco license within 1,000 ft of another licensed tobacco seller (property line to property line). A healthy-food exemption covers only licenses in effect on 2026-07-01.",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-14928"
+   },
+   {
+    "rule": "Alcohol: no fixed distance, but the city must weigh nearby homes, schools, churches, parks and childcare, and avoid too many outlets",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-36169"
+   },
+   {
+    "rule": "No alcohol to go in stores of 15,000 sq ft or less in the Broadway-Stockton district",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-37233"
+   },
+   {
+    "rule": "ABC checks for too many licenses in the census tract. Tract counts were not checked, and no answer was found on a Sacramento moratorium.",
+    "url": "https://www.abc.ca.gov/licensing/apply-for-a-new-license/license-application-requirements/"
+   }
+  ],
+  "notes": "If a store loses its tobacco license, a new owner may not get one because of the 1,000 ft rule. Whether a license passes to a buyer was not stated: ask Code Compliance before buying. license_holder_required is true only if alcohol or tobacco is sold."
+ },
+ "laundromat": {
+  "permits": [
+   {
+    "name": "Sewer impact fees",
+    "agency": "SacSewer (Sacramento Area Sewer District) and City Utilities",
+    "needed_when": "When a laundromat adds sewer load compared with the last use",
+    "cost": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "USD",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "The SacSewer fee page refused the request. City sewer fee is $2,670.74 per ESD, or $5,936.84 per ESD in the combined sewer area (City form CDD-0403, 2026-07-01), but the number of ESDs for this use was not found. This could be one of the largest costs: get a written quote before signing. SacSewer permit services can quote it."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.sacsewer.com/business-rates-and-fees/",
+    "opened": false
+   },
+   {
+    "name": "City water connection or larger meter",
+    "agency": "City of Sacramento Utilities",
+    "needed_when": "Only if a laundromat needs a new or bigger water service",
+    "cost": {
+     "low": 0,
+     "mid": 10954,
+     "high": 35852,
+     "unit": "USD",
+     "status": "measured",
+     "source_name": "City form CDD-0403",
+     "source_url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0403_DOU-Commercial-Fee-Info.pdf",
+     "source_date": "2026-07-01",
+     "note": "$0 if the meter is reused; $10,953.50 for a 1-inch meter; $35,851.67 for a 2-inch meter. The city credits an existing connection. Installation is extra."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0403_DOU-Commercial-Fee-Info.pdf",
+    "opened": true
+   },
+   {
+    "name": "City Utilities sewer development fee, per ESD",
+    "agency": "City of Sacramento Utilities",
+    "needed_when": "City sewer areas when load is added",
+    "cost": {
+     "low": 2671,
+     "mid": 2671,
+     "high": 5937,
+     "unit": "USD per ESD",
+     "status": "measured",
+     "source_name": "City form CDD-0403",
+     "source_url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0403_DOU-Commercial-Fee-Info.pdf",
+     "source_date": "2026-07-01",
+     "note": "Multiply by the ESD count the city assigns; that count is unknown"
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0403_DOU-Commercial-Fee-Info.pdf",
+    "opened": true
+   },
+   {
+    "name": "Business Operations Tax certificate",
+    "agency": "City of Sacramento Revenue",
+    "needed_when": "Every business; includes a zoning check",
+    "cost": {
+     "low": 66,
+     "mid": 146,
+     "high": 346,
+     "unit": "USD per year",
+     "status": "estimated",
+     "source_name": "City Code 3.08, Article IV",
+     "source_url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-4819",
+     "source_date": "copy undated",
+     "note": "Formula: $30 + $0.0004 per dollar of sales over $10,000, capped at $5,000. Shown for sales of $100,000, $300,000 and $800,000. Any new-business flat fee or state add-on was not found."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.cityofsacramento.gov/finance/revenue/business-operations-tax",
+    "opened": true
+   },
+   {
+    "name": "Building permit for repairs or tenant improvements",
+    "agency": "City of Sacramento Building",
+    "needed_when": "Any construction, plumbing, electrical or layout change",
+    "cost": {
+     "low": null,
+     "mid": 1078,
+     "high": 1417,
+     "unit": "USD",
+     "status": "estimated",
+     "source_name": "City form CDD-0216",
+     "source_url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+     "source_date": "2026-07-12",
+     "note": "Mid = permit fee at $100,000 of work; high = at $150,000 ($1,078 + $0.006787 per dollar over $100,000). Below $100,000 a table applies that was not read. Plan review, technology and other fees are extra and can exceed the permit fee."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "City reports meeting its plan review targets but gives no days"
+    },
+    "url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+    "opened": true
+   },
+   {
+    "name": "Fire plan review and inspection",
+    "agency": "Sacramento Fire Department",
+    "needed_when": "With tenant improvements, alarms, sprinklers or hoods",
+    "cost": {
+     "low": 294,
+     "mid": 554,
+     "high": 814,
+     "unit": "USD",
+     "status": "estimated",
+     "source_name": "City form CDD-0216",
+     "source_url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+     "source_date": "2026-07-12",
+     "note": "$0.08 per sq ft inspection with a $294 minimum; mid and high add 1 and 2 hours of review at $260 (hours assumed). Annual operating permit fees not found."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+    "opened": true
+   },
+   {
+    "name": "Certificate of occupancy / change of use",
+    "agency": "City of Sacramento Building",
+    "needed_when": "When the building use or occupancy type changes",
+    "cost": {
+     "low": 0,
+     "mid": 0,
+     "high": 540,
+     "unit": "USD",
+     "status": "measured",
+     "source_name": "City form CDD-0216",
+     "source_url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+     "source_date": "2026-07-12",
+     "note": "No charge for the standard certificate; $540 if a temporary one is needed. Upgrades a change of use can trigger are the real cost and depend on the building."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+    "opened": true
+   },
+   {
+    "name": "Sign permit",
+    "agency": "City of Sacramento Building",
+    "needed_when": "Any new outdoor sign",
+    "cost": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "USD",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "City lists the fee types but not the amounts on the page read"
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.cityofsacramento.gov/community-development/building/building-fees/fees-by-project/signs",
+    "opened": true
+   },
+   {
+    "name": "Employer identification number",
+    "agency": "IRS (federal)",
+    "needed_when": "Hiring staff or forming a company",
+    "cost": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "USD",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "IRS page seen only as a search result; confirm that it is free"
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number",
+    "opened": false
+   }
+  ],
+  "license_holder_required": false,
+  "who_must_hold_it": "No license found.",
+  "can_owner_hire_someone_who_does": null,
+  "typical_total_wait_weeks": {
+   "low": 4,
+   "mid": 16,
+   "high": 30,
+   "unit": "weeks",
+   "status": "assumed",
+   "source_name": "Our estimate built from the waits listed here",
+   "source_url": null,
+   "source_date": "2026-12-31",
+   "note": "Low if taking over a working laundromat. High for a new one needing gas, water and sewer upgrades. Excludes construction."
+  },
+  "distance_or_location_rules": [
+   {
+    "rule": "Not allowed in HC, EC, MRD, H or R-3A",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35976"
+   }
+  ],
+  "notes": "Taking over an existing laundromat avoids most connection costs. Whether a seller's permit is needed for vended soap was not checked."
+ },
+ "car_wash": {
+  "permits": [
+   {
+    "name": "Conditional use permit (Planning and Design Commission)",
+    "agency": "City of Sacramento Planning",
+    "needed_when": "Car wash in C-2 or C-3, or 1/4 to 1/2 mile from light rail in C-4 and industrial zones",
+    "cost": {
+     "low": 18153,
+     "mid": 20965,
+     "high": 30729,
+     "unit": "USD",
+     "status": "estimated",
+     "source_name": "City commission fee worksheet CDD-0088",
+     "source_url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Planning/planning-forms/CDD-0088-COMMISSION-FEE-WORKSHEET.pdf",
+     "source_date": "2026-07-12",
+     "note": "Our sum. Low = $16,503 permit + 10% technology fee. Mid adds deposits ($1,760 + $616 + $436). High adds $3,222 design review and a $5,654 hearing fee. Excludes environmental review."
+    },
+    "wait_days": {
+     "low": 120,
+     "mid": 150,
+     "high": 183,
+     "unit": "days",
+     "status": "estimated",
+     "source_name": "City Housing Element Table H 5-9",
+     "source_url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Planning/Long-Range/Housing-Element/H5_Sac-HE_Amended_Final_Constraints_Dec142021.pdf",
+     "source_date": "2020",
+     "note": "City estimate of 4 to 6 months, written for housing projects; 2020 data"
+    },
+    "url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Planning/planning-forms/CDD-0088-COMMISSION-FEE-WORKSHEET.pdf",
+    "opened": true
+   },
+   {
+    "name": "Car wash registration",
+    "agency": "California Labor Commissioner",
+    "needed_when": "All car washes, except self-service or automatic ones whose staff only run the register or maintain equipment",
+    "cost": {
+     "low": 300,
+     "mid": 300,
+     "high": 300,
+     "unit": "USD per location per year",
+     "status": "measured",
+     "source_name": "Labor Commissioner fee page",
+     "source_url": "https://www.dir.ca.gov/dlse/Car_Wash_Fees.html",
+     "source_date": "2017-01",
+     "note": "$200 registration + $100 assessment. Page is old; confirm."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.dir.ca.gov/dlse/Car_Wash_Fees.html",
+    "opened": true
+   },
+   {
+    "name": "$150,000 surety bond",
+    "agency": "California Labor Commissioner",
+    "needed_when": "With the registration, unless a union contract covers staff",
+    "cost": {
+     "low": 1500,
+     "mid": 4500,
+     "high": 15000,
+     "unit": "USD per year",
+     "status": "assumed",
+     "source_name": "Our assumption: 1%, 3% and 10% of the bond",
+     "source_url": "https://www.dir.ca.gov/dlse/required_documents.html",
+     "source_date": "2026-12-31",
+     "note": "The $150,000 bond amount is stated by the state. The yearly price is our guess and depends on credit; get a quote."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.dir.ca.gov/dlse/required_documents.html",
+    "opened": true
+   },
+   {
+    "name": "Water recycling system",
+    "agency": "State Water Code 10950 onward",
+    "needed_when": "In-bay and conveyor washes permitted and built after 2014-01-01; self-service is exempt",
+    "cost": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "USD",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "At least 60% of wash and rinse water must be recycled or come from a recycled supply. Equipment cost not looked up here."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "Not a permit; checked with building plans"
+    },
+    "url": "https://www.leginfo.ca.gov/pub/11-12/bill/asm/ab_2201-2250/ab_2230_bill_20120827_enrolled.html",
+    "opened": true
+   },
+   {
+    "name": "Sewer impact fees",
+    "agency": "SacSewer (Sacramento Area Sewer District) and City Utilities",
+    "needed_when": "When a car wash adds sewer load compared with the last use",
+    "cost": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "USD",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "The SacSewer fee page refused the request. City sewer fee is $2,670.74 per ESD, or $5,936.84 per ESD in the combined sewer area (City form CDD-0403, 2026-07-01), but the number of ESDs for this use was not found. This could be one of the largest costs: get a written quote before signing. SacSewer permit services can quote it."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.sacsewer.com/business-rates-and-fees/",
+    "opened": false
+   },
+   {
+    "name": "City water connection or larger meter",
+    "agency": "City of Sacramento Utilities",
+    "needed_when": "Only if a car wash needs a new or bigger water service",
+    "cost": {
+     "low": 0,
+     "mid": 10954,
+     "high": 35852,
+     "unit": "USD",
+     "status": "measured",
+     "source_name": "City form CDD-0403",
+     "source_url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0403_DOU-Commercial-Fee-Info.pdf",
+     "source_date": "2026-07-01",
+     "note": "$0 if the meter is reused; $10,953.50 for a 1-inch meter; $35,851.67 for a 2-inch meter. The city credits an existing connection. Installation is extra."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0403_DOU-Commercial-Fee-Info.pdf",
+    "opened": true
+   },
+   {
+    "name": "Business Operations Tax certificate",
+    "agency": "City of Sacramento Revenue",
+    "needed_when": "Every business; includes a zoning check",
+    "cost": {
+     "low": 66,
+     "mid": 146,
+     "high": 346,
+     "unit": "USD per year",
+     "status": "estimated",
+     "source_name": "City Code 3.08, Article IV",
+     "source_url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-4819",
+     "source_date": "copy undated",
+     "note": "Formula: $30 + $0.0004 per dollar of sales over $10,000, capped at $5,000. Shown for sales of $100,000, $300,000 and $800,000. Any new-business flat fee or state add-on was not found."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.cityofsacramento.gov/finance/revenue/business-operations-tax",
+    "opened": true
+   },
+   {
+    "name": "Building permit for repairs or tenant improvements",
+    "agency": "City of Sacramento Building",
+    "needed_when": "Any construction, plumbing, electrical or layout change",
+    "cost": {
+     "low": null,
+     "mid": 1078,
+     "high": 1417,
+     "unit": "USD",
+     "status": "estimated",
+     "source_name": "City form CDD-0216",
+     "source_url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+     "source_date": "2026-07-12",
+     "note": "Mid = permit fee at $100,000 of work; high = at $150,000 ($1,078 + $0.006787 per dollar over $100,000). Below $100,000 a table applies that was not read. Plan review, technology and other fees are extra and can exceed the permit fee."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "City reports meeting its plan review targets but gives no days"
+    },
+    "url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+    "opened": true
+   },
+   {
+    "name": "Fire plan review and inspection",
+    "agency": "Sacramento Fire Department",
+    "needed_when": "With tenant improvements, alarms, sprinklers or hoods",
+    "cost": {
+     "low": 294,
+     "mid": 554,
+     "high": 814,
+     "unit": "USD",
+     "status": "estimated",
+     "source_name": "City form CDD-0216",
+     "source_url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+     "source_date": "2026-07-12",
+     "note": "$0.08 per sq ft inspection with a $294 minimum; mid and high add 1 and 2 hours of review at $260 (hours assumed). Annual operating permit fees not found."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+    "opened": true
+   },
+   {
+    "name": "Certificate of occupancy / change of use",
+    "agency": "City of Sacramento Building",
+    "needed_when": "When the building use or occupancy type changes",
+    "cost": {
+     "low": 0,
+     "mid": 0,
+     "high": 540,
+     "unit": "USD",
+     "status": "measured",
+     "source_name": "City form CDD-0216",
+     "source_url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+     "source_date": "2026-07-12",
+     "note": "No charge for the standard certificate; $540 if a temporary one is needed. Upgrades a change of use can trigger are the real cost and depend on the building."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+    "opened": true
+   },
+   {
+    "name": "Sign permit",
+    "agency": "City of Sacramento Building",
+    "needed_when": "Any new outdoor sign",
+    "cost": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "USD",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "City lists the fee types but not the amounts on the page read"
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.cityofsacramento.gov/community-development/building/building-fees/fees-by-project/signs",
+    "opened": true
+   },
+   {
+    "name": "Employer identification number",
+    "agency": "IRS (federal)",
+    "needed_when": "Hiring staff or forming a company",
+    "cost": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "USD",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "IRS page seen only as a search result; confirm that it is free"
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number",
+    "opened": false
+   }
+  ],
+  "license_holder_required": true,
+  "who_must_hold_it": "The business holds the registration and bond. No personal trade license.",
+  "can_owner_hire_someone_who_does": false,
+  "typical_total_wait_weeks": {
+   "low": 16,
+   "mid": 44,
+   "high": 70,
+   "unit": "weeks",
+   "status": "assumed",
+   "source_name": "Our estimate built from the waits listed here",
+   "source_url": null,
+   "source_date": "2026-12-31",
+   "note": "High case: commission permit, then building permit. Low case: buying a working wash with valid permits. Excludes construction."
+  },
+  "distance_or_location_rules": [
+   {
+    "rule": "The city treats car wash as auto service",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-33240"
+   },
+   {
+    "rule": "Not within 1/4 mile of a light rail platform",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35259"
+   },
+   {
+    "rule": "Not allowed in Broadway-Stockton, Northgate (C-2, RMX) or Freeport districts",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-37233"
+   },
+   {
+    "rule": "Not listed in C-1, SC, RMX, OB, MRD",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35216"
+   },
+   {
+    "rule": "Within 300 ft of homes in C-2: work only 6 am to 10 pm, inside a building",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-35259"
+   }
+  ],
+  "notes": "A self-service or automatic wash can avoid registration and the bond if staff only take payment and maintain equipment. Buying an existing wash can carry over the last owner's unpaid wage claims (Labor Code 2066): https://www.dir.ca.gov/dlse/Car_Wash_Polishing.htm. Industrial wastewater permit needs were not confirmed. license_holder_required refers to the registration, only if staff wash cars."
+ },
+ "salon_barber": {
+  "permits": [
+   {
+    "name": "Establishment license",
+    "agency": "California Board of Barbering and Cosmetology",
+    "needed_when": "Before offering hair, skin, nail or barber services",
+    "cost": {
+     "low": 50,
+     "mid": 50,
+     "high": 50,
+     "unit": "USD",
+     "status": "measured",
+     "source_name": "Board fee rule, section 998",
+     "source_url": "https://www.barbercosmo.ca.gov/laws_regs/article_12.pdf",
+     "source_date": "2026",
+     "note": "Renewal $40"
+    },
+    "wait_days": {
+     "low": null,
+     "mid": 13,
+     "high": 28,
+     "unit": "days",
+     "status": "measured",
+     "source_name": "Board 2026 Sunset Review Report",
+     "source_url": "https://www.barbercosmo.ca.gov/forms_pubs/sunset_2026.pdf",
+     "source_date": "2025-07-01",
+     "note": "13 days average; 28 is the board target"
+    },
+    "url": "https://www.barbercosmo.ca.gov/laws_regs/article_12.pdf",
+    "opened": true
+   },
+   {
+    "name": "Personal license for each worker",
+    "agency": "California Board of Barbering and Cosmetology",
+    "needed_when": "Everyone doing licensed services",
+    "cost": {
+     "low": 110,
+     "mid": 125,
+     "high": 125,
+     "unit": "USD per person",
+     "status": "measured",
+     "source_name": "Board fee rule, section 998",
+     "source_url": "https://www.barbercosmo.ca.gov/laws_regs/article_12.pdf",
+     "source_date": "2026",
+     "note": "$75 application and exam + $35 to $50 first license. The worker normally already has it. School hours not covered here."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.barbercosmo.ca.gov/laws_regs/article_12.pdf",
+    "opened": true
+   },
+   {
+    "name": "Business Operations Tax certificate",
+    "agency": "City of Sacramento Revenue",
+    "needed_when": "Every business; includes a zoning check",
+    "cost": {
+     "low": 66,
+     "mid": 146,
+     "high": 346,
+     "unit": "USD per year",
+     "status": "estimated",
+     "source_name": "City Code 3.08, Article IV",
+     "source_url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-4819",
+     "source_date": "copy undated",
+     "note": "Formula: $30 + $0.0004 per dollar of sales over $10,000, capped at $5,000. Shown for sales of $100,000, $300,000 and $800,000. Any new-business flat fee or state add-on was not found."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.cityofsacramento.gov/finance/revenue/business-operations-tax",
+    "opened": true
+   },
+   {
+    "name": "Building permit for repairs or tenant improvements",
+    "agency": "City of Sacramento Building",
+    "needed_when": "Any construction, plumbing, electrical or layout change",
+    "cost": {
+     "low": null,
+     "mid": 1078,
+     "high": 1417,
+     "unit": "USD",
+     "status": "estimated",
+     "source_name": "City form CDD-0216",
+     "source_url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+     "source_date": "2026-07-12",
+     "note": "Mid = permit fee at $100,000 of work; high = at $150,000 ($1,078 + $0.006787 per dollar over $100,000). Below $100,000 a table applies that was not read. Plan review, technology and other fees are extra and can exceed the permit fee."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "City reports meeting its plan review targets but gives no days"
+    },
+    "url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+    "opened": true
+   },
+   {
+    "name": "Fire plan review and inspection",
+    "agency": "Sacramento Fire Department",
+    "needed_when": "With tenant improvements, alarms, sprinklers or hoods",
+    "cost": {
+     "low": 294,
+     "mid": 554,
+     "high": 814,
+     "unit": "USD",
+     "status": "estimated",
+     "source_name": "City form CDD-0216",
+     "source_url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+     "source_date": "2026-07-12",
+     "note": "$0.08 per sq ft inspection with a $294 minimum; mid and high add 1 and 2 hours of review at $260 (hours assumed). Annual operating permit fees not found."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+    "opened": true
+   },
+   {
+    "name": "Certificate of occupancy / change of use",
+    "agency": "City of Sacramento Building",
+    "needed_when": "When the building use or occupancy type changes",
+    "cost": {
+     "low": 0,
+     "mid": 0,
+     "high": 540,
+     "unit": "USD",
+     "status": "measured",
+     "source_name": "City form CDD-0216",
+     "source_url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+     "source_date": "2026-07-12",
+     "note": "No charge for the standard certificate; $540 if a temporary one is needed. Upgrades a change of use can trigger are the real cost and depend on the building."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+    "opened": true
+   },
+   {
+    "name": "Sign permit",
+    "agency": "City of Sacramento Building",
+    "needed_when": "Any new outdoor sign",
+    "cost": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "USD",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "City lists the fee types but not the amounts on the page read"
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.cityofsacramento.gov/community-development/building/building-fees/fees-by-project/signs",
+    "opened": true
+   },
+   {
+    "name": "Employer identification number",
+    "agency": "IRS (federal)",
+    "needed_when": "Hiring staff or forming a company",
+    "cost": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "USD",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "IRS page seen only as a search result; confirm that it is free"
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number",
+    "opened": false
+   }
+  ],
+  "license_holder_required": true,
+  "who_must_hold_it": "Every barber, stylist, nail or skin worker. A licensed person must be in charge of the shop at all times (Business and Professions Code 7348). The application form read does not say the owner must be personally licensed; confirm.",
+  "can_owner_hire_someone_who_does": true,
+  "typical_total_wait_weeks": {
+   "low": 3,
+   "mid": 8,
+   "high": 20,
+   "unit": "weeks",
+   "status": "assumed",
+   "source_name": "Our estimate built from the waits listed here",
+   "source_url": null,
+   "source_date": "2026-12-31",
+   "note": "Assumes the same kind of business was in the space before. Longer if plumbing is added."
+  },
+  "distance_or_location_rules": [
+   {
+    "rule": "No distance rule found",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-33301"
+   }
+  ],
+  "notes": "Owner hours cannot replace licensed work, so budget for a licensed person during all open hours. A seller's permit is needed if products are sold."
+ },
+ "spa": {
+  "permits": [
+   {
+    "name": "Massage establishment permit",
+    "agency": "City of Sacramento Revenue",
+    "needed_when": "Any massage, even with state-certified staff",
+    "cost": {
+     "low": 205,
+     "mid": 550,
+     "high": 875,
+     "unit": "USD per two-year permit",
+     "status": "measured",
+     "source_name": "City special business permits page",
+     "source_url": "https://www.cityofsacramento.gov/finance/revenue/special-business-permits",
+     "source_date": "retrieved 2026-12-31",
+     "note": "$205 one person; $375 two; $550 three; $700 four; $175 each for five or more (high = five). Reinspection $150."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.cityofsacramento.gov/finance/revenue/special-business-permits",
+    "opened": true
+   },
+   {
+    "name": "Massage practitioner permit",
+    "agency": "City of Sacramento Revenue",
+    "needed_when": "Each massage worker without CAMTC certification",
+    "cost": {
+     "low": 0,
+     "mid": 205,
+     "high": 205,
+     "unit": "USD per person",
+     "status": "measured",
+     "source_name": "City special business permits page",
+     "source_url": "https://www.cityofsacramento.gov/finance/revenue/special-business-permits",
+     "source_date": "retrieved 2026-12-31",
+     "note": "$0 if certified by the California Massage Therapy Council. Otherwise 250 school hours, fingerprinting and $1 million liability insurance."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://cityofsacramento.gov/content/dam/portal/finance/Revenue/permits-and-taxes/fy2025-permit-instructions-and-applications/Massage%20Instructions%20vFY2025.pdf",
+    "opened": true
+   },
+   {
+    "name": "Establishment license",
+    "agency": "California Board of Barbering and Cosmetology",
+    "needed_when": "Before offering hair, skin, nail or barber services",
+    "cost": {
+     "low": 50,
+     "mid": 50,
+     "high": 50,
+     "unit": "USD",
+     "status": "measured",
+     "source_name": "Board fee rule, section 998",
+     "source_url": "https://www.barbercosmo.ca.gov/laws_regs/article_12.pdf",
+     "source_date": "2026",
+     "note": "Renewal $40"
+    },
+    "wait_days": {
+     "low": null,
+     "mid": 13,
+     "high": 28,
+     "unit": "days",
+     "status": "measured",
+     "source_name": "Board 2026 Sunset Review Report",
+     "source_url": "https://www.barbercosmo.ca.gov/forms_pubs/sunset_2026.pdf",
+     "source_date": "2025-07-01",
+     "note": "13 days average; 28 is the board target"
+    },
+    "url": "https://www.barbercosmo.ca.gov/laws_regs/article_12.pdf",
+    "opened": true
+   },
+   {
+    "name": "Personal license for each worker",
+    "agency": "California Board of Barbering and Cosmetology",
+    "needed_when": "Everyone doing licensed services",
+    "cost": {
+     "low": 110,
+     "mid": 125,
+     "high": 125,
+     "unit": "USD per person",
+     "status": "measured",
+     "source_name": "Board fee rule, section 998",
+     "source_url": "https://www.barbercosmo.ca.gov/laws_regs/article_12.pdf",
+     "source_date": "2026",
+     "note": "$75 application and exam + $35 to $50 first license. The worker normally already has it. School hours not covered here."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.barbercosmo.ca.gov/laws_regs/article_12.pdf",
+    "opened": true
+   },
+   {
+    "name": "Spa or hot tub health permit",
+    "agency": "Sacramento County Environmental Management",
+    "needed_when": "Only with a hot tub or pool",
+    "cost": {
+     "low": 0,
+     "mid": 0,
+     "high": 1377,
+     "unit": "USD",
+     "status": "measured",
+     "source_name": "Sacramento County EMD fees 2026-27",
+     "source_url": "https://emd.saccounty.gov/content/emd/us/en/program-fees/Environmental-Health-Division-2026-2027-Fees.html",
+     "source_date": "2026-27",
+     "note": "Per year: hot tub $657, pool $720"
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://emd.saccounty.gov/content/emd/us/en/program-fees/Environmental-Health-Division-2026-2027-Fees.html",
+    "opened": true
+   },
+   {
+    "name": "Business Operations Tax certificate",
+    "agency": "City of Sacramento Revenue",
+    "needed_when": "Every business; includes a zoning check",
+    "cost": {
+     "low": 66,
+     "mid": 146,
+     "high": 346,
+     "unit": "USD per year",
+     "status": "estimated",
+     "source_name": "City Code 3.08, Article IV",
+     "source_url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-4819",
+     "source_date": "copy undated",
+     "note": "Formula: $30 + $0.0004 per dollar of sales over $10,000, capped at $5,000. Shown for sales of $100,000, $300,000 and $800,000. Any new-business flat fee or state add-on was not found."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.cityofsacramento.gov/finance/revenue/business-operations-tax",
+    "opened": true
+   },
+   {
+    "name": "Building permit for repairs or tenant improvements",
+    "agency": "City of Sacramento Building",
+    "needed_when": "Any construction, plumbing, electrical or layout change",
+    "cost": {
+     "low": null,
+     "mid": 1078,
+     "high": 1417,
+     "unit": "USD",
+     "status": "estimated",
+     "source_name": "City form CDD-0216",
+     "source_url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+     "source_date": "2026-07-12",
+     "note": "Mid = permit fee at $100,000 of work; high = at $150,000 ($1,078 + $0.006787 per dollar over $100,000). Below $100,000 a table applies that was not read. Plan review, technology and other fees are extra and can exceed the permit fee."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "City reports meeting its plan review targets but gives no days"
+    },
+    "url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+    "opened": true
+   },
+   {
+    "name": "Fire plan review and inspection",
+    "agency": "Sacramento Fire Department",
+    "needed_when": "With tenant improvements, alarms, sprinklers or hoods",
+    "cost": {
+     "low": 294,
+     "mid": 554,
+     "high": 814,
+     "unit": "USD",
+     "status": "estimated",
+     "source_name": "City form CDD-0216",
+     "source_url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+     "source_date": "2026-07-12",
+     "note": "$0.08 per sq ft inspection with a $294 minimum; mid and high add 1 and 2 hours of review at $260 (hours assumed). Annual operating permit fees not found."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+    "opened": true
+   },
+   {
+    "name": "Certificate of occupancy / change of use",
+    "agency": "City of Sacramento Building",
+    "needed_when": "When the building use or occupancy type changes",
+    "cost": {
+     "low": 0,
+     "mid": 0,
+     "high": 540,
+     "unit": "USD",
+     "status": "measured",
+     "source_name": "City form CDD-0216",
+     "source_url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+     "source_date": "2026-07-12",
+     "note": "No charge for the standard certificate; $540 if a temporary one is needed. Upgrades a change of use can trigger are the real cost and depend on the building."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+    "opened": true
+   },
+   {
+    "name": "Sign permit",
+    "agency": "City of Sacramento Building",
+    "needed_when": "Any new outdoor sign",
+    "cost": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "USD",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "City lists the fee types but not the amounts on the page read"
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.cityofsacramento.gov/community-development/building/building-fees/fees-by-project/signs",
+    "opened": true
+   },
+   {
+    "name": "Employer identification number",
+    "agency": "IRS (federal)",
+    "needed_when": "Hiring staff or forming a company",
+    "cost": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "USD",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "IRS page seen only as a search result; confirm that it is free"
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number",
+    "opened": false
+   }
+  ],
+  "license_holder_required": true,
+  "who_must_hold_it": "Massage workers need CAMTC certification or a city permit. Skin and nail workers need a state license, with a licensed person in charge of those services.",
+  "can_owner_hire_someone_who_does": true,
+  "typical_total_wait_weeks": {
+   "low": 4,
+   "mid": 12,
+   "high": 24,
+   "unit": "weeks",
+   "status": "assumed",
+   "source_name": "Our estimate built from the waits listed here",
+   "source_url": null,
+   "source_date": "2026-12-31",
+   "note": "City massage permit time is not published; it includes owner disclosure forms."
+  },
+  "distance_or_location_rules": [
+   {
+    "rule": "The zoning code has no massage use; confirm the category with Planning",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-33301"
+   }
+  ],
+  "notes": "All owners must file personal disclosure forms for the establishment permit. No massage distance rule was found in the documents read, but the massage chapter of the City Code itself was not read. Medical spa services such as injections are a separate, stricter area and were not covered."
+ },
+ "childcare": {
+  "permits": [
+   {
+    "name": "Child care center license",
+    "agency": "California Department of Social Services, Community Care Licensing",
+    "needed_when": "Before opening a center",
+    "cost": {
+     "low": 484,
+     "mid": 968,
+     "high": 1210,
+     "unit": "USD",
+     "status": "measured",
+     "source_name": "Health and Safety Code 1596.803 (FindLaw copy); same amounts on a 2014 state fee sheet",
+     "source_url": "https://codes.findlaw.com/ca/health-and-safety-code/hsc-sect-1596-803/",
+     "source_date": "2026-01-01",
+     "note": "Application fee: $484 for 1 to 30 children, $968 for 31 to 60, $1,210 for 61 to 75. Then half of that each year."
+    },
+    "wait_days": {
+     "low": 60,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "measured",
+     "source_name": "Title 22 / H&S 1597.13",
+     "source_url": "https://www.cdss.ca.gov/ord/entres/getinfo/pdf/ccc2.pdf",
+     "source_date": "copy undated",
+     "note": "State rules allow 30 days to the first site visit and 30 more to decide once everything is in. Real total time was not found and is usually set by the building, fire and paperwork steps."
+    },
+    "url": "https://codes.findlaw.com/ca/health-and-safety-code/hsc-sect-1596-803/",
+    "opened": true
+   },
+   {
+    "name": "Orientation",
+    "agency": "California Department of Social Services",
+    "needed_when": "Before applying",
+    "cost": {
+     "low": 50,
+     "mid": 50,
+     "high": 50,
+     "unit": "USD",
+     "status": "measured",
+     "source_name": "Health and Safety Code 1596.803 (FindLaw copy)",
+     "source_url": "https://codes.findlaw.com/ca/health-and-safety-code/hsc-sect-1596-803/",
+     "source_date": "2026-01-01",
+     "note": "Per person"
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.cdss.ca.gov/inforesources/child-care-licensing/how-to-become-licensed/ccc-licensing-information",
+    "opened": true
+   },
+   {
+    "name": "Fire clearance",
+    "agency": "Sacramento Fire Department, requested by the State",
+    "needed_when": "All centers",
+    "cost": {
+     "low": 294,
+     "mid": 294,
+     "high": 554,
+     "unit": "USD",
+     "status": "estimated",
+     "source_name": "City form CDD-0216",
+     "source_url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+     "source_date": "2026-07-12",
+     "note": "Based on general city inspection fees; the clearance fee itself was not found"
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.cdss.ca.gov/ord/entres/getinfo/pdf/ccc2.pdf",
+    "opened": true
+   },
+   {
+    "name": "Fingerprint background checks",
+    "agency": "California Department of Social Services",
+    "needed_when": "Owner and all staff",
+    "cost": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "USD",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "Not looked up"
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.cdss.ca.gov/ord/entres/getinfo/pdf/ccc2.pdf",
+    "opened": true
+   },
+   {
+    "name": "Food facility permit",
+    "agency": "Sacramento County Environmental Management",
+    "needed_when": "May apply if meals are cooked on site; ask",
+    "cost": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "USD",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "Not confirmed for childcare"
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://emd.saccounty.gov/content/emd/us/en/program-fees/Environmental-Health-Division-2026-2027-Fees.html",
+    "opened": true
+   },
+   {
+    "name": "Business Operations Tax certificate",
+    "agency": "City of Sacramento Revenue",
+    "needed_when": "Every business; includes a zoning check",
+    "cost": {
+     "low": 66,
+     "mid": 146,
+     "high": 346,
+     "unit": "USD per year",
+     "status": "estimated",
+     "source_name": "City Code 3.08, Article IV",
+     "source_url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-4819",
+     "source_date": "copy undated",
+     "note": "Formula: $30 + $0.0004 per dollar of sales over $10,000, capped at $5,000. Shown for sales of $100,000, $300,000 and $800,000. Any new-business flat fee or state add-on was not found."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.cityofsacramento.gov/finance/revenue/business-operations-tax",
+    "opened": true
+   },
+   {
+    "name": "Building permit for repairs or tenant improvements",
+    "agency": "City of Sacramento Building",
+    "needed_when": "Any construction, plumbing, electrical or layout change",
+    "cost": {
+     "low": null,
+     "mid": 1078,
+     "high": 1417,
+     "unit": "USD",
+     "status": "estimated",
+     "source_name": "City form CDD-0216",
+     "source_url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+     "source_date": "2026-07-12",
+     "note": "Mid = permit fee at $100,000 of work; high = at $150,000 ($1,078 + $0.006787 per dollar over $100,000). Below $100,000 a table applies that was not read. Plan review, technology and other fees are extra and can exceed the permit fee."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "City reports meeting its plan review targets but gives no days"
+    },
+    "url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+    "opened": true
+   },
+   {
+    "name": "Fire plan review and inspection",
+    "agency": "Sacramento Fire Department",
+    "needed_when": "With tenant improvements, alarms, sprinklers or hoods",
+    "cost": {
+     "low": 294,
+     "mid": 554,
+     "high": 814,
+     "unit": "USD",
+     "status": "estimated",
+     "source_name": "City form CDD-0216",
+     "source_url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+     "source_date": "2026-07-12",
+     "note": "$0.08 per sq ft inspection with a $294 minimum; mid and high add 1 and 2 hours of review at $260 (hours assumed). Annual operating permit fees not found."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+    "opened": true
+   },
+   {
+    "name": "Certificate of occupancy / change of use",
+    "agency": "City of Sacramento Building",
+    "needed_when": "When the building use or occupancy type changes",
+    "cost": {
+     "low": 0,
+     "mid": 0,
+     "high": 540,
+     "unit": "USD",
+     "status": "measured",
+     "source_name": "City form CDD-0216",
+     "source_url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+     "source_date": "2026-07-12",
+     "note": "No charge for the standard certificate; $540 if a temporary one is needed. Upgrades a change of use can trigger are the real cost and depend on the building."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+    "opened": true
+   },
+   {
+    "name": "Sign permit",
+    "agency": "City of Sacramento Building",
+    "needed_when": "Any new outdoor sign",
+    "cost": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "USD",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "City lists the fee types but not the amounts on the page read"
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.cityofsacramento.gov/community-development/building/building-fees/fees-by-project/signs",
+    "opened": true
+   },
+   {
+    "name": "Employer identification number",
+    "agency": "IRS (federal)",
+    "needed_when": "Hiring staff or forming a company",
+    "cost": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "USD",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "IRS page seen only as a search result; confirm that it is free"
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number",
+    "opened": false
+   }
+  ],
+  "license_holder_required": true,
+  "who_must_hold_it": "A qualified director must be on site during opening hours. Every group needs a qualified teacher.",
+  "can_owner_hire_someone_who_does": true,
+  "typical_total_wait_weeks": {
+   "low": 17,
+   "mid": 30,
+   "high": 52,
+   "unit": "weeks",
+   "status": "assumed",
+   "source_name": "Our estimate built from the waits listed here",
+   "source_url": null,
+   "source_date": "2026-12-31",
+   "note": "State steps, fire clearance and play yard work. Excludes construction. Weakly supported."
+  },
+  "distance_or_location_rules": [
+   {
+    "rule": "Indoors: 35 sq ft of activity space per child, not counting halls, bathrooms, offices or kitchen",
+    "url": "https://www.cdss.ca.gov/ord/entres/getinfo/pdf/ccc6.pdf"
+   },
+   {
+    "rule": "Outdoors: 75 sq ft of play yard per child",
+    "url": "https://www.cdss.ca.gov/ord/entres/getinfo/pdf/ccc6.pdf"
+   },
+   {
+    "rule": "One toilet and one sink per 15 children, plus one set for ill children and staff",
+    "url": "https://www.cdss.ca.gov/ord/entres/getinfo/pdf/ccc6.pdf"
+   },
+   {
+    "rule": "Wall at least 6 ft high next to homes, with exceptions; play area fenced and away from cars",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-36225"
+   }
+  ],
+  "notes": "Ratios: 1 teacher to 12 preschool children; 1 teacher + 1 aide to 15 (18 if the aide is qualified) (https://www.cdss.ca.gov/ord/entres/getinfo/pdf/ccc4.pdf); 1 to 4 for infants (https://www.law.cornell.edu/regulations/california/22-CCR-101416.5). Director: one of four routes, for example 15 college units (12 in child development, 3 in administration) plus 4 years teaching, or a related bachelor's degree with 3 administration units plus 1 year. The owner has none of these, so a full-time paid director is a must-have cost. Arithmetic: 30 children need 1,050 sq ft of activity space, 2,250 sq ft of yard and at least 3 teachers, or 2 teachers + 2 aides. Most shop spaces have no yard, which rules them out unless the State grants a waiver (not checked)."
+ },
+ "tutoring": {
+  "permits": [
+   {
+    "name": "Business Operations Tax certificate",
+    "agency": "City of Sacramento Revenue",
+    "needed_when": "Every business; includes a zoning check",
+    "cost": {
+     "low": 66,
+     "mid": 146,
+     "high": 346,
+     "unit": "USD per year",
+     "status": "estimated",
+     "source_name": "City Code 3.08, Article IV",
+     "source_url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-4819",
+     "source_date": "copy undated",
+     "note": "Formula: $30 + $0.0004 per dollar of sales over $10,000, capped at $5,000. Shown for sales of $100,000, $300,000 and $800,000. Any new-business flat fee or state add-on was not found."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.cityofsacramento.gov/finance/revenue/business-operations-tax",
+    "opened": true
+   },
+   {
+    "name": "Building permit for repairs or tenant improvements",
+    "agency": "City of Sacramento Building",
+    "needed_when": "Any construction, plumbing, electrical or layout change",
+    "cost": {
+     "low": null,
+     "mid": 1078,
+     "high": 1417,
+     "unit": "USD",
+     "status": "estimated",
+     "source_name": "City form CDD-0216",
+     "source_url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+     "source_date": "2026-07-12",
+     "note": "Mid = permit fee at $100,000 of work; high = at $150,000 ($1,078 + $0.006787 per dollar over $100,000). Below $100,000 a table applies that was not read. Plan review, technology and other fees are extra and can exceed the permit fee."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "City reports meeting its plan review targets but gives no days"
+    },
+    "url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+    "opened": true
+   },
+   {
+    "name": "Fire plan review and inspection",
+    "agency": "Sacramento Fire Department",
+    "needed_when": "With tenant improvements, alarms, sprinklers or hoods",
+    "cost": {
+     "low": 294,
+     "mid": 554,
+     "high": 814,
+     "unit": "USD",
+     "status": "estimated",
+     "source_name": "City form CDD-0216",
+     "source_url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+     "source_date": "2026-07-12",
+     "note": "$0.08 per sq ft inspection with a $294 minimum; mid and high add 1 and 2 hours of review at $260 (hours assumed). Annual operating permit fees not found."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+    "opened": true
+   },
+   {
+    "name": "Certificate of occupancy / change of use",
+    "agency": "City of Sacramento Building",
+    "needed_when": "When the building use or occupancy type changes",
+    "cost": {
+     "low": 0,
+     "mid": 0,
+     "high": 540,
+     "unit": "USD",
+     "status": "measured",
+     "source_name": "City form CDD-0216",
+     "source_url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+     "source_date": "2026-07-12",
+     "note": "No charge for the standard certificate; $540 if a temporary one is needed. Upgrades a change of use can trigger are the real cost and depend on the building."
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+    "opened": true
+   },
+   {
+    "name": "Sign permit",
+    "agency": "City of Sacramento Building",
+    "needed_when": "Any new outdoor sign",
+    "cost": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "USD",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "City lists the fee types but not the amounts on the page read"
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.cityofsacramento.gov/community-development/building/building-fees/fees-by-project/signs",
+    "opened": true
+   },
+   {
+    "name": "Employer identification number",
+    "agency": "IRS (federal)",
+    "needed_when": "Hiring staff or forming a company",
+    "cost": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "USD",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "IRS page seen only as a search result; confirm that it is free"
+    },
+    "wait_days": {
+     "low": null,
+     "mid": null,
+     "high": null,
+     "unit": "days",
+     "status": "unknown",
+     "source_name": null,
+     "source_url": null,
+     "source_date": null,
+     "note": "No official wait time found"
+    },
+    "url": "https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number",
+    "opened": false
+   }
+  ],
+  "license_holder_required": false,
+  "who_must_hold_it": "No license found. Whether staff who work with children need background checks was not confirmed.",
+  "can_owner_hire_someone_who_does": null,
+  "typical_total_wait_weeks": {
+   "low": 2,
+   "mid": 6,
+   "high": 16,
+   "unit": "weeks",
+   "status": "assumed",
+   "source_name": "Our estimate built from the waits listed here",
+   "source_url": null,
+   "source_date": "2026-12-31",
+   "note": "Assumes the same kind of business was in the space before. Longer if the building use changes to a school type."
+  },
+  "distance_or_location_rules": [
+   {
+    "rule": "Allowed as a commercial service in most shop zones by our reading; confirm",
+    "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-33301"
+   }
+  ],
+  "notes": "Keep it to tutoring: caring for children, such as an after-school program, can require a state child care license. Ask Licensing before offering drop-off care."
+ }
+}

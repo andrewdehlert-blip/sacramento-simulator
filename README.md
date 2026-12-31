@@ -3,14 +3,14 @@
 An interactive, open-data simulator of the City of Sacramento that models hourly foot traffic, unmet demand by business type, and available commercial retail/service spaces.
 
 - **Live site (GitHub Pages):** https://andrewdehlert-blip.github.io/sacramento-simulator/
-- **Data source connectivity check:** [results.md](./results.md)
+- **Data source test:** [results.md](./results.md)
 
 ## Running the Data Source Check
 
 1. Open the **Actions** tab in this repository.
-2. Select **Test Data Source Downloads**.
+2. Select **Test data sources**.
 3. Click **Run workflow** on `main`.
-4. The workflow tests downloads from the configured public data hosts and commits an updated table to `results.md`.
+4. The run fetches one real file or query from every source and updates `results.md`.
 
 ## Data & Licensing
 

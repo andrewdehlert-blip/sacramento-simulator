@@ -1,0 +1,38 @@
+site,url,terms_url,automated_access,commercial_reuse,used,reason,date_checked
+Mueller Commercial,https://muellercommercial.com/for-lease/,,terms not found,silent,yes,No terms page or link found; plain facts only,2026-12-31
+Gallelli Real Estate,https://gallellire.com/properties/?type=retail,,terms not found,silent,yes,Only privacy and cookie policies found; plain facts only,2026-12-31
+Sutter Property Group,https://sutterpropertygroup.com/property-category/commercial-property/,,terms not found,silent,yes,No terms link found; plain facts only,2026-12-31
+Commercial Lessors Inc (CLIRE),https://clire.com/sacramento-commercial-properties/retail/,,terms not found,silent,yes,Only a privacy policy found; plain facts only,2026-12-31
+BrokerISN,https://www.brokerisn.com/listings/sacramento/,,terms not found,silent,yes,No legal links found; plain facts only. Pages carry text telling AI tools to send in a contact request; ignored,2026-12-31
+Rome Commercial (romecre.com),https://romecre.com/for-lease/,,terms not found,silent,yes,Only a privacy policy found; plain facts only,2026-12-31
+Merlone Geier (owner),https://merlonegeier.propertycapsule.com/properties/camelliacenter,,terms not found,silent,yes,Only a privacy policy found; plain facts only,2026-12-31
+EPIC Real Estate Advisors,https://epic-rea.com/our-listings,,terms not found,silent,no,"No terms found; entries lack size and link to Crexi, so not recorded",2026-12-31
+Turton Commercial Real Estate,https://turtoncre.com/properties/,https://turtoncre.com/terms-of-use,silent,barred,no,Personal noncommercial use only,2026-12-31
+Capital Rivers Commercial,https://capitalrivers.com/properties/for-lease/,https://capitalrivers.com/terms-of-use/,silent,barred,no,Commercial use of content not allowed,2026-12-31
+Ethan Conrad Properties,https://ethanconradprop.com/properties/listings/,https://ethanconradprop.com/terms-of-use/,silent,barred,no,Personal noncommercial use only,2026-12-31
+Downtown Sacramento Partnership,https://www.downtownsac.org/do-business/vacancy-map/,https://www.downtownsac.org/terms-of-use/,silent,barred,no,No copying without written consent. Its older vacancy list was opened before the terms were found; undated; nothing kept,2026-12-31
+First Washington Realty (owner),https://www.firstwash.com/portfolio/property/3314919-natomas-marketplace,https://www.firstwash.com/terms-of-service,barred,barred,no,Noncommercial or internal use only; scraping bar is worded for AI training. One page opened before terms were read; nothing kept,2026-12-31
+LoopNet,https://www.loopnet.com/,https://www.loopnet.com/solutions/LoopNetTerms-of-Use,barred,barred,no,"Bars robots, scraping and building databases",2026-12-31
+CityFeet and Showcase,https://www.cityfeet.com/,,terms not found,not checked,no,Terms not opened; skipped,2026-12-31
+Crexi,https://www.crexi.com/,https://www.crexi.com/msa/,terms not found,not readable,no,"Terms page would not load, so not used",2026-12-31
+CommercialCafe,https://www.commercialcafe.com/,https://resources.yardi.com/legal/commercialcafe-terms-of-service/,barred,barred,no,"Bars robots, scraping and building databases",2026-12-31
+"CommercialSearch, PropertyShark, 42Floors",https://www.commercialsearch.com/,https://www.commercialsearch.com/terms-of-use/,terms not found,not readable,no,"Terms page would not load; may fall under the Yardi terms, so not used",2026-12-31
+Realmo,https://realmo.com/,https://realmo.com/page/terms-of-use,barred,barred,no,Bars bots and scrapers,2026-12-31
+Craigslist,https://www.craigslist.org/,https://www.craigslist.org/about/terms.of.use/en,barred,barred,no,Bars automated or manual collection,2026-12-31
+Cushman & Wakefield,https://www.cushmanwakefield.com/en/united-states/properties/california/retail-for-lease-sacramento,https://www.cushmanwakefield.com/en/united-states/terms-of-use,barred,barred,no,Bars bots and commercial use. List page opened before terms were read; nothing kept,2026-12-31
+CBRE,https://www.cbre.com/,https://www.cbre.com/about-us/disclaimer-terms-of-use,barred,barred,no,Bars harvesting property listings,2026-12-31
+JLL,https://property.jll.com/rent-retail/sacramento,https://www.jll.com/en-us/terms-of-use,barred,barred,no,Bars scraping and commercial use,2026-12-31
+Phillips Edison (owner),https://www.phillipsedison.com/property/california/sacramento-ca/sacramento/del-paso-marketplace,https://www.phillipsedison.com/terms-conditions,terms not found,not checked,no,Terms link seen but not read; center shown as fully leased,2026-12-31
+Regency Centers (owner),https://www.regencycenters.com/city-pages/sacramento-california-retail-space,https://www.regencycenters.com/terms-of-service,terms not found,not checked,no,Terms link seen but not read; page names no Sacramento spaces,2026-12-31
+Colliers,https://www.colliers.com/,https://www.colliers.com/en/terms-of-use,terms not found,not readable,no,Guessed terms address would not load; listings not opened,2026-12-31
+Newmark,https://www.nmrk.com/,https://www.nmrk.com/terms-of-use,terms not found,not readable,no,Guessed terms address would not load; listings not opened,2026-12-31
+Kidder Mathews,https://kidder.com/,https://kidder.com/terms-of-use/,terms not found,not readable,no,Guessed terms address would not load; listings not opened. Market report cited in market_rents.json,2026-12-31
+Voit,https://www.voitco.com/,https://www.voitco.com/terms-of-use,terms not found,not readable,no,Guessed terms address would not load; listings not opened,2026-12-31
+TRI Commercial,https://www.tricommercial.com/properties/,,terms not found,silent,no,Listings do not show in the page text,2026-12-31
+Chase Inc,https://www.chaseinc.com,,terms not found,not checked,no,Site rules could not be read; address may be wrong,2026-12-31
+Romandy,https://www.romandy.com,,terms not found,not checked,no,Address now leads to a domain-for-sale page,2026-12-31
+Lee & Associates,,,terms not found,not checked,no,Search returned no usable Sacramento page; site not opened,2026-12-31
+Aborn Powers,https://abornpowerspm.com/commercial-rentals/,https://abornpowerspm.com/terms-and-conditions,terms not found,not checked,no,Listings do not show in the page text; terms link not read,2026-12-31
+Titan,https://titanrei.com/commercial-rentals/,,terms not found,silent,no,No listings show in the page text,2026-12-31
+Cook Property Management,https://www.cookpropertymanagement.com/vacancies,,terms not found,silent,no,Page shows no vacancies,2026-12-31
+"City economic development; Midtown Association; Broadway, Del Paso and Stockton Blvd districts",https://www.cityofsacramento.gov/edd/business/grow-here/demographics-and-market-information/RetailRecruitment,,terms not found,not checked,no,Searches found no list of vacant spaces; page not opened,2026-12-31

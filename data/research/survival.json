@@ -1,0 +1,1007 @@
+{
+ "note": "Percent of new places still open after 1 to 5 years, counted each March to 2026. A place that closed may have moved, merged or been sold, so closing is not the same as failing under the brief (out of money within 3 years, or losing money in year 3). The figures cover a whole sector and places with staff. Trade-level rates: run the Census file bds2023_vcn4_fa.csv. Sacramento rates by trade: use Business_Close_Date in the city register.",
+ "tables": [
+  {
+   "area": "California",
+   "sector": "all private trades",
+   "use_for": "reference",
+   "source_url": "https://www.bls.gov/bdm/ca_age_total_table7.txt",
+   "opened": true,
+   "survived_3_years": {
+    "low": 61.9,
+    "mid": 64.1,
+    "high": 65.4,
+    "unit": "percent still open after 3 years",
+    "status": "estimated",
+    "source_name": "BLS Business Employment Dynamics, Table 7",
+    "source_url": "https://www.bls.gov/bdm/ca_age_total_table7.txt",
+    "source_date": "March 2026",
+    "note": "Middle is the plain average of places opened in the years to March 2021, 2022 and 2023; low and high are the lowest and highest of the three.",
+    "opened": true
+   },
+   "closed_within_3_years": {
+    "low": 34.6,
+    "mid": 35.9,
+    "high": 38.1,
+    "unit": "percent closed within 3 years",
+    "status": "estimated",
+    "source_name": "BLS Business Employment Dynamics, Table 7",
+    "source_url": "https://www.bls.gov/bdm/ca_age_total_table7.txt",
+    "source_date": "March 2026",
+    "note": "100 minus the figure above.",
+    "opened": true
+   },
+   "cohorts": [
+    {
+     "opened_in_year_to_march": 2015,
+     "places_opened": 116289,
+     "status": "measured",
+     "percent_open_after_1_years": 80.8,
+     "percent_open_after_2_years": 71.3,
+     "percent_open_after_3_years": 64.0,
+     "percent_open_after_4_years": null,
+     "percent_open_after_5_years": 52.5
+    },
+    {
+     "opened_in_year_to_march": 2016,
+     "places_opened": 135251,
+     "status": "measured",
+     "percent_open_after_1_years": 82.0,
+     "percent_open_after_2_years": 71.4,
+     "percent_open_after_3_years": 64.1,
+     "percent_open_after_4_years": null,
+     "percent_open_after_5_years": 52.7
+    },
+    {
+     "opened_in_year_to_march": 2017,
+     "places_opened": 139379,
+     "status": "measured",
+     "percent_open_after_1_years": 80.4,
+     "percent_open_after_2_years": 71.0,
+     "percent_open_after_3_years": 63.3,
+     "percent_open_after_4_years": null,
+     "percent_open_after_5_years": 54.8
+    },
+    {
+     "opened_in_year_to_march": 2018,
+     "places_opened": 137653,
+     "status": "measured",
+     "percent_open_after_1_years": 81.0,
+     "percent_open_after_2_years": 71.2,
+     "percent_open_after_3_years": 64.0,
+     "percent_open_after_4_years": null,
+     "percent_open_after_5_years": 53.6
+    },
+    {
+     "opened_in_year_to_march": 2019,
+     "places_opened": 139250,
+     "status": "measured",
+     "percent_open_after_1_years": 81.5,
+     "percent_open_after_2_years": 72.4,
+     "percent_open_after_3_years": 68.5,
+     "percent_open_after_4_years": null,
+     "percent_open_after_5_years": 54.5
+    },
+    {
+     "opened_in_year_to_march": 2020,
+     "places_opened": 142133,
+     "status": "measured",
+     "percent_open_after_1_years": 82.3,
+     "percent_open_after_2_years": 77.2,
+     "percent_open_after_3_years": 66.8,
+     "percent_open_after_4_years": null,
+     "percent_open_after_5_years": 53.3
+    },
+    {
+     "opened_in_year_to_march": 2021,
+     "places_opened": 132143,
+     "status": "measured",
+     "percent_open_after_1_years": 85.9,
+     "percent_open_after_2_years": 71.8,
+     "percent_open_after_3_years": 65.4,
+     "percent_open_after_4_years": 56.2,
+     "percent_open_after_5_years": 51.5
+    },
+    {
+     "opened_in_year_to_march": 2022,
+     "places_opened": 158294,
+     "status": "measured",
+     "percent_open_after_1_years": 81.2,
+     "percent_open_after_2_years": 72.6,
+     "percent_open_after_3_years": 61.9,
+     "percent_open_after_4_years": 56.5,
+     "percent_open_after_5_years": null
+    },
+    {
+     "opened_in_year_to_march": 2023,
+     "places_opened": 169479,
+     "status": "measured",
+     "percent_open_after_1_years": 85.6,
+     "percent_open_after_2_years": 71.5,
+     "percent_open_after_3_years": 64.9,
+     "percent_open_after_4_years": null,
+     "percent_open_after_5_years": null
+    },
+    {
+     "opened_in_year_to_march": 2024,
+     "places_opened": 178485,
+     "status": "measured",
+     "percent_open_after_1_years": null,
+     "percent_open_after_2_years": 71.5,
+     "percent_open_after_3_years": null,
+     "percent_open_after_4_years": null,
+     "percent_open_after_5_years": null
+    },
+    {
+     "opened_in_year_to_march": 2025,
+     "places_opened": 191059,
+     "status": "measured",
+     "percent_open_after_1_years": 83.9,
+     "percent_open_after_2_years": null,
+     "percent_open_after_3_years": null,
+     "percent_open_after_4_years": null,
+     "percent_open_after_5_years": null
+    }
+   ]
+  },
+  {
+   "area": "United States",
+   "sector": "Retail trade (NAICS 44)",
+   "use_for": "convenience store",
+   "source_url": "https://www.bls.gov/bdm/us_age_naics_44_table7.txt",
+   "opened": true,
+   "survived_3_years": {
+    "low": 67.4,
+    "mid": 68.1,
+    "high": 68.6,
+    "unit": "percent still open after 3 years",
+    "status": "estimated",
+    "source_name": "BLS Business Employment Dynamics, Table 7",
+    "source_url": "https://www.bls.gov/bdm/us_age_naics_44_table7.txt",
+    "source_date": "March 2026",
+    "note": "Middle is the plain average of places opened in the years to March 2021, 2022 and 2023; low and high are the lowest and highest of the three.",
+    "opened": true
+   },
+   "closed_within_3_years": {
+    "low": 31.4,
+    "mid": 31.9,
+    "high": 32.6,
+    "unit": "percent closed within 3 years",
+    "status": "estimated",
+    "source_name": "BLS Business Employment Dynamics, Table 7",
+    "source_url": "https://www.bls.gov/bdm/us_age_naics_44_table7.txt",
+    "source_date": "March 2026",
+    "note": "100 minus the figure above.",
+    "opened": true
+   },
+   "cohorts": [
+    {
+     "opened_in_year_to_march": 2015,
+     "places_opened": 56232,
+     "status": "measured",
+     "percent_open_after_1_years": 90.2,
+     "percent_open_after_2_years": 82.3,
+     "percent_open_after_3_years": 74.9,
+     "percent_open_after_4_years": 68.4,
+     "percent_open_after_5_years": 61.7
+    },
+    {
+     "opened_in_year_to_march": 2016,
+     "places_opened": 56382,
+     "status": "measured",
+     "percent_open_after_1_years": 90.2,
+     "percent_open_after_2_years": 81.7,
+     "percent_open_after_3_years": 74.2,
+     "percent_open_after_4_years": 66.5,
+     "percent_open_after_5_years": 61.9
+    },
+    {
+     "opened_in_year_to_march": 2017,
+     "places_opened": 54689,
+     "status": "measured",
+     "percent_open_after_1_years": 91.4,
+     "percent_open_after_2_years": 81.6,
+     "percent_open_after_3_years": 72.8,
+     "percent_open_after_4_years": 67.7,
+     "percent_open_after_5_years": 62.2
+    },
+    {
+     "opened_in_year_to_march": 2018,
+     "places_opened": 55143,
+     "status": "measured",
+     "percent_open_after_1_years": 86.6,
+     "percent_open_after_2_years": 75.8,
+     "percent_open_after_3_years": 70.2,
+     "percent_open_after_4_years": 64.5,
+     "percent_open_after_5_years": 59.8
+    },
+    {
+     "opened_in_year_to_march": 2019,
+     "places_opened": 54841,
+     "status": "measured",
+     "percent_open_after_1_years": 84.9,
+     "percent_open_after_2_years": 77.9,
+     "percent_open_after_3_years": 71.3,
+     "percent_open_after_4_years": 65.8,
+     "percent_open_after_5_years": 60.7
+    },
+    {
+     "opened_in_year_to_march": 2020,
+     "places_opened": 52712,
+     "status": "measured",
+     "percent_open_after_1_years": 88.0,
+     "percent_open_after_2_years": 79.6,
+     "percent_open_after_3_years": 72.3,
+     "percent_open_after_4_years": 65.9,
+     "percent_open_after_5_years": 59.7
+    },
+    {
+     "opened_in_year_to_march": 2021,
+     "places_opened": 54901,
+     "status": "measured",
+     "percent_open_after_1_years": 83.6,
+     "percent_open_after_2_years": 74.7,
+     "percent_open_after_3_years": 67.4,
+     "percent_open_after_4_years": 60.8,
+     "percent_open_after_5_years": 55.2
+    },
+    {
+     "opened_in_year_to_march": 2022,
+     "places_opened": 60988,
+     "status": "measured",
+     "percent_open_after_1_years": 87.8,
+     "percent_open_after_2_years": 77.6,
+     "percent_open_after_3_years": 68.6,
+     "percent_open_after_4_years": 62.1,
+     "percent_open_after_5_years": null
+    },
+    {
+     "opened_in_year_to_march": 2023,
+     "places_opened": 60286,
+     "status": "measured",
+     "percent_open_after_1_years": 86.7,
+     "percent_open_after_2_years": 76.1,
+     "percent_open_after_3_years": 68.2,
+     "percent_open_after_4_years": null,
+     "percent_open_after_5_years": null
+    },
+    {
+     "opened_in_year_to_march": 2024,
+     "places_opened": 57586,
+     "status": "measured",
+     "percent_open_after_1_years": 85.3,
+     "percent_open_after_2_years": 75.5,
+     "percent_open_after_3_years": null,
+     "percent_open_after_4_years": null,
+     "percent_open_after_5_years": null
+    },
+    {
+     "opened_in_year_to_march": 2025,
+     "places_opened": 55353,
+     "status": "measured",
+     "percent_open_after_1_years": 84.5,
+     "percent_open_after_2_years": null,
+     "percent_open_after_3_years": null,
+     "percent_open_after_4_years": null,
+     "percent_open_after_5_years": null
+    }
+   ]
+  },
+  {
+   "area": "United States",
+   "sector": "Educational services (NAICS 61)",
+   "use_for": "tutoring",
+   "source_url": "https://www.bls.gov/bdm/us_age_naics_61_table7.txt",
+   "opened": true,
+   "survived_3_years": {
+    "low": 61.3,
+    "mid": 61.9,
+    "high": 62.5,
+    "unit": "percent still open after 3 years",
+    "status": "estimated",
+    "source_name": "BLS Business Employment Dynamics, Table 7",
+    "source_url": "https://www.bls.gov/bdm/us_age_naics_61_table7.txt",
+    "source_date": "March 2026",
+    "note": "Middle is the plain average of places opened in the years to March 2021, 2022 and 2023; low and high are the lowest and highest of the three.",
+    "opened": true
+   },
+   "closed_within_3_years": {
+    "low": 37.5,
+    "mid": 38.1,
+    "high": 38.7,
+    "unit": "percent closed within 3 years",
+    "status": "estimated",
+    "source_name": "BLS Business Employment Dynamics, Table 7",
+    "source_url": "https://www.bls.gov/bdm/us_age_naics_61_table7.txt",
+    "source_date": "March 2026",
+    "note": "100 minus the figure above.",
+    "opened": true
+   },
+   "cohorts": [
+    {
+     "opened_in_year_to_march": 2015,
+     "places_opened": 8631,
+     "status": "measured",
+     "percent_open_after_1_years": 88.0,
+     "percent_open_after_2_years": 79.3,
+     "percent_open_after_3_years": 71.7,
+     "percent_open_after_4_years": 64.6,
+     "percent_open_after_5_years": 57.7
+    },
+    {
+     "opened_in_year_to_march": 2016,
+     "places_opened": 8971,
+     "status": "measured",
+     "percent_open_after_1_years": 87.7,
+     "percent_open_after_2_years": 80.5,
+     "percent_open_after_3_years": 72.7,
+     "percent_open_after_4_years": 65.1,
+     "percent_open_after_5_years": 59.3
+    },
+    {
+     "opened_in_year_to_march": 2017,
+     "places_opened": 9081,
+     "status": "measured",
+     "percent_open_after_1_years": 90.1,
+     "percent_open_after_2_years": 80.0,
+     "percent_open_after_3_years": 69.8,
+     "percent_open_after_4_years": 63.6,
+     "percent_open_after_5_years": 59.6
+    },
+    {
+     "opened_in_year_to_march": 2018,
+     "places_opened": 10105,
+     "status": "measured",
+     "percent_open_after_1_years": 83.6,
+     "percent_open_after_2_years": 73.0,
+     "percent_open_after_3_years": 65.1,
+     "percent_open_after_4_years": 61.1,
+     "percent_open_after_5_years": 56.8
+    },
+    {
+     "opened_in_year_to_march": 2019,
+     "places_opened": 10834,
+     "status": "measured",
+     "percent_open_after_1_years": 81.7,
+     "percent_open_after_2_years": 72.7,
+     "percent_open_after_3_years": 67.3,
+     "percent_open_after_4_years": 62.2,
+     "percent_open_after_5_years": 58.2
+    },
+    {
+     "opened_in_year_to_march": 2020,
+     "places_opened": 10884,
+     "status": "measured",
+     "percent_open_after_1_years": 83.5,
+     "percent_open_after_2_years": 77.2,
+     "percent_open_after_3_years": 70.3,
+     "percent_open_after_4_years": 64.0,
+     "percent_open_after_5_years": 58.2
+    },
+    {
+     "opened_in_year_to_march": 2021,
+     "places_opened": 13147,
+     "status": "measured",
+     "percent_open_after_1_years": 79.1,
+     "percent_open_after_2_years": 69.2,
+     "percent_open_after_3_years": 62.0,
+     "percent_open_after_4_years": 55.2,
+     "percent_open_after_5_years": 49.0
+    },
+    {
+     "opened_in_year_to_march": 2022,
+     "places_opened": 15805,
+     "status": "measured",
+     "percent_open_after_1_years": 81.4,
+     "percent_open_after_2_years": 70.9,
+     "percent_open_after_3_years": 62.5,
+     "percent_open_after_4_years": 55.5,
+     "percent_open_after_5_years": null
+    },
+    {
+     "opened_in_year_to_march": 2023,
+     "places_opened": 16104,
+     "status": "measured",
+     "percent_open_after_1_years": 81.9,
+     "percent_open_after_2_years": 70.2,
+     "percent_open_after_3_years": 61.3,
+     "percent_open_after_4_years": null,
+     "percent_open_after_5_years": null
+    },
+    {
+     "opened_in_year_to_march": 2024,
+     "places_opened": 14725,
+     "status": "measured",
+     "percent_open_after_1_years": 79.4,
+     "percent_open_after_2_years": 67.8,
+     "percent_open_after_3_years": null,
+     "percent_open_after_4_years": null,
+     "percent_open_after_5_years": null
+    },
+    {
+     "opened_in_year_to_march": 2025,
+     "places_opened": 14496,
+     "status": "measured",
+     "percent_open_after_1_years": 79.6,
+     "percent_open_after_2_years": null,
+     "percent_open_after_3_years": null,
+     "percent_open_after_4_years": null,
+     "percent_open_after_5_years": null
+    }
+   ]
+  },
+  {
+   "area": "United States",
+   "sector": "Health care and social assistance (NAICS 62)",
+   "use_for": "childcare",
+   "source_url": "https://www.bls.gov/bdm/us_age_naics_62_table7.txt",
+   "opened": true,
+   "survived_3_years": {
+    "low": 61.1,
+    "mid": 63.7,
+    "high": 66.5,
+    "unit": "percent still open after 3 years",
+    "status": "estimated",
+    "source_name": "BLS Business Employment Dynamics, Table 7",
+    "source_url": "https://www.bls.gov/bdm/us_age_naics_62_table7.txt",
+    "source_date": "March 2026",
+    "note": "Middle is the plain average of places opened in the years to March 2021, 2022 and 2023; low and high are the lowest and highest of the three.",
+    "opened": true
+   },
+   "closed_within_3_years": {
+    "low": 33.5,
+    "mid": 36.3,
+    "high": 38.9,
+    "unit": "percent closed within 3 years",
+    "status": "estimated",
+    "source_name": "BLS Business Employment Dynamics, Table 7",
+    "source_url": "https://www.bls.gov/bdm/us_age_naics_62_table7.txt",
+    "source_date": "March 2026",
+    "note": "100 minus the figure above.",
+    "opened": true
+   },
+   "cohorts": [
+    {
+     "opened_in_year_to_march": 2015,
+     "places_opened": 112747,
+     "status": "measured",
+     "percent_open_after_1_years": 84.6,
+     "percent_open_after_2_years": 75.6,
+     "percent_open_after_3_years": 66.9,
+     "percent_open_after_4_years": 60.9,
+     "percent_open_after_5_years": 57.3
+    },
+    {
+     "opened_in_year_to_march": 2016,
+     "places_opened": 141948,
+     "status": "measured",
+     "percent_open_after_1_years": 84.0,
+     "percent_open_after_2_years": 74.6,
+     "percent_open_after_3_years": 67.6,
+     "percent_open_after_4_years": 63.4,
+     "percent_open_after_5_years": 57.8
+    },
+    {
+     "opened_in_year_to_march": 2017,
+     "places_opened": 142432,
+     "status": "measured",
+     "percent_open_after_1_years": 84.4,
+     "percent_open_after_2_years": 75.0,
+     "percent_open_after_3_years": 69.9,
+     "percent_open_after_4_years": 63.3,
+     "percent_open_after_5_years": 59.0
+    },
+    {
+     "opened_in_year_to_march": 2018,
+     "places_opened": 136440,
+     "status": "measured",
+     "percent_open_after_1_years": 85.3,
+     "percent_open_after_2_years": 78.8,
+     "percent_open_after_3_years": 70.8,
+     "percent_open_after_4_years": 65.4,
+     "percent_open_after_5_years": 57.6
+    },
+    {
+     "opened_in_year_to_march": 2019,
+     "places_opened": 149772,
+     "status": "measured",
+     "percent_open_after_1_years": 87.7,
+     "percent_open_after_2_years": 78.1,
+     "percent_open_after_3_years": 71.8,
+     "percent_open_after_4_years": 59.8,
+     "percent_open_after_5_years": 53.6
+    },
+    {
+     "opened_in_year_to_march": 2020,
+     "places_opened": 157898,
+     "status": "measured",
+     "percent_open_after_1_years": 84.0,
+     "percent_open_after_2_years": 76.1,
+     "percent_open_after_3_years": 65.3,
+     "percent_open_after_4_years": 58.3,
+     "percent_open_after_5_years": 52.6
+    },
+    {
+     "opened_in_year_to_march": 2021,
+     "places_opened": 153749,
+     "status": "measured",
+     "percent_open_after_1_years": 85.2,
+     "percent_open_after_2_years": 71.5,
+     "percent_open_after_3_years": 63.5,
+     "percent_open_after_4_years": 56.8,
+     "percent_open_after_5_years": 52.1
+    },
+    {
+     "opened_in_year_to_march": 2022,
+     "places_opened": 192981,
+     "status": "measured",
+     "percent_open_after_1_years": 78.7,
+     "percent_open_after_2_years": 69.2,
+     "percent_open_after_3_years": 61.1,
+     "percent_open_after_4_years": 55.7,
+     "percent_open_after_5_years": null
+    },
+    {
+     "opened_in_year_to_march": 2023,
+     "places_opened": 190826,
+     "status": "measured",
+     "percent_open_after_1_years": 85.2,
+     "percent_open_after_2_years": 73.4,
+     "percent_open_after_3_years": 66.5,
+     "percent_open_after_4_years": null,
+     "percent_open_after_5_years": null
+    },
+    {
+     "opened_in_year_to_march": 2024,
+     "places_opened": 219773,
+     "status": "measured",
+     "percent_open_after_1_years": 82.3,
+     "percent_open_after_2_years": 73.3,
+     "percent_open_after_3_years": null,
+     "percent_open_after_4_years": null,
+     "percent_open_after_5_years": null
+    },
+    {
+     "opened_in_year_to_march": 2025,
+     "places_opened": 232577,
+     "status": "measured",
+     "percent_open_after_1_years": 83.3,
+     "percent_open_after_2_years": null,
+     "percent_open_after_3_years": null,
+     "percent_open_after_4_years": null,
+     "percent_open_after_5_years": null
+    }
+   ],
+   "caution": "Childcare is a small part of this sector. The very large number of openings suggests many tiny home-care employers (a judgement), so it is a weak stand-in for a childcare center."
+  },
+  {
+   "area": "United States",
+   "sector": "Arts, entertainment and recreation (NAICS 71)",
+   "use_for": "gym",
+   "source_url": "https://www.bls.gov/bdm/us_age_naics_71_table7.txt",
+   "opened": true,
+   "survived_3_years": {
+    "low": 63.0,
+    "mid": 65.5,
+    "high": 69.1,
+    "unit": "percent still open after 3 years",
+    "status": "estimated",
+    "source_name": "BLS Business Employment Dynamics, Table 7",
+    "source_url": "https://www.bls.gov/bdm/us_age_naics_71_table7.txt",
+    "source_date": "March 2026",
+    "note": "Middle is the plain average of places opened in the years to March 2021, 2022 and 2023; low and high are the lowest and highest of the three.",
+    "opened": true
+   },
+   "closed_within_3_years": {
+    "low": 30.9,
+    "mid": 34.5,
+    "high": 37.0,
+    "unit": "percent closed within 3 years",
+    "status": "estimated",
+    "source_name": "BLS Business Employment Dynamics, Table 7",
+    "source_url": "https://www.bls.gov/bdm/us_age_naics_71_table7.txt",
+    "source_date": "March 2026",
+    "note": "100 minus the figure above.",
+    "opened": true
+   },
+   "cohorts": [
+    {
+     "opened_in_year_to_march": 2015,
+     "places_opened": 9125,
+     "status": "measured",
+     "percent_open_after_1_years": 89.5,
+     "percent_open_after_2_years": 81.2,
+     "percent_open_after_3_years": 73.8,
+     "percent_open_after_4_years": 66.1,
+     "percent_open_after_5_years": 58.9
+    },
+    {
+     "opened_in_year_to_march": 2016,
+     "places_opened": 9581,
+     "status": "measured",
+     "percent_open_after_1_years": 89.7,
+     "percent_open_after_2_years": 82.7,
+     "percent_open_after_3_years": 74.7,
+     "percent_open_after_4_years": 66.0,
+     "percent_open_after_5_years": 57.5
+    },
+    {
+     "opened_in_year_to_march": 2017,
+     "places_opened": 9897,
+     "status": "measured",
+     "percent_open_after_1_years": 93.7,
+     "percent_open_after_2_years": 82.8,
+     "percent_open_after_3_years": 72.6,
+     "percent_open_after_4_years": 62.1,
+     "percent_open_after_5_years": 59.7
+    },
+    {
+     "opened_in_year_to_march": 2018,
+     "places_opened": 10859,
+     "status": "measured",
+     "percent_open_after_1_years": 86.0,
+     "percent_open_after_2_years": 74.2,
+     "percent_open_after_3_years": 63.6,
+     "percent_open_after_4_years": 61.1,
+     "percent_open_after_5_years": 56.3
+    },
+    {
+     "opened_in_year_to_march": 2019,
+     "places_opened": 11679,
+     "status": "measured",
+     "percent_open_after_1_years": 82.2,
+     "percent_open_after_2_years": 70.8,
+     "percent_open_after_3_years": 67.5,
+     "percent_open_after_4_years": 62.6,
+     "percent_open_after_5_years": 60.2
+    },
+    {
+     "opened_in_year_to_march": 2020,
+     "places_opened": 11684,
+     "status": "measured",
+     "percent_open_after_1_years": 81.3,
+     "percent_open_after_2_years": 77.6,
+     "percent_open_after_3_years": 70.3,
+     "percent_open_after_4_years": 67.2,
+     "percent_open_after_5_years": 57.0
+    },
+    {
+     "opened_in_year_to_march": 2021,
+     "places_opened": 10899,
+     "status": "measured",
+     "percent_open_after_1_years": 83.6,
+     "percent_open_after_2_years": 73.6,
+     "percent_open_after_3_years": 69.1,
+     "percent_open_after_4_years": 58.4,
+     "percent_open_after_5_years": 52.7
+    },
+    {
+     "opened_in_year_to_march": 2022,
+     "places_opened": 14078,
+     "status": "measured",
+     "percent_open_after_1_years": 83.6,
+     "percent_open_after_2_years": 76.7,
+     "percent_open_after_3_years": 64.5,
+     "percent_open_after_4_years": 57.4,
+     "percent_open_after_5_years": null
+    },
+    {
+     "opened_in_year_to_march": 2023,
+     "places_opened": 15074,
+     "status": "measured",
+     "percent_open_after_1_years": 86.2,
+     "percent_open_after_2_years": 71.5,
+     "percent_open_after_3_years": 63.0,
+     "percent_open_after_4_years": null,
+     "percent_open_after_5_years": null
+    },
+    {
+     "opened_in_year_to_march": 2024,
+     "places_opened": 14415,
+     "status": "measured",
+     "percent_open_after_1_years": 79.2,
+     "percent_open_after_2_years": 68.4,
+     "percent_open_after_3_years": null,
+     "percent_open_after_4_years": null,
+     "percent_open_after_5_years": null
+    },
+    {
+     "opened_in_year_to_march": 2025,
+     "places_opened": 14762,
+     "status": "measured",
+     "percent_open_after_1_years": 80.9,
+     "percent_open_after_2_years": null,
+     "percent_open_after_3_years": null,
+     "percent_open_after_4_years": null,
+     "percent_open_after_5_years": null
+    }
+   ]
+  },
+  {
+   "area": "United States",
+   "sector": "Accommodation and food services (NAICS 72)",
+   "use_for": "luxury, budget and drive-up coffee",
+   "source_url": "https://www.bls.gov/bdm/us_age_naics_72_table7.txt",
+   "opened": true,
+   "survived_3_years": {
+    "low": 68.2,
+    "mid": 68.5,
+    "high": 68.8,
+    "unit": "percent still open after 3 years",
+    "status": "estimated",
+    "source_name": "BLS Business Employment Dynamics, Table 7",
+    "source_url": "https://www.bls.gov/bdm/us_age_naics_72_table7.txt",
+    "source_date": "March 2026",
+    "note": "Middle is the plain average of places opened in the years to March 2021, 2022 and 2023; low and high are the lowest and highest of the three.",
+    "opened": true
+   },
+   "closed_within_3_years": {
+    "low": 31.2,
+    "mid": 31.5,
+    "high": 31.8,
+    "unit": "percent closed within 3 years",
+    "status": "estimated",
+    "source_name": "BLS Business Employment Dynamics, Table 7",
+    "source_url": "https://www.bls.gov/bdm/us_age_naics_72_table7.txt",
+    "source_date": "March 2026",
+    "note": "100 minus the figure above.",
+    "opened": true
+   },
+   "cohorts": [
+    {
+     "opened_in_year_to_march": 2015,
+     "places_opened": 47077,
+     "status": "measured",
+     "percent_open_after_1_years": 88.2,
+     "percent_open_after_2_years": 79.6,
+     "percent_open_after_3_years": 71.8,
+     "percent_open_after_4_years": 65.2,
+     "percent_open_after_5_years": 58.5
+    },
+    {
+     "opened_in_year_to_march": 2016,
+     "places_opened": 48681,
+     "status": "measured",
+     "percent_open_after_1_years": 90.3,
+     "percent_open_after_2_years": 80.9,
+     "percent_open_after_3_years": 73.3,
+     "percent_open_after_4_years": 65.3,
+     "percent_open_after_5_years": 59.6
+    },
+    {
+     "opened_in_year_to_march": 2017,
+     "places_opened": 50383,
+     "status": "measured",
+     "percent_open_after_1_years": 89.2,
+     "percent_open_after_2_years": 79.3,
+     "percent_open_after_3_years": 69.9,
+     "percent_open_after_4_years": 63.4,
+     "percent_open_after_5_years": 60.4
+    },
+    {
+     "opened_in_year_to_march": 2018,
+     "places_opened": 53286,
+     "status": "measured",
+     "percent_open_after_1_years": 85.2,
+     "percent_open_after_2_years": 73.1,
+     "percent_open_after_3_years": 65.9,
+     "percent_open_after_4_years": 62.4,
+     "percent_open_after_5_years": 57.1
+    },
+    {
+     "opened_in_year_to_march": 2019,
+     "places_opened": 52926,
+     "status": "measured",
+     "percent_open_after_1_years": 82.6,
+     "percent_open_after_2_years": 73.4,
+     "percent_open_after_3_years": 69.5,
+     "percent_open_after_4_years": 63.1,
+     "percent_open_after_5_years": 57.4
+    },
+    {
+     "opened_in_year_to_march": 2020,
+     "places_opened": 50259,
+     "status": "measured",
+     "percent_open_after_1_years": 85.5,
+     "percent_open_after_2_years": 80.1,
+     "percent_open_after_3_years": 72.1,
+     "percent_open_after_4_years": 65.6,
+     "percent_open_after_5_years": 59.3
+    },
+    {
+     "opened_in_year_to_march": 2021,
+     "places_opened": 43571,
+     "status": "measured",
+     "percent_open_after_1_years": 86.6,
+     "percent_open_after_2_years": 76.4,
+     "percent_open_after_3_years": 68.5,
+     "percent_open_after_4_years": 61.8,
+     "percent_open_after_5_years": 56.3
+    },
+    {
+     "opened_in_year_to_march": 2022,
+     "places_opened": 53659,
+     "status": "measured",
+     "percent_open_after_1_years": 86.2,
+     "percent_open_after_2_years": 76.3,
+     "percent_open_after_3_years": 68.2,
+     "percent_open_after_4_years": 61.7,
+     "percent_open_after_5_years": null
+    },
+    {
+     "opened_in_year_to_march": 2023,
+     "places_opened": 58006,
+     "status": "measured",
+     "percent_open_after_1_years": 86.7,
+     "percent_open_after_2_years": 76.4,
+     "percent_open_after_3_years": 68.8,
+     "percent_open_after_4_years": null,
+     "percent_open_after_5_years": null
+    },
+    {
+     "opened_in_year_to_march": 2024,
+     "places_opened": 57581,
+     "status": "measured",
+     "percent_open_after_1_years": 85.6,
+     "percent_open_after_2_years": 76.0,
+     "percent_open_after_3_years": null,
+     "percent_open_after_4_years": null,
+     "percent_open_after_5_years": null
+    },
+    {
+     "opened_in_year_to_march": 2025,
+     "places_opened": 57149,
+     "status": "measured",
+     "percent_open_after_1_years": 85.3,
+     "percent_open_after_2_years": null,
+     "percent_open_after_3_years": null,
+     "percent_open_after_4_years": null,
+     "percent_open_after_5_years": null
+    }
+   ]
+  },
+  {
+   "area": "United States",
+   "sector": "Other services (NAICS 81)",
+   "use_for": "laundromat, car wash, salon or barber, spa",
+   "source_url": "https://www.bls.gov/bdm/us_age_naics_81_table7.txt",
+   "opened": true,
+   "survived_3_years": {
+    "low": 67.3,
+    "mid": 67.4,
+    "high": 67.7,
+    "unit": "percent still open after 3 years",
+    "status": "estimated",
+    "source_name": "BLS Business Employment Dynamics, Table 7",
+    "source_url": "https://www.bls.gov/bdm/us_age_naics_81_table7.txt",
+    "source_date": "March 2026",
+    "note": "Middle is the plain average of places opened in the years to March 2021, 2022 and 2023; low and high are the lowest and highest of the three.",
+    "opened": true
+   },
+   "closed_within_3_years": {
+    "low": 32.3,
+    "mid": 32.6,
+    "high": 32.7,
+    "unit": "percent closed within 3 years",
+    "status": "estimated",
+    "source_name": "BLS Business Employment Dynamics, Table 7",
+    "source_url": "https://www.bls.gov/bdm/us_age_naics_81_table7.txt",
+    "source_date": "March 2026",
+    "note": "100 minus the figure above.",
+    "opened": true
+   },
+   "cohorts": [
+    {
+     "opened_in_year_to_march": 2015,
+     "places_opened": 35859,
+     "status": "measured",
+     "percent_open_after_1_years": 87.7,
+     "percent_open_after_2_years": 79.1,
+     "percent_open_after_3_years": 71.8,
+     "percent_open_after_4_years": 65.6,
+     "percent_open_after_5_years": 58.2
+    },
+    {
+     "opened_in_year_to_march": 2016,
+     "places_opened": 36779,
+     "status": "measured",
+     "percent_open_after_1_years": 87.6,
+     "percent_open_after_2_years": 80.0,
+     "percent_open_after_3_years": 72.8,
+     "percent_open_after_4_years": 64.1,
+     "percent_open_after_5_years": 59.4
+    },
+    {
+     "opened_in_year_to_march": 2017,
+     "places_opened": 36383,
+     "status": "measured",
+     "percent_open_after_1_years": 91.2,
+     "percent_open_after_2_years": 81.6,
+     "percent_open_after_3_years": 70.9,
+     "percent_open_after_4_years": 65.6,
+     "percent_open_after_5_years": 62.2
+    },
+    {
+     "opened_in_year_to_march": 2018,
+     "places_opened": 39713,
+     "status": "measured",
+     "percent_open_after_1_years": 85.6,
+     "percent_open_after_2_years": 73.9,
+     "percent_open_after_3_years": 67.5,
+     "percent_open_after_4_years": 63.6,
+     "percent_open_after_5_years": 58.7
+    },
+    {
+     "opened_in_year_to_march": 2019,
+     "places_opened": 40687,
+     "status": "measured",
+     "percent_open_after_1_years": 81.8,
+     "percent_open_after_2_years": 74.7,
+     "percent_open_after_3_years": 69.7,
+     "percent_open_after_4_years": 63.7,
+     "percent_open_after_5_years": 58.3
+    },
+    {
+     "opened_in_year_to_march": 2020,
+     "places_opened": 40638,
+     "status": "measured",
+     "percent_open_after_1_years": 85.2,
+     "percent_open_after_2_years": 79.0,
+     "percent_open_after_3_years": 71.8,
+     "percent_open_after_4_years": 65.5,
+     "percent_open_after_5_years": 59.9
+    },
+    {
+     "opened_in_year_to_march": 2021,
+     "places_opened": 43039,
+     "status": "measured",
+     "percent_open_after_1_years": 83.3,
+     "percent_open_after_2_years": 74.4,
+     "percent_open_after_3_years": 67.3,
+     "percent_open_after_4_years": 60.7,
+     "percent_open_after_5_years": 55.4
+    },
+    {
+     "opened_in_year_to_march": 2022,
+     "places_opened": 50727,
+     "status": "measured",
+     "percent_open_after_1_years": 85.1,
+     "percent_open_after_2_years": 75.8,
+     "percent_open_after_3_years": 67.7,
+     "percent_open_after_4_years": 61.5,
+     "percent_open_after_5_years": null
+    },
+    {
+     "opened_in_year_to_march": 2023,
+     "places_opened": 52757,
+     "status": "measured",
+     "percent_open_after_1_years": 85.1,
+     "percent_open_after_2_years": 75.0,
+     "percent_open_after_3_years": 67.3,
+     "percent_open_after_4_years": null,
+     "percent_open_after_5_years": null
+    },
+    {
+     "opened_in_year_to_march": 2024,
+     "places_opened": 50097,
+     "status": "measured",
+     "percent_open_after_1_years": 83.3,
+     "percent_open_after_2_years": 73.2,
+     "percent_open_after_3_years": null,
+     "percent_open_after_4_years": null,
+     "percent_open_after_5_years": null
+    },
+    {
+     "opened_in_year_to_march": 2025,
+     "places_opened": 49773,
+     "status": "measured",
+     "percent_open_after_1_years": 82.4,
+     "percent_open_after_2_years": null,
+     "percent_open_after_3_years": null,
+     "percent_open_after_4_years": null,
+     "percent_open_after_5_years": null
+    }
+   ]
+  }
+ ]
+}

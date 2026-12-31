@@ -1,0 +1,427 @@
+{
+ "type": "spa",
+ "definition": "Small independent day spa, 4 treatment rooms, facials and massage by licensed estheticians and certified massage therapists. No pools or medical treatments.",
+ "size_sqft": {
+  "low": 1000,
+  "mid": 1500,
+  "high": 2500,
+  "unit": "sq ft",
+  "status": "assumed",
+  "source_name": "Franchise Direct, Hand & Stone initial investment (2026 FDD)",
+  "source_url": "https://www.franchisedirect.com/hand-stone-massage-and-facial-spa-franchise-costs-fees-fdd",
+  "source_date": "2026 FDD",
+  "note": "Hand & Stone uses 2,200-3,200 sq ft; this is a smaller shop."
+ },
+ "land_sqft_or_site": null,
+ "startup": {
+  "equipment": {
+   "low": 20000,
+   "mid": 40000,
+   "high": 70000,
+   "unit": "USD",
+   "status": "assumed",
+   "source_name": "Franchise Direct, Hand & Stone initial investment (2026 FDD)",
+   "source_url": "https://www.franchisedirect.com/hand-stone-massage-and-facial-spa-franchise-costs-fees-fdd",
+   "source_date": "2026 FDD",
+   "note": "4 rooms. Franchises list $29,661-$113,000 for more rooms."
+  },
+  "tenant_improvements_second_gen": {
+   "low": 10000,
+   "mid": 30000,
+   "high": 70000,
+   "unit": "USD",
+   "status": "assumed",
+   "source_name": "assumption by research helper",
+   "source_url": null,
+   "source_date": null,
+   "note": "Former spa, salon or clinic with sinks and rooms in place. Judgement."
+  },
+  "tenant_improvements_plain_shell": {
+   "low": 90000,
+   "mid": 145000,
+   "high": 199000,
+   "unit": "USD",
+   "status": "estimated",
+   "source_name": "Franchise Direct, Hand & Stone initial investment (2026 FDD)",
+   "source_url": "https://www.franchisedirect.com/hand-stone-massage-and-facial-spa-franchise-costs-fees-fdd",
+   "source_date": "2026 FDD",
+   "note": "Hand & Stone's $132,310-$423,538 divided by 2,200-3,200 sq ft is about $60-$132 a sq ft, times 1,500."
+  },
+  "permits_and_professional_fees": {
+   "low": 4000,
+   "mid": 12000,
+   "high": 30000,
+   "unit": "USD",
+   "status": "assumed",
+   "source_name": "Franchise Direct, Hand & Stone initial investment (2026 FDD)",
+   "source_url": "https://www.franchisedirect.com/hand-stone-massage-and-facial-spa-franchise-costs-fees-fdd",
+   "source_date": "2026 FDD",
+   "note": "Hand & Stone lists $14,540-$31,859 for licences and architect plus $1,300-$10,500 legal. Less if reusing a spa."
+  },
+  "insurance_first_payment": {
+   "low": 1050,
+   "mid": 2500,
+   "high": 5000,
+   "unit": "USD",
+   "status": "estimated",
+   "source_name": "Franchise Direct, Hand & Stone initial investment (2026 FDD)",
+   "source_url": "https://www.franchisedirect.com/hand-stone-massage-and-facial-spa-franchise-costs-fees-fdd",
+   "source_date": "2026 FDD",
+   "note": "MassageLuXe lists $10,000-$15,000."
+  },
+  "opening_stock": {
+   "low": 3000,
+   "mid": 7000,
+   "high": 13600,
+   "unit": "USD",
+   "status": "assumed",
+   "source_name": "Sharpsheets, MassageLuXe franchise costs",
+   "source_url": "https://sharpsheets.io/?p=56888",
+   "source_date": "undated; data as of early 2025",
+   "note": "High is MassageLuXe's figure. Hand & Stone lists $12,722-$28,500 for larger shops."
+  },
+  "signage_furniture": {
+   "low": 8000,
+   "mid": 17000,
+   "high": 35000,
+   "unit": "USD",
+   "status": "assumed",
+   "source_name": "Franchise Direct, Hand & Stone initial investment (2026 FDD)",
+   "source_url": "https://www.franchisedirect.com/hand-stone-massage-and-facial-spa-franchise-costs-fees-fdd",
+   "source_date": "2026 FDD",
+   "note": "Franchises list signs at $2,900-$23,937 plus furniture."
+  },
+  "franchise_or_licence_fees": {
+   "low": 0,
+   "mid": 0,
+   "high": 0,
+   "unit": "USD",
+   "status": "assumed",
+   "source_name": "assumption by research helper",
+   "source_url": null,
+   "source_date": null,
+   "note": "Independent. Franchises charge $39,600-$59,500."
+  },
+  "pre_opening_wages_marketing": {
+   "low": 5000,
+   "mid": 15000,
+   "high": 30000,
+   "unit": "USD",
+   "status": "assumed",
+   "source_name": "Sharpsheets, MassageLuXe franchise costs",
+   "source_url": "https://sharpsheets.io/?p=56888",
+   "source_date": "undated; data as of early 2025",
+   "note": "MassageLuXe lists $15,000 of opening marketing; Hand & Stone $18,729-$37,394 for all pre-opening costs."
+  },
+  "other": {
+   "low": 3000,
+   "mid": 7000,
+   "high": 15000,
+   "unit": "USD",
+   "status": "assumed",
+   "source_name": "assumption by research helper",
+   "source_url": null,
+   "source_date": null,
+   "note": "Booking system, music, laundry machine, cameras."
+  }
+ },
+ "published_total_startup": [
+  {
+   "low": 320891,
+   "mid": 592810,
+   "high": 864729,
+   "unit": "USD",
+   "status": "measured",
+   "source_name": "Franchise Direct, Hand & Stone initial investment (2026 FDD)",
+   "source_url": "https://www.franchisedirect.com/hand-stone-massage-and-facial-spa-franchise-costs-fees-fdd",
+   "source_date": "2026 FDD",
+   "note": "As listed in the franchisor's disclosure document, read on a third-party page, not the document itself. Mid is the midpoint. Includes franchise fee, rent or deposit and a cash reserve, so do not add those again."
+  },
+  {
+   "low": 495800,
+   "mid": 596800,
+   "high": 697800,
+   "unit": "USD",
+   "status": "measured",
+   "source_name": "Sharpsheets, Spavia franchise costs",
+   "source_url": "https://sharpsheets.io/?p=57419",
+   "source_date": "undated; page title says 2025",
+   "note": "As listed in the franchisor's disclosure document, read on a third-party page, not the document itself. Mid is the midpoint. Includes franchise fee, rent or deposit and a cash reserve, so do not add those again. FDD year not stated."
+  },
+  {
+   "low": 570900,
+   "mid": 684950,
+   "high": 799000,
+   "unit": "USD",
+   "status": "measured",
+   "source_name": "Sharpsheets, MassageLuXe franchise costs",
+   "source_url": "https://sharpsheets.io/?p=56888",
+   "source_date": "undated; data as of early 2025",
+   "note": "As listed in the franchisor's disclosure document, read on a third-party page, not the document itself. Mid is the midpoint. Includes franchise fee, rent or deposit and a cash reserve, so do not add those again. FDD year not stated."
+  }
+ ],
+ "months_signing_to_open": {
+  "low": 3,
+  "mid": 6,
+  "high": 10,
+  "unit": "months",
+  "status": "assumed",
+  "source_name": "assumption by research helper",
+  "source_url": null,
+  "source_date": null,
+  "note": "Low is a former spa. No source gave a duration."
+ },
+ "ticket": {
+  "low": 75,
+  "mid": 105,
+  "high": 150,
+  "unit": "USD per visit",
+  "status": "assumed",
+  "source_name": "assumption by research helper",
+  "source_url": null,
+  "source_date": null,
+  "note": "No Sacramento price could be opened; one booking page failed. Check local menus. Excludes tips."
+ },
+ "visits_per_customer_per_month": {
+  "low": 0.3,
+  "mid": 0.6,
+  "high": 1,
+  "unit": "visits per month",
+  "status": "assumed",
+  "source_name": "assumption by research helper",
+  "source_url": null,
+  "source_date": null,
+  "note": "Members monthly, others a few times a year."
+ },
+ "capacity": {
+  "low": 600,
+  "mid": 865,
+  "high": 1000,
+  "unit": "appointments per month",
+  "status": "assumed",
+  "source_name": "assumption by research helper",
+  "source_url": null,
+  "source_date": null,
+  "note": "4 rooms x 50 hours x 4.33 weeks, one-hour slots."
+ },
+ "variable_cost_share_of_sales": {
+  "low": 0.08,
+  "mid": 0.12,
+  "high": 0.16,
+  "unit": "share of sales",
+  "status": "assumed",
+  "source_name": "assumption by research helper",
+  "source_url": null,
+  "source_date": null,
+  "note": "Products, linens, card fees. Commission pay belongs in wages."
+ },
+ "staffing": {
+  "open_hours_per_week": {
+   "low": 45,
+   "mid": 54,
+   "high": 66,
+   "unit": "hours per week",
+   "status": "assumed",
+   "source_name": "assumption by research helper",
+   "source_url": null,
+   "source_date": null,
+   "note": "Six or seven days."
+  },
+  "min_staff_on_shift": {
+   "low": 1,
+   "mid": 2,
+   "high": 3,
+   "unit": "people",
+   "status": "assumed",
+   "source_name": "assumption by research helper",
+   "source_url": null,
+   "source_date": null,
+   "note": "One provider plus someone at the desk."
+  },
+  "paid_hours_per_week_total": {
+   "low": 80,
+   "mid": 125,
+   "high": 220,
+   "unit": "hours per week",
+   "status": "assumed",
+   "source_name": "assumption by research helper",
+   "source_url": null,
+   "source_date": null,
+   "note": "Total labour hours needed before the owner's own hours are taken off. Mid fits about 48 treatments a week with providers about 60% busy."
+  },
+  "licensed_role_required": true,
+  "which_hours_owner_can_replace": "Front desk, booking, laundry and cleaning only. Facials need a state licence and massage a certificate or permit.",
+  "unstaffed_hours_possible": false,
+  "roles": [
+   {
+    "title": "Massage therapist",
+    "bls_soc": "31-9011",
+    "hours_per_week": {
+     "low": 25,
+     "mid": 48,
+     "high": 85,
+     "unit": "hours per week",
+     "status": "assumed",
+     "source_name": "assumption by research helper",
+     "source_url": null,
+     "source_date": null,
+     "note": "Judgement."
+    }
+   },
+   {
+    "title": "Esthetician",
+    "bls_soc": "39-5094",
+    "hours_per_week": {
+     "low": 20,
+     "mid": 32,
+     "high": 60,
+     "unit": "hours per week",
+     "status": "assumed",
+     "source_name": "assumption by research helper",
+     "source_url": null,
+     "source_date": null,
+     "note": "Judgement."
+    }
+   },
+   {
+    "title": "Receptionist",
+    "bls_soc": "43-4171",
+    "hours_per_week": {
+     "low": 35,
+     "mid": 45,
+     "high": 75,
+     "unit": "hours per week",
+     "status": "assumed",
+     "source_name": "assumption by research helper",
+     "source_url": null,
+     "source_date": null,
+     "note": "Judgement."
+    }
+   }
+  ]
+ },
+ "monthly_other_fixed": {
+  "low": 1800,
+  "mid": 3000,
+  "high": 5000,
+  "unit": "USD per month",
+  "status": "assumed",
+  "source_name": "assumption by research helper",
+  "source_url": null,
+  "source_date": null,
+  "note": "No independent spa budget found.",
+  "breakdown": "Mid: marketing $1,000, utilities $700, insurance $400, booking software and internet $350, repairs and linen $350, accounting $200."
+ },
+ "typical_annual_sales_per_shop": {
+  "low": 120000,
+  "mid": 250000,
+  "high": 450000,
+  "unit": "USD per year",
+  "status": "assumed",
+  "source_name": "Sharpsheets, MassageLuXe franchise costs",
+  "source_url": "https://sharpsheets.io/?p=56888",
+  "source_date": "undated; data as of early 2025",
+  "note": "Mid is about 2,400 visits a year at $105. MassageLuXe franchises average about $867,000 from larger, membership-based shops."
+ },
+ "months_to_mature_sales": {
+  "low": 9,
+  "mid": 15,
+  "high": 24,
+  "unit": "months",
+  "status": "assumed",
+  "source_name": "assumption by research helper",
+  "source_url": null,
+  "source_date": null,
+  "note": "No source found."
+ },
+ "survival_or_failure_evidence": {
+  "low": null,
+  "mid": null,
+  "high": null,
+  "unit": "share surviving 3 years",
+  "status": "unknown",
+  "source_name": null,
+  "source_url": null,
+  "source_date": null,
+  "note": "No type-specific survival rate was found in the pages opened. Use the city business records or BLS survival rates."
+ },
+ "seasonality": "Assumed peaks in December, around Valentine's Day and Mother's Day, with slower late summer.",
+ "trade_area_minutes": {
+  "walk": 10,
+  "drive": 15,
+  "status": "assumed",
+  "note": "Mostly planned trips by car, plus nearby workers."
+ },
+ "helpful_neighbors": [
+  "hair salon",
+  "gym or yoga studio",
+  "boutique",
+  "cafe",
+  "hotel"
+ ],
+ "lease_notes": "Look for a former spa, salon or clinic. Quiet neighbours matter. Confirm that the zoning and the landlord allow massage.",
+ "biggest_risks": [
+  "Wages for licensed staff take much of each sale",
+  "Spending is easy to cut when money is tight",
+  "Hard to find and keep therapists",
+  "Large membership chains nearby",
+  "Empty appointments early on"
+ ],
+ "variants": {
+  "franchise_average_sales": {
+   "low": null,
+   "mid": 867000,
+   "high": null,
+   "unit": "USD per year",
+   "status": "estimated",
+   "source_name": "Sharpsheets, MassageLuXe franchise costs",
+   "source_url": "https://sharpsheets.io/?p=56888",
+   "source_date": "undated; data as of early 2025",
+   "note": "MassageLuXe average, year not clear."
+  }
+ },
+ "startup_total_ex_rent": {
+  "second_gen": {
+   "unit": "USD",
+   "status": "estimated",
+   "note": "Sum of the startup lines, using one of the two improvement lines. Leaves out rent, deposit and reserve. Adding all lows or all highs overstates the spread.",
+   "source_name": "arithmetic from this file",
+   "source_url": null,
+   "source_date": "2026-12-31",
+   "low": 54050,
+   "mid": 130500,
+   "high": 268600
+  },
+  "plain_shell": {
+   "unit": "USD",
+   "status": "estimated",
+   "note": "Sum of the startup lines, using one of the two improvement lines. Leaves out rent, deposit and reserve. Adding all lows or all highs overstates the spread.",
+   "source_name": "arithmetic from this file",
+   "source_url": null,
+   "source_date": "2026-12-31",
+   "low": 134050,
+   "mid": 245500,
+   "high": 397600
+  }
+ },
+ "sources": [
+  {
+   "name": "Franchise Direct, Hand & Stone initial investment (2026 FDD)",
+   "url": "https://www.franchisedirect.com/hand-stone-massage-and-facial-spa-franchise-costs-fees-fdd",
+   "date": "2026 FDD",
+   "opened": true
+  },
+  {
+   "name": "Sharpsheets, Spavia franchise costs",
+   "url": "https://sharpsheets.io/?p=57419",
+   "date": "undated; page title says 2025",
+   "opened": true
+  },
+  {
+   "name": "Sharpsheets, MassageLuXe franchise costs",
+   "url": "https://sharpsheets.io/?p=56888",
+   "date": "undated; data as of early 2025",
+   "opened": true
+  }
+ ]
+}
