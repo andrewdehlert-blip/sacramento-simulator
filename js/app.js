@@ -151,10 +151,10 @@ function renderStreet() {
   const busy = (x) => (x >= 95 ? "very busy" : x >= 80 ? "busy" : x >= 55 ? "steady" : x >= 30 ? "quiet" : "very quiet");
   const e = document.createElement("div");
   e.innerHTML = `<h2><span></span><button class="close">Clear</button></h2>
-    <svg id="bars" viewBox="0 0 272 74" role="img" aria-label="${car ? "Cars" : "Foot traffic"} by hour, busiest at ${hourText(peak)}">${order.map((q, i) => `<rect class="bar${q === h ? " now" : ""}" x="${(i * 11.33 + 1).toFixed(1)}" width="9.3" y="${(56 - v[q] / max * 54).toFixed(1)}" height="${Math.max(1, v[q] / max * 54).toFixed(1)}"/>`).join("")}
+    <svg id="bars" viewBox="0 0 272 74" role="img" aria-label="${car ? "Cars" : "Foot traffic"} by hour${Math.max(...v) < 1 ? ", almost none" : `, busiest at ${hourText(peak)}`}">${order.map((q, i) => `<rect class="bar${q === h ? " now" : ""}" x="${(i * 11.33 + 1).toFixed(1)}" width="9.3" y="${(56 - v[q] / max * 54).toFixed(1)}" height="${Math.max(1, v[q] / max * 54).toFixed(1)}"/>`).join("")}
     ${[[2, "6 am"], [8, "noon"], [14, "6 pm"], [20, "midnight"]].map(([i, s]) => `<text x="${i * 11.33 + 5.6}" y="70" text-anchor="middle">${s}</text>`).join("")}</svg>
-    <p class="fine">${car ? `Cars at ${hourText(h)}: ${v[h] >= max * .75 ? "near its busiest" : v[h] >= max * .4 ? "moderate" : "light"} for this street. Busiest at ${hourText(peak)}.`
-      : `Foot traffic at ${hourText(h)}: <strong>${v[h]} of 100</strong>, ${busy(v[h])}. Busiest at ${hourText(peak)}.`}${!car && inc ? ` Walkers by household income: ${inc[0]}% under $50,000, ${inc[1]}% $50,000 to $124,999, ${inc[2]}% above.` : ""} Estimated, untested.</p>`;
+    <p class="fine">${Math.max(...v) < 1 ? `The simulation puts almost no ${car ? "cars" : "one on foot"} here on this day.` : car ? `Cars at ${hourText(h)}: ${v[h] >= max * .75 ? "near its busiest" : v[h] >= max * .4 ? "moderate" : "light"} for this street. Busiest at ${hourText(peak)}.`
+      : `Foot traffic at ${hourText(h)}: <strong>${v[h]} of 100</strong>, ${busy(v[h])}. Busiest at ${hourText(peak)}.`}${!car && inc && Math.max(...v) >= 1 ? ` Walkers by household income: ${inc[0]}% under $50,000, ${inc[1]}% $50,000 to $124,999, ${inc[2]}% above.` : ""} Estimated, untested.</p>`;
   e.querySelector("h2 span").textContent = name || (cls >= 9 ? "Path" : "Unnamed street");
   e.querySelector(".close").onclick = () => { S.street = null; M.pick(null); renderStreet(); };
   box.replaceChildren(e);
