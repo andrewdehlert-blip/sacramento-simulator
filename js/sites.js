@@ -15,7 +15,7 @@ const ORDER = ["low", "medium", "high", "over", "unknown", "no"];
 const WHEN = { yes: "", permit: "Needs a city permit", limited: "Limited", no: "Not allowed", unknown: "Zoning unknown, ask the city" };
 
 export function createSites({ map, data, note }) {
-  const { storefronts, land, scores } = data;
+  const { storefronts, scores } = data, land = { ...data.land, lots: data.land.lots.filter((q) => q.core) }; // Downtown and Midtown first
   const all = [...storefronts.spaces, ...land.lots], byId = new Map(all.map((s) => [s.id, s]));
   const T = scores.types, KEYS = Object.keys(T);
   const S = { type: "", picked: null, open: null, same: [], storefronts: true, land: true, other: false, money: 150000, hours: 20, pay: 0, buildOut: false };
@@ -62,7 +62,8 @@ export function createSites({ map, data, note }) {
     if (s.kind === "land") {
       add("Zone", s.zone || s.base || "Unknown"); if (s.may_change) add("May change", `The city proposes ${s.may_change}. Not decided yet.`);
       add("Listed in", (s.listed_in || []).map((n, i) => `${n} (${s.dates?.[i] || "no date"})`).join("; ")); add("For sale?", "Not known. These lists don’t say.");
-      if (s.note) add("Note", s.note);
+      if (s.min_building_sqft) add("City rule", `A new building here must usually be at least ${s.min_building_sqft.toLocaleString("en-US")} sq ft`);
+      if (s.note) add("Check first", s.note);
     } else {
       add("Rent", s.rent ? `$${s.rent.toFixed(2)} per sq ft a month${s.extra ? ` plus $${s.extra.toFixed(2)} extra charges` : s.lease_type === "NNN" ? " plus extra charges" : ""}` : s.sale_price ? `For sale, ${money(s.sale_price)}` : "Unknown, ask the broker");
       add("Condition", s.condition === "unknown" ? "Unknown, ask the broker" : s.condition); if (s.former_use && s.former_use !== "unknown") add("Was a", s.former_use);
@@ -108,6 +109,8 @@ export function createSites({ map, data, note }) {
     if (s) {
       const h = el("div", "site-head"), x = el("button", "close", S.type ? "Back to the list" : "Close"); x.onclick = () => pick(null);
       h.append(el("h2", "", where(s)), x); box.append(h, el("p", "fine", s.kind === "land" ? "Bare land. Tested with a new building added." : `Empty storefront${s.neighborhood ? `, ${s.neighborhood}` : ""}`), facts(s));
+      if (s.doubtful) box.append(el("p", "warn", "This lot may not really be available. See the notes, then check in person."));
+      if (s.news) { const p = el("p", "", `${s.news.text} (${s.news.date}) `), a = el("a", "", "Source"); a.href = s.news.url; a.target = "_blank"; a.rel = "noopener"; p.append(a); box.append(p); }
       if (s.url) { const a = el("a", "", "Open the listing"); a.href = s.url; a.target = "_blank"; a.rel = "noopener"; box.append(a); }
       if (S.same.includes(s.id)) {
         const l = el("label", "pick", "Spaces at this address"), q = el("select"); l.append(q);
@@ -146,6 +149,6 @@ export function createSites({ map, data, note }) {
   const say = { money: (v) => money(v), hours: (v) => `${v} a week`, pay: (v) => `${money(v)} a month` };
   for (const k of ["money", "hours", "pay"]) { const i = $(`set-${k}`), o = $(`out-${k}`); o.textContent = say[k](S[k]); i.oninput = () => { S[k] = +i.value; o.textContent = say[k](S[k]); retest(); }; }
   $("site-key").append(...ORDER.map((v) => { const li = el("li"); li.append(el("i", `v v-${v}`), el("span", "", VERDICTS[v][1])); return li; }));
-  $("lot-dates").textContent = `Bare land from ${land.sources.map((q) => `${q.name} (${q.date})`).join(", ")}. Neither city list says whether a lot is for sale.`;
+  $("lot-dates").textContent = `Bare land from ${land.sources.filter((q) => /Vacant Lot|inventory/.test(q.name)).map((q) => `${q.name} (${q.date})`).join(", ")}. Neither city list says whether a lot is for sale.`;
   return { open(yes) { on = yes; paint(); render(); }, night: (n) => layers.night?.(n), state: S, test, pick, get picked() { return S.picked; } };
 }
