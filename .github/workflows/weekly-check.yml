@@ -27,7 +27,8 @@ jobs:
           python-version: "3.12"
       - run: pip install requests
       - name: Check the listing pages
-        run: python -u scripts/check_spaces.py
+        # once a day at most, so the listing sites are not asked twice
+        run: test -f "data/checks/spaces-$(date -u +%F).json" || python -u scripts/check_spaces.py
       - name: Read the city business register
         run: python -u scripts/check_businesses.py
       - name: Save the results

@@ -51,8 +51,8 @@ def main():
     desc = Counter((a.get("Business_Description") or "").strip().upper() for a in rows)
     kept = []
     for a in rows:
-        d = (a.get("Business_Description") or "").lower()
-        t = [k for k, words in types.items() if any(w in d for w in words)]
+        d = (a.get("Business_Description") or "").strip().upper()
+        t = [k for k, cats in types.items() if d in cats]
         if not t:
             continue
         kept.append({

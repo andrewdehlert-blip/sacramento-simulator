@@ -1,12 +1,12 @@
 {
- "_about": "Words in the city register's Business_Description that place a record in one of the eleven types. A first guess, checked against data/checks/business-descriptions.json. Coffee prices are not in the register, so budget, luxury and drive-up coffee share one group here.",
- "coffee": ["coffee", "cafe", "espresso"],
- "car_wash": ["car wash", "carwash", "auto detail"],
- "childcare": ["child care", "childcare", "day care", "daycare", "preschool", "nursery school"],
- "convenience_store": ["convenience", "liquor", "mini mart", "minimart", "market"],
- "gym": ["gym", "fitness", "health club", "yoga", "pilates", "martial arts", "crossfit"],
- "laundromat": ["laundromat", "laundry", "coin-op", "self-service laundry"],
- "salon_barber": ["barber", "beauty salon", "hair", "salon", "nail"],
- "spa": ["spa", "massage", "day spa", "esthetic", "skin care"],
- "tutoring": ["tutor", "tutoring", "learning center", "test prep", "educational"]
+ "_about": "City register categories (Business_Description, exact) that place a record in one of the eleven types. Checked against data/checks/business-descriptions.json on 2026-12-31. The register has no coffee price, so budget, luxury and drive-up coffee share CAFES. It has no car wash category, so car washes can't be followed here. Chair-renting stylists and massage technicians are left out because they are people, not places.",
+ "coffee": ["CAFES"],
+ "car_wash": [],
+ "childcare": ["DAY CARE"],
+ "convenience_store": ["CONVENIENCE STORE", "LIQUOR STORE"],
+ "gym": ["FITNESS/PERSONAL TRAINER"],
+ "laundromat": ["LAUNDROMATS - SELF SERVICE"],
+ "salon_barber": ["BEAUTY - PARLORS & SHOPS", "BARBERSHOPS"],
+ "spa": ["MASSAGE - ESTABLISHMENT"],
+ "tutoring": ["SCHOOLS, TEACHERS, EDUCATORS"]
 }
