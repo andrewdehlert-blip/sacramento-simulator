@@ -1,0 +1,12 @@
+{
+ "_about": "Words in the city register's Business_Description that place a record in one of the eleven types. A first guess, checked against data/checks/business-descriptions.json. Coffee prices are not in the register, so budget, luxury and drive-up coffee share one group here.",
+ "coffee": ["coffee", "cafe", "espresso"],
+ "car_wash": ["car wash", "carwash", "auto detail"],
+ "childcare": ["child care", "childcare", "day care", "daycare", "preschool", "nursery school"],
+ "convenience_store": ["convenience", "liquor", "mini mart", "minimart", "market"],
+ "gym": ["gym", "fitness", "health club", "yoga", "pilates", "martial arts", "crossfit"],
+ "laundromat": ["laundromat", "laundry", "coin-op", "self-service laundry"],
+ "salon_barber": ["barber", "beauty salon", "hair", "salon", "nail"],
+ "spa": ["spa", "massage", "day spa", "esthetic", "skin care"],
+ "tutoring": ["tutor", "tutoring", "learning center", "test prep", "educational"]
+}
