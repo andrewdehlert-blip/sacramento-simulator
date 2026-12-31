@@ -23,6 +23,8 @@ A new session should read this file, `CLAUDE.md`, then the owner's prompt.
 ## Known problems
 - Foot traffic can't be tuned or tested: 35 of 25,164 city counts recorded anyone on foot, all 2013 to 2015. The page says "untested".
 - Simulated cars rank streets well against the city's counts (rank correlation 0.89 over 44 streets) but total about 40% of them. Many counts are old. Needs work before drive-up coffee and car washes are scored.
+- About 33,700 of the area's jobs belong to people recorded as living outside the five-county region. The simulation leaves them out (assumed). Revisit with the car totals.
+- Visitors (about 161,000 on a weekday, 239,000 on a Saturday) rest on assumed outing rates.
 - `www.bls.gov` refuses GitHub Actions (HTTP 403), so the hour-by-hour time-use file and the business survival file can't be downloaded. Published tables read by a helper are used instead.
 - The state childcare list is dated May 2025.
 - Zoning: 160 of 363 zone and type pairs are still "unknown". A Title 17 update is due for a council hearing on March 16, 2027, so drive-through rules may change.

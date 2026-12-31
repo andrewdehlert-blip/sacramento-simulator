@@ -84,8 +84,8 @@ dialog form button { background: var(--river); color: var(--mist); border-radius
   #panel-toggle::after { content: ""; width: 9px; height: 9px; border: solid var(--mist); border-width: 2px 2px 0 0; transform: translateY(3px) rotate(-45deg); }
   #panel-toggle[aria-expanded="true"]::after { transform: translateY(-2px) rotate(135deg); }
   #panel-body { padding-top: 2px; } #panel-toggle[aria-expanded="false"] + #panel-body { display: none; }
-  #clock-row { gap: 8px; } #time { font-size: 22px; min-width: 4.9em; } #play { width: 42px; height: 42px; } #speed { min-width: 38px; padding: 0 4px; } #sky { height: 60px; } #clock { padding: 8px 10px 10px; }
-  .seg button { padding: 5px 9px; font-size: 14px; } #day button { padding: 5px 7px; }
+  #clock-row { gap: 6px; } #time { font-size: 20px; min-width: 4.7em; } #play { width: 42px; height: 42px; } #speed { min-width: 38px; padding: 0 4px; } #sky { height: 60px; } #clock { padding: 8px 10px 10px; }
+  .seg button { padding: 5px 9px; font-size: 14px; } #day button { padding: 5px 6px; }
   .maplibregl-ctrl-bottom-right, .maplibregl-ctrl-bottom-left { bottom: 198px; }
   .maplibregl-ctrl-top-left, .maplibregl-ctrl-group { display: none; }
   #note { bottom: 236px; width: 88vw; }
