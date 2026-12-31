@@ -106,6 +106,7 @@ if __name__ == "__main__" and "--fetch" in sys.argv:
     sys.exit()
 
 import numpy as np
+from scipy.optimize import lsq_linear
 from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import connected_components, dijkstra
 from scipy.spatial import cKDTree
@@ -521,11 +522,34 @@ def leak_constant(M, D, want):
     return k
 
 
+BUILD = J(RES / "building_costs.json") if (RES / "building_costs.json").exists() else {}
+
+
+def small_build(site, t):
+    """A new building on bare land, next to the usual size. A hut serves as many cars as a bigger one; a car wash goes by its bays.
+    Where the zone requires a bigger building (min_building_sqft), the shop uses it, up to the biggest size its type runs at."""
+    if t in SET["small_build_size"]:
+        return SET["small_build_size"][t]
+    b, q = BUILD.get(t, {}).get("small_build"), COST[t]["size_sqft"]
+    return min(max(b["building_sqft"]["mid"], site.get("min_building_sqft") or 0), q["high"]) / q["mid"] if b else 1.0
+
+
 def size_of(site, t):
     q = COST[t]["size_sqft"]
-    if site["kind"] == "land" or not site.get("sqft"):
+    if site["kind"] == "land":
+        return small_build(site, t)
+    if not site.get("sqft"):
         return 1.0
     return float(np.clip(site["sqft"], q["low"], q["high"])) / q["mid"]
+
+
+def _typical(t):
+    """Yearly sales of a usual shop. For a salon, what clients spend there with its chairs four fifths full."""
+    c = COST[t]
+    if t != "salon_barber":
+        return c["typical_annual_sales_per_shop"]["mid"]
+    d = c["client_demand"]
+    return c["capacity"]["mid"] * .8 * d["client_visits_per_chair_per_week"]["mid"] * 52 * d["ticket"]["mid"]
 
 
 def run(S):
@@ -571,20 +595,32 @@ def run(S):
         assert abs(gap_) < 1e-6 * pl["total"], (p, "money lost or counted twice", gap_)
         keep[p] = (idx, K, D, chan, ways)
         res[p] = dict(budget=pl["total"], leak=leak, away=pl["away"], sold=today[p].sum())
+    # What a usual-size independent sells in the model, against the cost file. Where they differ by more than a quarter, the
+    # budget itself is corrected, so the money still adds up. The three kinds of coffee share customers: solved together.
+    # A chain can be two kinds at once (a Starbucks with a lane), so each shop's place is judged as if one usual independent stood there.
+    def _usual(t, p, base):
+        return float((today[p][base] / (SIZE[base] * PULL[base, TYPES.index(p)])).mean()) * (1.0 if p == t else S["other_coffee_kind"])
+
+    raw, goal, times_, after = {}, {}, {}, {}
+    for t in TYPES:
+        typical = _typical(t)
+        base = OWN[t] & SCITY
+        raw[t] = float(sum(_usual(t, p, base) for p in (COFFEE if t in COFFEE else [t])))
+        goal[t] = typical if abs(raw[t] / typical - 1) > S["correct_when_off_by"] else raw[t]
+    for group in [COFFEE] + [[t] for t in TYPES[3:]]:
+        a = np.array([[_usual(t, p, OWN[t] & SCITY) for p in group] for t in group])
+        g = np.array([goal[t] for t in group])
+        f = lsq_linear(a / g[:, None], np.ones(len(g)), bounds=S["budget_correction_limits"] if len(g) > 1 else (0, np.inf)).x  # the closest match that keeps every budget sensible
+        times_.update(zip(group, f))
+        after.update(zip(group, a @ f))
+    for p in TYPES:
+        today[p] *= times_[p]
+        res[p] = {k: v * times_[p] for k, v in res[p].items()}
     sold = sum(today.values())
     out = {}
     for t in TYPES:
-        own = OWN[t]
+        own, base = OWN[t], OWN[t] & SCITY
         group = COFFEE if t in COFFEE else [t]
-        # what a usual-size independent sells in the model, against the cost file
-        c = COST[t]
-        typical = c["typical_annual_sales_per_shop"]["mid"]
-        if t == "salon_barber":  # what clients spend in a shop with its chairs four fifths full
-            cd = c["client_demand"]
-            typical = c["capacity"]["mid"] * .8 * cd["client_visits_per_chair_per_week"]["mid"] * 52 * cd["ticket"]["mid"]
-        base = own & SCITY
-        raw = float((sold[base] / SIZE[base]).mean())
-        factor = typical / raw if abs(raw / typical - 1) > S["correct_when_off_by"] else 1.0
         new = np.zeros((nq, 3))  # home, work, passing
         new1 = np.zeros(nq)
         lose = np.zeros((nq, ns))
@@ -598,13 +634,14 @@ def run(S):
                 if t in S["car_only"] or p not in S["car_only"]:
                     a = kernel[p,] * (sz * x)[:, None]
                 for name, M, k0 in chan:
-                    q = M * a / (k0 + D + a)
+                    q = M * times_[p] * a / (k0 + D + a)
                     if power1:
                         new1 += q.sum(1)
                     else:
                         new[:, 0 if name == "home" else 1] += q.sum(1)
                         lose[:, idx] += (q / (k0 + D)) @ K.T
                 for money, power, N, DP, e, E0, sig in ways:
+                    money = money * times_[p]
                     B = near("sites", sig).multiply((sz * x)[:, None]).tocsr()
                     for r in range(nq):
                         j, v = B.indices[B.indptr[r]:B.indptr[r + 1]], B.data[B.indptr[r]:B.indptr[r + 1]]
@@ -617,20 +654,19 @@ def run(S):
                             new[r, 2] += money * mine / tot
                             lose[r, idx] += money * (e / (e.sum() + E0) - (e - cut) / tot)
         usual = float(np.median(sold[base])) if base.sum() >= S["gap_needs_shops"] else None
-        out[t] = dict(new=new * factor, gap=None if usual is None else (new1 / usual - 1) * 100, lose=lose * factor, factor=factor, raw=raw, typical=typical, shops=int(own.sum()), shops_city=int(base.sum()),
-                      median=usual and usual * factor)
+        out[t] = dict(new=new, gap=None if usual is None else (new1 / usual - 1) * 100, lose=lose, factor=float(after[t] / raw[t]), after=float(after[t]), budget_factor=float(times_[t]), raw=raw[t], typical=_typical(t), shops=int(own.sum()), shops_city=int(base.sum()))
     return out, res, sold
 
 
 # ================================================================ from demand to customers and sales
 def cap(site, t):
     """Most customers a month that a space of this size can serve."""
-    c, z = COST[t], 1.0 if site["kind"] == "land" or not site.get("sqft") else min(1.6, site["sqft"] / COST[t]["size_sqft"]["mid"])
+    c, z = COST[t], min(1.6, small_build(site, t)) if site["kind"] == "land" else 1.0 if not site.get("sqft") else min(1.6, site["sqft"] / COST[t]["size_sqft"]["mid"])
     k = c["capacity"]["mid"]
     if t in COFFEE + ["convenience_store"]:
         return k * c["staffing"]["open_hours_per_week"]["mid"] * WEEKS
     if t == "car_wash":
-        return k * 112 * WEEKS
+        return k * 112 * WEEKS * (z if site["kind"] == "land" else 1)
     return k * z * dict(childcare=.92, salon_barber=.95).get(t, 1)
 
 
@@ -703,10 +739,10 @@ def type_file(t, S, r, res):
     tax, comp = W["employer_payroll_taxes"]["combined_estimate"], W["workers_compensation"]["planning_default_all_types"]
     s = c["startup"]
     lines = {k: tri(v) for k, v in s.items() if tri(v)}
-    land = J(RES / "building_costs.json") if (RES / "building_costs.json").exists() else None
     b = None
-    if land and land.get(t, {}).get("small_build"):
-        b = {k: (tri(v) if isinstance(v, dict) else v) for k, v in {**land[t]["small_build"], **land.get("_land", {})}.items()}
+    if BUILD.get(t, {}).get("small_build"):
+        b = {k: (tri(v) if isinstance(v, dict) else v) for k, v in {**BUILD[t]["small_build"], **BUILD.get("_land", {})}.items()}
+        b["equipment_times"] = "by size" if t not in list(S["small_build_size"]) + COFFEE + ["convenience_store"] else S["small_build_size"].get(t, 1)
     rents = J(RES / "market_rents.json")
     ours = rents["our_listings_sample"]
     f = lambda k: [ours[k]["low"], ours[k]["mid"], ours[k]["high"], "assumed"]
@@ -721,10 +757,10 @@ def type_file(t, S, r, res):
     reg = register(t)
     if t == "drive_up_coffee":
         reg["note"] = "OpenStreetMap does not say whether most Starbucks have a car lane, so outside Downtown and Midtown an unmarked one counts as half a rival"
-    if r["factor"] < .5:
+    if r["budget_factor"] < .5:
         reg["note"] = "The money people spend is more than twice what the mapped shops would need, so shops are probably missing from the map"
     return {
-        "label": S["labels"][t], "customer_word": S["customer_word"][t], "by_car": t in S["minutes_by_car_for_rivals"], "may_miss_shops": reg["share_not_mapped"] is None or reg["share_not_mapped"] > .15 or t == "drive_up_coffee" or r["factor"] < .5, "mapping": reg,
+        "label": S["labels"][t], "customer_word": S["customer_word"][t], "by_car": t in S["minutes_by_car_for_rivals"], "may_miss_shops": reg["share_not_mapped"] is None or reg["share_not_mapped"] > .15 or t == "drive_up_coffee" or bool(r["budget_factor"] < .5), "mapping": reg,
         "building": b, "definition": c["definition"], "size_sqft": tri(c["size_sqft"]), "needs_pad": t in S["car_only"], "yard_sqft": 3375 if t == "childcare" else None,
         "startup": {k: v for k, v in lines.items() if not k.startswith("tenant_improvements") and v[2] > 0}, "fit_out_ready": lines["tenant_improvements_second_gen"], "fit_out_shell": lines["tenant_improvements_plain_shell"],
         "months_to_open": tri(c["months_signing_to_open"]), "months_to_mature": tri(c["months_to_mature_sales"]), "variable_share": tri(c["variable_cost_share_of_sales"]), "other_fixed": tri(c["monthly_other_fixed"]),
@@ -732,9 +768,9 @@ def type_file(t, S, r, res):
         "ticket": tri(c["ticket"]), "typical_monthly_sales": [round(y["low"] / 12), round(y["mid"] / 12), round(y["high"] / 12), y["status"]], "suits": S["suits"][t],
         "market": {"core": f("downtown_midtown_nnn"), "elsewhere": f("rest_of_city_nnn"), "extra": [*(rents["nnn_charges"]["typical"][k] for k in ("low", "mid", "high")), "estimated"]},
         "risk": S["risk"], "biggest_risks": c["biggest_risks"], "lease_notes": c["lease_notes"],
-        "check": {"model_sales_per_shop_before": round(r["raw"]), "typical_sales_per_shop": round(r["typical"]), "correction": round(r["factor"], 3), "county_average_2022": round(d / n) if n and d else None, "county_places_2022": n or None,
+        "check": {"model_sales_per_shop_before": round(r["raw"]), "typical_sales_per_shop": round(r["typical"]), "model_sales_per_shop_after": round(r["after"]), "still_off_by": round(r["after"] / r["typical"] - 1, 2), "correction": round(r["factor"], 3), "budget_correction": round(r["budget_factor"], 3), "county_average_2022": round(d / n) if n and d else None, "county_places_2022": n or None,
                   "note": "Clients' spending, not chair rent" if t == "salon_barber" else "The county average covers all sizes and chains, so it is higher than a small independent shop"},
-        "shops_mapped": r["shops"], "shops_mapped_city": r["shops_city"], "budget": {k: round(v * r["factor"]) for k, v in res[t].items()}}
+        "shops_mapped": r["shops"], "shops_mapped_city": r["shops_city"], "budget": {k: round(v) for k, v in res[t].items()}}
 
 
 _reg = J("data/checks/businesses-2026-12-31.json")["records"]
@@ -808,7 +844,7 @@ def write(S):
     for t in TYPES:
         c, u = doc["types"][t]["check"], out[t]
         g = u["gap"]
-        log(f"{t:18s} shops {u['shops']:4d} city {u['shops_city']:4d}  model/shop {c['model_sales_per_shop_before']:>9,}  typical {c['typical_sales_per_shop']:>9,}  x{c['correction']:<6} county avg {c['county_average_2022'] or 0:>9,}"
+        log(f"{t:18s} shops {u['shops']:4d} city {u['shops_city']:4d}  model/shop {c['model_sales_per_shop_before']:>9,}  typical {c['typical_sales_per_shop']:>9,}  after {c['model_sales_per_shop_after']:>9,} x{c['correction']:<6} budget x{c['budget_correction']:<6} county avg {c['county_average_2022'] or 0:>9,}"
             f"  new shop {np.median(u['new'].sum(1)):>9,.0f}  gap {'none' if g is None else f'{np.percentile(g, 10):.0f} {np.median(g):.0f} {np.percentile(g, 90):.0f}'}  budget {res[t]['budget'] / 1e6:.0f}M")
     return doc
 

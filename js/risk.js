@@ -41,14 +41,18 @@ const NAMES = { equipment: "Equipment", permits_and_professional_fees: "Permits 
 
 // ---------------------------------------------------------------- what this place would cost
 function planFor(site, cost, building) {
-  const assumed = new Set(), notes = [], ask = [], items = [], mid = cost.size_sqft[1], land = site.kind === "land", M = cost.market, R = cost.risk;
-  const lines = Object.entries(cost.startup).filter(([k]) => !(land && k === "permits_and_professional_fees"));
+  const assumed = new Set(), notes = [], cautions = [], ask = [], items = [], mid = cost.size_sqft[1], land = site.kind === "land", M = cost.market, R = cost.risk;
+  // The building: the small one, or as big as the zone requires. Whether a hut or an open wash is exempt from that rule isn't known.
+  const small = land ? building.building_sqft?.[1] ?? mid : 0, floor = Math.max(small, land ? site.min_building_sqft || 0 : 0), bigger = floor > small * 1.02;
+  const gear = !land ? 1 : building.equipment_times === "by size" ? clip(Math.min(floor, cost.size_sqft[2]) / mid, 0.4, 1) : building.equipment_times ?? 1;
+  const lines = Object.entries(cost.startup).filter(([k]) => !(land && k === "permits_and_professional_fees")) // on land the building's own design and permit costs count instead
+    .map(([k, v]) => [k, land && k === "equipment" ? times(v, gear) : v]);
   for (const [k, v] of lines) { items.push({ name: NAMES[k] || k, low: v[0], mid: v[1], high: v[2], status: v[3] }); if (v[3] === "assumed") assumed.add("opening costs"); }
   let fit, months, rent, price = [0, 0, 0], match = "ok", blocked = false, build = 0;
   if (land) {
-    const lot = site.sqft || building.min_lot_sqft[1], need = building.min_lot_sqft, use = Math.min(lot, need[2]);
-    if (!site.sqft) assumed.add("lot size");
-    const parts = [["A new small building", building.building], ["Site work and utilities", building.site_work_and_utilities], ["Design, permits and city fees", building.design_permits_fees]];
+    const lot = site.sqft || building.min_lot_sqft[1], need = building.min_lot_sqft, use = Math.min(lot, need[2]); // a big lot: assume only the part this needs is leased
+    if (!site.sqft) assumed.add("lot size"); if (lot > need[2]) assumed.add("leasing only part of the lot");
+    const parts = [[bigger ? "A new building as big as the zone requires" : "A new small building", times(building.building, floor / small)], ["Site work and utilities", building.site_work_and_utilities], ["Design, permits and city fees", building.design_permits_fees]];
     fit = together(parts.map((p) => p[1])); build = fit[1];
     for (const [name, v] of parts) items.push({ name, low: v[0], mid: v[1], high: v[2], status: v[3] });
     months = building.months_signing_to_open;
@@ -56,7 +60,13 @@ function planFor(site, cost, building) {
     const tax = (R.owner_tax_and_upkeep_share_of_price * build) / 12; rent = [rent[0] + tax, rent[1] + tax, rent[2] + tax]; // property tax and upkeep fall on the tenant
     ["building cost", "ground rent", "months to open"].forEach((x) => assumed.add(x));
     ask.push("Owner's price unknown, ask", "Is the lot for sale or lease at all?", "Water, sewer and power at the lot line");
-    if (lot < need[0]) { match = "too small"; blocked = true; notes.push(`The lot is too small: about ${Math.round(lot).toLocaleString("en-US")} sq ft, and this needs at least ${Math.round(need[0]).toLocaleString("en-US")}`); }
+    if (bigger) {
+      const size = Math.round(floor).toLocaleString("en-US");
+      notes.push(`The zone requires a building of at least ${size} sq ft, against ${Math.round(small).toLocaleString("en-US")} for the smallest that would do, so building costs about ${usd(parts[0][1][1])}`);
+      assumed.add(cost.needs_pad ? "the city's minimum building size applies (whether a small hut or an open wash is exempt is unknown)" : "the city's minimum building size applies"); ask.push(`Does the zone's minimum building of ${size} sq ft apply?`);
+    }
+    if (site.doubtful) cautions.push(`This lot may already be taken or built on. ${site.news?.text || site.note || "A project or a building has been reported here."} Check in person first`);
+    if (lot < need[0]) { match = "too small"; blocked = true; notes.unshift(`The lot is too small: about ${Math.round(lot).toLocaleString("en-US")} sq ft, and this needs at least ${Math.round(need[0]).toLocaleString("en-US")}`); }
   } else {
     const size = site.sqft || mid, k = clip(Math.min(size, cost.size_sqft[2]) / mid, 0.5, 2), // only the floor this business would use is fitted out
        ready = times(cost.fit_out_ready, k), shell = times(cost.fit_out_shell, k), mo = cost.months_to_open;
@@ -89,7 +99,7 @@ function planFor(site, cost, building) {
   }
   if (Array.isArray(rent)) rent = { base: rent, extra: [0, 0, 0] };
   ask.push("Lease length and personal guarantee", "What you would owe if you closed early", "Have a lawyer read the lease");
-  return { items, lines: together(lines.map((l) => l[1])), fit, months, price, rent, assumed, notes, ask, match, blocked };
+  return { items, lines: together(lines.map((l) => l[1])), fit, months, price, rent, assumed, notes, cautions, ask, match, blocked, gear };
 }
 
 // Paid hours follow sales, from the lowest workable staffing to a busy shop's. My hours replace only the hours that need no license.
@@ -109,7 +119,7 @@ export function assess({ type, site, sales, cost, building = null, settings = {}
   if (!sales) return unknown("Not enough facts to test this one");
   const P = planFor(site, cost, building), U = luck(seed), staff = staffing(cost, hours), [sLo, sMid, sHi] = sales.sales, top = sales.most_sales ?? sHi * 1.2;
   const dn = Math.log(sMid / Math.max(1, sLo)) / Z90, up = Math.log(Math.max(sHi, sMid) / sMid) / Z90;
-  const ramp = [0, 1, 2].map((i) => clip(cost.months_to_mature[i], ...R.ramp_limits_months)), equip = cost.startup.equipment?.[1] ?? 0;
+  const ramp = [0, 1, 2].map((i) => clip(cost.months_to_mature[i], ...R.ramp_limits_months)), equip = (cost.startup.equipment?.[1] ?? 0) * P.gear;
   const G = { need: new Float64Array(N), left: new Float64Array(N), rs: new Float64Array(N), start: new Float64Array(N), rent: new Float64Array(N), wage: new Float64Array(N), owed: new Float64Array(N) };
   let failed = 0, outOfMoney = 0, stillLosing = 0;
   const zs = U.normal[0], Y1 = U.normal[1], Y2 = U.normal[2], Y3 = U.normal[3], swing = R.yearly_luck;
@@ -164,10 +174,10 @@ export function assess({ type, site, sales, cost, building = null, settings = {}
   return {
     tries: N, failed, level, fit, needed: need, short: Math.max(0, need.mid - money), monthly_left: { low: q("left", 0.1), mid: q("left", 0.5), high: q("left", 0.9) }, rent_share: { low: q("rs", 0.1), high: q("rs", 0.9) }, break_even_sales: b,
     reasons: [...P.notes, ...why].slice(0, 3), assumed: [...assumed], startup_items: [...P.items, { name: "Deposit and rent before opening", low: Math.round(q("rent", 0.1) * (R.deposit_months[0] + q("open", 0.1))), mid: Math.round(mRent * (R.deposit_months[1] + q("open", 0.5))), high: Math.round(q("rent", 0.9) * (R.deposit_months[2] + q("open", 0.9))), status: "assumed" }],
-    match: P.match, blocked: P.blocked, ran_out: outOfMoney, losing_in_year_3: stillLosing, owed_if_closed: { low: q("owed", 0.1), high: q("owed", 0.9) }, hours_replaced: staff.replaced, monthly_rent: { low: q("rent", 0.1), mid: mRent, high: q("rent", 0.9) }, ask: P.ask, status: "not tested",
+    match: P.match, blocked: P.blocked, ran_out: outOfMoney, losing_in_year_3: stillLosing, owed_if_closed: { low: q("owed", 0.1), high: q("owed", 0.9) }, hours_replaced: staff.replaced, monthly_rent: { low: q("rent", 0.1), mid: mRent, high: q("rent", 0.9) }, ask: P.ask, cautions: P.cautions, status: "not tested",
   };
 }
-const unknown = (why) => ({ tries: N, failed: null, level: "unknown", fit: "unknown", needed: { low: 0, mid: 0, high: 0 }, short: 0, monthly_left: { low: 0, mid: 0, high: 0 }, rent_share: { low: 0, high: 0 }, break_even_sales: 0, reasons: [why], assumed: [], startup_items: [], match: "unknown", blocked: false, ask: [], status: "not tested" });
+const unknown = (why) => ({ tries: N, failed: null, level: "unknown", fit: "unknown", needed: { low: 0, mid: 0, high: 0 }, short: 0, monthly_left: { low: 0, mid: 0, high: 0 }, rent_share: { low: 0, high: 0 }, break_even_sales: 0, reasons: [why], assumed: [], startup_items: [], match: "unknown", blocked: false, ask: [], cautions: [], status: "not tested" });
 
 // All types at one place, safest first. allTypes: {key: {cost, sales}} or the `types` of site_scores.json with `sales` given as the fourth argument.
 // Order: allowed and affordable by share of failures, then money left; then over budget, by how much is missing; then not suited; then not allowed.

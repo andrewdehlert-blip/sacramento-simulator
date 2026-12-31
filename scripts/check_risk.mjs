@@ -54,13 +54,16 @@ const TESTS = {
   "rents where unknown": each((t, f) => { scale(t.market.core, f); scale(t.market.elsewhere, f); }), "extra charges on top of rent": each((t, f) => scale(t.market.extra, f)), "deposit": each((t, f) => { t.risk.deposit_months = t.risk.deposit_months.map((x) => x * f); }), "surprise repairs": each((t, f) => { t.risk.surprise_repairs_share_of_equipment = t.risk.surprise_repairs_share_of_equipment.map((x) => x * f); }),
 };
 const salesTimes = (f) => Object.fromEntries(Object.entries(D.sites).map(([id, s]) => [id, Object.fromEntries(Object.entries(s).map(([k, v]) => [k, { ...v, sales: v.sales.map((x) => Math.min(x * f, v.most_sales)) }]))]));
-const key = (x) => x.id + x.type, top0 = new Set(g0.slice(0, 15).map(key)), base1 = new Map(base.map(([s, r]) => [s.id, r[0].type]));
-const compare = (b) => { const g = good(b), top = new Set(g.slice(0, 15).map(key)); return { kept: [...top0].filter((x) => top.has(x)).length, pairs: g.length, first: b.filter(([s, r]) => base1.get(s.id) !== r[0].type).length, moved: b.reduce((a, [, r], i) => a + r.reduce((c, x) => c + Math.abs((x.failed ?? 0) - (base[i][1].find((q) => q.type === x.type).failed ?? 0)), 0), 0) / b.length / KEYS.length / 10 }; };
+// Storefronts only: on bare land every pair is far over budget whatever is changed.
+const shops = sites.filter((s) => s.kind === "storefront"), key = (x) => x.id + x.type, only = (b) => b.filter(([s]) => s.kind === "storefront"), b0 = only(base), base1 = new Map(b0.map(([s, r]) => [s.id, r[0].type]));
+const least = (b) => new Set(b.flatMap(([s, r]) => r.filter((x) => x.failed != null && !x.blocked && x.allowed !== "no").map((x) => ({ id: s.id, type: x.type, failed: x.failed, left: x.monthly_left.low }))).sort((x, y) => x.failed - y.failed || y.left - x.left).slice(0, 15).map(key)), top0 = least(b0);
+const run = (t = T, S = D.sites) => all(t, S, shops);
+const compare = (b) => ({ kept: [...least(b)].filter((x) => top0.has(x)).length, pairs: good(b).length, first: b.filter(([s, r]) => base1.get(s.id) !== r[0].type).length, moved: b.reduce((a, [, r], i) => a + r.reduce((c, x) => c + Math.abs((x.failed ?? 0) - (b0[i][1].find((q) => q.type === x.type).failed ?? 0)), 0), 0) / b.length / KEYS.length / 10 });
 const rows = [];
-for (const [name, fn] of Object.entries(TESTS)) rows.push([name, compare(all(fn(0.75))), compare(all(fn(1.25)))]);
-rows.push(["all sales (spending, visits, average sale)", compare(all(T, salesTimes(0.75))), compare(all(T, salesTimes(1.25)))]);
-if (has("data/model/score_vary.json")) { const v = {}; for (const x of read("data/model/score_vary.json")) (v[x.name] ||= {})[x.times] = compare(all(T, Object.fromEntries(Object.entries(x.sites).filter(([id]) => D.sites[id])))); for (const [n, r] of Object.entries(v)) if (r[0.75] && r[1.25]) rows.push([`demand: ${n}`, r[0.75], r[1.25]]); }
-const effect = (r) => (top0.size - r[1].kept) + (top0.size - r[2].kept) + r[1].first + r[2].first + (r[1].moved + r[2].moved) / 10;
+for (const [name, fn] of Object.entries(TESTS)) rows.push([name, compare(run(fn(0.75))), compare(run(fn(1.25)))]);
+rows.push(["all sales (spending, visits, average sale)", compare(run(T, salesTimes(0.75))), compare(run(T, salesTimes(1.25)))]);
+if (has("data/model/score_vary.json")) { const v = {}; for (const x of read("data/model/score_vary.json")) (v[x.name] ||= {})[x.times] = compare(run(T, Object.fromEntries(Object.entries(x.sites).filter(([id]) => D.sites[id])))); for (const [n, r] of Object.entries(v)) if (r[0.75] && r[1.25]) rows.push([`demand: ${n}`, r[0.75], r[1.25]]); }
+const effect = (r) => (top0.size - r[1].kept) + (top0.size - r[2].kept) + r[1].first + r[2].first + (Math.abs(r[1].pairs - g0.length) + Math.abs(r[2].pairs - g0.length)) / 2 + (r[1].moved + r[2].moved) / 10;
 rows.sort((x, y) => effect(y) - effect(x));
-console.log(`\nEach assumed figure 25% lower, then 25% higher. Best list = the ${top0.size} lowest-risk pairs that fit the money.\n${"".padEnd(46)} pairs kept in the best list | affordable low or medium pairs (now ${g0.length}) | sites with a new first choice (of ${sites.length}) | average move in failures, per 100`);
+console.log(`\nEach assumed figure 25% lower, then 25% higher. Storefronts only. Best list = the ${top0.size} pairs that fail least, whatever they cost.\n${"".padEnd(46)} pairs kept in the best list | affordable low or medium pairs (now ${g0.length}) | sites with a new first choice (of ${shops.length}) | average move in failures, per 100`);
 for (const [n, a, b] of rows) console.log(`${n.padEnd(46)} ${a.kept} / ${b.kept}`.padEnd(62) + `${a.pairs} / ${b.pairs}`.padEnd(16) + `${a.first} / ${b.first}`.padEnd(14) + `${a.moved.toFixed(1)} / ${b.moved.toFixed(1)}`);
