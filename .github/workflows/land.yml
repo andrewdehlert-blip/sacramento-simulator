@@ -30,15 +30,13 @@ jobs:
           git fetch -q --depth 1 origin inputs-cache
           mkdir -p data/inputs
           git archive FETCH_HEAD | tar -x -C data/inputs
+      - uses: actions/cache@v4
+        with:
+          path: data/raw
+          key: land-${{ github.run_id }}
+          restore-keys: land-
       - name: Read the lists and join them by lot
         run: python -u scripts/get_land.py
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: land-work
-          path: data/raw/land_*
-          if-no-files-found: ignore
-          retention-days: 3
       - name: Save the results
         run: |
           git config user.name "github-actions[bot]"
