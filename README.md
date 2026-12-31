@@ -15,3 +15,7 @@ An interactive, open-data simulator of the City of Sacramento that models hourly
 ## Data & Licensing
 
 This project uses free, public data sources (U.S. Census ACS & LEHD LODES, City of Sacramento Open Data, OpenStreetMap, SacRT, and BLS Consumer Expenditure data). All results shown by the simulator are estimates, not financial advice.
+
+## Status
+
+Under construction. See [PROGRESS.md](./PROGRESS.md) for what is done, what is next and what failed.
