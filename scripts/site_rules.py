@@ -282,19 +282,20 @@ def fill(path):
         return
     d = json.loads(path.read_text(encoding="utf-8"))
     rows = d.get("lots") or d.get("spaces")
+    urls = {}
     for x in rows:
         x["allowed"] = allowed(x["base"], x["zone"], x["overlays"], x["spd"], x["lon"], x["lat"], x["sqft"], x["kind"], x.get("shape"))
         if x["kind"] == "land":
             x["min_building_sqft"] = math.ceil(.4 * x["sqft"] / 10) * 10 if "Central City" in (x["spd"] or "") and x["base"] in MIN_FAR else None
-            if not x["core"]:  # keep the file small: one address per lot, not eleven
-                x["rules_url"] = collections.Counter(v["url"] for v in x["allowed"].values()).most_common(1)[0][0]
+            if not x["core"]:  # keep the file small: the code's address is kept once per zone, in zone_urls
+                urls[x["base"]] = collections.Counter(v["url"] for v in x["allowed"].values()).most_common(1)[0][0]
                 x["allowed"] = {t: dict(s=v["s"], why=v["why"]) for t, v in x["allowed"].items()}
                 x["shape"] = [[[round(a, 5), round(b, 5)] for a, b in r] for r in x["shape"]]
-                for k in ("min_building_sqft", "case_opened", "parking", "doubtful"):
+                for k in ("min_building_sqft", "case_opened", "parking", "doubtful", "news"):
                     if not x.get(k):
                         x.pop(k, None)
     if "lots" in d:
-        d["min_building_rule"] = MIN_FAR_NOTE
+        d["min_building_rule"], d["zone_urls"] = MIN_FAR_NOTE, urls
     d["rules_checked"] = research("zoning_rules")["meta"]["checked"]
     path.write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(path.relative_to(ROOT), len(rows), "rows,", round(path.stat().st_size / 1e6, 2), "MB")

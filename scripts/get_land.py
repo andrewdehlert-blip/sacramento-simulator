@@ -153,20 +153,28 @@ def parcels_at():
 
 
 now_at = cached("successors", parcels_at)
-numbered = {apn(r["APN"]) for r in prog["rows"] if re.match(r"\d+ +\w", r["ADDRESS"] or "")} | {apn(r["APN"]) for r in t17["rows"] if re.match(r"\d+ +\w", r["Address"] or "")}
-bare = sorted(set(apns) - numbered)
+def city_addresses():
+    """Street addresses the city has given to each lot. Apartment numbers on an empty lot mean something is planned or built."""
+    out = collections.defaultdict(lambda: [None, 0])
+    for i in range(0, len(apns), 100):
+        r = S.post(f"{CITY_ORG}/All_Addresses/FeatureServer/2/query", timeout=300, data=dict(f="json", where="APN_NODASH IN (" + ",".join(f"'{a}'" for a in apns[i:i + 100]) + ")", outFields="FULLADDRESS,APN_NODASH", returnGeometry="false"))
+        r.raise_for_status()
+        j = r.json()
+        if "error" in j:
+            raise RuntimeError(str(j["error"])[:200])
+        if j.get("exceededTransferLimit"):
+            log("address list cut short for lots", i, "to", i + 100)
+        for f in j["features"]:
+            f, o = f["attributes"], out[f["attributes"]["APN_NODASH"]]
+            street = re.sub(r"\s*(#|\b(APT|STE|UNIT|BLDG|SUITE)\b).*", "", (f["FULLADDRESS"] or "").upper()).strip()
+            if re.match(r"\d+[A-Z]? +\w", street) and (o[0] is None or len(street) < len(o[0])):
+                o[0] = street
+            o[1] += street != (f["FULLADDRESS"] or "").upper().strip()
+    log("lots with a city address", len(out), "with apartment or unit numbers", sum(o[1] > 0 for o in out.values()))
+    return out
 
 
-def spare_addresses():
-    """Street addresses for lots whose lists give no house number."""
-    r = S.post(f"{CITY_ORG}/All_Addresses/FeatureServer/2/query", timeout=300, data=dict(f="json", where="APN_NODASH IN (" + ",".join(f"'{a}'" for a in bare) + ")", outFields="FULLADDRESS,APN_NODASH", returnGeometry="false"))
-    r.raise_for_status()
-    j = r.json()
-    log("lots without a house number", len(bare), "addresses found", len(j.get("features", [])), j.get("error"))
-    return {f["attributes"]["APN_NODASH"]: f["attributes"]["FULLADDRESS"] for f in j.get("features", []) if f["attributes"]["FULLADDRESS"]}
-
-
-spare = cached("spare", spare_addresses)
+given = cached("given", city_addresses)
 boxes = [p.buffer(5) for p in (poly(r["_g"]) for r in prog["rows"] + inv["rows"] + view["rows"]) if p is not None]
 osm = cached("osm", osm_shapes(boxes))
 permits = {s: cached(s, layer(s, "Sub_Type,Category,Current_Status,Status_Date,Parcel_No", False, "Sub_Type LIKE '%New%' OR Sub_Type LIKE '%emol%' OR Sub_Type LIKE '%Wreck%'")) for s in ("BldgPermitIssued_Archive", "BldgPermitIssued_CurrentYear", "BldgPermitApplied_Archive", "BldgPermitApplied_CurrentYear")}
@@ -195,6 +203,19 @@ def zone_group(b):
     return "shops" if any(w in name for w in ("Commercial", "Business District", "Shopping")) else "mixed" if any(w in name for w in ("Mixed Use", "Office", "Employment")) else "other"
 
 
+# Projects reported on Downtown and Midtown lots, found by a web search on 2026-12-31. The city's permit list does not show a project until a building permit is asked for. No owners' names.
+N = lambda text, date, url: dict(text=text, date=date, url=url)
+BLOCK800 = N("Part of a planned block of about 200 homes with shops; approvals were reported expired in 2022. Ask the city.", "2024-05", "https://turtoncre.com/news_item/redefining-the-core-downtown-sacramento/")
+SOUTH = N("A 227-home building with shops was reported approved for 905 to 925 S St.", "2024-05", "https://turtoncre.com/news_item/r-street-corridor-construction-projects/")
+NEWS = {
+    "00201660130000": N("A five-story building with 60 homes and a small shop was proposed here.", "2026-05", "https://sfyimby.com/2026/05/renderings-revealed-for-1401-h-street-in-mansion-flats-sacramento.html"),
+    "00901540230000": N("A building with 41 homes and shops was proposed here.", "2025-10", "https://sfyimby.com/2025/10/plans-increase-for-2131-16th-street-richmond-grove-sacramento.html"),
+    "00900710220000": SOUTH, "00900710180000": SOUTH, "00600980290000": BLOCK800, "00600980280000": BLOCK800,
+    "00602940230000": N("A building with 104 homes and a shop went to the city council, with a change of zone from OB to C-2.", "2021-06", "https://sacramento.granicus.com/MetaViewer.php?clip_id=4965&meta_id=632188&view_id=22"),
+    "00601410430000": N("The empty block at 301 Capitol Mall was sold in April 2024, with no plans announced then.", "2024-04", "https://www.sacbee.com/news/local/article287326580.html"),
+    "00301540250000": N("Once a gas station. It was offered for sale as a shop site and is reported sold in 2025, so it may not be on the market.", "2025", "https://property.compstak.com/2827-F-Street-Sacramento/p/3482435"),
+    "00200750160000": N("A building with 24 homes is listed as proposed here.", "2026-01", "https://sacramentobacon.com/wp-content/uploads/2026/01/Downtown-Sacramento-MultiFamily-Submarket-Q4-2025.pdf"),
+}
 ABBR = {"STREET": "ST", "AVENUE": "AVE", "AV": "AVE", "BOULEVARD": "BLVD", "DRIVE": "DR", "ROAD": "RD", "LANE": "LN", "COURT": "CT", "PLACE": "PL", "PARKWAY": "PKWY", "HIGHWAY": "HWY", "CIRCLE": "CIR", "ALLEY": "ALY",
         "NORTH": "N", "SOUTH": "S", "EAST": "E", "WEST": "W"}
 FIX = {"St", "Ave", "Blvd", "Dr", "Rd", "Ln", "Ct", "Pl", "Pkwy", "Hwy", "Cir", "Aly", "Way"}
@@ -273,7 +294,7 @@ for a in sorted(apns, key=lambda a: (not V[a], a)):
     lon, lat = pt.x / MX, pt.y / MY
     hood = next((n for n, h in hoods if h is not None and h.contains(pt)), None)
     core = hood in core_names
-    ads = [nice(x) for x in ((p or {}).get("ADDRESS"), (t or {}).get("Address"), f"{iv['STREET_NBR'] or ''} {iv['STREET_NAM'] or ''}" if iv else None, spare.get(a))]
+    ads = [nice(x) for x in ((p or {}).get("ADDRESS"), (t or {}).get("Address"), f"{iv['STREET_NBR'] or ''} {iv['STREET_NAM'] or ''}" if iv else None, given.get(a, [None])[0])]
     address = next((x for x in ads if x and re.match(r"\d+[a-z]? +\w", x)), next((x for x in ads if x and re.search("[A-Za-z]", x)), None))
     # today's zone: the viewer's "old" field, checked against the city's zoning map
     hits = [(zshape[i][1].intersection(g).area, zshape[i][0]) for i in ztree.query(g, predicate="intersects")]
@@ -395,6 +416,12 @@ for a in sorted(apns, key=lambda a: (not V[a], a)):
     elif pend > str(TODAY.year - 4):
         doubt = True
         note.append(f"Someone has asked the city to build here ({pend[:4]}); it may not be for sale or rent")
+    if given.get(a, [None, 0])[1] >= 3:
+        doubt = True
+        note.append(f"The city has given this lot {given[a][1]} apartment or unit numbers, so a building is planned or already up; check in person")
+    known = NEWS.get(a)
+    if known:
+        doubt = True
     keys = {addr_key(x) for x in ads} - {None}
     uses = [u for q in keys for u in lic.get(q, []) if len(apn_at[q]) <= 1]
     if uses:
@@ -412,12 +439,12 @@ for a in sorted(apns, key=lambda a: (not V[a], a)):
         say("same ground as another lot on the list")
         continue
     seen_shape[k] = a
-    s = g.simplify(1.0)
+    s = g.simplify(1.0 if core else 2.0)
     rings = [q.exterior for q in (s.geoms if hasattr(s, "geoms") else [s]) if hasattr(q, "exterior") and q.area > 20]
     lots.append(dict(id="L" + a, kind="land", core=core, lon=round(lon, 6), lat=round(lat, 6), shape=[[[round(x / MX, 6), round(y / MY, 6)] for x, y in r.coords] for r in rings],
                      address=address, neighborhood=hood, sqft=sqft, zone=zone, base=base, group=zone_group(base), overlays=zmap.get("OVERLAY"), spd=(zmap.get("SPDNAME") or "").strip() or None,
                      may_change=nb if nb and eb and nb != eb else None, listed_in=(["Vacant Lot Program"] if p else []) + (["2024 vacant parcel inventory"] if ivac else []),
-                     dates=([prog["date"]] if p else []) + ([inv["date"]] if ivac else []), case_opened=opened, parking=bool(share(park) > .4), doubtful=doubt, note=". ".join(note) + "." if note else None, allowed={}))
+                     dates=([prog["date"]] if p else []) + ([inv["date"]] if ivac else []), case_opened=opened, parking=bool(share(park) > .4), doubtful=doubt, news=known, note=". ".join(note) + "." if note else None, allowed={}))
     kept.append((lots[-1], g))
 
 # ---------------------------------------------------------------- save
