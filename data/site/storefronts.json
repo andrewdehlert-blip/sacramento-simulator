@@ -12,7 +12,7 @@
    "name": "City of Sacramento address points",
    "date": "2026-12-31",
    "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/All_Addresses/FeatureServer/2",
-   "rows": 8437,
+   "rows": 8864,
    "status": "measured"
   },
   {
@@ -31,6 +31,7 @@
   }
  ],
  "counts": {
+  "in a housing zone on the City map": 1,
   "located: city address point": 57,
   "listing: confirmed": 46,
   "in Downtown and Midtown": 24,
@@ -423,7 +424,7 @@
    "listing": "confirmed",
    "seen": "2026-12-31",
    "url": "https://muellercommercial.com/properties/3956-j-st-sacramento-ca-95819/",
-   "note": "retail/office/medical, laid out as offices; rent read as monthly, confirm",
+   "note": "retail/office/medical, laid out as offices; rent read as monthly, confirm; the City map shows a housing zone (R-1) here, confirm the use with the City",
    "zone": "R-1",
    "base": "R-1",
    "overlays": null,
@@ -1491,7 +1492,7 @@
    "spot": "P38",
    "address": "SW corner Arena Blvd and E Commerce Way",
    "suite": null,
-   "neighborhood": "RP - Sports Complex",
+   "neighborhood": "Natomas",
    "sqft": 62186,
    "rent": null,
    "extra": null,
@@ -1551,7 +1552,7 @@
    "spot": "P40",
    "address": "SW corner Folsom Blvd and 65th Street",
    "suite": "103",
-   "neighborhood": "CSUS",
+   "neighborhood": "East Sacramento",
    "sqft": 1273,
    "rent": null,
    "extra": null,
