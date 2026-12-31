@@ -23,7 +23,7 @@ import osmium
 import pandas as pd
 import shapefile
 
-from common import arc, download, get, log, newest, write_json
+from common import S, arc, download, log, newest, write_json
 
 OUT = pathlib.Path("data/inputs")
 OUT.mkdir(parents=True, exist_ok=True)
@@ -50,6 +50,67 @@ rows, u, d = arc("TrafficCount")
 source("City of Sacramento Traffic Counts", "Checking foot and car traffic", u, d, len(rows), CITY)
 write_json(OUT / "traffic_counts.json", [dict(f["attributes"], lon=(f.get("geometry") or {}).get("x"), lat=(f.get("geometry") or {}).get("y"),
                                               paths=(f.get("geometry") or {}).get("paths")) for f in rows])
+
+# ---------------------------------------------------------------- transit
+p, d = download("https://apps.sacrt.com/gtfs/srtd/google_transit.zip")
+z = zipfile.ZipFile(p)
+
+
+def table(n):
+    if n not in z.namelist():
+        return []
+    return [{(k or "").strip(): (v or "").strip() for k, v in r.items() if isinstance(v, str)} for r in csv.DictReader(io.TextIOWrapper(z.open(n), "utf-8-sig"))]
+
+
+cal, cd = table("calendar.txt"), table("calendar_dates.txt")
+DAYS = "monday tuesday wednesday thursday friday saturday sunday".split()
+
+
+def running(day):
+    s, k = day.strftime("%Y%m%d"), DAYS[day.weekday()]
+    on = {c["service_id"] for c in cal if c[k] == "1" and c["start_date"] <= s <= c["end_date"]}
+    for c in cd:
+        if c["date"] == s:
+            (on.add if c["exception_type"] == "1" else on.discard)(c["service_id"])
+    return on
+
+
+trips, routes = table("trips.txt"), {r["route_id"]: r for r in table("routes.txt")}
+starts = [c["start_date"] for c in cal] + [c["date"] for c in cd]
+lo, hi = (dt.datetime.strptime(f(starts + [c["end_date"] for c in cal]), "%Y%m%d").date() for f in (min, max))
+per = collections.Counter(t["service_id"] for t in trips)
+
+
+def pick(wd):
+    """The most ordinary such day in the timetable: the middle one by number of trips."""
+    c = [(sum(per[s] for s in running(x)), x) for x in (lo + dt.timedelta(i) for i in range((hi - lo).days + 1)) if x.weekday() == wd]
+    c = sorted(x for x in c if x[0])
+    if not c:
+        log("timetable files", z.namelist(), "calendar", cal[:3], "dates", cd[:3], "services in trips", per.most_common(5), "span", lo, hi)
+    return c[len(c) // 2][1]
+
+
+dates = dict(weekday=pick(2), saturday=pick(5))
+rail = {r for r, x in routes.items() if x["route_type"] in ("0", "1", "2")}
+day_of = {k: running(v) for k, v in dates.items()}
+trip = {t["trip_id"]: t for t in trips}
+dep = {k: collections.defaultdict(lambda: [0] * 24) for k in dates}
+railstops = set()
+nst = 0
+for st in table("stop_times.txt"):
+    nst += 1
+    t = trip[st["trip_id"]]
+    if t["route_id"] in rail:
+        railstops.add(st["stop_id"])
+    if st["departure_time"]:
+        h = int(st["departure_time"].split(":")[0]) % 24
+        for k, on in day_of.items():
+            if t["service_id"] in on:
+                dep[k][st["stop_id"]][h] += 1
+stops = [dict(name=s["stop_name"], lon=float(s["stop_lon"]), lat=float(s["stop_lat"]), rail=s["stop_id"] in railstops,
+              weekday=dep["weekday"].get(s["stop_id"]), saturday=dep["saturday"].get(s["stop_id"])) for s in table("stops.txt")]
+write_json(OUT / "transit.json", dict(dates={k: str(v) for k, v in dates.items()}, stops=[s for s in stops if s["weekday"] or s["saturday"]]))
+source("SacRT timetable", f"Bus and light rail stops; an ordinary Wednesday ({dates['weekday']}) and Saturday ({dates['saturday']})", "https://apps.sacrt.com/gtfs/srtd/google_transit.zip", f"runs {lo} to {hi}", nst, "SacRT open data terms")
 
 # ---------------------------------------------------------------- OpenStreetMap
 osm_urls = ["https://download.geofabrik.de/north-america/us/california/norcal-latest.osm.pbf", "https://download.bbbike.org/osm/bbbike/Sacramento/Sacramento.osm.pbf"]
@@ -157,9 +218,22 @@ ACS = "https://www2.census.gov/programs-surveys/acs/summary_file/{y}/table-based
 TABLES = dict(b01001="Age and sex", b19001="Household income", b11016="Household size", b25044="Cars and renting", b23025="Who works",
               b08301="How people get to work", b08302="When people leave for work", b14007="Who is in school", b26001="People in group housing", b19013="Middle household income")
 census = {}
+
+
+def published(y):
+    """True only if every table is out for that year, so that all figures describe the same people."""
+    for t in TABLES:
+        r = S.head(ACS.format(y=y) % t, timeout=60, allow_redirects=True)
+        if r.status_code != 200:
+            log("ACS", y, t, "HTTP", r.status_code)
+            return False
+    return True
+
+
+ACS_YEAR = next(y for y in YEARS if published(y))
 for t, what in TABLES.items():
     try:
-        p, y, d, u = newest(ACS % t, YEARS)
+        p, y, d, u = newest(ACS % t, [ACS_YEAR])
     except Exception as e:
         log("MISSING", t, e)
         continue
@@ -215,63 +289,6 @@ far = od[(od.h < 0) & (od.w >= 0)].groupby(["hc", "w"], as_index=False)[["n", "a
 near = od[od.h >= 0]
 jobs.update(od=near[["h", "w", "n", "a", "b", "c"]].to_numpy(np.int32), far=far.to_numpy(np.int32))
 np.savez_compressed(OUT / "jobs.npz", **jobs)
-
-# ---------------------------------------------------------------- transit
-p, d = download("https://apps.sacrt.com/gtfs/srtd/google_transit.zip")
-z = zipfile.ZipFile(p)
-
-
-def table(n):
-    return list(csv.DictReader(io.TextIOWrapper(z.open(n), "utf-8-sig"))) if n in z.namelist() else []
-
-
-cal, cd = table("calendar.txt"), table("calendar_dates.txt")
-DAYS = "monday tuesday wednesday thursday friday saturday sunday".split()
-
-
-def running(day):
-    s, k = day.strftime("%Y%m%d"), DAYS[day.weekday()]
-    on = {c["service_id"] for c in cal if c[k] == "1" and c["start_date"] <= s <= c["end_date"]}
-    for c in cd:
-        if c["date"] == s:
-            (on.add if c["exception_type"] == "1" else on.discard)(c["service_id"])
-    return on
-
-
-trips, routes = table("trips.txt"), {r["route_id"]: r for r in table("routes.txt")}
-starts = [c["start_date"] for c in cal] + [c["date"] for c in cd]
-lo, hi = (dt.datetime.strptime(f(starts + [c["end_date"] for c in cal]), "%Y%m%d").date() for f in (min, max))
-per = collections.Counter(t["service_id"] for t in trips)
-
-
-def pick(wd):
-    """The most ordinary such day in the timetable: the middle one by number of trips."""
-    c = [(sum(per[s] for s in running(x)), x) for x in (lo + dt.timedelta(i) for i in range((hi - lo).days + 1)) if x.weekday() == wd]
-    c = sorted(x for x in c if x[0])
-    return c[len(c) // 2][1]
-
-
-dates = dict(weekday=pick(2), saturday=pick(5))
-rail = {r for r, x in routes.items() if x["route_type"] in ("0", "1", "2")}
-day_of = {k: running(v) for k, v in dates.items()}
-trip = {t["trip_id"]: t for t in trips}
-dep = {k: collections.defaultdict(lambda: [0] * 24) for k in dates}
-railstops = set()
-nst = 0
-for st in csv.DictReader(io.TextIOWrapper(z.open("stop_times.txt"), "utf-8-sig")):
-    nst += 1
-    t = trip[st["trip_id"]]
-    if t["route_id"] in rail:
-        railstops.add(st["stop_id"])
-    if st["departure_time"]:
-        h = int(st["departure_time"].split(":")[0]) % 24
-        for k, on in day_of.items():
-            if t["service_id"] in on:
-                dep[k][st["stop_id"]][h] += 1
-stops = [dict(name=s["stop_name"], lon=float(s["stop_lon"]), lat=float(s["stop_lat"]), rail=s["stop_id"] in railstops,
-              weekday=dep["weekday"].get(s["stop_id"]), saturday=dep["saturday"].get(s["stop_id"])) for s in table("stops.txt")]
-write_json(OUT / "transit.json", dict(dates={k: str(v) for k, v in dates.items()}, stops=[s for s in stops if s["weekday"] or s["saturday"]]))
-source("SacRT timetable", f"Bus and light rail stops; an ordinary Wednesday ({dates['weekday']}) and Saturday ({dates['saturday']})", "https://apps.sacrt.com/gtfs/srtd/google_transit.zip", f"runs {lo} to {hi}", nst, "SacRT open data terms")
 
 write_json(OUT / "sources.json", dict(read=dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), sources=SOURCES), indent=1)
 for f in sorted(OUT.iterdir()):
