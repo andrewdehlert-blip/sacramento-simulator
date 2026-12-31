@@ -254,7 +254,7 @@ def allowed(base, zone, overlays, spd, lon, lat, sqft, kind, shape=None):
         elif t in ("luxury_coffee", "budget_coffee") and base == "RMX":
             s, why = ("permit", "Over 6,400 sq ft needs a commission permit.") if n > 6400 else ("yes", "Allowed by right up to 6,400 sq ft.")
         elif t == "convenience_store" and st == "permitted":
-            why = "Allowed by right. Beer, wine or tobacco need their own permits."
+            why = "Allowed by right. Alcohol or tobacco need permits."
             if n > (125000 if base == "C-3" else 40000):
                 s, why = "permit", "A shop this large needs a use permit."
         elif t == "childcare" and st == "permitted":
@@ -268,9 +268,9 @@ def allowed(base, zone, overlays, spd, lon, lat, sqft, kind, shape=None):
         if "broadway" in low and t == "convenience_store" and s == "yes":
             why = "Allowed by right, but a small store here may not sell alcohol to go."
         if s == "yes" and unread:
-            s, why = "limited", f"The zone allows it; {unread} rules not read. Ask the city."
+            s, why = "limited", f"Zone allows it; {unread} rules not read. Ask the city."
         elif s == "yes" and t == "childcare" and "EA-" in over:
-            s, why = "limited", "The zone allows it; airport overlay rules not read. Ask the city."
+            s, why = "limited", "Zone allows it; airport overlay rules not read. Ask the city."
         put(s, why)
     return out
 

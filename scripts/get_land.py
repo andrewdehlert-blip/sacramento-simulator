@@ -420,6 +420,8 @@ for a in sorted(apns, key=lambda a: (not V[a], a)):
         doubt = True
         note.append(f"The city has given this lot {given[a][1]} apartment or unit numbers, so a building is planned or already up; check in person")
     known = NEWS.get(a)
+    if a == "00601410430000" and not (address or "").startswith("301 "):
+        address = "301 Capitol Mall"  # the city's list has only the number; the street is from the news story
     if known:
         doubt = True
     keys = {addr_key(x) for x in ads} - {None}
