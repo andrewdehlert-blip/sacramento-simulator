@@ -136,6 +136,23 @@ for n, l in (("program", prog), ("inventory", inv)):
 apns = sorted({apn(r["APN"]) for r in prog["rows"] + inv["rows"]} - {None})
 view = cached("viewer", by_lot("Public_Facing_Zoning_Viewer", "APN,PLNG_ACTION,BASEZN_NEW,ZONE_NEW,BASEZN_OLD,ZONE_OLD,OVERLAYS_OLD,SPD_OLD,PUD_OLD", apns, True))
 t17 = cached("title17", by_lot("Title_17_Amendments_to_Zoning_and_General_Plan", "APN,Address,Zone_Amendment,Existing_Base_Zone,Existing_Zone,New_Base_Zone,New_Zone", apns, False))
+gone = [r for r in prog["rows"] + inv["rows"] if apn(r["APN"]) in set(apns) - {apn(r["APN"]) for r in view["rows"]}]
+
+
+def parcels_at():
+    """Current lots standing where an old lot number was: the number changes when a lot is split or merged."""
+    pts = [[round(q.x / MX, 7), round(q.y / MY, 7)] for q in (poly(r["_g"]).representative_point() for r in gone)]
+    r = S.post(f"{CITY_ORG}/Public_Facing_Zoning_Viewer/FeatureServer/0/query", timeout=300, data=dict(f="json", geometry=json.dumps(dict(points=pts, spatialReference=dict(wkid=4326))), geometryType="esriGeometryMultipoint", inSR=4326, outSR=4326,
+               spatialRel="esriSpatialRelIntersects", returnGeometry="true", outFields="APN,BASEZN_OLD,ZONE_OLD"))
+    r.raise_for_status()
+    j = r.json()
+    if "error" in j:
+        raise RuntimeError(str(j["error"])[:200])
+    log("old lot numbers", len(pts), "current lots there", len(j["features"]))
+    return [dict(f["attributes"], _g=f["geometry"]["rings"]) for f in j["features"]]
+
+
+now_at = cached("successors", parcels_at)
 boxes = [p.buffer(5) for p in (poly(r["_g"]) for r in prog["rows"] + inv["rows"] + view["rows"]) if p is not None]
 osm = cached("osm", osm_shapes(boxes))
 permits = {s: cached(s, layer(s, "Sub_Type,Category,Current_Status,Status_Date,Parcel_No", False, "Sub_Type LIKE '%New%' OR Sub_Type LIKE '%emol%' OR Sub_Type LIKE '%Wreck%'")) for s in ("BldgPermitIssued_Archive", "BldgPermitIssued_CurrentYear", "BldgPermitApplied_Archive", "BldgPermitApplied_CurrentYear")}
@@ -223,7 +240,9 @@ for s, d in permits.items():
 DONE = ("Finaled", "Certificate of Occupancy", "Certificate of Compliance", "Temporary C of O")
 PENDING = ("Verify Wait", "Plan Check Wait", "Applied", "Process Wait", "Verify", "Plan Check Target", "Ready-to-Issue", "Processing")
 
-lots, out, mism = [], [], collections.Counter()
+nshape = [(apn(r["APN"]), poly(r["_g"])) for r in now_at]
+ntree = STRtree([g for _, g in nshape])
+lots, out, mism, kept = [], [], collections.Counter(), []
 drop = lambda a, why, core, z, ad: out.append(dict(apn=a, why=why, core=core, zone=z, address=ad))
 apn_at = collections.defaultdict(set)
 for a in apns:
@@ -231,7 +250,7 @@ for a in apns:
         if addr_key(ad):
             apn_at[addr_key(ad)].add(a)
 seen_shape = {}
-for a in apns:
+for a in sorted(apns, key=lambda a: (not V[a], a)):
     p, iv, v, t = (max(d[a], key=lambda r: r.get("CASE_NUMBER") or "") if d[a] else None for d in (P, I, V, T))
     ivac = iv is not None and iv["EXISTING_U"] == "Vacant"
     src = v or p or iv
@@ -241,13 +260,15 @@ for a in apns:
     hood = next((n for n, h in hoods if h is not None and h.contains(pt)), None)
     core = hood in core_names
     ads = [nice(x) for x in ((p or {}).get("ADDRESS"), (t or {}).get("Address"), f"{iv['STREET_NBR'] or ''} {iv['STREET_NAM'] or ''}" if iv else None)]
-    address = next((x for x in ads if x and x[0].isdigit()), next((x for x in ads if x), None))
+    address = next((x for x in ads if x and re.match(r"\d+[a-z]? +\w", x)), next((x for x in ads if x and re.search("[A-Za-z]", x)), None))
     # today's zone: the viewer's "old" field, checked against the city's zoning map
     hits = [(zshape[i][1].intersection(g).area, zshape[i][0]) for i in ztree.query(g, predicate="intersects")]
     hits.sort(key=lambda h: -h[0])
     zmap = hits[0][1] if hits else {}
     vb = BASE((v or {}).get("BASEZN_OLD"))
     zb = BASE((zmap.get("BASE_ZONE") or "").strip() or None)
+    if vb and re.match(re.escape((v or {}).get("BASEZN_OLD") or "-") + r"(?![A-Z0-9])|" + re.escape(vb), zmap.get("ZONE") or ""):
+        zb = vb  # the map's short zone field drops suffixes such as (S)
     note, doubt = [], False
     if vb == "MIXED" or not vb:
         base, zone = zb, zmap.get("ZONE")
@@ -255,7 +276,7 @@ for a in apns:
             note.append(f"The lot lies in more than one zone ({v['ZONE_OLD']}); the largest part is used here")
     else:
         base, zone = vb, v["ZONE_OLD"]
-        same = zb == vb or (zb or "")[:2] == "EC" == vb[:2]
+        same = zb == vb or (zb or "")[:2] == "EC" == vb[:2] or (zb == "RE" and vb[:2] == "RE")
         mism["same" if same else f"viewer {vb}, zoning map {zb}"] += 1
         if not same:
             tb = BASE((t or {}).get("Existing_Base_Zone"))
@@ -279,8 +300,11 @@ for a in apns:
     m = re.match(r"(\d\d)-", (p or {}).get("CASE_NUMBER") or "")
     opened = 2000 + int(m[1]) if m and 5 <= int(m[1]) <= TODAY.year - 2000 else None
     since = max([f"{opened}-07-01" if opened else ""] + [inv["date"] if ivac else ""])  # last time a person at the city is known to have called it empty
-    demo = max((x[0] for x in built[a] if x[1] == "Demolition" and x[2] in DONE), default="")
-    new = [x for x in built[a] if x[1] == "New Building"]
+    # the same ground under its current lot number, if the number has changed
+    heir = next((nshape[i] for i in ntree.query(pt, predicate="intersects")), None) if not v else None
+    history = built[a] + (built[heir[0]] if heir and heir[0] != a else [])
+    demo = max((x[0] for x in history if x[1] == "Demolition" and x[2] in DONE), default="")
+    new = [x for x in history if x[1] == "New Building"]
     done = max((x[0] for x in new if x[2] in DONE), default="")
     if done > max(demo, f"{opened}-12-31" if opened else "", inv["date"] if ivac else ""):
         say("new building finished since it was listed (city permit)")
@@ -362,11 +386,17 @@ for a in apns:
     if uses:
         doubt = True
         note.append("An active business licence uses this address (" + ", ".join(sorted(set(uses))[:2]) + "); it may be in use")
-    if not v:
-        note.append("The lot number is not on the city's current zoning map, so the lot may have been split or merged")
+    if not v and not (heir and heir[1].intersection(g).area / heir[1].union(g).area > .9):
+        note.append("The city has since redrawn this lot" + (f"; it is now part of a lot of {round(heir[1].area * 10.76391):,} sq ft" if heir and heir[1].area > g.area * 1.1 else "") + ". Check the current outline")
+        doubt = True
     if p and not ivac and iv is not None:
         note.append("The city's 2024 inventory marked it as not vacant")
     nb, eb = BASE((t or {}).get("New_Base_Zone")), BASE((t or {}).get("Existing_Base_Zone"))
+    twin = next((l for l, h in kept if h.intersects(g) and h.intersection(g).area > .6 * min(h.area, g.area)), None)
+    if twin:
+        twin["note"] = ((twin["note"] or "") + " An older lot number covers the same ground.").strip()
+        say("same ground as another lot on the list")
+        continue
     seen_shape[k] = a
     s = g.simplify(1.0)
     rings = [q.exterior for q in (s.geoms if hasattr(s, "geoms") else [s]) if hasattr(q, "exterior") and q.area > 20]
@@ -374,6 +404,7 @@ for a in apns:
                      address=address, neighborhood=hood, sqft=sqft, zone=zone, base=base, group=zone_group(base), overlays=zmap.get("OVERLAY"), spd=(zmap.get("SPDNAME") or "").strip() or None,
                      may_change=nb if nb and eb and nb != eb else None, listed_in=(["Vacant Lot Program"] if p else []) + (["2024 vacant parcel inventory"] if ivac else []),
                      dates=([prog["date"]] if p else []) + ([inv["date"]] if ivac else []), case_opened=opened, parking=bool(share(park) > .4), doubtful=doubt, note=". ".join(note) + "." if note else None, allowed={}))
+    kept.append((lots[-1], g))
 
 # ---------------------------------------------------------------- save
 log("zone check", mism.most_common(25))
@@ -386,10 +417,26 @@ for c in (True, False):
 log("core by neighborhood", collections.Counter(l["neighborhood"] for l in lots if l["core"]))
 log("notes", collections.Counter(re.sub(r"\d+|\(.*?\)", "", n) for l in lots for n in (l["note"] or "").split(". ")).most_common(30))
 write_json("data/source_tests/land_dropped.json", dict(made=TODAY.isoformat(), about="Lots on the city's lists that were left out, and why", counts=collections.Counter(o["why"] for o in out), core=[o for o in out if o["core"]]))
-write_json("data/source_tests/land_all.json", lots)
+GROUPS = {b: dict(group=zone_group(b), name=(rules.get("EC" if b.startswith("EC-") else b) or {}).get("_zone", {}).get("name", b), lots=n) for b, n in collections.Counter(l["base"] for l in lots if l["base"]).most_common()}
+keep = [l for l in lots if l["core"] or l["group"] != "other"]
+write_json("data/site/land.json", dict(made=TODAY.isoformat(), about="Bare land on the city's own lists, less lots that show a building or a use. Being on a list does not mean a lot is for sale or for rent.",
+    sources=[dict(name="City Vacant Lot Program (open cases, updated nightly)", date=prog["date"], url=prog["url"], rows=len(prog["rows"])),
+             dict(name="City vacant parcel inventory", date=inv["date"], url=inv["url"], rows=len(inv["rows"])),
+             dict(name="City zoning by lot (today's zones are the fields marked OLD)", date=view["date"], url=view["url"], rows=len(view["rows"])),
+             dict(name="City zoning map, second check", date=zoning["date"], url=zoning["url"], rows=len(zoning["rows"])),
+             dict(name="Proposed new zones, not law; council hearing planned for 2027-03-16", date=t17["date"], url=t17["url"], rows=len(t17["rows"])),
+             dict(name="City building permits since 2016", date=permits["BldgPermitIssued_CurrentYear"]["date"], url=permits["BldgPermitIssued_CurrentYear"]["url"], rows=sum(len(d["rows"]) for d in permits.values())),
+             dict(name="OpenStreetMap buildings, parking and parks (c) OpenStreetMap contributors, ODbL", date=osm["date"], url=osm["url"], rows=len(osm["rows"]))],
+    groups=GROUPS, group_note="shops = commercial zones. mixed = mixed-use, office and employment zones where a shop can go in. other = homes, industry, hospitals and zones whose rules were not read. Some industrial zones also allow shops, but are meant for industry.",
+    left_out=collections.Counter(o["why"] for o in out), left_out_core=collections.Counter(o["why"] for o in out if o["core"]), other_lots_outside_core=len(lots) - len(keep), lots=sorted(keep, key=lambda l: (not l["core"], l["id"]))))
+log("land.json", len(keep), "lots", round(pathlib.Path("data/site/land.json").stat().st_size / 1e6, 2), "MB")
 rr = {i: collections.Counter((r["LRT_DIST"], r["CATEGORY"], r["FREEWAY"]) for r in d["rows"]).most_common(12) for i, d in rail_rules.items()}
 log("rail rules", rr)
 write_json("data/source_tests/land_districts.json", dict(source=districts["url"], date=districts["date"], streetcar_date=streetcar["date"],
     districts=[dict(name=r["SPD_NAME"], rings=[[[round(x, 5), round(y, 5)] for x, y in np.array(q.exterior.coords) / (MX, MY)] for q in (lambda s: s.geoms if hasattr(s, "geoms") else [s])(poly(r["_g"]).simplify(3)) if hasattr(q, "exterior")]) for r in districts["rows"]],
     streetcar=[[[round(x, 5), round(y, 5)] for x, y in l] for r in streetcar["rows"] for l in r["_g"]]))
 write_json("data/source_tests/land_rail_check.json", {i: [[apn(r["APN"]), r["LRT_DIST"], r["CATEGORY"], r["FREEWAY"], r["SIX_LANES"]] for r in d["rows"]] for i, d in rail_rules.items()})
+text = pathlib.Path("data/site/land.json").read_text()
+bad = [w for w in ("owner", "@", "phone", "COMMENTS", "CREATED_US", "LAST_EDITE", "PUBLICLY_O") if w.lower() in text.lower()]
+log("personal fields in the file:", bad or "none")
+assert not bad
