@@ -17,6 +17,8 @@ A new session should read this file, `CLAUDE.md`, then the owner's prompt.
 - Whole city simulated, at the owner's request after seeing the draft: 559,507 people against 559,507 in the Census for the same block groups, and 37,285 street pieces. `data/site/streets.json` now stores each street's daily total plus one of 96 typical day shapes (moves about 8% of foot traffic and 3% of cars into a neighboring hour).
 - People only add a stop on foot within 0.6 km, and an open lot within 170 m of a place counts as its own parking. Without these two rules, suburban roads came out busier on foot than Downtown.
 
+- How strongly a place draws people now follows Census jobs, not only the shops mapped in OpenStreetMap (`job_pull` in `scripts/simulate.py`).
+
 ## Waiting for the owner
 - FIRST STOP: the owner has seen the first draft and asked for the other streets (done). Scoring has not been approved yet.
 
@@ -28,6 +30,8 @@ A new session should read this file, `CLAUDE.md`, then the owner's prompt.
 - Downloaded inputs (`inputs-cache`) and full model results (`model-cache`) keep only the latest copy. Git history covers the page data and the spaces list. A dated weekly copy of the two caches needs the owner's OK (it changes how the refresh works).
 - The register has no car wash category, and a "FITNESS/PERSONAL TRAINER" licence may be a trainer, not a gym.
 - Foot traffic can't be tuned or tested: 35 of 25,164 city counts recorded anyone on foot, all 2013 to 2015. The page says "untested".
+- On the same 51 Downtown and Midtown streets, the citywide run has about 24% fewer cars than the first draft (rank correlation 0.86 against 0.89). Correct car totals against counts matched by location, using part of them and testing on the rest, before scoring car-based types.
+- Two Claude sessions work on this project (this one builds, another practices the Monday refresh). Pull before saving.
 - Simulated cars rank streets well against the city's counts (0.74 over 257 streets citywide; 0.89 in Downtown and Midtown) but total about a third of them. Many counts are old. Needs work before drive-up coffee and car washes are scored.
 - Many of the city's jobs (see `checks` in `data/site/meta.json`) belong to people recorded as living outside the five-county region. The simulation leaves them out (assumed). Revisit with the car totals.
 - Visitors to the city rest on assumed outing rates.

@@ -572,10 +572,25 @@ def work_day(day, who, kind, inc, bg, at, sector, mode, home, hxy):
     return t
 
 
+def job_pull():
+    """How big a draw each place is. The Census jobs of every block are handed to the places nearest to it, so that districts
+    where the map lists few shops still pull the right number of people."""
+    big = np.zeros(len(PXY))
+    b_ = mb[BIN[mb]]
+    for p in PUR:
+        k_ = np.flatnonzero(PWHY == p)
+        d, i = cKDTree(PXY[k_]).query(BXY[b_], k=min(6, len(k_)))
+        w_ = PWT[k_][i] * np.exp(-d / 150) + 1e-9
+        np.add.at(big, k_[i].ravel(), (mass[b_][:, None] * w_ / w_.sum(1, keepdims=True)).ravel())
+        big[k_] = big[k_] / big[k_].sum() + .15 * PWT[k_] / PWT[k_].sum()
+    return big
+
+
+PBIG = job_pull()
 FARP = []  # from each block group to every shop or service in the area, by travel time
 for p in PUR:
     d_ = dist(BGXY, PXY) * 1.3 + .25
-    FARP.append(cdf(np.where(PWHY == p, PWT, 0)[None] * np.exp(-(d_ / kmh(d_) * 60) / SET["drive_to_outing_minutes"]) + 1e-15 * (PWHY == p)))
+    FARP.append(cdf(np.where(PWHY == p, PBIG, 0)[None] * np.exp(-(d_ / kmh(d_) * 60) / SET["drive_to_outing_minutes"]) + 1e-15 * (PWHY == p)))
 
 
 def visitors(day):
@@ -593,7 +608,7 @@ def visitors(day):
     dest = np.empty(n, int)
     for i, p in enumerate(PUR):  # near neighbours lean to near places; others choose across the area
         k = np.flatnonzero(pur == i)
-        c = cdf(np.where(PWHY == p, PWT, 0)[None] * np.exp(-dist(BGXY, PXY) * 1.3 / 8) + 1e-12 * (PWHY == p))
+        c = FARP[i]
         dest[k] = o_pt + draw_rows(c, bg[k])
     km = np.hypot(*(BGXY[bg] - LXY[dest]).T) / 1000
     mode = pick_mode(km, bg, np.ones(n), 1.0)
