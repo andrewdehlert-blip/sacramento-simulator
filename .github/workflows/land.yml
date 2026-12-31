@@ -33,6 +33,7 @@ jobs:
       - name: Read the lists and join them by lot
         run: python -u scripts/get_land.py
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: land-work
           path: data/raw/land_*

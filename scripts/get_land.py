@@ -16,7 +16,7 @@ from shapely import STRtree, make_valid
 from shapely.geometry import LineString, Point, Polygon, shape
 from shapely.ops import unary_union
 
-from common import CITY_ORG, RAW, arc, download, get, log, write_json
+from common import CITY_ORG, RAW, S, arc, download, get, log, write_json
 
 TODAY = dt.date.today()
 MX, MY = 111320 * np.cos(np.radians(38.57)), 110990  # meters in a degree here
@@ -51,14 +51,16 @@ def layer(service, fields, geometry=True, where="1=1"):
     return go
 
 
-def by_lot(service, fields, apns, geometry, lid=0, size=110):
+def by_lot(service, fields, apns, geometry, lid=0, size=400):
     """Rows of a very large layer, for our lots only."""
     def go():
         u, out = f"{CITY_ORG}/{service}/FeatureServer/{lid}", []
         ed = (get(u, params={"f": "json"}).json().get("editingInfo") or {}).get("dataLastEditDate")
         for i in range(0, len(apns), size):
             w = "APN IN (" + ",".join(f"'{a}'" for a in apns[i:i + size]) + ")"
-            j = get(u + "/query", params={"where": w, "outFields": fields, "returnGeometry": str(geometry).lower(), "outSR": 4326, "f": "json"}).json()
+            r = S.post(u + "/query", data={"where": w, "outFields": fields, "returnGeometry": str(geometry).lower(), "outSR": 4326, "f": "json"}, timeout=300)  # a long list of lots does not fit in an address
+            r.raise_for_status()
+            j = r.json()
             if "error" in j or j.get("exceededTransferLimit"):
                 raise RuntimeError(f"{service}: {str(j.get('error', 'cut short'))[:200]}")
             for f in j["features"]:
