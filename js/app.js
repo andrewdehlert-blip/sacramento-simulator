@@ -182,7 +182,7 @@ async function start() {
   const [a, b, c, d] = await Promise.all(["meta.json", "streets.json", "people_weekday.json", "people_saturday.json"].map(load));
   meta = a; streets = b.streets;
   for (const [day, f] of [["weekday", c], ["saturday", d]]) { people[day] = decode(f); people[day].standsFor = f.stands_for; }
-  M = await createMap({ meta, streets, onNote: note, onStreet: (id) => { S.street = id; M.pick(id); renderStreet(); if (id != null && innerWidth <= 720) openPanel(true); } });
+  M = await createMap({ meta, streets, onNote: note, onStreet: (id) => { S.street = id; M.pick(id); renderStreet(); if (id != null) { openPanel(true); $("street").scrollIntoView({ block: "nearest" }); } } });
   $("built").textContent = `Data gathered ${meta.built}. Bus and light rail times are for ${meta.transit_dates.weekday} and ${meta.transit_dates.saturday}.`;
   renderWho(); $("shade-note").textContent = NOTES.foot;
   chooser("shade", "shade", () => { $("shade-note").textContent = NOTES[S.shade]; $("key").hidden = S.shade === "none"; });
