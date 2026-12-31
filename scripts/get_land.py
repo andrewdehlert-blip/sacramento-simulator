@@ -153,6 +153,20 @@ def parcels_at():
 
 
 now_at = cached("successors", parcels_at)
+numbered = {apn(r["APN"]) for r in prog["rows"] if re.match(r"\d+ +\w", r["ADDRESS"] or "")} | {apn(r["APN"]) for r in t17["rows"] if re.match(r"\d+ +\w", r["Address"] or "")}
+bare = sorted(set(apns) - numbered)
+
+
+def spare_addresses():
+    """Street addresses for lots whose lists give no house number."""
+    r = S.post(f"{CITY_ORG}/All_Addresses/FeatureServer/2/query", timeout=300, data=dict(f="json", where="APN_NODASH IN (" + ",".join(f"'{a}'" for a in bare) + ")", outFields="FULLADDRESS,APN_NODASH", returnGeometry="false"))
+    r.raise_for_status()
+    j = r.json()
+    log("lots without a house number", len(bare), "addresses found", len(j.get("features", [])), j.get("error"))
+    return {f["attributes"]["APN_NODASH"]: f["attributes"]["FULLADDRESS"] for f in j.get("features", []) if f["attributes"]["FULLADDRESS"]}
+
+
+spare = cached("spare", spare_addresses)
 boxes = [p.buffer(5) for p in (poly(r["_g"]) for r in prog["rows"] + inv["rows"] + view["rows"]) if p is not None]
 osm = cached("osm", osm_shapes(boxes))
 permits = {s: cached(s, layer(s, "Sub_Type,Category,Current_Status,Status_Date,Parcel_No", False, "Sub_Type LIKE '%New%' OR Sub_Type LIKE '%emol%' OR Sub_Type LIKE '%Wreck%'")) for s in ("BldgPermitIssued_Archive", "BldgPermitIssued_CurrentYear", "BldgPermitApplied_Archive", "BldgPermitApplied_CurrentYear")}
@@ -259,7 +273,7 @@ for a in sorted(apns, key=lambda a: (not V[a], a)):
     lon, lat = pt.x / MX, pt.y / MY
     hood = next((n for n, h in hoods if h is not None and h.contains(pt)), None)
     core = hood in core_names
-    ads = [nice(x) for x in ((p or {}).get("ADDRESS"), (t or {}).get("Address"), f"{iv['STREET_NBR'] or ''} {iv['STREET_NAM'] or ''}" if iv else None)]
+    ads = [nice(x) for x in ((p or {}).get("ADDRESS"), (t or {}).get("Address"), f"{iv['STREET_NBR'] or ''} {iv['STREET_NAM'] or ''}" if iv else None, spare.get(a))]
     address = next((x for x in ads if x and re.match(r"\d+[a-z]? +\w", x)), next((x for x in ads if x and re.search("[A-Za-z]", x)), None))
     # today's zone: the viewer's "old" field, checked against the city's zoning map
     hits = [(zshape[i][1].intersection(g).area, zshape[i][0]) for i in ztree.query(g, predicate="intersects")]
@@ -417,6 +431,10 @@ for c in (True, False):
 log("core by neighborhood", collections.Counter(l["neighborhood"] for l in lots if l["core"]))
 log("notes", collections.Counter(re.sub(r"\d+|\(.*?\)", "", n) for l in lots for n in (l["note"] or "").split(". ")).most_common(30))
 write_json("data/source_tests/land_dropped.json", dict(made=TODAY.isoformat(), about="Lots on the city's lists that were left out, and why", counts=collections.Counter(o["why"] for o in out), core=[o for o in out if o["core"]]))
+try:
+    osm_day = dt.datetime.strptime(osm["date"].strip(), "%d %b %Y").date().isoformat()
+except ValueError:
+    osm_day = osm["date"]
 GROUPS = {b: dict(group=zone_group(b), name=(rules.get("EC" if b.startswith("EC-") else b) or {}).get("_zone", {}).get("name", b), lots=n) for b, n in collections.Counter(l["base"] for l in lots if l["base"]).most_common()}
 keep = [l for l in lots if l["core"] or l["group"] != "other"]
 write_json("data/site/land.json", dict(made=TODAY.isoformat(), about="Bare land on the city's own lists, less lots that show a building or a use. Being on a list does not mean a lot is for sale or for rent.",
@@ -426,8 +444,8 @@ write_json("data/site/land.json", dict(made=TODAY.isoformat(), about="Bare land 
              dict(name="City zoning map, second check", date=zoning["date"], url=zoning["url"], rows=len(zoning["rows"])),
              dict(name="Proposed new zones, not law; council hearing planned for 2027-03-16", date=t17["date"], url=t17["url"], rows=len(t17["rows"])),
              dict(name="City building permits since 2016", date=permits["BldgPermitIssued_CurrentYear"]["date"], url=permits["BldgPermitIssued_CurrentYear"]["url"], rows=sum(len(d["rows"]) for d in permits.values())),
-             dict(name="OpenStreetMap buildings, parking and parks (c) OpenStreetMap contributors, ODbL", date=osm["date"], url=osm["url"], rows=len(osm["rows"]))],
-    groups=GROUPS, group_note="shops = commercial zones. mixed = mixed-use, office and employment zones where a shop can go in. other = homes, industry, hospitals and zones whose rules were not read. Some industrial zones also allow shops, but are meant for industry.",
+             dict(name="OpenStreetMap buildings, parking and parks (c) OpenStreetMap contributors, ODbL", date=osm_day, url=osm["url"], rows=len(osm["rows"]))],
+    groups=GROUPS, group_note="shops = commercial zones. mixed = mixed-use, office and employment zones where a shop can go in. other = homes, industry, hospitals and zones whose rules were not read. Some industrial zones also allow shops, but are meant for industry, and R-4 and R-5 allow small shops but are meant for homes.",
     left_out=collections.Counter(o["why"] for o in out), left_out_core=collections.Counter(o["why"] for o in out if o["core"]), other_lots_outside_core=len(lots) - len(keep), lots=sorted(keep, key=lambda l: (not l["core"], l["id"]))))
 log("land.json", len(keep), "lots", round(pathlib.Path("data/site/land.json").stat().st_size / 1e6, 2), "MB")
 rr = {i: collections.Counter((r["LRT_DIST"], r["CATEGORY"], r["FREEWAY"]) for r in d["rows"]).most_common(12) for i, d in rail_rules.items()}
