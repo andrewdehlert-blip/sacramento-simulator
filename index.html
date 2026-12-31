@@ -23,9 +23,33 @@
       <div class="seg" role="radiogroup" aria-label="Part of the city" id="view"><button role="radio" aria-checked="true" data-v="city">Whole city</button><button role="radio" aria-checked="false" data-v="core">Downtown and Midtown</button></div>
     </header>
 
-    <aside id="panel" aria-label="Watch">
+    <aside id="panel" aria-label="Details">
       <button id="panel-toggle" aria-expanded="true" aria-controls="panel-body">Watch</button>
+      <div id="tabs" class="seg" role="tablist"><button role="tab" aria-selected="true" aria-controls="watch" data-v="watch">Watch people</button><button role="tab" aria-selected="false" aria-controls="sites" data-v="sites">Spaces and lots</button></div>
       <div id="panel-body">
+        <div id="sites" role="tabpanel" hidden>
+          <p class="draft"><strong>Scores are not tested yet.</strong> Foot traffic is simulated and untested.</p>
+          <section aria-label="Show on the map">
+            <label class="switch"><input type="checkbox" id="sw-storefronts" checked><i></i><span>Empty storefronts</span><b id="n-storefronts"></b></label>
+            <label class="switch sub"><input type="checkbox" id="sw-buildout"><i></i><span>Include spaces that need a full build-out</span></label>
+            <label class="switch"><input type="checkbox" id="sw-land" checked><i></i><span>Bare land for shops or mixed use</span><b id="n-land"></b></label>
+            <label class="switch sub"><input type="checkbox" id="sw-other"><i></i><span>Include land zoned for other uses</span><b id="n-other"></b></label>
+          </section>
+          <section>
+            <label class="pick" for="site-type">Color every place by business</label>
+            <select id="site-type"><option value="">Don’t color</option></select>
+            <ul id="site-key" hidden></ul>
+          </section>
+          <section aria-label="Your limits, shown as an example">
+            <label class="slide" for="set-money"><span>Money I have</span><output id="out-money"></output></label><input id="set-money" type="range" min="25000" max="1000000" step="5000" value="150000">
+            <label class="slide" for="set-hours"><span>Hours I work</span><output id="out-hours"></output></label><input id="set-hours" type="range" min="0" max="60" step="5" value="20">
+            <label class="slide" for="set-pay"><span>Pay I need</span><output id="out-pay"></output></label><input id="set-pay" type="range" min="0" max="8000" step="250" value="0">
+          </section>
+          <section id="site-results" aria-live="polite"></section>
+          <p class="fine" id="lot-dates"></p>
+          <p class="fine">Estimates, not financial advice.</p>
+        </div>
+        <div id="watch" role="tabpanel">
         <section aria-labelledby="who-h">
           <h2 id="who-h">People in the area now</h2>
           <ul id="who"></ul>
@@ -40,6 +64,7 @@
           <p class="fine" id="shade-note"></p>
         </section>
         <section id="street" aria-live="polite"><p class="hint">Tap a street to see its day.</p></section>
+        </div>
         <p class="fine foot"><button id="about-open" class="link">How this works</button> <a href="sources.html">Sources and licenses</a></p>
       </div>
     </aside>

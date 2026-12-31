@@ -1,4 +1,7 @@
 import { createMap, scoreOf } from "./map.js";
+import { projector } from "./projector.js";
+import { middleDrag, tiltButton } from "./camera.js";
+import { createSites } from "./sites.js";
 import { decode, whereIs } from "./people.js";
 import { lightAt, SUNRISE, SUNSET } from "./light.js";
 
@@ -11,7 +14,7 @@ const KINDS = Object.keys(LABEL);
 const START = 240, END = 1680;
 const SPEEDS = [[.5, "½×", "slow"], [1, "1×", "normal"], [3, "3×", "fast"]];
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const S = { t: 420, day: "weekday", playing: !calm, speed: 1, shade: "foot", show: [true, true, true, true], street: null };
+const S = { tab: "watch", t: 420, day: "weekday", playing: !calm, speed: 1, shade: "foot", show: [true, true, true, true], street: null };
 let meta, streets, people = {}, M, dirty = true;
 
 const clockText = (t) => { const h = Math.floor(t / 60) % 24, m = Math.floor(t % 60); return `${h % 12 || 12}:${String(m).padStart(2, "0")} ${h < 12 ? "am" : "pm"}`; };
@@ -30,37 +33,19 @@ function resize() {
   canvas.width = innerWidth * d; canvas.height = innerHeight * d; ctx.setTransform(d, 0, 0, d, 0, 0);
   drawSky(); dirty = true;
 }
-/** Screen position from map position. A projective fit through the map's own corners is exact and much quicker than asking the map 2,000 times. */
-function projector() {
-  const m = M.map, c = m.getCenter(), at = (lon, lat) => m.project([lon, lat]);
-  const R = Math.PI / 180, X = (l) => (l + 180) / 360, Y = (l) => (1 - Math.asinh(Math.tan(l * R)) / Math.PI) / 2;
-  const s = .004 * 2 ** Math.max(0, 14 - m.getZoom()), src = [[c.lng - s, c.lat - s], [c.lng + s, c.lat - s], [c.lng + s, c.lat + s], [c.lng - s, c.lat + s]];
-  const ox = X(c.lng), oy = Y(c.lat), k = 1e5, A = [];
-  for (const [lon, lat] of src) {
-    const p = at(lon, lat), x = (X(lon) - ox) * k, y = (Y(lat) - oy) * k;
-    A.push([x, y, 1, 0, 0, 0, -p.x * x, -p.x * y, p.x], [0, 0, 0, x, y, 1, -p.y * x, -p.y * y, p.y]);
-  }
-  for (let i = 0; i < 8; i++) {
-    let b = i; for (let r = i + 1; r < 8; r++) if (Math.abs(A[r][i]) > Math.abs(A[b][i])) b = r;
-    [A[i], A[b]] = [A[b], A[i]];
-    for (let r = 0; r < 8; r++) if (r !== i) { const f = A[r][i] / A[i][i]; for (let q = i; q < 9; q++) A[r][q] -= f * A[i][q]; }
-  }
-  const h = A.map((r, i) => r[8] / r[i]);
-  return (x, y, o) => { x = (x - ox) * k; y = (y - oy) * k; const w = h[6] * x + h[7] * y + 1; o.sx = (h[0] * x + h[1] * y + h[2]) / w; o.sy = (h[3] * x + h[4] * y + h[5]) / w; };
-}
 function drawPeople(light) {
-  const W = innerWidth, H = innerHeight, P = projector(), z = M.map.getZoom(), dark = light.night > .5, col = dark ? COLORS : DAYCOLORS;
+  const W = innerWidth, H = innerHeight, P = projector(M.map), z = M.map.getZoom(), dark = light.night > .5, col = dark ? COLORS : DAYCOLORS;
   const r = Math.max(2.4, Math.min(6.5, 3.3 * 2 ** ((z - 14) * .5)));
   ctx.clearRect(0, 0, W, H);
   const still = [[], [], [], []], go = [[], [], [], []];
   for (const p of people[S.day]) {
     if (!S.show[p.kind] || !whereIs(p, S.t, out)) continue;
     P(out.x, out.y, out);
-    if (out.sx < -20 || out.sy < -20 || out.sx > W + 20 || out.sy > H + 20) continue;
+    if (!out.visible || out.sx < -20 || out.sy < -20 || out.sx > W + 20 || out.sy > H + 20) continue;
     if (!out.moving) { still[p.kind].push(out.sx, out.sy); continue; }
     const { sx, sy, mode } = out;
     let tx = sx, ty = sy;
-    if (whereIs(p, S.t - (mode === 0 ? 1.6 : .22), was) && was.moving) { P(was.x, was.y, was); tx = was.sx; ty = was.sy; }
+    if (whereIs(p, S.t - (mode === 0 ? 1.6 : .22), was) && was.moving) { P(was.x, was.y, was); if (was.visible) { tx = was.sx; ty = was.sy; } }
     go[p.kind].push(sx, sy, tx, ty, mode);
   }
   for (let k = 0; k < 4; k++) {
@@ -173,7 +158,7 @@ function frame(now) {
   if (dirty) {
     dirty = false;
     const light = M.light(S.t), hour = Math.floor(S.t / 60) % 24, night = light.night > .5, key = [S.day, hour, S.shade].join();
-    if (key !== lastHour || night !== lastNight) { M.shade(S.shade, S.day, hour, night); if (key !== lastHour) renderStreet(); lastHour = key; lastNight = night; }
+    if (key !== lastHour || night !== lastNight) { M.shade(S.shade, S.day, hour, night); if (key !== lastHour) renderStreet(); lastHour = key; lastNight = night; sites?.night(night); }
     drawPeople(light); drawHand(); updateWho();
     const s = clockText(S.t); if ($("time").textContent !== s) { $("time").textContent = s; $("scrub").value = S.t; $("scrub").setAttribute("aria-valuetext", s); }
   }
@@ -189,7 +174,7 @@ async function start() {
   meta = a; streets = b;
   const place = meta.area === "city" ? "city" : "area";
   $("who-h").textContent = `People in the ${place} now`;
-  M = await createMap({ meta, streets, onNote: note, onStreet: (id) => { S.street = id; M.pick(id); renderStreet(); if (id != null) { openPanel(true); $("street").scrollIntoView({ block: "nearest" }); } } });
+  M = await createMap({ meta, streets, onNote: note, onStreet: (id) => { if (S.tab === "sites") return sites?.pick(null); S.street = id; M.pick(id); renderStreet(); if (id != null) { openPanel(true); $("street").scrollIntoView({ block: "nearest" }); } } });
   $("built").textContent = `Data gathered ${meta.built}. Bus and light rail times are for ${meta.transit_dates.weekday} and ${meta.transit_dates.saturday}.`;
   renderWho(); $("shade-note").textContent = NOTES.foot;
   chooser("shade", "shade", () => { $("shade-note").textContent = NOTES[S.shade]; $("key").hidden = S.shade === "none"; });
@@ -209,10 +194,28 @@ async function start() {
   $("about-open").onclick = () => $("about").showModal();
   $("panel-toggle").onclick = () => openPanel($("panel-toggle").getAttribute("aria-expanded") !== "true");
   M.map.on("move", () => { dirty = true; }); addEventListener("resize", resize);
+  middleDrag(M.map); tiltButton(M.map);
+  $("tabs").onclick = (e) => { const b = e.target.closest("button"); if (b) openTab(b.dataset.v); };
   openPanel(innerWidth > 720); setPlaying(S.playing); resize();
   document.documentElement.dataset.ready = "1";
   document.fonts?.ready.then(drawSky);
   requestAnimationFrame((t) => { lastFrame = t; frame(t); });
+}
+let sites = null, loading = null;
+async function openTab(tab) {
+  S.tab = tab; openPanel(true);
+  [...$("tabs").children].forEach((q) => q.setAttribute("aria-selected", q.dataset.v === tab));
+  $("watch").hidden = tab !== "watch"; $("sites").hidden = tab !== "sites"; $("panel-toggle").textContent = tab === "watch" ? "Watch people" : "Spaces and lots";
+  canvas.classList.toggle("dim", tab === "sites");
+  if (tab === "sites" && !sites) {
+    try {
+      loading ??= Promise.all(["storefronts.json", "land.json", "site_scores.json"].map(load));
+      const [storefronts, land, scores] = await loading;
+      sites ??= createSites({ map: M.map, data: { storefronts, land, scores }, note });
+      M.fit("core"); [...$("view").children].forEach((q) => q.setAttribute("aria-checked", q.dataset.v === "core"));
+    } catch (e) { console.error(e); loading = null; return note("The lots didn’t load. Check your connection and try again."); }
+  }
+  sites?.open(S.tab === "sites"); lastNight = null; dirty = true;
 }
 function openPanel(on) { $("panel-toggle").setAttribute("aria-expanded", on); }
 start().catch((e) => { console.error(e); $("note").textContent = `The simulator could not start: ${e.message}. Reload the page to try again.`; $("note").hidden = false; });
