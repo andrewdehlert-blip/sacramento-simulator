@@ -10,6 +10,7 @@ notes-private.*
 
 # Large raw/intermediate data downloads
 data/raw/
+data/inputs/
 *.osm.pbf
 *.zip
 *.tar.gz

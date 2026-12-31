@@ -1,0 +1,8 @@
+requests
+numpy
+scipy
+pandas
+numba
+osmium
+pyshp
+shapely>=2
