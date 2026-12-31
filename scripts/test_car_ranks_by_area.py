@@ -15,7 +15,7 @@ def spearmanr(a, b):
     """Rank correlation (ties are rare here and broken by order)."""
     ra = np.argsort(np.argsort(a)); rb = np.argsort(np.argsort(b))
     return np.corrcoef(ra, rb)[0, 1], None
-S=json.load(open(sys.argv[1]))['streets']; T=json.load(open(sys.argv[2]))
+_J=json.load(open(sys.argv[1])); S=_J['streets']; T=json.load(open(sys.argv[2]))
 def norm(s):
     s=(s or '').upper().strip()
     s=re.sub(r'\b(STREET|ST|AVENUE|AVE|AV|BOULEVARD|BLVD|WAY|WY|MALL)\b','',s)
@@ -24,10 +24,10 @@ def norm(s):
 # simulated: per name, pieces with lon and daily cars
 pieces=defaultdict(list); lon16=[]
 for st in S:
-    name,shape,cars=st[0],st[2],st[5]
+    name,shape,cars=_J['names'][st[0]],st[2],st[7]  # compact format: st[7] is cars on a weekday
     if not name: continue
     lon=shape[0]/1e5; lat=shape[1]/1e5
-    n=norm(name); pieces[n].append((lon,lat,sum(cars) if isinstance(cars,list) else 0))
+    n=norm(name); pieces[n].append((lon,lat,cars if st[1]<=8 else 0))
     if n=='16': lon16.append(lon)
 L16=float(np.median(lon16)); print('16th St lon',round(L16,4))
 def num(x):

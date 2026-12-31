@@ -36,6 +36,8 @@ jobs:
           git archive FETCH_HEAD | tar x -C data/inputs
       - name: Create the people and move them
         run: python -u scripts/simulate.py
+        env:
+          SIM_AREA: city
       - name: Keep the full street-by-hour results on their own branch (latest copy only)
         run: |
           mkdir /tmp/model && cp data/model/* /tmp/model/

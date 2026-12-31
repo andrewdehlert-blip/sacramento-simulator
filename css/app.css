@@ -20,6 +20,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .draft { margin: 5px 0 0; font-size: 14px; color: var(--mist-2); line-height: 1.35; }
 .draft strong { color: var(--gold); font-weight: 650; }
 
+#view { margin-top: 9px; } #view button { font-size: 14px; padding: 4px 10px; }
+
 #panel { position: absolute; top: var(--gap); right: var(--gap); width: 304px; background: var(--river); border-radius: var(--r); max-height: calc(100% - 190px); display: flex; flex-direction: column; }
 #panel-toggle { display: none; }
 #panel-body { padding: 14px 16px 12px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #41636b transparent; }

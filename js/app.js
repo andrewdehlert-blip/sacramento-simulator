@@ -1,4 +1,4 @@
-import { createMap } from "./map.js";
+import { createMap, scoreOf } from "./map.js";
 import { decode, whereIs } from "./people.js";
 import { lightAt, SUNRISE, SUNSET } from "./light.js";
 
@@ -34,7 +34,7 @@ function resize() {
 function projector() {
   const m = M.map, c = m.getCenter(), at = (lon, lat) => m.project([lon, lat]);
   const R = Math.PI / 180, X = (l) => (l + 180) / 360, Y = (l) => (1 - Math.asinh(Math.tan(l * R)) / Math.PI) / 2;
-  const s = .004, src = [[c.lng - s, c.lat - s], [c.lng + s, c.lat - s], [c.lng + s, c.lat + s], [c.lng - s, c.lat + s]];
+  const s = .004 * 2 ** Math.max(0, 14 - m.getZoom()), src = [[c.lng - s, c.lat - s], [c.lng + s, c.lat - s], [c.lng + s, c.lat + s], [c.lng - s, c.lat + s]];
   const ox = X(c.lng), oy = Y(c.lat), k = 1e5, A = [];
   for (const [lon, lat] of src) {
     const p = at(lon, lat), x = (X(lon) - ox) * k, y = (Y(lat) - oy) * k;
@@ -130,7 +130,7 @@ function renderWho() {
 }
 function updateWho() { [...$("who").querySelectorAll("b")].forEach((b, i) => { const v = `about ${(Math.round(present(KINDS[i], S.t) / 100) * 100).toLocaleString("en-US")}`; if (b.textContent !== v) b.textContent = v; }); }
 const NOTES = {
-  foot: "Estimated and untested. 0 to 100: a street at 80 is busier on foot than 80% of all street-hours between 6 am and 10 pm.",
+  foot: "Estimated and untested. 0 to 100: a street at 80 is busier on foot than 80% of all street-hours in the city between 6 am and 10 pm.",
   car: "Estimated and untested. Totals run low, so use this only to compare streets.",
   none: "",
 };
@@ -143,10 +143,12 @@ function chooser(id, key, after) {
 function renderStreet() {
   const box = $("street");
   if (S.street == null) { box.innerHTML = '<p class="hint">Tap a street to see its day.</p>'; return; }
-  const [name, cls, , f1, f2, c1, c2, inc] = streets[S.street], sat = S.day === "saturday", car = S.shade === "car" && c1;
-  const v = car ? (sat ? c2 : c1) : (sat ? f2 : f1), h = Math.floor(S.t / 60) % 24, max = car ? Math.max(...v, 1) : 100, order = Array.from({ length: 24 }, (_, i) => (i + 4) % 24);
+  const row = streets.streets[S.street], name = streets.names[row[0]], cls = row[1], o = S.day === "saturday" ? 2 : 0, car = S.shade === "car" && cls <= 8;
+  const v = car ? streets.car_shapes[row[8 + o]].map((q) => q * row[7 + o]) : streets.foot_shapes[row[4 + o]].map((q) => scoreOf(streets.foot_index, q * row[3 + o]));
+  const inc = row[11] < 0 ? null : [row[11], row[12], Math.max(0, 100 - row[11] - row[12])];
+  const h = Math.floor(S.t / 60) % 24, max = car ? Math.max(...v, 1) : 100, order = Array.from({ length: 24 }, (_, i) => (i + 4) % 24);
   const peak = order.reduce((a, b) => (v[b] > v[a] ? b : a));
-  const busy = (x) => (x >= 90 ? "very busy" : x >= 70 ? "busy" : x >= 40 ? "steady" : x >= 15 ? "quiet" : "very quiet");
+  const busy = (x) => (x >= 95 ? "very busy" : x >= 80 ? "busy" : x >= 55 ? "steady" : x >= 30 ? "quiet" : "very quiet");
   const e = document.createElement("div");
   e.innerHTML = `<h2><span></span><button class="close">Clear</button></h2>
     <svg id="bars" viewBox="0 0 272 74" role="img" aria-label="${car ? "Cars" : "Foot traffic"} by hour, busiest at ${hourText(peak)}">${order.map((q, i) => `<rect class="bar${q === h ? " now" : ""}" x="${(i * 11.33 + 1).toFixed(1)}" width="9.3" y="${(56 - v[q] / max * 54).toFixed(1)}" height="${Math.max(1, v[q] / max * 54).toFixed(1)}"/>`).join("")}
@@ -178,15 +180,29 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 
+async function loadPeople(day) {
+  if (people[day]) return;
+  const f = await load(`people_${day}.json`), list = decode(f); list.standsFor = f.stands_for; people[day] = list;
+}
 async function start() {
-  const [a, b, c, d] = await Promise.all(["meta.json", "streets.json", "people_weekday.json", "people_saturday.json"].map(load));
-  meta = a; streets = b.streets;
-  for (const [day, f] of [["weekday", c], ["saturday", d]]) { people[day] = decode(f); people[day].standsFor = f.stands_for; }
+  const [a, b] = await Promise.all([load("meta.json"), load("streets.json"), loadPeople("weekday")]);
+  meta = a; streets = b;
+  const place = meta.area === "city" ? "city" : "area";
+  $("who-h").textContent = `People in the ${place} now`;
   M = await createMap({ meta, streets, onNote: note, onStreet: (id) => { S.street = id; M.pick(id); renderStreet(); if (id != null) { openPanel(true); $("street").scrollIntoView({ block: "nearest" }); } } });
   $("built").textContent = `Data gathered ${meta.built}. Bus and light rail times are for ${meta.transit_dates.weekday} and ${meta.transit_dates.saturday}.`;
   renderWho(); $("shade-note").textContent = NOTES.foot;
   chooser("shade", "shade", () => { $("shade-note").textContent = NOTES[S.shade]; $("key").hidden = S.shade === "none"; });
-  chooser("day", "day", () => { drawSky(); renderWho(); });
+  $("day").addEventListener("click", async (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    try { await loadPeople(b.dataset.v); } catch { return note("That day didn’t load. Check your connection and try again."); }
+    S.day = b.dataset.v; [...$("day").children].forEach((q) => q.setAttribute("aria-checked", q === b)); drawSky(); renderWho(); dirty = true;
+  });
+  $("view").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; [...$("view").children].forEach((q) => q.setAttribute("aria-checked", q === b)); M.fit(b.dataset.v); };
+  const c = meta.checks, k = c.cars_against_city_counts;
+  if (k) $("car-check").textContent = `Across ${k.streets} streets, busy ones mostly rank as busy in the city’s own counts (rank match ${k.rank_match}, where 1 is perfect), but the totals come out at about ${Math.round(k.share_of_counted_cars * 100)}% of them.`;
+  $("left-out").textContent = `about ${(Math.round(c.jobs_in_area_held_by_people_beyond_the_region / 100) * 100).toLocaleString("en-US")}`;
+  $("matched").textContent = `${c.simulated_people.toLocaleString("en-US")} simulated people against ${c.census_people.toLocaleString("en-US")} in the Census, for the same ${c.block_groups_simulated} block groups.`;
   $("play").onclick = () => setPlaying(!S.playing);
   $("scrub").oninput = (e) => { S.t = +e.target.value; setPlaying(false); dirty = true; };
   $("speed").onclick = () => { const i = (SPEEDS.findIndex((x) => x[0] === S.speed) + 1) % SPEEDS.length; S.speed = SPEEDS[i][0]; $("speed").textContent = SPEEDS[i][1]; $("speed").setAttribute("aria-label", `Speed: ${SPEEDS[i][2]}. Change speed`); };

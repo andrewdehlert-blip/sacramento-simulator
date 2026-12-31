@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Sacramento Simulator</title>
-  <meta name="description" content="Watch simulated people move through Downtown and Midtown Sacramento, hour by hour. First draft, not tested.">
+  <meta name="description" content="Watch simulated people move through Sacramento, hour by hour. First draft, not tested.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob: https://tiles.openfreemap.org; font-src 'self'; connect-src 'self' https://tiles.openfreemap.org; base-uri 'none'; form-action 'none'">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="preload" href="lib/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -14,12 +14,13 @@
 </head>
 <body>
   <main id="stage">
-    <div id="map" role="application" aria-label="Map of Downtown and Midtown Sacramento"></div>
+    <div id="map" role="application" aria-label="Map of Sacramento"></div>
     <canvas id="people" aria-hidden="true"></canvas>
 
     <header id="title">
       <h1>Sacramento, hour by hour</h1>
       <p class="draft"><strong>First draft, not tested.</strong> Simulated people, estimates only.</p>
+      <div class="seg" role="radiogroup" aria-label="Part of the city" id="view"><button role="radio" aria-checked="true" data-v="city">Whole city</button><button role="radio" aria-checked="false" data-v="core">Downtown and Midtown</button></div>
     </header>
 
     <aside id="panel" aria-label="Watch">
@@ -62,14 +63,15 @@
 
   <dialog id="about" aria-labelledby="about-h">
     <h2 id="about-h">How this works</h2>
-    <p>Every resident of Downtown and Midtown is created to match Census totals for their block group. Workers come from Census home-to-work records. Visitors are people from the rest of the region on an errand, a meal or a night out. Each one gets a day, and walks or drives along real streets.</p>
+    <p>Every resident of the city is created to match Census totals for their block group. Workers come from Census home-to-work records. Visitors are people from the rest of the region on an errand, a meal or a night out. Each one gets a day, and walks or drives along real streets.</p>
+    <p>The match so far: <span id="matched"></span></p>
     <p>The dots are a sample of 2,000 of them. Bright dots are moving. Faint dots are at home, at work or inside a shop.</p>
     <h3>What is not reliable yet</h3>
     <ul>
       <li><strong>Foot traffic is untested.</strong> Of the city’s 25,164 street counts, only 35 recorded anyone on foot, all from 2013 to 2015. That is too few and too old to check against.</li>
-      <li><strong>Cars run low.</strong> Streets rank much as they do in the city’s own counts, but the totals come out at about 40% of them. Compare streets with each other; don’t use the numbers.</li>
-      <li><strong>Habits are assumed.</strong> How often people go out, where they stop and how many work from home are our assumptions. Hotel guests, big events and people passing through from other regions are missing.</li>
-      <li><strong>Some workers are left out.</strong> Census records place about 33,700 of the area’s jobs with people who live outside the five-county region. We assume they don’t come in on an ordinary day.</li>
+      <li><strong>Cars run low.</strong> <span id="car-check"></span> Compare streets with each other; don’t use the numbers.</li>
+      <li><strong>Habits are assumed.</strong> How often people go out, where they stop and how many work from home are our assumptions. Streets near malls and big shops are the least certain. Hotel guests, big events and people passing through from other regions are missing.</li>
+      <li><strong>Some workers are left out.</strong> Census records place <span id="left-out">some</span> of the city’s jobs with people who live outside the five-county region. We assume they don’t come in on an ordinary day.</li>
       <li>Race and ethnicity are not used anywhere.</li>
     </ul>
     <p>All figures are estimates, not financial advice.</p>
