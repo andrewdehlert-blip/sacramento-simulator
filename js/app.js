@@ -110,13 +110,13 @@ function drawSky() {
     const x = (h * 60 - START) / (END - START) * W, day = lightAt(h * 60).night < .3;
     g.fillStyle = day ? "#12343b" : "#e9f3f1"; g.textAlign = "center"; g.fillText(hourText(h), x, 3);
   }
-  skyBase = g.getImageData(0, 0, c.width, c.height);
+  skyBase = document.createElement("canvas"); skyBase.width = c.width; skyBase.height = c.height; skyBase.getContext("2d").drawImage(c, 0, 0);
   drawHand();
 }
 function drawHand() {
   if (!skyBase) return;
   const c = $("sky-canvas"), g = c.getContext("2d"), W = c.clientWidth, H = c.clientHeight, x = (S.t - START) / (END - START) * W;
-  g.putImageData(skyBase, 0, 0);
+  g.drawImage(skyBase, 0, 0, W, H);
   g.fillStyle = "rgba(18,52,59,.9)"; g.fillRect(x - 2.5, 0, 5, H); g.fillStyle = "#fff"; g.fillRect(x - 1, 0, 2, H);
   const sun = S.t > SUNRISE && S.t < SUNSET;
   g.beginPath(); g.arc(Math.min(W - 9, Math.max(9, x)), H - 12, 7.5, 0, 6.283); g.fillStyle = sun ? "#ffd84d" : "#f3f6ff"; g.fill(); g.lineWidth = 2; g.strokeStyle = "#12343b"; g.stroke();

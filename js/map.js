@@ -57,7 +57,7 @@ export async function createMap({ meta, streets, onStreet, onNote }) {
   });
   map.addControl(new maplibregl.AttributionControl({ compact: innerWidth < 900 }), "bottom-right");
   map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "bottom-left");
-  await new Promise((ok) => map.once("load", ok));
+  await new Promise((ok) => map.once("style.load", ok)); // don't wait for every tile
 
   map.on("click", (e) => {
     const r = 10, f = map.queryRenderedFeatures([[e.point.x - r, e.point.y - r], [e.point.x + r, e.point.y + r]], { layers: ["own"] });
