@@ -1,9 +1,20 @@
+"""Model test: do simulated cars rank streets the same way as the city's counts,
+when Downtown and Midtown are judged separately?
+
+Usage: python scripts/test_car_ranks_by_area.py data/site/streets.json traffic_counts.json
+(traffic_counts.json is on the inputs-cache branch). Counts from 2010 on only.
+A street is split at 16th Street: cross streets 2nd to 16th are Downtown, 17th to 29th Midtown.
+Street names are matched by text, so this is a rough check, not the model's own fit.
+"""
 import json, re, sys
 from collections import defaultdict
 import numpy as np
-import numpy as _n
-def spearmanr(a,b):
-    ra=_n.argsort(_n.argsort(a));rb=_n.argsort(_n.argsort(b));return _n.corrcoef(ra,rb)[0,1],float("nan")
+
+
+def spearmanr(a, b):
+    """Rank correlation (ties are rare here and broken by order)."""
+    ra = np.argsort(np.argsort(a)); rb = np.argsort(np.argsort(b))
+    return np.corrcoef(ra, rb)[0, 1], None
 S=json.load(open(sys.argv[1]))['streets']; T=json.load(open(sys.argv[2]))
 def norm(s):
     s=(s or '').upper().strip()
@@ -45,6 +56,6 @@ for side in ['Downtown','Midtown','both']:
     if len(r)>=5:
         rho,p=spearmanr([x[2] for x in r],[x[3] for x in r])
         ratio=np.median([x[3]/x[2] for x in r])
-        print(f'{side}: {len(r)} street stretches, rank correlation {rho:.2f} (p={p:.3f}), median simulated/counted {ratio:.2f}')
+        print(f'{side}: {len(r)} street stretches, rank correlation {rho:.2f}, median simulated/counted {ratio:.2f}')
     else: print(side,len(r))
 for x in sorted(rows,key=lambda x:(x[1],-x[2])): print(x)
