@@ -1,5 +1,5 @@
 {
- "read":"2026-12-31 22:14 UTC",
+ "read":"2027-01-01 00:34 UTC",
  "sources":[
   {
    "name":"City of Sacramento boundary",
@@ -36,9 +36,9 @@
   {
    "name":"OpenStreetMap",
    "used_for":"Streets, shops, services, parking and schools",
-   "url":"https://download.geofabrik.de/north-america/us/california/norcal-latest.osm.pbf",
-   "date":"31 Dec 2026",
-   "rows":211054,
+   "url":"https://download.bbbike.org/osm/bbbike/Sacramento/Sacramento.osm.pbf",
+   "date":"26 Dec 2026",
+   "rows":200888,
    "licence":"Open Database License (ODbL), (c) OpenStreetMap contributors"
   },
   {
