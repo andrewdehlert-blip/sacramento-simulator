@@ -3,36 +3,50 @@
   "desk",
   "billboards",
   12,
-  "By Capital City Freeway\n8,800 cars this hour\nAbout 126,000 on a weekday"
+  "By Capital City Freeway\n6,800 cars this hour\nAbout 115,000 on a weekday"
  ],
  [
   "desk",
   [
-   "Luxury coffee shop: best fails 38%",
+   "Luxury coffee shop: best fails 30%",
    "Budget coffee shop: best fails 3%",
-   "Drive-up coffee: best fails 8%",
+   "Drive-up coffee: best fails 9%",
    "Gym: best fails 26%",
-   "Convenience store: best fails 11%",
+   "Convenience store: best fails 10%",
    "Laundromat: best fails 35%",
-   "Car wash: best fails 33%",
+   "Car wash: best fails 37%",
    "Salon or barber: best fails 38%",
    "Spa: best fails 18%",
    "Childcare: best fails 3%",
    "Tutoring: best fails 2%"
   ],
-  "1\n930 Alhambra Blvd, 150\n809 sq ft, East Sacramento\n\nLow risk\n\nFailures out of 100 runs (3 overall)\n\n0\nGood luck\n0\nNormal luck\n8\nBad luck\nRent\n$2,100 a month\nAsking rent with extra charges\nTo open\nAbout $142,000\n$110,000 to $173,000, estimated. With a 6 month reserve, about $216,000\nWeekday\n223 customers\n149 to 372, estimated\nSaturday\n228 customers\n152 to 380, estimated\nBreaks even\nMonth 3 after opening\nAs early as month 1. 2 of 100 runs never do\n\nLimited by zoning: Zone allows it; Alhambra Corridor district rules not read. Ask the city.\n\nWhy this score\nOpen the listing (seen 2026-12-31)"
+  "1\n930 Alhambra Blvd, 150\n809 sq ft, East Sacramento\n\nLow risk\n\nFailures out of 100 runs (3 overall)\n\n0\nGood luck\n0\nNormal luck\n9\nBad luck\nRent\n$2,100 a month\nAsking rent with extra charges\nTo open\nAbout $142,000\n$110,000 to $173,000, estimated. With a 6 month reserve, about $216,000\nWeekday\n231 customers\n154 to 386, estimated\nSaturday\n191 customers\n127 to 318, estimated\nBreaks even\nMonth 3 after opening\nAs early as month 1. 2 of 100 runs never do\n\nLimited by zoning: Zone allows it; Alhambra Corridor district rules not read. Ask the city.\n\nWhy this score\nOpen the listing (seen 2026-12-31)"
  ],
  [
   "desk",
-  "Why this score\n\nIt fails 3 times in 100 now. Here is how that changes if one assumption is 25% lower or 25% higher, with the rest left alone.\n\nAssumption\t25% lower\t25% higher\nPaid staff hours\nassumed\n\t2\t26\nCustomers and what they spend\nassumed\n\t14\t0\nCost of goods and supplies\nestimated\n\t0\t14\nMonthly bills besides rent and wages\nestimated\n\t2\t4\nFitting out the space\nassumed\n\t2\t3\nBiggest reasons it could fail\nSales could come in low: 1 chance in 10 of under $29,000 a month, and it needs $22,000\nWages are about $16,000 a month, even with you covering 20 hours a week\nSales take about 12 months to build up, and the bills start at once\n\nAssumed here: opening costs, cost of changing the last use, months to open, how sales build up, customers and spending habits, paid hours, what you owe after closing early."
+  "Why this score\n\nIt fails 3 times in 100 now. Here is how that changes if one assumption is 25% lower or 25% higher, with the rest left alone.\n\nAssumption\t25% lower\t25% higher\nPaid staff hours\nassumed\n\t2\t28\nCustomers and what they spend\nassumed\n\t16\t0\nCost of goods and supplies\nestimated\n\t0\t15\nMonthly bills besides rent and wages\nestimated\n\t2\t5\nFitting out the space\nassumed\n\t3\t4\nBiggest reasons it could fail\nSales could come in low: 1 chance in 10 of under $29,000 a month, and it needs $22,000\nWages are about $16,000 a month, even with you covering 20 hours a week\nSales take about 12 months to build up, and the bills start at once\n\nAssumed here: opening costs, cost of changing the last use, months to open, how sales build up, customers and spending habits, paid hours, what you owe after closing early."
  ],
  [
   "desk",
   "places",
   194,
-  "Our risk level matched what really happened for 7 of 22 shops (32%).",
+  "Our risk level matched what really happened for 8 of 22 shops (36%).",
   22,
   1280
+ ],
+ [
+  "desk",
+  "hosts",
+  [
+   "andrewdehlert-blip.github.io"
+  ],
+  "checks",
+  [
+   "The simulation is corrected with the city\u2019s counts and federal highway records. Checked at 441 places in neighborhoods kept out of the tuning, it comes to about 102% of the city\u2019s counts at the middle place, and 72% of places are within half to double the real number. In Downtown and Midtown it is about 109% at 75 places.",
+   "Only 10 intersections have counts we can use, from 2013 to 2017. At the middle one we show 61% of the people counted, and 65% of hours are within half to double. So real sidewalks are probably busier than shown.",
+   "8 of 22",
+   ""
+  ]
  ],
  [
   "desk",
@@ -43,36 +57,50 @@
   "phone",
   "billboards",
   12,
-  "By Capital City Freeway\n7,300 cars this hour\nAbout 126,000 on a weekday"
+  "By Capital City Freeway\n6,800 cars this hour\nAbout 115,000 on a weekday"
  ],
  [
   "phone",
   [
-   "Luxury coffee shop: best fails 38%",
+   "Luxury coffee shop: best fails 30%",
    "Budget coffee shop: best fails 3%",
-   "Drive-up coffee: best fails 8%",
+   "Drive-up coffee: best fails 9%",
    "Gym: best fails 26%",
-   "Convenience store: best fails 11%",
+   "Convenience store: best fails 10%",
    "Laundromat: best fails 35%",
-   "Car wash: best fails 33%",
+   "Car wash: best fails 37%",
    "Salon or barber: best fails 38%",
    "Spa: best fails 18%",
    "Childcare: best fails 3%",
    "Tutoring: best fails 2%"
   ],
-  "1\n930 Alhambra Blvd, 150\n809 sq ft, East Sacramento\n\nLow risk\n\nFailures out of 100 runs (3 overall)\n\n0\nGood luck\n0\nNormal luck\n8\nBad luck\nRent\n$2,100 a month\nAsking rent with extra charges\nTo open\nAbout $142,000\n$110,000 to $173,000, estimated. With a 6 month reserve, about $216,000\nWeekday\n223 customers\n149 to 372, estimated\nSaturday\n228 customers\n152 to 380, estimated\nBreaks even\nMonth 3 after opening\nAs early as month 1. 2 of 100 runs never do\n\nLimited by zoning: Zone allows it; Alhambra Corridor district rules not read. Ask the city.\n\nWhy this score\nOpen the listing (seen 2026-12-31)"
+  "1\n930 Alhambra Blvd, 150\n809 sq ft, East Sacramento\n\nLow risk\n\nFailures out of 100 runs (3 overall)\n\n0\nGood luck\n0\nNormal luck\n9\nBad luck\nRent\n$2,100 a month\nAsking rent with extra charges\nTo open\nAbout $142,000\n$110,000 to $173,000, estimated. With a 6 month reserve, about $216,000\nWeekday\n231 customers\n154 to 386, estimated\nSaturday\n191 customers\n127 to 318, estimated\nBreaks even\nMonth 3 after opening\nAs early as month 1. 2 of 100 runs never do\n\nLimited by zoning: Zone allows it; Alhambra Corridor district rules not read. Ask the city.\n\nWhy this score\nOpen the listing (seen 2026-12-31)"
  ],
  [
   "phone",
-  "Why this score\n\nIt fails 3 times in 100 now. Here is how that changes if one assumption is 25% lower or 25% higher, with the rest left alone.\n\nAssumption\t25% lower\t25% higher\nPaid staff hours\nassumed\n\t2\t26\nCustomers and what they spend\nassumed\n\t14\t0\nCost of goods and supplies\nestimated\n\t0\t14\nMonthly bills besides rent and wages\nestimated\n\t2\t4\nFitting out the space\nassumed\n\t2\t3\nBiggest reasons it could fail\nSales could come in low: 1 chance in 10 of under $29,000 a month, and it needs $22,000\nWages are about $16,000 a month, even with you covering 20 hours a week\nSales take about 12 months to build up, and the bills start at once\n\nAssumed here: opening costs, cost of changing the last use, months to open, how sales build up, customers and spending habits, paid hours, what you owe after closing early."
+  "Why this score\n\nIt fails 3 times in 100 now. Here is how that changes if one assumption is 25% lower or 25% higher, with the rest left alone.\n\nAssumption\t25% lower\t25% higher\nPaid staff hours\nassumed\n\t2\t28\nCustomers and what they spend\nassumed\n\t16\t0\nCost of goods and supplies\nestimated\n\t0\t15\nMonthly bills besides rent and wages\nestimated\n\t2\t5\nFitting out the space\nassumed\n\t3\t4\nBiggest reasons it could fail\nSales could come in low: 1 chance in 10 of under $29,000 a month, and it needs $22,000\nWages are about $16,000 a month, even with you covering 20 hours a week\nSales take about 12 months to build up, and the bills start at once\n\nAssumed here: opening costs, cost of changing the last use, months to open, how sales build up, customers and spending habits, paid hours, what you owe after closing early."
  ],
  [
   "phone",
   "places",
   194,
-  "Our risk level matched what really happened for 7 of 22 shops (32%).",
+  "Our risk level matched what really happened for 8 of 22 shops (36%).",
   22,
   390
+ ],
+ [
+  "phone",
+  "hosts",
+  [
+   "andrewdehlert-blip.github.io"
+  ],
+  "checks",
+  [
+   "The simulation is corrected with the city\u2019s counts and federal highway records. Checked at 441 places in neighborhoods kept out of the tuning, it comes to about 102% of the city\u2019s counts at the middle place, and 72% of places are within half to double the real number. In Downtown and Midtown it is about 109% at 75 places.",
+   "Only 10 intersections have counts we can use, from 2013 to 2017. At the middle one we show 61% of the people counted, and 65% of hours are within half to double. So real sidewalks are probably busier than shown.",
+   "8 of 22",
+   ""
+  ]
  ],
  [
   "phone",
