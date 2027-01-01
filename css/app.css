@@ -78,7 +78,7 @@ dialog form button { background: var(--river); color: var(--mist); border-radius
 .limits { margin-top: 12px; border-top: 1px solid var(--river-2); border-bottom: 1px solid var(--river-2); }
 .limits summary { display: flex; justify-content: space-between; gap: 10px; min-height: 42px; align-items: center; cursor: pointer; font-size: 15px; } .limits summary span { white-space: nowrap; } .limits summary b { font-weight: 600; text-align: right; font-size: 14px; } .limits summary::-webkit-details-marker { display: none; }
 .limits summary span::before { content: ""; display: inline-block; width: 7px; height: 7px; border: solid var(--mist); border-width: 2px 2px 0 0; transform: rotate(45deg); margin: 0 9px 1px 1px; } .limits[open] summary span::before { transform: rotate(135deg); }
-#tabs { margin: 12px 16px 0; display: flex; } #tabs button { flex: 1; padding: 5px 6px; } #tabs button[aria-selected="true"] { background: var(--mist); color: var(--river); font-weight: 600; }
+#tabs { margin: 12px 16px 0; display: flex; } #tabs button { flex: 1 1 auto; padding: 5px 4px; white-space: nowrap; font-size: 15px; } #tabs button[aria-selected="true"] { background: var(--mist); color: var(--river); font-weight: 600; }
 #panel-body [role="tabpanel"][hidden] { display: none; }
 #sites .draft { margin: 0 0 10px; }
 .switch { display: grid; grid-template-columns: 38px 1fr auto; gap: 10px; align-items: center; min-height: 36px; cursor: pointer; }
@@ -104,6 +104,20 @@ dialog form button { background: var(--river); color: var(--mist); border-radius
 .result .name { font-weight: 600; } .result .what { grid-column: 2; font-size: 14px; color: var(--mist-2); }
 .detail { padding: 2px 0 12px 23px; font-size: 15px; } .detail p { margin: 7px 0; } .detail ol { margin: 0; padding-left: 20px; } .warn { color: var(--gold); margin: 6px 0; font-size: 15px; }
 label.pick select { display: block; margin-top: 6px; }
+#best-type { width: 100%; min-height: 42px; border-radius: 8px; border: 0; padding: 0 10px; margin-bottom: 6px; background: var(--mist); color: var(--river); font: 600 16px Atkinson, sans-serif; }
+#best .switch.sub { padding-left: 0; } #best .draft { margin: 0 0 10px; }
+.cards { list-style: none; margin: 0; padding: 0; } .best { border-top: 1px solid var(--river-2); padding: 12px 0 14px; scroll-margin-top: 4px; }
+.best.on { box-shadow: -16px 0 0 var(--river-2), 16px 0 0 var(--river-2); background: var(--river-2); } .best.on .rank { background: var(--gold); }
+.best-head { display: grid; grid-template-columns: 28px 1fr; gap: 0 10px; align-items: center; width: 100%; min-height: 44px; text-align: left; } .best-head:hover .name { text-decoration: underline; }
+.best-head .name { font-weight: 650; font-size: 17px; line-height: 1.25; } .best-head .what { grid-column: 2; font-size: 14px; color: var(--mist-2); }
+.rank { width: 28px; height: 28px; border-radius: 6px; background: var(--mist); color: var(--river); font-weight: 700; display: grid; place-items: center; font-variant-numeric: tabular-nums; }
+.verdict { display: flex; gap: 8px; align-items: center; margin: 8px 0 0; font-weight: 600; font-size: 15px; }
+.luck-h { margin: 9px 0 5px; font-size: 14px; color: var(--mist-2); } .luck { display: grid; grid-template-columns: repeat(3, 1fr); }
+.luck div { border-left: 2px solid #41636b; padding-left: 9px; } .luck b { display: block; font: 650 22px/1.1 Bricolage, sans-serif; font-variant-numeric: tabular-nums; } .luck span { font-size: 14px; color: var(--mist-2); }
+.best .facts { margin: 11px 0 8px; gap: 6px 10px; } .best small { display: block; font-size: 14px; line-height: 1.3; color: var(--mist-2); font-weight: 400; }
+.best.on .facts dt, .best.on small, .best.on .what, .best.on .luck-h, .best.on .luck span, .best.on .fine { color: #c3d8d6; }
+.why summary { cursor: pointer; min-height: 36px; display: flex; align-items: center; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; } .why p { margin: 2px 0 8px; font-size: 15px; }
+.why table { width: 100%; border-collapse: collapse; font-size: 15px; } .why th, .why td { padding: 5px 0; vertical-align: top; text-align: right; font-variant-numeric: tabular-nums; } .why th:first-child { text-align: left; font-weight: 400; padding-right: 8px; } .why tr:first-child th { font-size: 14px; color: var(--mist-2); font-weight: 400; } .why tr + tr { border-top: 1px solid #41636b; } .why ul { margin: 0; padding-left: 18px; font-size: 15px; }
 #people.dim { opacity: .4; }
 
 .maplibregl-ctrl-bottom-right { bottom: 152px; } .maplibregl-ctrl-bottom-left { bottom: 152px; }

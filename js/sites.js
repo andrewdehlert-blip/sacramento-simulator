@@ -3,10 +3,10 @@ import { addSiteLayers } from "./site-layers.js";
 import { assess } from "./risk.js";
 
 const $ = (id) => document.getElementById(id);
-const money = (n) => (n < 0 ? "-" : "") + "$" + Math.abs(Math.round(n)).toLocaleString("en-US");
-const round = (n) => { const k = Math.abs(n) >= 20000 ? 1000 : Math.abs(n) >= 2000 ? 100 : Math.abs(n) >= 100 ? 10 : 1; return Math.round(n / k) * k; };
-const range = (a, b) => `${money(round(a))} to ${money(round(b))}`;
-const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+export const money = (n) => (n < 0 ? "-" : "") + "$" + Math.abs(Math.round(n)).toLocaleString("en-US");
+export const round = (n) => { const k = Math.abs(n) >= 20000 ? 1000 : Math.abs(n) >= 2000 ? 100 : Math.abs(n) >= 100 ? 10 : 1; return Math.round(n / k) * k; };
+export const range = (a, b) => `${money(round(a))} to ${money(round(b))}`;
+export const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 export const VERDICTS = {
   low: ["#17946b", "Low risk"], paper: ["#8fd0b5", "Looks good, can’t be tested"], medium: ["#e8a90c", "Medium risk"], high: ["#cf3f56", "High risk"],
   over: ["#8b7fa8", "Over budget"], no: ["#5d6d72", "Not allowed here"], unknown: ["#ffffff", "Can’t tell yet"],
@@ -19,7 +19,7 @@ export function createSites({ map, data, note }) {
   const all = [...storefronts.spaces, ...land.lots], byId = new Map(all.map((s) => [s.id, s]));
   const T = scores.types, KEYS = Object.keys(T);
   const S = { type: "", picked: null, open: null, same: [], storefronts: true, land: true, other: false, rest: false, money: 150000, hours: 20, pay: 0, buildOut: false };
-  let cache = new Map(), on = false;
+  let cache = new Map(), on = false, focus = null, told = null; // focus: the Best spaces tab shows only its ten, colored for its type
 
   // ---------------------------------------------------------------- testing
   function test(site, type) {
@@ -41,7 +41,7 @@ export function createSites({ map, data, note }) {
   const visible = (s) => (s.kind === "land" ? S.land && (S.other || s.group !== "other") : S.storefronts && shown(s));
 
   // ---------------------------------------------------------------- map
-  const layers = addSiteLayers(map, { storefronts: { ...storefronts, spaces: storefronts.spaces.filter((s) => s.lat != null) }, land, onPick: (id, ids) => { S.same = ids?.length > 1 ? ids : []; pick(id); } });
+  const layers = addSiteLayers(map, { storefronts: { ...storefronts, spaces: storefronts.spaces.filter((s) => s.lat != null) }, land, onPick: (id, ids) => { S.same = ids?.length > 1 ? ids : []; if (focus) return told?.(id); pick(id); } });
   map.addSource("near", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
   map.addLayer({ id: "near", type: "circle", source: "near", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 12, 3, 16, 7], "circle-color": ["match", ["get", "role"], "same", "#cf3f56", "#2a78c8"], "circle-stroke-color": "#fff", "circle-stroke-width": 1.5 } });
   map.addLayer({ id: "near-name", type: "symbol", source: "near", minzoom: 14.6, layout: { "text-field": ["get", "name"], "text-font": ["Noto Sans Regular"], "text-size": 12, "text-offset": [0, 1], "text-anchor": "top", "text-optional": true }, paint: { "text-color": ["match", ["get", "role"], "same", "#a3142c", "#0e4f92"], "text-halo-color": "#fff", "text-halo-width": 1.5 } });
@@ -52,10 +52,11 @@ export function createSites({ map, data, note }) {
     map.getSource("near").setData({ type: "FeatureCollection", features: f });
   }
   function paint() {
-    layers.only?.(new Set(spaces().filter(shown).map((q) => q.id))); layers.show("storefronts", on && S.storefronts); layers.show("land", on && S.land); layers.showOtherZoning(S.other);
-    const paint = (list) => (S.type ? Object.fromEntries(list.map((q) => [q.id, VERDICTS[test(q, S.type).verdict][0]])) : null);
+    layers.only?.(focus ? focus.ids : new Set(spaces().filter(shown).map((q) => q.id)), focus?.ranks); layers.show("storefronts", !!focus || (on && S.storefronts)); layers.show("land", !focus && on && S.land); layers.showOtherZoning(S.other);
+    const type = focus ? focus.type : S.type;
+    const paint = (list) => (type ? Object.fromEntries(list.map((q) => [q.id, VERDICTS[test(q, type).verdict][0]])) : null);
     layers.color("storefronts", paint(spaces())); layers.color("land", paint(land.lots));
-    layers.pick(on ? S.picked : null); showNear();
+    layers.pick(on || focus ? S.picked : null); showNear();
   }
 
   // ---------------------------------------------------------------- panel
@@ -141,11 +142,16 @@ export function createSites({ map, data, note }) {
       box.append(ul);
     } else box.append(el("p", "hint", "Click a storefront or a lot to rank all eleven businesses there. Or choose a business above to color every place by how well it fits."));
   }
+  /** How far to move a place from the middle of the screen, so the panel doesn't cover it. */
+  function clear() {
+    const p = $("panel").getBoundingClientRect(), t = $("title").getBoundingClientRect();
+    return innerWidth <= 720 ? [0, Math.round((t.bottom + Math.max(p.top, t.bottom + 60)) / 2 + 12 - innerHeight / 2)] : [-Math.round((innerWidth - p.left) / 2), 0];
+  }
   function pick(id, fly) {
     S.picked = id; if (!id) S.open = null; else if (S.type && !S.open) S.open = S.type;
     layers.pick(id); showNear(); render();
-    if (id && fly) { const s = byId.get(id); map.flyTo({ center: [s.lon, s.lat], zoom: Math.max(map.getZoom(), 16) }); }
-    if (id) $("panel-body").scrollTo({ top: $("site-results").offsetTop - 60 });
+    if (id && fly) { const s = byId.get(id); map.flyTo({ center: [s.lon, s.lat], zoom: Math.max(map.getZoom(), 16), offset: clear() }); }
+    if (id && !focus) $("panel-body").scrollTo({ top: $("site-results").offsetTop - 60 });
     return !!id;
   }
   let timer;
@@ -155,10 +161,10 @@ export function createSites({ map, data, note }) {
   $("site-type").append(...KEYS.map((k) => { const o = el("option", "", T[k].label); o.value = k; return o; }));
   $("site-type").onchange = (e) => { S.type = e.target.value; S.open = S.picked ? S.type || null : null; paint(); render(); };
   for (const [id, key] of [["sw-storefronts", "storefronts"], ["sw-land", "land"], ["sw-other", "other"], ["sw-buildout", "buildOut"], ["sw-rest", "rest"]]) $(id).onchange = (e) => { S[key] = e.target.checked; paint(); render(); };
-  const limits = () => { $("limits").textContent = `${money(S.money)}, ${S.hours} hours a week, ${S.pay ? `${money(S.pay)} pay` : "no pay"}`; };
+  const limitsText = () => `${money(S.money)}, ${S.hours} hours a week, ${S.pay ? `${money(S.pay)} pay` : "no pay"}`, limits = () => { $("limits").textContent = limitsText(); };
   limits();
   const say = { money: (v) => money(v), hours: (v) => `${v} a week`, pay: (v) => `${money(v)} a month` };
   for (const k of ["money", "hours", "pay"]) { const i = $(`set-${k}`), o = $(`out-${k}`); o.textContent = say[k](S[k]); i.oninput = () => { S[k] = +i.value; o.textContent = say[k](S[k]); limits(); retest(); }; }
   $("lot-dates").textContent = `Bare land from ${land.sources.filter((q) => /Vacant Lot|inventory/.test(q.name)).map((q) => `${q.name} (${q.date})`).join(", ")}. Neither city list says whether a lot is for sale.`;
-  return { open(yes) { on = yes; paint(); render(); }, night: (n) => layers.night?.(n), state: S, test, pick, get picked() { return S.picked; } };
+  return { where, limitsText, focus(f) { focus = f; if (f) S.open = null; paint(); }, onMapPick(f) { told = f; }, set(k, v) { S[k] = v; $({ rest: "sw-rest", buildOut: "sw-buildout" }[k]).checked = v; }, open(yes) { on = yes; paint(); render(); }, night: (n) => layers.night?.(n), state: S, test, pick, get picked() { return S.picked; } };
 }

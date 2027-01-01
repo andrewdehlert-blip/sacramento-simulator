@@ -25,8 +25,19 @@
 
     <aside id="panel" aria-label="Details">
       <button id="panel-toggle" aria-expanded="true" aria-controls="panel-body">Watch</button>
-      <div id="tabs" class="seg" role="tablist"><button role="tab" aria-selected="true" aria-controls="watch" data-v="watch">Watch people</button><button role="tab" aria-selected="false" aria-controls="sites" data-v="sites">Spaces and lots</button></div>
+      <div id="tabs" class="seg" role="tablist"><button role="tab" aria-selected="true" aria-controls="watch" data-v="watch">People</button><button role="tab" aria-selected="false" aria-controls="best" data-v="best">Best spaces</button><button role="tab" aria-selected="false" aria-controls="sites" data-v="sites">Spaces and lots</button></div>
       <div id="panel-body">
+        <div id="best" role="tabpanel" hidden>
+          <p class="draft"><strong>Scores are not tested yet.</strong> Estimates, not financial advice.</p>
+          <section>
+            <label class="pick" for="best-type">Ten empty storefronts least likely to fail</label>
+            <select id="best-type"></select>
+            <label class="switch sub"><input type="checkbox" id="best-rest"><i></i><span>Include the rest of the city</span></label>
+            <label class="switch sub"><input type="checkbox" id="best-build"><i></i><span>Include full build-outs</span></label>
+            <p class="fine">Tested with <span id="best-limits"></span>. <button class="link" id="best-change">Change</button></p>
+          </section>
+          <section id="best-results" aria-live="polite"></section>
+        </div>
         <div id="sites" role="tabpanel" hidden>
           <p class="draft"><strong>Scores are not tested yet.</strong> Foot traffic is simulated and untested.</p>
           <section aria-label="Show on the map">
@@ -94,6 +105,7 @@
     <p>The dots are a sample of 2,000 of them. Bright dots are moving. Faint dots are at home, at work or inside a shop.</p>
     <h3>Spaces and lots</h3>
     <p>Each storefront and lot is tested against eleven businesses. The model estimates customers from the simulated people, then opens the business 1,000 times over three years with good, normal and bad luck. It fails if the money runs out or the third year loses money. Low risk is under 20 failures in 100, medium is 20 to 40, high is over 40. On bare land, a small new building is added to the cost.</p>
+    <p><strong>Best spaces</strong> ranks confirmed empty storefronts by failures. Good, normal and bad luck are the best, middle and worst third of the 1,000 runs, sorted by sales. Break-even is the first month when a typical run covers its bills. Saturday trade is mostly assumed: our people say how busy the street is, and we assume how much more or less people buy.</p>
     <p>No city list says whether a lot is for sale. Hold the middle mouse button and drag to turn and tilt the map, or use the Tilt button.</p>
     <h3>What is not reliable yet</h3>
     <ul>

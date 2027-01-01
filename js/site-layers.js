@@ -40,11 +40,12 @@ export function addSiteLayers(map, { storefronts, land, onPick }) {
     return name;
   };
   const pinShape = (g) => { g.beginPath(); g.roundRect(3, 3, 22, 22, 3); g.moveTo(10, 25); g.lineTo(14, 30.5); g.lineTo(18, 25); };
-  const pin = (color, lead) => image(`site-pin-${lead ? "lead" : "sure"}-${color}`, PIN_W, PIN_H, (g) => {
+  const pin = (color, lead, n) => image(`site-pin-${n || (lead ? "lead" : "sure")}-${color}`, PIN_W, PIN_H, (g) => {
     g.lineJoin = "round";
     pinShape(g); g.strokeStyle = PAPER; g.lineWidth = 5; g.stroke(); // pale edge, so the dark outline shows at night
     pinShape(g); g.strokeStyle = INK; g.lineWidth = 2.4; if (lead) g.setLineDash([3, 2.4]); g.stroke(); g.setLineDash([]);
     g.fillStyle = color; g.fillRect(4, 4, 20, 20); g.beginPath(); g.moveTo(11, 24); g.lineTo(14, 28.5); g.lineTo(17, 24); g.fill();
+    if (n) { g.fillStyle = PAPER; g.fillRect(5, 5, 18, 18); g.fillStyle = INK; g.font = `bold ${n > 9 ? 14 : 16}px sans-serif`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(n, 14, 15); g.strokeStyle = color; g.lineWidth = 3; g.strokeRect(5.5, 5.5, 17, 17); return; }
     if (lead) { g.fillStyle = INK; g.font = "bold 15px sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("?", 14, 15); return; }
     g.fillStyle = INK; g.fillRect(4, 4, 20, 4); // awning with a scalloped edge, then a door and a window
     for (let i = 0; i < 4; i++) { g.beginPath(); g.arc(6.5 + i * 5, 8, 2.5, 0, Math.PI); g.fill(); }
@@ -73,11 +74,12 @@ export function addSiteLayers(map, { storefronts, land, onPick }) {
     const same = next.size === offsets.size && [...next].every(([id, v]) => offsets.get(id) === v);
     offsets = next; return !same;
   }
+  let order = null; // places ranked 1, 2, 3 show their number in the pin
   let allow = null; // ids of the storefronts to show; null shows all
   const shopsNow = () => (allow ? shops.filter((s) => allow.has(s.id)) : shops);
   const shopData = () => collection(shopsNow().map((s) => {
     const lead = s.listing !== "confirmed";
-    return { type: "Feature", id: s.id, geometry: { type: "Point", coordinates: [s.lon, s.lat] }, properties: { id: s.id, lead, at: [offsets.get(s.id) || 0, 0], ring: [offsets.get(s.id) || 0, 6], img: pin(colorOf(s, "storefronts") || (lead ? "#e6eaea" : PAPER), lead) } };
+    return { type: "Feature", id: s.id, geometry: { type: "Point", coordinates: [s.lon, s.lat] }, properties: { id: s.id, lead, top: order ? 99 - (order.get(s.id) || 99) : lead ? 0 : 1, at: [offsets.get(s.id) || 0, 0], ring: [offsets.get(s.id) || 0, 6], img: pin(colorOf(s, "storefronts") || (lead ? "#e6eaea" : PAPER), lead, order?.get(s.id)) } };
   }));
   const gemData = () => collection(lots.filter((l) => l.lon != null).map((l) => ({ type: "Feature", id: l.id, geometry: { type: "Point", coordinates: [l.lon, l.lat] }, properties: { id: l.id, other: l.group === "other", img: gem(colorOf(l, "land") || (l.group === "other" ? tone().other : tone().land)) } })));
   const lotData = () => collection(lots.filter((l) => l.shape?.length).map((l) => ({ type: "Feature", id: l.id, properties: { id: l.id, other: l.group === "other" }, geometry: { type: "MultiPolygon", coordinates: polygons(l.shape) } })));
@@ -100,7 +102,7 @@ export function addSiteLayers(map, { storefronts, land, onPick }) {
   map.addLayer({ id: "site-land-mark", type: "symbol", source: "site-gems", filter: shown(), layout: { ...free, "icon-image": ["get", "img"], "icon-size": grow() } });
   map.addLayer({ id: "site-land-ring", type: "symbol", source: "site-gems", filter: none, layout: { ...free, "icon-image": "site-ring-gem", "icon-size": grow() } });
   const pinLook = { ...free, "icon-image": ["get", "img"], "icon-anchor": "bottom", "icon-offset": ["get", "at"] };
-  map.addLayer({ id: "site-shop", type: "symbol", source: "site-shops", layout: { ...pinLook, "icon-size": grow(LEAD), "symbol-sort-key": ["case", ["get", "lead"], 0, 1] }, paint: { "icon-opacity": ["case", ["get", "lead"], .72, 1] } });
+  map.addLayer({ id: "site-shop", type: "symbol", source: "site-shops", layout: { ...pinLook, "icon-size": grow(LEAD), "symbol-sort-key": ["get", "top"] }, paint: { "icon-opacity": ["case", ["get", "lead"], .72, 1] } });
   map.addLayer({ id: "site-shop-ring", type: "symbol", source: "site-shops", filter: none, layout: { ...pinLook, "icon-image": "site-ring-pin", "icon-size": grow(LEAD), "icon-offset": ["get", "ring"] } });
   map.addLayer({ id: "site-shop-pick", type: "symbol", source: "site-shops", filter: none, layout: { ...pinLook, "icon-size": grow(LEAD) } });
 
@@ -155,7 +157,7 @@ export function addSiteLayers(map, { storefronts, land, onPick }) {
     },
     showOtherZoning(yes) { other = !!yes; for (const l of ["site-lot-fill", "site-lot-edge", "site-lot-line", "site-land-mark"]) map.setFilter(l, shown()); mark(); },
     /** Show only these storefronts (a Set of ids), or all with null. */
-    only(ids) { allow = ids; setShops(); },
+    only(ids, ranked = null) { allow = ids; order = ranked; setShops(); },
     color(kind, idToColor) {
       paint[kind] = idToColor instanceof Map ? Object.fromEntries(idToColor) : idToColor || null;
       if (kind === "storefronts") return setShops();

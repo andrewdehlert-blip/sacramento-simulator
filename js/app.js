@@ -2,6 +2,7 @@ import { createMap, scoreOf } from "./map.js";
 import { projector } from "./projector.js";
 import { middleDrag, tiltButton } from "./camera.js";
 import { createSites } from "./sites.js";
+import { createBest } from "./best.js";
 import { decode, whereIs } from "./people.js";
 import { lightAt, SUNRISE, SUNSET } from "./light.js";
 
@@ -174,7 +175,7 @@ async function start() {
   meta = a; streets = b;
   const place = meta.area === "city" ? "city" : "area";
   $("who-h").textContent = `People in the ${place} now`;
-  M = await createMap({ meta, streets, onNote: note, onStreet: (id) => { if (S.tab === "sites") return sites?.pick(null); S.street = id; M.pick(id); renderStreet(); if (id != null) { openPanel(true); $("street").scrollIntoView({ block: "nearest" }); } } });
+  M = await createMap({ meta, streets, onNote: note, onStreet: (id) => { if (S.tab === "sites") return sites?.pick(null); if (S.tab === "best") return; S.street = id; M.pick(id); renderStreet(); if (id != null) { openPanel(true); $("street").scrollIntoView({ block: "nearest" }); } } });
   $("built").textContent = `Data gathered ${meta.built}. Bus and light rail times are for ${meta.transit_dates.weekday} and ${meta.transit_dates.saturday}.`;
   renderWho(); $("shade-note").textContent = NOTES.foot;
   chooser("shade", "shade", () => { $("shade-note").textContent = NOTES[S.shade]; $("key").hidden = S.shade === "none"; });
@@ -204,21 +205,22 @@ async function start() {
   document.fonts?.ready.then(drawSky);
   requestAnimationFrame((t) => { lastFrame = t; frame(t); });
 }
-let sites = null, loading = null;
+let sites = null, best = null, loading = null;
 async function openTab(tab) {
   S.tab = tab; openPanel(true);
   [...$("tabs").children].forEach((q) => q.setAttribute("aria-selected", q.dataset.v === tab));
-  $("watch").hidden = tab !== "watch"; $("sites").hidden = tab !== "sites"; $("panel-toggle").textContent = tab === "watch" ? "Watch people" : "Spaces and lots";
-  canvas.classList.toggle("dim", tab === "sites");
-  if (tab === "sites" && !sites) {
+  $("watch").hidden = tab !== "watch"; $("sites").hidden = tab !== "sites"; $("best").hidden = tab !== "best"; $("panel-toggle").textContent = { watch: "People", best: "Best spaces", sites: "Spaces and lots" }[tab];
+  canvas.classList.toggle("dim", tab !== "watch"); $("panel-body").scrollTo({ top: 0 });
+  if (tab !== "watch" && !best) {
     try {
       loading ??= Promise.all(["storefronts.json", "land.json", "site_scores.json"].map(load));
       const [storefronts, land, scores] = await loading;
       sites ??= createSites({ map: M.map, data: { storefronts, land, scores }, note });
+      best ??= createBest({ sites, data: { storefronts, scores }, limitsText: sites.limitsText, toSites: () => { openTab("sites"); document.querySelector(".limits").open = true; } });
       M.fit("core"); [...$("view").children].forEach((q) => q.setAttribute("aria-checked", q.dataset.v === "core"));
     } catch (e) { console.error(e); loading = null; return note("The lots didn’t load. Check your connection and try again."); }
   }
-  sites?.open(S.tab === "sites"); lastNight = null; dirty = true;
+  if (S.tab !== "best") best?.open(false); sites?.open(S.tab === "sites"); if (S.tab === "best") { sites?.pick(null); best?.open(true); } lastNight = null; dirty = true;
 }
 function openPanel(on) { $("panel-toggle").setAttribute("aria-expanded", on); }
 start().catch((e) => { console.error(e); $("note").textContent = `The simulator could not start: ${e.message}. Reload the page to try again.`; $("note").hidden = false; });
