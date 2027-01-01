@@ -22,6 +22,12 @@
  ],
  [
   "desk",
+  "Our risk level matched what really happened for 7 of 22 shops (32%).",
+  22,
+  1280
+ ],
+ [
+  "desk",
   "errors",
   []
  ],
@@ -45,6 +51,12 @@
  [
   "phone",
   "Why this score\n\nIt fails 43 times in 100 now. Here is how that changes if one assumption is 25% lower or 25% higher, with the rest left alone.\n\nAssumption\t25% lower\t25% higher\nPaid staff hours\nassumed\n\t21\t76\nEquipment, stock and permits to open\nassumed\n\t25\t72\nCustomers and what they spend\nassumed\n\t68\t28\nCost of goods and supplies\nestimated\n\t29\t65\nFitting out the space\nassumed\n\t35\t54\nBiggest reasons it could fail\nSales could come in low: 1 chance in 10 of under $28,000 a month, and it needs $30,000, with 11 similar businesses within 10 minutes on foot\nOpening takes about $128,000 of your $150,000 before it pays its way\nWages are about $16,000 a month, even with you covering 20 hours a week\n\nAssumed here: opening costs, months to open, extra charges on top of rent, how sales build up, customers and spending habits, paid hours, what you owe after closing early."
+ ],
+ [
+  "phone",
+  "Our risk level matched what really happened for 7 of 22 shops (32%).",
+  22,
+  390
  ],
  [
   "phone",
