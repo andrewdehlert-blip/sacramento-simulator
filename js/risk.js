@@ -121,6 +121,7 @@ export function assess({ type, site, sales, cost, building = null, settings = {}
   const dn = Math.log(sMid / Math.max(1, sLo)) / Z90, up = Math.log(Math.max(sHi, sMid) / sMid) / Z90;
   const ramp = [0, 1, 2].map((i) => clip(cost.months_to_mature[i], ...R.ramp_limits_months)), equip = (cost.startup.equipment?.[1] ?? 0) * P.gear;
   const G = { need: new Float64Array(N), left: new Float64Array(N), rs: new Float64Array(N), start: new Float64Array(N), rent: new Float64Array(N), wage: new Float64Array(N), owed: new Float64Array(N) };
+  const bust = new Uint8Array(N), even = new Float64Array(N); // did this try fail; the month after opening in which it first covered its costs
   let failed = 0, outOfMoney = 0, stillLosing = 0;
   const zs = U.normal[0], Y1 = U.normal[1], Y2 = U.normal[2], Y3 = U.normal[3], swing = R.yearly_luck;
   const { A0, A1, A2, L0, L1, L2, SA, SB } = staff;
@@ -134,14 +135,15 @@ export function assess({ type, site, sales, cost, building = null, settings = {}
     for (let mth = open + 1; mth <= MONTHS;) {
       const y = mth <= 12 ? 0 : mth <= 24 ? 1 : 2, k = mth - open - 1, full = Math.min(top, mature * (1 + swing * (y === 0 ? Y1 : y === 1 ? Y2 : Y3)[i])), building_up = k < grow;
       const last = building_up ? mth : badAt > mth && badAt <= (y + 1) * 12 ? badAt - 1 : badAt === mth ? mth : Math.min(MONTHS, (y + 1) * 12), n = last - mth + 1; // months that are all alike are added in one step
-      const sale = building_up ? full * (s0 + ((1 - s0) * k) / grow) : full, wages = (sale <= A0 ? L0 : sale <= A1 ? L0 + SA * (sale - A0) : sale < A2 ? L1 + SB * (sale - A1) : L2) * load, sum = n * (sale * (1 - v) - rent - other - wages - pay) - (mth === badAt ? bad : 0);
+      const sale = building_up ? full * (s0 + ((1 - s0) * k) / grow) : full, wages = (sale <= A0 ? L0 : sale <= A1 ? L0 + SA * (sale - A0) : sale < A2 ? L1 + SB * (sale - A1) : L2) * load, margin = sale * (1 - v) - rent - other - wages - pay, sum = n * margin - (mth === badAt ? bad : 0);
+      if (margin >= 0 && !even[i]) even[i] = k + 1;
       cash += sum; if (cash < low) low = cash;
       if (y === 2) { y3 += sum; s3 += n * sale; w3 += n * wages; }
       mth = last + 1;
     }
     if (open >= 24) y3 -= rent * Math.min(12, open - 24); // still waiting to open in the third year
     const run = low < 0, lose = y3 < 0;
-    if (run || lose) failed++; if (run) outOfMoney++; if (lose) stillLosing++;
+    if (run || lose) { failed++; bust[i] = 1; } if (!even[i]) even[i] = Infinity; if (run) outOfMoney++; if (lose) stillLosing++;
     const n3 = Math.max(1, Math.min(12, MONTHS - open));
     G.need[i] = start + R.reserve_months * (rent + other + staff.least * load);
     G.left[i] = y3 / 12 + pay; G.rs[i] = s3 > 0 ? rent / (s3 / n3) : 9.99; G.start[i] = start; G.rent[i] = rent; G.wage[i] = w3 / n3;
@@ -153,6 +155,9 @@ export function assess({ type, site, sales, cost, building = null, settings = {}
   let a = 0, b = 1e6; // sales that cover every cost and the pay I take
   for (let i = 0; i < 40; i++) { const s = (a + b) / 2; s * (1 - mV) - mRent - mOther - staff.pay(s) * mLoad - pay < 0 ? (a = s) : (b = s); }
   const fit = need.mid > money ? "over budget" : need.mid > R.tight_over * money ? "tight" : "fits";
+  // Luck on sales sorts the tries: the best third, the middle third and the worst third, each as failures in 100.
+  const order = Array.from({ length: N }, (_, i) => i).sort((x, y) => zs[y] - zs[x]), third = (a, b) => { let n = 0; for (let i = a; i < b; i++) n += bust[order[i]]; return Math.round((100 * n) / (b - a)); };
+  const luckily = { good: third(0, 333), normal: third(333, 667), bad: third(667, N) }, evens = sort(even), month = (p) => { const v = share(evens, p); return Number.isFinite(v) ? v : null; };
   const level = P.blocked || part > R.high_over ? "high" : part >= R.low_under ? "medium" : "low";
 
   // reasons, by dollars at stake over the three years
@@ -174,6 +179,7 @@ export function assess({ type, site, sales, cost, building = null, settings = {}
   return {
     tries: N, failed, level, fit, needed: need, short: Math.max(0, need.mid - money), monthly_left: { low: q("left", 0.1), mid: q("left", 0.5), high: q("left", 0.9) }, rent_share: { low: q("rs", 0.1), high: q("rs", 0.9) }, break_even_sales: b,
     reasons: [...P.notes, ...why].slice(0, 3), assumed: [...assumed], startup_items: [...P.items, { name: "Deposit and rent before opening", low: Math.round(q("rent", 0.1) * (R.deposit_months[0] + q("open", 0.1))), mid: Math.round(mRent * (R.deposit_months[1] + q("open", 0.5))), high: Math.round(q("rent", 0.9) * (R.deposit_months[2] + q("open", 0.9))), status: "assumed" }],
+    luck: luckily, break_even_month: month(0.5), break_even_range: [month(0.1), month(0.9)], never_breaks_even: evens.filter((v) => !Number.isFinite(v)).length / N, startup: { low: q("start", 0.1), mid: start, high: q("start", 0.9) },
     match: P.match, blocked: P.blocked, ran_out: outOfMoney, losing_in_year_3: stillLosing, owed_if_closed: { low: q("owed", 0.1), high: q("owed", 0.9) }, hours_replaced: staff.replaced, monthly_rent: { low: q("rent", 0.1), mid: mRent, high: q("rent", 0.9) }, ask: P.ask, cautions: P.cautions, status: "not tested",
   };
 }
@@ -185,4 +191,32 @@ export function rank(site, allTypes, settings, salesByType = null, seed = 1) {
   const out = Object.entries(allTypes).map(([type, t]) => { const cost = t.cost || t; return { type, allowed: site.allowed?.[type]?.s || "unknown", ...assess({ type, site, sales: salesByType?.[type] ?? t.sales, cost, building: site.kind === "land" ? cost.building : null, settings, seed }) }; });
   const step = (r) => (r.allowed === "no" ? 4 : r.failed == null ? 3 : r.blocked ? 2 : r.fit === "over budget" ? 1 : 0);
   return out.sort((x, y) => step(x) - step(y) || (step(x) === 0 ? x.failed - y.failed || y.monthly_left.low - x.monthly_left.low : x.short - y.short || x.failed - y.failed));
+}
+
+// Which assumptions move this place's score most: each one 25% lower and 25% higher, everything else the same.
+const scaled = (r, f) => (Array.isArray(r) ? r.map((v) => (typeof v === "number" ? v * f : v)) : r);
+export function why({ type, site, sales, cost, building = null, settings = {}, seed = 1, by = 0.25 }) {
+  const land = site.kind === "land", b = building || cost.building, now = assess({ type, site, sales, cost, building, settings, seed });
+  if (now.failed == null) return { now: null, moves: [] };
+  const each = (o, f) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, scaled(v, f)])), worst = (...v) => (v.some((x) => x?.[3] === "assumed") ? "assumed" : "estimated");
+  const tests = [
+    ["Customers and what they spend", (f) => ({ sales: { ...sales, sales: scaled(sales.sales, f), most_sales: sales.most_sales && sales.most_sales * f } }), "assumed"],
+    ["Paid staff hours", (f) => ({ cost: { ...cost, roles: cost.roles.map((r) => ({ ...r, hours: scaled(r.hours, f) })) } }), worst(...cost.roles.map((r) => r.hours))],
+    ["Monthly bills besides rent and wages", (f) => ({ cost: { ...cost, other_fixed: scaled(cost.other_fixed, f) } }), cost.other_fixed[3]],
+    ["Cost of goods and supplies", (f) => ({ cost: { ...cost, variable_share: scaled(cost.variable_share, f) } }), cost.variable_share[3]],
+    ["Equipment, stock and permits to open", (f) => ({ cost: { ...cost, startup: each(cost.startup, f) } }), worst(...Object.values(cost.startup))],
+    ["Months for sales to build up", (f) => ({ cost: { ...cost, months_to_mature: scaled(cost.months_to_mature, f) } }), cost.months_to_mature[3] || "assumed"],
+  ];
+  if (land) tests.push(["Cost of the new building and site work", (f) => ({ building: { ...b, building: scaled(b.building, f), site_work_and_utilities: scaled(b.site_work_and_utilities, f), design_permits_fees: scaled(b.design_permits_fees, f) } }), "assumed"],
+    ["Rent for the land", (f) => ({ building: { ...b, ground_rent_per_sqft_year: scaled(b.ground_rent_per_sqft_year, f) } }), "assumed"]);
+  else {
+    tests.push(["Fitting out the space", (f) => ({ cost: { ...cost, fit_out_ready: scaled(cost.fit_out_ready, f), fit_out_shell: scaled(cost.fit_out_shell, f) } }), "assumed"], ["Months until you can open", (f) => ({ cost: { ...cost, months_to_open: scaled(cost.months_to_open, f) } }), "assumed"]);
+    if (!site.rent && !site.sale_price) tests.push(["Rent (not stated, nearby range used)", (f) => ({ cost: { ...cost, market: { ...cost.market, core: scaled(cost.market.core, f), elsewhere: scaled(cost.market.elsewhere, f) } } }), "assumed"]);
+    if (site.extra == null) tests.push(["Extra charges on top of rent", (f) => ({ cost: { ...cost, market: { ...cost.market, extra: scaled(cost.market.extra, f) } } }), "assumed"]);
+  }
+  const moves = tests.map(([name, change, status]) => {
+    const [lo, hi] = [1 - by, 1 + by].map((f) => assess({ type, site, sales, cost, building, settings, seed, ...change(f) }));
+    return { name, status, lower: Math.round(lo.failed / 10), higher: Math.round(hi.failed / 10), money: Math.abs(hi.monthly_left.mid - lo.monthly_left.mid) };
+  }).sort((x, y) => Math.abs(y.higher - y.lower) - Math.abs(x.higher - x.lower) || y.money - x.money);
+  return { now: Math.round(now.failed / 10), moves: moves.slice(0, 5) };
 }

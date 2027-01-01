@@ -93,5 +93,10 @@
   "childcare": "child|preschool|school|day care", "tutoring": "office|school|classroom|tutor|studio|retail|store"
  },
  "customer_word": {"luxury_coffee": "visits", "budget_coffee": "visits", "drive_up_coffee": "cars", "gym": "members", "convenience_store": "visits", "laundromat": "visits", "car_wash": "cars", "salon_barber": "chair renters", "spa": "visits", "childcare": "children", "tutoring": "students"},
- "labels": {"luxury_coffee": "Luxury coffee shop", "budget_coffee": "Budget coffee shop", "drive_up_coffee": "Drive-up coffee", "gym": "Gym", "convenience_store": "Convenience store", "laundromat": "Laundromat", "car_wash": "Car wash", "salon_barber": "Salon or barber", "spa": "Spa", "childcare": "Childcare", "tutoring": "Tutoring"}
+ "labels": {"luxury_coffee": "Luxury coffee shop", "budget_coffee": "Budget coffee shop", "drive_up_coffee": "Drive-up coffee", "gym": "Gym", "convenience_store": "Convenience store", "laundromat": "Laundromat", "car_wash": "Car wash", "salon_barber": "Salon or barber", "spa": "Spa", "childcare": "Childcare", "tutoring": "Tutoring"},
+ "daily": {"_note": "ASSUMED. Turns monthly customers into people on a typical weekday and Saturday. visits_a_month: visits by one member, child, student or chair renter's clients. home: Saturday trips from home for each weekday one. sunday: Sunday customers for each Saturday one (0 means closed). Trips from work use simulated workers in the city, Saturday against weekday (0.32); passers-by use the simulated street in front.",
+  "work_saturday": 0.32,
+  "luxury_coffee": {"home": 1.3, "sunday": 0.9}, "budget_coffee": {"home": 1.2, "sunday": 0.9}, "drive_up_coffee": {"home": 1.1, "sunday": 0.8}, "convenience_store": {"home": 1.1, "sunday": 0.9},
+  "gym": {"home": 0.8, "sunday": 0.8, "visits_a_month": 6}, "laundromat": {"home": 1.7, "sunday": 1.1}, "car_wash": {"home": 1.5, "sunday": 0.8},
+  "salon_barber": {"home": 1.8, "sunday": 0.2, "visits_a_month": 130}, "spa": {"home": 1.6, "sunday": 0.7}, "childcare": {"home": 0, "sunday": 0, "visits_a_month": 20}, "tutoring": {"home": 0.6, "sunday": 0, "visits_a_month": 8}}
 }

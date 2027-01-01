@@ -818,6 +818,15 @@ def write(S):
             table.append([q["name"], hp[i][0], round(q["lon"], 5), round(q["lat"], 5)])
         return used[k]
 
+    def a_day(t, n, parts, seg):
+        """People on a typical weekday and Saturday. 21.7 weekdays, 4.35 Saturdays and 4.35 Sundays add back to the month."""
+        d = S["daily"][t]
+        k = 2 if t in ("drive_up_coffee", "car_wash") else 0
+        street = float(np.clip(FLOW[seg, k + 1] / max(FLOW[seg, k], 1), .3, 2))
+        sat = 0 if d["home"] == 0 else parts[0] * d["home"] + parts[1] * S["daily"]["work_saturday"] + parts[2] * street
+        wk = np.array(n) * d.get("visits_a_month", 1) / (21.7 + 4.35 * sat * (1 + d["sunday"]))
+        return dict(weekday=[round(float(x)) for x in wk], saturday=[round(float(x * sat)) for x in wk])
+
     rows = {}
     for r, s in enumerate(SITES):
         seg = street_of(s, QXY[r])
@@ -834,7 +843,7 @@ def write(S):
             five, ten = [int(j) for j in k if w[j] <= 5], [int(j) for j in k if 5 < w[j] <= 10]
             lost = u["lose"][r]
             top5 = [int(j) for j in np.argsort(-lost, kind="stable")[:5] if lost[j] > .005 * tot]
-            o[t] = dict(customers=[round(x, 1) if x < 100 else round(x) for x in n], sales=[round(x) for x in sales], most_sales=round(top), demand=round(tot / 12), parts=dict(zip(("home", "work", "passing"), [round(float(x), 3) for x in u["new"][r] / tot])),
+            o[t] = dict(customers=[round(x, 1) if x < 100 else round(x) for x in n], daily=a_day(t, n, u["new"][r] / tot, seg), sales=[round(x) for x in sales], most_sales=round(top), demand=round(tot / 12), parts=dict(zip(("home", "work", "passing"), [round(float(x), 3) for x in u["new"][r] / tot])),
                         gap=None if u["gap"] is None else round(float(u["gap"][r])), walkers=round(float(FLOW[seg, 0])), cars=round(float(FLOW[seg, 2]) * S["cars_correction"]),
                         compete5=[shop(j) for j in five[:25]], compete10=[shop(j) for j in ten[:25]], more10=max(0, int((w <= 10).sum()) - len(five[:25]) - len(ten[:25])),
                         helpers=[helper(j) for j in [j for j in close if hk[j] in want[t]][:8]], takes_from=[[shop(j), round(float(lost[j] / tot), 3)] for j in top5])
