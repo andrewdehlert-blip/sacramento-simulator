@@ -2,7 +2,17 @@ import * as maplibregl from "../lib/maplibre-gl.mjs";
 import { lightAt, SUNRISE, SUNSET } from "./light.js";
 
 maplibregl.setWorkerUrl?.(new URL("../lib/maplibre-gl-worker.mjs", import.meta.url).href);
-const TILES = "https://tiles.openfreemap.org";
+// The background map is one file in this project (tiles/sacramento.pmtiles). The browser reads only the parts it needs.
+const HERE = document.baseURI.replace(/[^/]*(?:[?#].*)?$/, ""), TILES = `${HERE}tiles/sacramento.pmtiles`, COVERS = [[-121.96, 38.18], [-120.96, 38.95]];
+maplibregl.addProtocol("pmtiles", new window.pmtiles.Protocol().tile);
+/** Is the file there, and does the server hand out parts of it? */
+async function haveTiles() {
+  try {
+    const r = await fetch(TILES, { headers: { Range: "bytes=0-6" }, signal: AbortSignal.timeout(8000) });
+    if (r.status !== 206) { r.body?.cancel(); return false; }
+    return (await r.text()).startsWith("PMTiles");
+  } catch { return false; }
+}
 const OSM = '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>';
 const SOLID = .82, SEE_THROUGH = .55; // how solid buildings look from straight above, and at the steepest tilt
 const w = (...s) => ["interpolate", ["exponential", 1.5], ["zoom"], ...s];
@@ -21,8 +31,7 @@ function streetShapes(rows) {
 
 export async function createMap({ meta, streets, onStreet, onNote }) {
   const L = lightAt(420), [x0, y0, x1, y1] = meta.bounds, core = meta.core || meta.bounds;
-  let tiles = true;
-  try { const r = await fetch(`${TILES}/planet`, { signal: AbortSignal.timeout(6000) }); tiles = r.ok; } catch { tiles = false; }
+  const tiles = await haveTiles();
   if (!tiles) onNote("The background map didn’t load, so only the streets are drawn.");
   const own = { streets: { type: "geojson", data: streetShapes(streets.streets), attribution: tiles ? "" : OSM },
     outline: { type: "geojson", data: { type: "Feature", properties: {}, geometry: { type: "MultiPolygon", coordinates: meta.outline.map((r) => [r]) } } },
@@ -47,9 +56,9 @@ export async function createMap({ meta, streets, onStreet, onNote }) {
   ];
   const map = new maplibregl.Map({
     container: "map", bounds: [[x0, y0], [x1, y1]], fitBoundsOptions: { padding: pad() }, minZoom: 9.3, maxZoom: 18.5, maxPitch: 60, dragRotate: true, attributionControl: false,
-    maxBounds: [[x0 - .6, y0 - .4], [x1 + .6, y1 + .4]],
-    style: { version: 8, ...(tiles && { glyphs: `${TILES}/fonts/{fontstack}/{range}.pbf` }),
-      sources: { ...(tiles && { osm: { type: "vector", url: `${TILES}/planet`, attribution: `<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> ${OSM}` } }), ...own },
+    maxBounds: COVERS,
+    style: { version: 8, ...(tiles && { glyphs: `${HERE}lib/glyphs/{fontstack}/{range}.pbf` }),
+      sources: { ...(tiles && { osm: { type: "vector", url: `pmtiles://${TILES}`, attribution: `<a href="https://openmaptiles.org" target="_blank" rel="noopener">© OpenMapTiles</a> ${OSM}` } }), ...own },
       layers: [{ id: "land", type: "background", paint: { "background-color": L.land } }, ...base,
         { id: "outline", type: "line", source: "outline", paint: { "line-color": L.label, "line-opacity": .5, "line-width": 1.5, "line-dasharray": [2, 2] } },
         { id: "own", type: "line", source: "streets", layout: { "line-cap": "round" }, paint: { "line-color": L.minor, "line-width": w(10, .4, 12, .8, 15, 3, 18, 12), "line-opacity": tiles ? 0 : 1 } },
