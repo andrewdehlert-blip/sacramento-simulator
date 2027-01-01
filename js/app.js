@@ -190,10 +190,10 @@ async function start() {
   const c = meta.checks, k = c.cars_against_city_counts;
   if (k) {
     const pc = (v) => `${Math.round(v * 100)}%`;
-    $("car-check").textContent = `The simulation is corrected with the city’s counts and federal highway records. Checked at ${k.places_tested} places in neighborhoods kept out of the tuning, it comes to about ${pc(k.share_of_counted_cars)} of the city’s counts at the middle place, and ${pc(k.within_factor_2)} of places are within half to double the real number.${k.core_share_of_counted_cars ? ` In Downtown and Midtown it is about ${pc(k.core_share_of_counted_cars)} at ${k.core_places_tested} places,` : ""}`;
+    $("car-check").textContent = `The simulation is corrected with the city’s counts and federal highway records. Checked at ${k.places_tested} places in neighborhoods kept out of the tuning, it comes to about ${pc(k.share_of_counted_cars)} of the city’s counts at the middle place, and ${pc(k.within_factor_2)} of places are within half to double the real number.${k.core_share_of_counted_cars ? ` In Downtown and Midtown it is about ${pc(k.core_share_of_counted_cars)} at ${k.core_places_tested} places.` : ""}`;
   }
   const w = c.foot_against_counts;
-  if (w) $("foot-check").textContent = `Only ${w.places.length} intersections have counts we can use, from 2013 to 2017. At the middle one we show ${Math.round(w.share_of_counted * 100)}% of the people counted, and ${Math.round(w.within_factor_2 * 100)}% of hours are within half to double. So real sidewalks are probably busier than shown, and the order of streets matters more than the numbers.`;
+  if (w) $("foot-check").textContent = `Only ${w.places.length} intersections have counts we can use, from 2013 to 2017. At the middle one we show ${Math.round(w.share_of_counted * 100)}% of the people counted, and ${Math.round(w.within_factor_2 * 100)}% of hours are within half to double. So real sidewalks are probably busier than shown.`;
   load("accuracy.json").then((a) => document.querySelectorAll(".match-rate").forEach((q) => { q.textContent = `${a.all.matched} of ${a.all.shops}`; })).catch(() => {});
   $("left-out").textContent = `about ${(Math.round(c.jobs_in_area_held_by_people_beyond_the_region / 100) * 100).toLocaleString("en-US")}`;
   $("matched").textContent = `${c.simulated_people.toLocaleString("en-US")} simulated people against ${c.census_people.toLocaleString("en-US")} in the Census, for the same ${c.block_groups_simulated} block groups.`;
