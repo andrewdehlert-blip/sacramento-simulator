@@ -1,0 +1,52 @@
+name: Build the background map
+
+# One file with streets, buildings, water and parks around Sacramento, made from OpenStreetMap with Planetiler.
+# By hand, or twice a year: every new copy stays in the project's history, so it isn't rebuilt weekly.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 11 5 1,7 *"
+  push:
+    branches: [claude/pmtiles]
+    paths: [.github/workflows/basemap.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Build the map file
+        run: |
+          df -h / | tail -1
+          mkdir /tmp/map && cd /tmp/map
+          curl -sSfL -o planetiler.jar https://github.com/onthegomap/planetiler/releases/latest/download/planetiler.jar
+          java -Xmx9g -jar planetiler.jar --download --osm-url=https://download.geofabrik.de/north-america/us/california/norcal-latest.osm.pbf \
+            --http-user-agent="sacramento-simulator (GitHub Actions)" \
+            --bounds=-121.96,38.18,-120.96,38.95 --maxzoom=14 --only-layers=park,landcover,water,water_name,transportation,transportation_name,building \
+            --output=/tmp/map/sacramento.pmtiles --force > log.txt 2>&1 || { tail -40 log.txt; exit 1; }
+          tail -25 log.txt; ls -la sacramento.pmtiles
+          test "$(stat -c %s sacramento.pmtiles)" -gt 3000000 -a "$(stat -c %s sacramento.pmtiles)" -lt 90000000
+      - name: Get the label font (Noto Sans, SIL Open Font License)
+        run: |
+          for f in "Noto Sans Regular" "Noto Sans Bold" "Noto Sans Italic"; do
+            mkdir -p "/tmp/glyphs/$f"
+            for r in 0-255 256-511 8192-8447; do curl -sSf -A "sacramento-simulator (GitHub Actions)" -o "/tmp/glyphs/$f/$r.pbf" "https://tiles.openfreemap.org/fonts/${f// /%20}/$r.pbf"; done
+          done
+          du -sh /tmp/glyphs
+      - name: Save both
+        run: |
+          mkdir -p tiles lib/glyphs
+          cp /tmp/map/sacramento.pmtiles tiles/ && cp -r /tmp/glyphs/* lib/glyphs/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tiles lib/glyphs
+          git diff --cached --quiet || git commit -qm "Update the background map file"
+          git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME"
