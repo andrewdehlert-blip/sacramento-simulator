@@ -18,6 +18,7 @@ from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import connected_components, dijkstra
 from scipy.spatial import cKDTree
 
+import car_counts
 from common import log, write_json
 
 IN, MODEL, SITE = (pathlib.Path("data") / x for x in ("inputs", "model", "site"))
@@ -27,6 +28,7 @@ SET = json.loads(pathlib.Path("data/settings.json").read_text())
 AREA = os.environ.get("SIM_AREA", "city")
 rng = np.random.default_rng(SET["seed"])
 DAYS = ("weekday", "saturday")
+CPU = os.cpu_count() or 2
 WALK_M_MIN = SET["walk_km_per_hour"] * 1000 / 60
 KINDS = ("resident", "worker", "student", "visitor")
 MODES = ("walk", "car", "transit", "bike")
@@ -106,6 +108,7 @@ class Graph:
         self.u, self.v, self.e, self.n = u[k], v[k], ed[k], len(self.nodes)
         self.t = t[self.e]
         self.tree = cKDTree(NXY[self.nodes])
+        self.busy = []
 
     def near(self, p):
         return self.tree.query(p)[1].astype(np.int64)
@@ -113,18 +116,46 @@ class Graph:
     def matrix(self, noise, back):
         """CSR parts. Noise makes different people prefer slightly different streets."""
         z = np.random.default_rng(noise + 7).normal(0, .16, len(ELEN))[self.e]
-        w = self.t * np.exp(z)
+        t = self.busy[noise % len(self.busy)] if self.busy else self.t  # with other cars on the road
+        w = t * np.exp(z)
         a, b = (self.v, self.u) if back else (self.u, self.v)
         o = np.lexsort((b, a))
         ptr = np.r_[0, np.cumsum(np.bincount(a, minlength=self.n))]
-        return ptr.astype(np.int64), b[o].astype(np.int64), w[o], self.e[o].astype(np.int64), self.t[o]
+        return ptr.astype(np.int64), b[o].astype(np.int64), w[o], self.e[o].astype(np.int64), t[o]
 
 
 box = shapely.box(x0 - 1800, y0 - 1800, x1 + 1800, y1 + 1800)
 near_box = shapely.contains_xy(box, *NXY[ENDS[:, 0]].T) & shapely.contains_xy(box, *NXY[ENDS[:, 1]].T)
 steps = np.where(CLS == 12, 1.25, 1.0)  # alleys and service roads are a little less inviting
 WALK = Graph((FOOT == 1) & near_box, ELEN / WALK_M_MIN * steps, False)
-DRIVE = Graph(CLS <= 8, ELEN / (KMH * 1000 / 60) + np.array([0, 0, .05, .06, .11, .15, .17, .2, .05] + [.2] * 4)[CLS], True)  # waiting at signals and stop signs (assumed)
+
+
+def waits():
+    """Minutes lost at junctions, by piece (assumed, in data/settings.json). Only where two different streets for cars meet: OpenStreetMap
+    also cuts a street at every driveway and footpath, and nobody waits there. Half of each wait goes to the piece on either side."""
+    e = np.flatnonzero((CLS >= 2) & (CLS <= 8))
+    j, own = np.r_[ENDS[e, 0], ENDS[e, 1]], np.r_[e, e]
+    name = np.where(ATT[own, 5] > 0, ATT[own, 5], -own - 1)
+    out, w_ = np.zeros(len(CLS)), SET["junction_wait_minutes"]
+    o = np.lexsort((CLS[own], j))
+    j, own, name = j[o], own[o], name[o]
+    cut_ = np.r_[0, np.flatnonzero(np.diff(j)) + 1, len(j)]
+    size = np.repeat(np.diff(cut_), np.diff(cut_))
+    first = np.repeat(cut_[:-1], np.diff(cut_))
+    best = np.full(len(j), 99)  # the most important other street at the junction
+    for step in range(8):
+        q = first + step
+        ok_ = (step < size) & (best == 99)
+        q = np.minimum(q, len(j) - 1)
+        ok_ &= name[q] != name
+        best[ok_] = CLS[own[q[ok_]]]
+    big, small = CLS[own] <= 4, best <= 4
+    wait = np.where(best == 99, 0, np.where(big & small, w_["main_meets_main"], np.where(big, w_["main_passes_side_street"], np.where(small, w_["side_street_meets_main"], w_["side_meets_side"]))))
+    np.add.at(out, own, wait / 2)
+    return out
+
+
+DRIVE = Graph(CLS <= 8, ELEN / (KMH * 1000 / 60) + waits(), True)
 log("area", AREA, "walk junctions", WALK.n, "drive junctions", DRIVE.n)
 
 # ================================================================ places
@@ -313,6 +344,17 @@ def start_times(pur, day):
         h = np.array(HOURS[day][p], float)
         t[k] = rng.choice(24, len(k), p=h / h.sum()) * 60 + rng.random(len(k)) * 60
     return np.where(t < 240, t + 1440, t)  # the day runs from 4 am to 4 am
+
+
+def later_times(pur, after, day):
+    """Start times after the minute `after`, in proportion to the hours when people start that kind of outing. 1440 if none is left before 10 pm."""
+    out = np.full(len(pur), 1440.0)
+    for i, p in enumerate(PUR):
+        k = np.flatnonzero((pur == i) & (after < 1320))
+        c = np.r_[0, np.cumsum(HOURS[day][p])]
+        at = np.interp(after[k] / 60, np.arange(25), c)
+        out[k] = np.interp(at + rng.random(len(k)) * (c[22] - at), c, np.arange(25)) * 60
+    return out
 
 
 def leave_times(bg, sector):
@@ -707,6 +749,8 @@ def residents(day):
         pur = rng.choice(4, len(k), p=PSH)
         t = start_times(pur, day)
         ok_ = t > free[k] + 10
+        t[~ok_] = later_times(pur[~ok_], free[k[~ok_]] + 10, day)  # still at work, school or out: they go when they are free
+        ok_ |= t < 1320
         k, pur, t = k[ok_], pur[ok_], t[ok_]
         near = rng.random(len(k)) < np.clip(TO_AREA[bg[k]] * 1.0, 0, 1)
         a = k[near]
@@ -813,6 +857,134 @@ for d in DAYS:
     count[d]["residents"] -= int((R[:, 6] > 0).sum())
 
 
+# ================================================================ cars that nobody walks from, and how busy the roads get
+# Everything here is in vehicles a weekday between block groups. The people above are simulated one by one; these trips are not.
+NB, CT_ = len(bg_ids), SET["cars"]
+q = BBG >= 0
+per_bg = lambda v: np.bincount(BBG[q], v[q], NB)
+AWAY = per_bg(BPOP * ~BIN) / np.maximum(per_bg(BPOP), 1)  # share of a block group's people who live outside the area
+WORKING = EMP[:, 3] / np.maximum(POP, 1)
+OUTINGS = POP * (WORKING * SET["outings_per_person"]["weekday_working"] + (1 - WORKING) * SET["outings_per_person"]["weekday_not_working"])
+CAR_OUT = SET["outings_by_car"] / SET["people_per_car_outing"]
+bjobs, bmass = per_bg(SEC.sum(1)), per_bg(mass)
+on_site = per_bg(SEC @ ONSITE["weekday"]) / np.maximum(bjobs, 1)
+away_ = HOW[:, 0] - HOW[:, 20]  # workers who travel; those at home are already left out by the on-site shares
+drives = np.where(away_ > 0, HOW[:, 1] / np.maximum(away_, 1), .85)
+homes, vehicles = H_SIZE.sum(1), CAR12 @ np.tile([0, 1, 2, 3, 4, 5.3], 2)
+gap = dist(BGXY, BGXY) * 1.3 + .4  # km by road, roughly
+minutes = gap / kmh(gap) * 60
+
+
+def spread(out, to, mean_km, d=gap, t=minutes):
+    """Trips from each row to each column, fewer with travel time, so that the average trip is `mean_km` long. Rows add up to `out`."""
+    lo, hi = 1.0, 60.0
+    for _ in range(14):
+        k = (lo + hi) / 2
+        f = to[None] * np.exp(-t / k)
+        f /= f.sum(1, keepdims=True)
+        lo, hi = (k, hi) if (out[:, None] * f * d).sum() / out.sum() < mean_km else (lo, k)
+    return (f * out[:, None]).astype(np.float32)
+
+
+def commutes(k):
+    """Cars driven to work on a weekday, block group by block group, for the chosen rows of the Census home-to-work pairs."""
+    k &= (OD[:, 1] >= 0) & (BBG[OD[:, 0]] >= 0) & (BBG[np.maximum(OD[:, 1], 0)] >= 0)
+    t = np.zeros((NB, NB), np.float32)
+    np.add.at(t, (BBG[OD[k, 0]], BBG[OD[k, 1]]), OD[k, 2])
+    return t * (drives[:, None] * on_site[None] / SET["people_per_car_commute"]).astype(np.float32)
+
+
+work_all = commutes(OD[:, 1] >= 0)
+f_ = bmass[None] * np.exp(-minutes / SET["drive_to_outing_minutes"])
+out_all = (f_ / f_.sum(1, keepdims=True) * (OUTINGS * CAR_OUT)[:, None]).astype(np.float32)
+L = LEGS["weekday"]
+kids = R[L[(L[:, 3] == 1) & (L[:, 8] == 2) & (L[:, 0] < len(R)), 0].astype(int), 6] == 1
+school = 2 * kids.sum() * (1 + CT_["school_run_empty_leg"]) / SET["people_per_car_outing"] / len(R)  # vehicle trips per resident of the area
+have = 2 * (work_all.sum() + out_all.sum()) / POP.sum()
+rest = POP * (CT_["vehicle_trips_per_person"] - have - np.where(AWAY < .5, school, 0)) * (vehicles / np.maximum(POP, 1)) / (vehicles.sum() / POP.sum())
+rest_all = spread(rest / 2, .5 * bmass / bmass.sum() + .5 * POP / POP.sum(), CT_["other_trip_km"])
+shop_jobs = per_bg(SEC[:, 6] + SEC[:, 17])
+van = homes * CT_["van_trips_per_home"] + shop_jobs * CT_["van_trips_per_shop_job"] + (bjobs - shop_jobs) * CT_["van_trips_per_other_job"]
+van_all = spread(van / 2, van / van.sum(), CT_["van_trip_km"])
+each = lambda v: round(2 * float(v.sum() / POP.sum()), 2)
+log("weekday vehicle trips per person in the region: to work and back", each(work_all), "outings", each(out_all), "school (area only)", round(school, 2), "other trips added", each(rest_all), "vans and trucks", each(van_all),
+    "| miles per person", {k_: round(2 * float((v * gap).sum() / POP.sum()) / 1.609, 1) for k_, v in dict(work=work_all, outings=out_all, other=rest_all, vans=van_all).items()})
+
+# traffic to and from other regions, at the edge of the map
+GATE = CT_["gateways"]
+fast = np.unique(np.r_[DRIVE.u[CLS[DRIVE.e] == 0], DRIVE.v[CLS[DRIVE.e] == 0]])
+gn = fast[cKDTree(NXY[DRIVE.nodes[fast]]).query(m([g["lon"] for g in GATE], [g["lat"] for g in GATE]))[1]]  # on the freeway itself
+gate_v = np.array([g["cars"] for g in GATE], float) * CT_["weekday_over_average_day"]
+gd = dist(NXY[DRIVE.nodes[gn]], BGXY) * 1.3
+gate_all = spread(gate_v * (1 - CT_["passes_right_through"]) / 2, bjobs / bjobs.sum() + POP / POP.sum(), CT_["other_region_trip_km"], gd, gd / kmh(gd) * 60)
+side = np.array([g["side"] for g in GATE])
+x_ = gate_v[None] * (side[:, None] != side[None])
+gate_gate = gate_v[:, None] * CT_["passes_right_through"] / 2 * x_ / x_.sum(1, keepdims=True)
+
+# where in a block group trips begin and end: spread over its blocks, by homes and jobs
+bg0 = np.maximum(BBG, 0)
+at_block = .5 * BPOP / np.maximum(per_bg(BPOP), 1)[bg0] + .5 * SEC.sum(1) / np.maximum(bjobs, 1)[bg0]
+fine = q & (at_block > 0) & shapely.contains_xy(ZONE.buffer(3000), *BXY.T)
+cut_up = np.bincount(BBG[fine], minlength=NB) > 0
+part_ = at_block / np.maximum(np.bincount(BBG[fine], at_block[fine], NB), 1e-12)[bg0]
+BN = DRIVE.near(BXY)
+ENDS_AT = csr_matrix((np.r_[part_[fine], np.ones((~cut_up).sum())], (np.r_[BN[fine], BGN[~cut_up]], np.r_[BBG[fine], np.flatnonzero(~cut_up)])), shape=(DRIVE.n, NB))  # junctions x block groups
+r2 = np.random.default_rng(SET["seed"] + 1)  # a separate stream of chance, so that the simulated people do not change
+ROOTS = []  # junction, block group, share of its trips
+for g in range(NB):
+    b = np.flatnonzero(fine & (BBG == g))
+    ROOTS += [(BN[i], g, 1 / 3) for i in r2.choice(b, 3, p=at_block[b] / at_block[b].sum())] if len(b) > 1 else [(BGN[g], g, 1.0)]
+
+
+@nb.njit(cache=True)
+def climb1(order, pred, ptr, idx, eid, sub, out):
+    """Push demand from every end point up the tree of quickest routes, adding it to each street on the way."""
+    for i in range(len(order) - 1, 0, -1):
+        v = order[i]
+        p = pred[v]
+        if p < 0 or sub[v] == 0:
+            continue
+        for j in range(ptr[p], ptr[p + 1]):
+            if idx[j] == v:
+                out[eid[j]] += sub[v]
+                break
+        sub[p] += sub[v]
+
+
+def all_cars(job):
+    """Every vehicle of a weekday on its quickest route, for one share of the starting points."""
+    part, turn = job
+    out = np.zeros(len(ENDS))
+    for back in (False, True):
+        ptr, idx, w_, eid, tm = DRIVE.matrix(turn, back)
+        M = csr_matrix((w_, idx, ptr), shape=(DRIVE.n, DRIVE.n))
+        rows = np.arange(NB + len(GATE))
+        rows = rows[((rows + turn + back) % 2 == 0) & (rows // 2 % CPU == part)]  # half of them outward, half on the way home; the other way round in the next round
+        for s in range(0, len(rows), 32):
+            z = rows[s:s + 32]
+            di, pred = dijkstra(M, indices=np.r_[BGN, gn][z], return_predecessors=True)
+            for j, g in enumerate(z):
+                sub = ENDS_AT @ ((EVERY[g] if g < NB else gate_all[g - NB]) * 2.0)
+                if g >= NB:
+                    np.add.at(sub, gn, gate_gate[g - NB] * 2)
+                climb1(np.argsort(di[j]), pred[j], ptr, idx, eid, sub, out)
+    return out
+
+
+EVERY = work_all + out_all + rest_all + van_all
+LANES = np.where(ATT[:, 3] > 0, ATT[:, 3], np.where(ONE != 0, np.array([3, 2, 2, 2, 1, 1, 1, 1, 1] + [1] * 4)[CLS], np.array([4, 4, 4, 2, 2, 2, 2, 2, 2] + [2] * 4)[CLS]))
+ROOM = LANES * np.array([CT_["cars_per_lane_day"][k_] for k_ in ("freeway", "freeway", "main", "main", "connector", "connector", "local", "local", "ramp")] + [1] * 4)[CLS]
+road_km = lambda v, k: round(float((v * ELEN)[k].sum() / 1e9), 1)
+slow = np.ones(len(ENDS))
+for turn in range(CT_["rounds"]):
+    with ProcessPoolExecutor(CPU, mp_context=multiprocessing.get_context("fork")) as ex:
+        v = sum(ex.map(all_cars, [(i, turn) for i in range(CPU)]))
+    new = np.minimum(1 + CT_["slowing"]["at_full"] * (v / ROOM) ** CT_["slowing"]["power"], CT_["slowing"]["at_most"])
+    slow = slow ** (1 - CT_["newest_round_weight"]) * new ** CT_["newest_round_weight"]  # change part of the way each round, or cars swing back and forth
+    DRIVE.busy = (DRIVE.busy + [DRIVE.t * slow[DRIVE.e]])[-2:]
+    log("round", turn + 1, "of finding quicker ways round traffic: million km a day on freeways", road_km(v, CLS <= 1), "ramps", road_km(v, CLS == 8), "streets", road_km(v, (CLS > 1) & (CLS < 8)))
+
+
 # ================================================================ routes
 @nb.njit(cache=True)
 def follow(ptr, idx, eid, tm, pred, root, node, back, buf):
@@ -854,7 +1026,6 @@ SHOW = np.flatnonzero(shapely.intersects(ZONE.buffer(60), shapely.linestrings(np
 SLOT = np.full(len(ENDS), -1, np.int64)
 SLOT[SHOW] = np.arange(len(SHOW))
 KEEP = {}  # legs of the people shown as dots: (day, leg row) -> street pieces
-CPU = os.cpu_count() or 2
 JOB = {}
 
 
@@ -909,15 +1080,25 @@ def node_of(L, z):
     return out
 
 
+def school_run(L):
+    """Which trips are children on the way to or from school by car: residents under 18, and pupils from outside."""
+    w_ = L[:, 0].astype(int)
+    child = np.where(w_ < len(R), R[np.minimum(w_, len(R) - 1), 6] == 1, L[:, 1] == 2)
+    to = child & (L[:, 3] == 1) & (L[:, 8] == 2)
+    home = child & (L[:, 3] == 1) & (L[:, 8] == 0) & np.isin(w_, w_[to]) & (L[:, 6] < 945)
+    return to | home
+
+
 PICK, tabs = {}, []
 for i, d in enumerate(DAYS):
     L = LEGS[d]
     # people shown as dots: an even draw from everyone who sets foot in the area
     who = np.unique(L[:, 0]).astype(int)
     PICK[d] = rng.choice(who, min(SET["sample_people"], len(who)), replace=False)
-    tabs.append(np.column_stack([L[:, [4, 5, 6, 2, 3, 1]], np.full(len(L), i), np.arange(len(L)), np.isin(L[:, 0].astype(int), PICK[d])]))
+    tabs.append(np.column_stack([L[:, [4, 5, 6, 2, 3, 1]], np.full(len(L), i), np.arange(len(L)), np.isin(L[:, 0].astype(int), PICK[d]), school_run(L)]))
 Q = np.concatenate(tabs)
 qa, qb, qt, qi, qm, qk, qd, qr, qs = Q[:, 0].astype(int), Q[:, 1].astype(int), Q[:, 2], Q[:, 3].astype(np.int64), Q[:, 4].astype(int), Q[:, 5].astype(int), Q[:, 6].astype(int), Q[:, 7].astype(int), Q[:, 8] > 0
+qrun = Q[:, 9] > 0
 del Q, tabs
 FLOW = {d: {} for d in DAYS}
 k = np.flatnonzero((qm == 0) & (qa >= 0) & (qb >= 0))
@@ -926,6 +1107,7 @@ log("walks", len(k), "from", n, "starting points; no way through", lost)
 checks.update(walks=int(len(k)), walks_without_a_route=int(lost))
 car = np.zeros((2, len(SHOW), 24, 3), np.float32)
 wg = np.where(qk == 1, 1 / SET["people_per_car_commute"], 1 / SET["people_per_car_outing"])
+wg[qrun] *= 1 + CT_["school_run_empty_leg"]  # a parent also drives home after the drop-off, and to school before the pick-up
 for md in (1, 2, 3):
     for back in (False, True):
         k = np.flatnonzero((qm == md) & ((qb >= 0) if back else (qb < 0)) & ((qa >= 0) | (qb >= 0)))
@@ -963,45 +1145,135 @@ def climb(order, pred, ptr, idx, eid, sub, out, slot):
 
 
 def passing(args):
-    zones, back, demand = args
-    ptr, idx, w_, eid, tm = DRIVE.matrix(1, back)
-    M = csr_matrix((w_, idx, ptr), shape=(DRIVE.n, DRIVE.n))
-    out = np.zeros((len(SHOW), demand.shape[2]))
-    for s in range(0, len(zones), 32):
-        z = zones[s:s + 32]
-        di, pred = dijkstra(M, indices=BGN[z], return_predecessors=True)
-        for j in range(len(z)):
-            sub = np.zeros((DRIVE.n, demand.shape[2]))
-            np.add.at(sub, BGN, demand[s + j])
-            climb(np.argsort(di[j]), pred[j], ptr, idx, eid, sub, out, SLOT)
+    """Vehicles that are not tied to a simulated person, from one share of the starting points. The columns are KIND_OF_CAR."""
+    part, back = args
+    out = np.zeros((len(SHOW), 5))
+    for turn in (0, 1):
+        ptr, idx, w_, eid, tm = DRIVE.matrix(turn, back)
+        M = csr_matrix((w_, idx, ptr), shape=(DRIVE.n, DRIVE.n))
+        rows = np.arange(len(ROOTS) + len(GATE))
+        rows = rows[(rows % 2 == turn) & (rows // 2 % CPU == part)]
+        for s in range(0, len(rows), 32):
+            z = rows[s:s + 32]
+            di, pred = dijkstra(M, indices=[ROOTS[i][0] if i < len(ROOTS) else gn[i - len(ROOTS)] for i in z], return_predecessors=True)
+            for j, i in enumerate(z):
+                if i < len(ROOTS):
+                    _, g, sh_ = ROOTS[i]
+                    sub = ENDS_AT @ (np.column_stack([C_[g], V_[g], rest_all[g], van_all[g], np.zeros(NB)]).astype(float) * sh_)
+                else:
+                    g = i - len(ROOTS)
+                    sub = ENDS_AT @ np.column_stack([np.zeros((NB, 4)), gate_all[g]])
+                    np.add.at(sub[:, 4], gn, gate_gate[g])
+                climb(np.argsort(di[j]), pred[j], ptr, idx, eid, sub, out, SLOT)
     return out
 
 
-out_ = np.zeros((len(bg_ids), len(bg_ids), 3), np.float32)
-k = (OD[:, 1] >= 0) & ~BIN[OD[:, 0]] & ~BIN[np.maximum(OD[:, 1], 0)] & (BBG[OD[:, 0]] >= 0) & (BBG[np.maximum(OD[:, 1], 0)] >= 0)
-q = OD[k]
-np.add.at(out_, (BBG[q[:, 0]], BBG[q[:, 1]]), q[:, 3:6])
-drive = np.where(HOW[:, 0] > 0, HOW[:, 1] / np.maximum(HOW[:, 0], 1), .75)[:, None, None]
-C_ = out_ * drive * .8 / SET["people_per_car_commute"]
-o = SET["outings_per_person"]
-working = EMP[:, 3] / np.maximum(POP, 1)
-wd = POP * (working * o["weekday_working"] + (1 - working) * o["weekday_not_working"])
-V_ = (GRAV * SET["outings_by_car"] / SET["people_per_car_outing"])[:, :, None] * INC3[:, None, :]
-dem = np.concatenate([C_, V_ * wd[:, None, None]], 2).astype(np.float32)  # 3 commute columns, 3 outing columns (weekday)
-sat = float(POP.sum() * o["saturday"] / wd.sum())
-del out_, C_, V_
-parts = np.array_split(np.flatnonzero(POP > 0), max(1, (os.cpu_count() or 2) * 2))
+KIND_OF_CAR = ("to_work_outside", "outings_outside", "other_trips", "vans", "other_regions")
+# commutes and outings of people who live outside the area and stay outside it; those who enter it are simulated one by one
+C_ = commutes(~BIN[OD[:, 0]] & ~BIN[np.maximum(OD[:, 1], 0)])
+V_ = (GRAV * (OUTINGS * AWAY * CAR_OUT)[:, None]).astype(np.float32)
+sat = float(POP.sum() * SET["outings_per_person"]["saturday"] / OUTINGS.sum())
 with ProcessPoolExecutor(CPU, mp_context=multiprocessing.get_context("fork")) as ex:
-    go = sum(ex.map(passing, [(z, False, dem[z]) for z in parts]))
-    ret = sum(ex.map(passing, [(z, True, dem[z]) for z in parts]))
+    go = sum(ex.map(passing, [(i, False) for i in range(CPU)]))
+    ret = sum(ex.map(passing, [(i, True) for i in range(CPU)]))
 am = np.histogram(np.repeat((WHEN_EDGE[:-1] + WHEN_EDGE[1:]) / 2 + 10, whole(WHEN_ALL, 20000)) + rng.uniform(-25, 25, 20000), np.arange(0, 1441, 60))[0] / 20000
 pm = np.roll(am, 9)
 prof = {d: sum(np.array(HOURS[d][p]) / sum(HOURS[d][p]) * SET["outing_purpose_share"][p] for p in PUR) for d in DAYS}
-thru = dict(weekday=go[:, None, :3] * am[None, :, None] + ret[:, None, :3] * pm[None, :, None] + (go[:, None, 3:] * prof["weekday"][None, :, None] + ret[:, None, 3:] * np.roll(prof["weekday"], 1)[None, :, None]),
-            saturday=(go[:, None, :3] * am[None, :, None] + ret[:, None, :3] * pm[None, :, None]) * .3 + (go[:, None, 3:] * prof["saturday"][None, :, None] + ret[:, None, 3:] * np.roll(prof["saturday"], 1)[None, :, None]) * sat)
+day_of = {k_: np.array(v, float) / sum(v) for k_, v in CT_["hours"].items() if k_[0] != "_"}
+hr = dict(weekday=[(am, pm, 1), (prof["weekday"], np.roll(prof["weekday"], 1), 1)] + [(day_of[k_], day_of[k_], 1) for k_ in KIND_OF_CAR[2:]],
+          saturday=[(am, pm, .3), (prof["saturday"], np.roll(prof["saturday"], 1), sat), (prof["saturday"], np.roll(prof["saturday"], 1), 1), (day_of["vans"], day_of["vans"], CT_["vans_on_saturday"]), (day_of["other_regions"], day_of["other_regions"], 1)])
+thru = {d: sum((go[:, j, None] * a_[None] + ret[:, j, None] * b_[None]) * f_ for j, (a_, b_, f_) in enumerate(hr[d])) for d in DAYS}
+np.savez_compressed(MODEL / f"cars_by_kind_{AREA}.npz", piece=SHOW, simulated_people=FLOW["weekday"]["car"].sum((1, 2)), **{k_: (go[:, j] + ret[:, j]).astype(np.float32) for j, k_ in enumerate(KIND_OF_CAR)})
+region_income = (INC3 * POP[:, None]).sum(0) / POP.sum()
 for d in DAYS:
-    log(d, "cars: to or from the area", int((FLOW[d]["car"].sum((1, 2)) * ELEN[SHOW]).sum() / 1000), "km; passing through", int((thru[d].sum((1, 2)) * ELEN[SHOW]).sum() / 1000), "km")
-    FLOW[d]["car"] += thru[d].astype(np.float32)
+    log(d, "cars, by people simulated one by one", int((FLOW[d]["car"].sum((1, 2)) * ELEN[SHOW]).sum() / 1000), "km; all others", int((thru[d].sum(1) * ELEN[SHOW]).sum() / 1000), "km")
+    FLOW[d]["car"] += (thru[d][:, :, None] * region_income).astype(np.float32)
+
+# ---------------------------------------------------------------- simulated cars against the City's own counts
+def car_places():
+    """The City's counts since 2010, each with the simulated cars at the same spot. Whole neighborhoods are set aside for the test."""
+    net = car_counts.Net(NXY, ENDS, CLS, ONE, NAMES, ATT[:, 5], GEO, GPTR, ELEN)
+    got, tally, _ = car_counts.place_counts(net, lambda x, y: m([x], [y])[0], CT_["counts_from"])
+    day = FLOW["weekday"]["car"].sum(2)
+    out = []
+    for p in got:
+        v = car_counts.at_place(p, day, SLOT)
+        if v is None:
+            continue
+        hood = min(HOODS, key=lambda n_: HOODS[n_].distance(shapely.Point(p["xy"])))
+        out.append(dict(p, sim=np.asarray(v, float), hood=hood, core=hood in SET["area_core"] and HOODS[hood].distance(shapely.Point(p["xy"])) < 60, group=ROAD_GROUP[min(CLS[i] for i in p["pieces"])]))
+    r = np.random.default_rng(CT_["test_seed"])
+    for core in (True, False):  # neighborhoods in random order go to the test until it has 30% of the places
+        mine = [p for p in out if p["core"] == core]
+        n = 0
+        for h in r.permutation(sorted({p["hood"] for p in mine})):
+            here = [p for p in mine if p["hood"] == h]
+            test = n < .3 * len(mine) and n + len(here) < .36 * len(mine)
+            n += len(here) * test
+            for p in here:
+                p["test"] = bool(test)
+    return out, tally
+
+
+def score(P_, factor=None):
+    """How close simulated daily cars come to counted ones."""
+    if len(P_) < 5:
+        return dict(places=len(P_))
+    y = np.array([p["count"] for p in P_])
+    x = np.maximum([p["sim"].sum() * (factor(p) if factor else 1) for p in P_], 1)
+    rk = lambda v: np.argsort(np.argsort(v))
+    f = np.maximum(x / y, y / x)
+    return dict(places=len(P_), median_ratio=round(float(np.median(x / y)), 2), total_ratio=round(float(x.sum() / y.sum()), 2), rank_match=round(float(np.corrcoef(rk(x), rk(y))[0, 1]), 2),
+                within_factor_2=round(float((f <= 2).mean()), 2), typical_error_times=round(float(np.median(f)), 2))
+
+
+def fit_factors(P_):
+    """One factor for each kind of road, in the core and in the rest of the city: the middle ratio of counted to simulated cars."""
+    out = {}
+    for g in ("main", "secondary", "connector", "local"):
+        r_ = {c: [np.log(p["count"] / max(p["sim"].sum(), 1)) for p in P_ if p["group"] == g and p["core"] == c] for c in (True, False)}
+        both = float(np.median(r_[True] + r_[False])) if r_[True] + r_[False] else 0.0
+        for c, k_ in ((True, "core"), (False, "rest")):
+            n = len(r_[c])
+            own = float(np.median(r_[c])) if n else both
+            out[g + " " + k_] = dict(factor=round(float(np.exp((n * own + 10 * both) / (n + 10))), 2), places=n)  # with few places, lean on the whole city
+    return out
+
+
+ROAD_GROUP = np.array(["freeway", "freeway", "main", "secondary", "connector", "local", "local", "local", "ramp"] + ["path"] * 4)
+CARFILE = pathlib.Path("data/car_check.json")
+if AREA == "city":
+    PLACES, tally = car_places()
+    FACT = fit_factors([p for p in PLACES if not p["test"]])
+else:
+    PLACES, FACT = [], json.loads(CARFILE.read_text())["factors"] if CARFILE.exists() else {}
+in_core = shapely.contains_xy(shapely.union_all([HOODS[n_] for n_ in SET["area_core"]]).buffer(30), *NXY[ENDS[SHOW]].mean(1).T)
+by_piece = np.array([FACT.get(ROAD_GROUP[c] + (" core" if k_ else " rest"), dict(factor=1.0))["factor"] for c, k_ in zip(CLS[SHOW], in_core)], np.float32)
+for d in DAYS:  # cars only: walkers and the people shown as dots are finished before this point
+    FLOW[d]["car"] *= by_piece[:, None, None]
+if PLACES:
+    fac = lambda p: FACT.get(p["group"] + (" core" if p["core"] else " rest"), dict(factor=1.0))["factor"]
+    test, train = [p for p in PLACES if p["test"]], [p for p in PLACES if not p["test"]]
+    cut_of = dict(all=lambda p: True, core=lambda p: p["core"], rest_of_city=lambda p: not p["core"], **{g: (lambda p, g=g: p["group"] == g) for g in ("main", "secondary", "connector", "local")})
+    turns_ = [dict(p, factor=fit_factors([o_ for o_ in PLACES if o_["hood"] != h])[p["group"] + (" core" if p["core"] else " rest")]["factor"]) for h in sorted({p["hood"] for p in PLACES}) for p in PLACES if p["hood"] == h]
+    in_turn = {k_: score([p for p in turns_ if f(p)], lambda p: p["factor"]) for k_, f in list(cut_of.items())[:3]}
+    rep_ = {k_: dict(before=score([p for p in test if f(p)]), after=score([p for p in test if f(p)], fac)) for k_, f in cut_of.items()}
+    hours_ = {}
+    for i, k_ in ((0, "morning"), (2, "afternoon")):  # share of the day in the busiest hour: counted, and simulated for the same hour
+        x_ = [(v[i] / p["count"], p["sim"][int(v[i + 1]) % 24 + (12 if i and v[i + 1] < 12 else 0)] / max(p["sim"].sum(), 1)) for p in PLACES if p["sim"].sum() > 300 and p["count"] > 3000
+              for w_, v in p["peaks"] if len(w_) == 2 and v[i] and v[i + 1] is not None and 50 < v[i] < p["count"] * .3 and v[i + 1] < 24]
+        hours_[k_] = dict(places=len(x_), counted=round(float(np.median([a for a, _ in x_])), 3), simulated=round(float(np.median([b for _, b in x_])), 3))
+    ll = lonlat(np.array([p["xy"] for p in PLACES]))
+    write_json(CARFILE, dict(about="Simulated weekday cars against the City of Sacramento's own counts, spot by spot. Factors come from the 70% of places not marked as test; whole neighborhoods are set aside for the test.",
+                             made=json.loads((IN / "sources.json").read_text())["read"], counts_from=CT_["counts_from"], rows=tally, factors=FACT, test=rep_, training=dict(before=score(train), after=score(train, fac)), each_neighborhood_left_out_in_turn=in_turn, busiest_hour_share=hours_,
+                             test_neighborhoods=sorted({p["hood"] for p in test}), columns=["longitude", "latitude", "street", "cross streets", "road", "core", "test", "counted a day", "days counted", "middle year", "simulated before the correction", "after"],
+                             places=[[round(float(a_[0]), 5), round(float(a_[1]), 5), p["street"], p["cross"], p["group"], int(p["core"]), int(p["test"]), round(p["count"]), p["days"], round(p["year"]), round(float(p["sim"].sum())), round(float(p["sim"].sum() * fac(p)))] for a_, p in zip(ll, PLACES)]))
+    for k_, v in rep_.items():
+        log("cars at places kept for the test,", k_, "| before", v["before"], "| after", v["after"])
+    log("each neighborhood left out in turn", in_turn)
+    log("factors", {k_: (v["factor"], v["places"]) for k_, v in FACT.items()}, "busiest hour", hours_)
+    a_ = rep_["all"]["after"]
+    checks["cars_against_city_counts"] = dict(streets=len({p["street"] for p in test}), rank_match=a_["rank_match"], share_of_counted_cars=a_["median_ratio"], places_tested=a_["places"], within_factor_2=a_["within_factor_2"])
 
 np.savez_compressed(MODEL / f"streets_{AREA}.npz", piece=SHOW, **{f"{d}_{w}": np.round(FLOW[d][w], 1).astype(np.float16) for d in DAYS for w in ("foot", "car")})
 
@@ -1049,26 +1321,6 @@ for w_, tab in (("foot", FT), ("car", CT)):
     wh[w_] = dict(zip(DAYS, np.split(which, 2)))
 log("streets on the page", len(keep), "of", len(SHOW), "- share of a day's traffic put in the wrong hour by the short form:", {k_: round(v, 3) for k_, v in err.items()})
 checks["hour_error_from_compact_form"] = {k_: round(v, 3) for k_, v in err.items()}
-
-
-def car_check():
-    """Compare simulated cars with the City's own counts since 2005, street by street. This is a comparison, not the final test."""
-    short = lambda x: re.sub(r"\s+", " ", re.sub(r"\b(STREET|AVENUE|BOULEVARD|DRIVE|ROAD|PARKWAY)\b", lambda q: dict(STREET="ST", AVENUE="AVE", BOULEVARD="BLVD", DRIVE="DR", ROAD="RD", PARKWAY="PKWY")[q[0]], (x or "").upper())).strip()
-    real, sim = collections.defaultdict(list), collections.defaultdict(list)
-    for t in json.loads((IN / "traffic_counts.json").read_text()):
-        y = re.search(r"\d{4}", t["DATE_OF_CT"] or "")
-        if y and int(y[0]) >= 2005 and (t["ADT"] or 0) > 100:
-            real[short(t["STREETA"])].append(t["ADT"])
-    for i in keep:
-        if CLS[SHOW[i]] <= 6:
-            sim[short(str(NAMES[ATT[SHOW[i], 5]]))].append(CT["weekday"][i].sum())
-    x = np.array([(np.median(v), np.median(sim[a])) for a, v in real.items() if a and len(v) >= 5 and len(sim.get(a, [])) >= 3])
-    r = np.corrcoef(*(np.argsort(np.argsort(x[:, j])) for j in (0, 1)))[0, 1]
-    return dict(streets=len(x), rank_match=round(float(r), 2), share_of_counted_cars=round(float(np.median(x[:, 1] / x[:, 0])), 2))
-
-
-checks["cars_against_city_counts"] = car_check()
-log("cars against the City's counts", checks["cars_against_city_counts"])
 nm, streets = {}, []
 sig = lambda v: int(round(v)) if v >= 100 else round(float(v), 1)
 for i in keep:
@@ -1082,7 +1334,7 @@ for i in keep:
                     sig(c[0]) if cars_ok else 0, int(wh["car"]["weekday"][j]), sig(c[1]) if cars_ok else 0, int(wh["car"]["saturday"][j]),
                     *(np.round(inc_[:2] / inc_.sum() * 100).astype(int).tolist() if inc_.sum() > 30 else (-1, -1))])
 write_json(SITE / "streets.json", dict(columns=["name (place in names)", "class", "shape (first point, then steps, 1e-5 degrees)", "walkers weekday (estimated, untested)", "their hours (place in foot_shapes)", "walkers Saturday", "their hours",
-                                                "cars weekday (estimated, runs low)", "their hours (place in car_shapes)", "cars Saturday", "their hours", "% of walkers with low household income", "% middle (-1: too few to say)"],
+                                                "cars weekday (estimated, matched to city counts by kind of road)", "their hours (place in car_shapes)", "cars Saturday", "their hours", "% of walkers with low household income", "% middle (-1: too few to say)"],
                                        names=list(nm), foot_index=scale, foot_shapes=np.round(sh["foot"], 4).tolist(), car_shapes=np.round(sh["car"], 4).tolist(), streets=streets))
 
 # ---- people

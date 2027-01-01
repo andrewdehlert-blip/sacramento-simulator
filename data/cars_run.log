@@ -1,0 +1,57 @@
+[     0s] area city walk junctions 80436 drive junctions 88597
+[     0s] places in the area {np.str_('fun'): 619, np.str_('service'): 739, np.str_('eat'): 960, np.str_('shop'): 811} parking places 2375 spaces (estimated) 242016
+[     1s] residents in the area 528028 {'block_groups_simulated': 390, 'census_people': 559507, 'simulated_people': 559507}
+[     2s] outings by city and suburb residents that end in the area: 0.2499
+[     5s] weekday {'residents': 528028, 'workers': 117959, 'visitors': 233370, 'students': 9709}
+[     8s] saturday {'residents': 528028, 'workers': 37047, 'visitors': 342875, 'students': 0}
+[     8s] weekday vehicle trips per person in the region: to work and back 0.39 outings 0.91 school (area only) 0.17 other trips added 0.76 vans and trucks 0.32 | miles per person {'work': 5.6, 'outings': 5.6, 'other': 3.6, 'vans': 2.9}
+[    15s] round 1 of finding quicker ways round traffic: million km a day on freeways 38.1 ramps 3.7 streets 36.8
+[    21s] round 2 of finding quicker ways round traffic: million km a day on freeways 30.3 ramps 2.8 streets 42.8
+[    28s] round 3 of finding quicker ways round traffic: million km a day on freeways 30.3 ramps 2.9 streets 42.6
+[    35s] round 4 of finding quicker ways round traffic: million km a day on freeways 29.9 ramps 2.9 streets 44.2
+[    46s] walks 2154419 from 29503 starting points; no way through 4288
+[    95s] car out 1098326 from 16466 points; no way through 0
+[   144s] car in or around 2226856 from 16555 points; no way through 0
+[   145s] transit out 45 from 42 points; no way through 0
+[   146s] transit in or around 175 from 162 points; no way through 0
+[   146s] bike out 25 from 24 points; no way through 0
+[   147s] bike in or around 89 from 85 points; no way through 0
+[   184s] weekday cars, by people simulated one by one 10005887 km; all others 16724158 km
+[   184s] saturday cars, by people simulated one by one 8442153 km; all others 13266903 km
+[   188s] cars at places kept for the test, all | before {'places': 441, 'median_ratio': 0.78, 'total_ratio': 0.93, 'rank_match': 0.83, 'within_factor_2': 0.58, 'typical_error_times': 1.77} | after {'places': 441, 'median_ratio': 0.96, 'total_ratio': 1.05, 'rank_match': 0.82, 'within_factor_2': 0.58, 'typical_error_times': 1.74}
+[   188s] cars at places kept for the test, core | before {'places': 75, 'median_ratio': 1.06, 'total_ratio': 1.65, 'rank_match': 0.65, 'within_factor_2': 0.6, 'typical_error_times': 1.79} | after {'places': 75, 'median_ratio': 1.42, 'total_ratio': 2.1, 'rank_match': 0.58, 'within_factor_2': 0.53, 'typical_error_times': 1.87}
+[   188s] cars at places kept for the test, rest_of_city | before {'places': 366, 'median_ratio': 0.75, 'total_ratio': 0.85, 'rank_match': 0.84, 'within_factor_2': 0.57, 'typical_error_times': 1.76} | after {'places': 366, 'median_ratio': 0.91, 'total_ratio': 0.93, 'rank_match': 0.83, 'within_factor_2': 0.59, 'typical_error_times': 1.7}
+[   188s] cars at places kept for the test, main | before {'places': 22, 'median_ratio': 0.9, 'total_ratio': 0.86, 'rank_match': 0.35, 'within_factor_2': 0.86, 'typical_error_times': 1.38} | after {'places': 22, 'median_ratio': 0.82, 'total_ratio': 0.79, 'rank_match': 0.35, 'within_factor_2': 0.86, 'typical_error_times': 1.35}
+[   188s] cars at places kept for the test, secondary | before {'places': 67, 'median_ratio': 0.85, 'total_ratio': 0.89, 'rank_match': 0.82, 'within_factor_2': 0.84, 'typical_error_times': 1.34} | after {'places': 67, 'median_ratio': 0.89, 'total_ratio': 0.93, 'rank_match': 0.84, 'within_factor_2': 0.84, 'typical_error_times': 1.36}
+[   188s] cars at places kept for the test, connector | before {'places': 75, 'median_ratio': 0.79, 'total_ratio': 0.84, 'rank_match': 0.46, 'within_factor_2': 0.71, 'typical_error_times': 1.68} | after {'places': 75, 'median_ratio': 0.96, 'total_ratio': 1.0, 'rank_match': 0.48, 'within_factor_2': 0.65, 'typical_error_times': 1.63}
+[   188s] cars at places kept for the test, local | before {'places': 277, 'median_ratio': 0.74, 'total_ratio': 1.22, 'rank_match': 0.63, 'within_factor_2': 0.45, 'typical_error_times': 2.17} | after {'places': 277, 'median_ratio': 1.07, 'total_ratio': 1.76, 'rank_match': 0.64, 'within_factor_2': 0.47, 'typical_error_times': 2.07}
+[   188s] each neighborhood left out in turn {'all': {'places': 1408, 'median_ratio': 1.0, 'total_ratio': 1.08, 'rank_match': 0.85, 'within_factor_2': 0.6, 'typical_error_times': 1.67}, 'core': {'places': 226, 'median_ratio': 1.04, 'total_ratio': 1.26, 'rank_match': 0.68, 'within_factor_2': 0.63, 'typical_error_times': 1.63}, 'rest_of_city': {'places': 1182, 'median_ratio': 1.0, 'total_ratio': 1.05, 'rank_match': 0.86, 'within_factor_2': 0.59, 'typical_error_times': 1.68}}
+[   188s] factors {'main core': (0.93, 24), 'main rest': (0.91, 32), 'secondary core': (0.76, 31), 'secondary rest': (1.07, 200), 'connector core': (0.93, 20), 'connector rest': (1.21, 193), 'local core': (1.47, 76), 'local rest': (1.41, 391)} busiest hour {'morning': {'places': 360, 'counted': 0.078, 'simulated': 0.066}, 'afternoon': {'places': 360, 'counted': 0.089, 'simulated': 0.074}}
+[   191s] streets on the page 37271 of 45586 - share of a day's traffic put in the wrong hour by the short form: {'foot': 0.08, 'car': 0.021}
+[   194s] weekday people shown 2000 legs 6826
+[   197s] saturday people shown 2000 legs 6680
+[   197s] weekday people in the area at 3 am, 8 am, noon, 6 pm, 9 pm: [531269, 553465, 569501, 530920, 527618] {'resident': 347223, 'worker': 94376, 'student': 107055, 'visitor': 20845}
+[   197s] saturday people in the area at 3 am, 8 am, noon, 6 pm, 9 pm: [528751, 537506, 552645, 533104, 530154] {'resident': 371134, 'worker': 27498, 'student': 119036, 'visitor': 34975}
+[   197s] weekday busiest streets on foot ['K Street', 'J Street', 'L Street', '4th Street', 'Stockton Boulevard', '8th Street', '10th Street', '3rd Street', 'Merchant Street', '7th Street', 'I Street', '5th Street']
+[   197s] saturday busiest streets on foot ['K Street', 'J Street', 'L Street', '4th Street', '3rd Street', 'Merchant Street', 'Arden Way', '10th Street', 'I Street', '5th Street', 'Stockton Boulevard', '7th Street']
+[   197s] busy piece 27434 K Street class 9 Downtown [-121.50171, 38.58137]
+[   197s] busy piece 10399 J Street class 2 Downtown [-121.49995, 38.58206]
+[   197s] busy piece 7476 David J Stern Walk class 9 Downtown [-121.50002, 38.58103]
+[   197s] busy piece 6052 3rd Street class 4 Downtown [-121.503, 38.58241]
+[   197s] busy piece 5643 R Street class 6 Downtown [-121.48953, 38.56942]
+[   197s] busy piece 5240 K Street class 6 Midtown / Winn Park / Capital Avenue [-121.46822, 38.57236]
+[   197s] busy piece 4808 2nd Street class 6 Old Sacramento [-121.50355, 38.58442]
+[   197s] busy piece 4478 S Street class 4 East Sacramento [-121.42964, 38.55171]
+[   197s] busy piece 4183 L Street class 3 Downtown [-121.49908, 38.57936]
+[   197s] busy piece 3997 2nd Street class 6 Old Sacramento [-121.50487, 38.58143]
+[   197s] busy piece 3696 2nd Street class 6 Old Sacramento [-121.50511, 38.58077]
+[   197s] busy piece 3589 6th Street class 6 Downtown [-121.49839, 38.58268]
+[   197s] busy piece 3432 11th Street class 6 Downtown [-121.49417, 38.57531]
+[   197s] busy piece 3296 7th Street class 6 Downtown [-121.49922, 38.57738]
+[   197s] busy piece 3126 Capitol Mall class 3 Downtown [-121.50054, 38.57839]
+[   197s] busy piece 3032  class 10 Johnson Business Park [-121.45192, 38.59752]
+[   197s] meta.json 0.02 MB
+[   197s] people_saturday.json 1.30 MB
+[   197s] people_weekday.json 1.37 MB
+[   197s] sources.json 0.01 MB
+[   197s] streets.json 2.79 MB
