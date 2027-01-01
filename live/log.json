@@ -1,7 +1,24 @@
 [
  [
   "desk",
-  "Best places: tutoring\n\nOnly 2 of these are mapped in the city, too few to test the model on. Treat these results as guesses.\n\n630 K Street, 140\nMedium risk, fails 38 in 100\n727 K Street\nMedium risk, fails 40 in 100\n1019-1021 9th Street, A and B (listing not confirmed)\nMedium risk, fails 40 in 100\n82"
+  [
+   "Luxury coffee shop: best fails 99%",
+   "Budget coffee shop: best fails 43%",
+   "Drive-up coffee: no space fits",
+   "Gym: best fails 100%",
+   "Convenience store: best fails 81%",
+   "Laundromat: best fails 100%",
+   "Car wash: best fails 100%",
+   "Salon or barber: best fails 80%",
+   "Spa: best fails 96%",
+   "Childcare: best fails 100%",
+   "Tutoring: best fails 38%"
+  ],
+  "1\n906 J Street\n1,600 sq ft, Downtown\n\nOver budget by about $68,000\n\nFailures out of 100 runs (43 overall)\n\n12\nGood luck\n36\nNormal luck\n81\nBad luck\nRent\n$4,700 to $4,900 a month\nAsking rent, plus extra charges we assumed\nTo open\nAbout $128,000\n$106,000 to $150,000, estimated. A 6 month reserve comes on top\nWeekday\n224 customers\n150 to 374, estimated\nSaturday\n201 customers\n134 to 335, estimated\nBreaks even\nMonth 7 after opening\nAs early as month 1. 13 of 100 runs never do\nWhy this score\nOpen the listing (seen 2026-12-31)"
+ ],
+ [
+  "desk",
+  "Why this score\n\nIt fails 43 times in 100 now. Here is how that changes if one assumption is 25% lower or 25% higher, with the rest left alone.\n\nAssumption\t25% lower\t25% higher\nPaid staff hours\nassumed\n\t21\t76\nEquipment, stock and permits to open\nassumed\n\t25\t72\nCustomers and what they spend\nassumed\n\t68\t28\nCost of goods and supplies\nestimated\n\t29\t65\nFitting out the space\nassumed\n\t35\t54\nBiggest reasons it could fail\nSales could come in low: 1 chance in 10 of under $28,000 a month, and it needs $30,000, with 11 similar businesses within 10 minutes on foot\nOpening takes about $128,000 of your $150,000 before it pays its way\nWages are about $16,000 a month, even with you covering 20 hours a week\n\nAssumed here: opening costs, months to open, extra charges on top of rent, how sales build up, customers and spending habits, paid hours, what you owe after closing early."
  ],
  [
   "desk",
@@ -10,7 +27,24 @@
  ],
  [
   "phone",
-  "Best places: tutoring\n\nOnly 2 of these are mapped in the city, too few to test the model on. Treat these results as guesses.\n\n630 K Street, 140\nMedium risk, fails 38 in 100\n727 K Street\nMedium risk, fails 40 in 100\n1019-1021 9th Street, A and B (listing not confirmed)\nMedium risk, fails 40 in 100\n82"
+  [
+   "Luxury coffee shop: best fails 99%",
+   "Budget coffee shop: best fails 43%",
+   "Drive-up coffee: no space fits",
+   "Gym: best fails 100%",
+   "Convenience store: best fails 81%",
+   "Laundromat: best fails 100%",
+   "Car wash: best fails 100%",
+   "Salon or barber: best fails 80%",
+   "Spa: best fails 96%",
+   "Childcare: best fails 100%",
+   "Tutoring: best fails 38%"
+  ],
+  "1\n906 J Street\n1,600 sq ft, Downtown\n\nOver budget by about $68,000\n\nFailures out of 100 runs (43 overall)\n\n12\nGood luck\n36\nNormal luck\n81\nBad luck\nRent\n$4,700 to $4,900 a month\nAsking rent, plus extra charges we assumed\nTo open\nAbout $128,000\n$106,000 to $150,000, estimated. A 6 month reserve comes on top\nWeekday\n224 customers\n150 to 374, estimated\nSaturday\n201 customers\n134 to 335, estimated\nBreaks even\nMonth 7 after opening\nAs early as month 1. 13 of 100 runs never do\nWhy this score\nOpen the listing (seen 2026-12-31)"
+ ],
+ [
+  "phone",
+  "Why this score\n\nIt fails 43 times in 100 now. Here is how that changes if one assumption is 25% lower or 25% higher, with the rest left alone.\n\nAssumption\t25% lower\t25% higher\nPaid staff hours\nassumed\n\t21\t76\nEquipment, stock and permits to open\nassumed\n\t25\t72\nCustomers and what they spend\nassumed\n\t68\t28\nCost of goods and supplies\nestimated\n\t29\t65\nFitting out the space\nassumed\n\t35\t54\nBiggest reasons it could fail\nSales could come in low: 1 chance in 10 of under $28,000 a month, and it needs $30,000, with 11 similar businesses within 10 minutes on foot\nOpening takes about $128,000 of your $150,000 before it pays its way\nWages are about $16,000 a month, even with you covering 20 hours a week\n\nAssumed here: opening costs, months to open, extra charges on top of rent, how sales build up, customers and spending habits, paid hours, what you owe after closing early."
  ],
  [
   "phone",
