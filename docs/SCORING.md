@@ -101,4 +101,4 @@ node --test tests/risk.test.mjs
 node scripts/check_risk.mjs --brief     # leave out --brief to see every site
 ```
 `python scripts/score_sites.py --vary` (about 4 minutes) also remakes the 25% tests of demand. Run it again after streets.json, places.json, building_costs.json or the sites change.
-`python scripts/score_sites.py --fetch` renews the childcare and sales lists. It needs GitHub Actions (`.github/workflows/score.yml`).
+`python scripts/score_sites.py --fetch` renews the childcare and sales lists. It needs GitHub Actions (`.github/workflows/sites.yml`).

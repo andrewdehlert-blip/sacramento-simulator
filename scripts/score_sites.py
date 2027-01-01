@@ -1,6 +1,6 @@
 """Step 3 (scoring). Likely customers and sales for all eleven business types at every storefront and lot.
 
-python scripts/score_sites.py --fetch   downloads two public lists (needs GitHub Actions, see .github/workflows/score.yml)
+python scripts/score_sites.py --fetch   downloads two public lists (needs GitHub Actions, see .github/workflows/sites.yml)
 python scripts/score_sites.py           writes data/site/site_scores.json from files already in the project
 python scripts/score_sites.py --vary    also moves each demand setting by 25% (writes data/model/score_vary.json for scripts/check_risk.mjs)
 

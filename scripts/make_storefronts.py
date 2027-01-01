@@ -2,7 +2,7 @@
 
 Each listed address is looked up in the City's own address points, checked against the city line, and given the zone at that point.
 A place that can't be found stays in the file as "unknown" and off the map; nothing is guessed. Runs on GitHub Actions
-(.github/workflows/storefronts.yml), because the city's servers can't be reached from everywhere.
+(.github/workflows/sites.yml), because the city's servers can't be reached from everywhere.
 """
 import collections
 import csv
