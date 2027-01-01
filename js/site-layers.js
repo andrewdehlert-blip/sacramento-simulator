@@ -45,7 +45,7 @@ export function addSiteLayers(map, { storefronts, land, onPick }) {
     pinShape(g); g.strokeStyle = PAPER; g.lineWidth = 5; g.stroke(); // pale edge, so the dark outline shows at night
     pinShape(g); g.strokeStyle = INK; g.lineWidth = 2.4; if (lead) g.setLineDash([3, 2.4]); g.stroke(); g.setLineDash([]);
     g.fillStyle = color; g.fillRect(4, 4, 20, 20); g.beginPath(); g.moveTo(11, 24); g.lineTo(14, 28.5); g.lineTo(17, 24); g.fill();
-    if (n) { g.fillStyle = PAPER; g.fillRect(5, 5, 18, 18); g.fillStyle = INK; g.font = `bold ${n > 9 ? 14 : 16}px sans-serif`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(n, 14, 15); g.strokeStyle = color; g.lineWidth = 3; g.strokeRect(5.5, 5.5, 17, 17); return; }
+    if (n) { g.fillStyle = PAPER; g.fillRect(5, 5, 18, 18); g.fillStyle = INK; g.font = `bold ${n > 99 ? 10 : n > 9 ? 14 : 16}px sans-serif`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(n, 14, 15); g.strokeStyle = color; g.lineWidth = 3; g.strokeRect(5.5, 5.5, 17, 17); return; }
     if (lead) { g.fillStyle = INK; g.font = "bold 15px sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("?", 14, 15); return; }
     g.fillStyle = INK; g.fillRect(4, 4, 20, 4); // awning with a scalloped edge, then a door and a window
     for (let i = 0; i < 4; i++) { g.beginPath(); g.arc(6.5 + i * 5, 8, 2.5, 0, Math.PI); g.fill(); }
@@ -79,7 +79,7 @@ export function addSiteLayers(map, { storefronts, land, onPick }) {
   const shopsNow = () => (allow ? shops.filter((s) => allow.has(s.id)) : shops);
   const shopData = () => collection(shopsNow().map((s) => {
     const lead = s.listing !== "confirmed";
-    return { type: "Feature", id: s.id, geometry: { type: "Point", coordinates: [s.lon, s.lat] }, properties: { id: s.id, lead, top: order ? 99 - (order.get(s.id) || 99) : lead ? 0 : 1, at: [offsets.get(s.id) || 0, 0], ring: [offsets.get(s.id) || 0, 6], img: pin(colorOf(s, "storefronts") || (lead ? "#e6eaea" : PAPER), lead, order?.get(s.id)) } };
+    return { type: "Feature", id: s.id, geometry: { type: "Point", coordinates: [s.lon, s.lat] }, properties: { id: s.id, lead, top: order ? 999 - (order.get(s.id) || 999) : lead ? 0 : 1, at: [offsets.get(s.id) || 0, 0], ring: [offsets.get(s.id) || 0, 6], img: pin(colorOf(s, "storefronts") || (lead ? "#e6eaea" : PAPER), lead, order?.get(s.id)) } };
   }));
   const gemData = () => collection(lots.filter((l) => l.lon != null).map((l) => ({ type: "Feature", id: l.id, geometry: { type: "Point", coordinates: [l.lon, l.lat] }, properties: { id: l.id, other: l.group === "other", img: gem(colorOf(l, "land") || (l.group === "other" ? tone().other : tone().land)) } })));
   const lotData = () => collection(lots.filter((l) => l.shape?.length).map((l) => ({ type: "Feature", id: l.id, properties: { id: l.id, other: l.group === "other" }, geometry: { type: "MultiPolygon", coordinates: polygons(l.shape) } })));

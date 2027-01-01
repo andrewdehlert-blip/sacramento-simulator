@@ -1,6 +1,6 @@
 # How the scores are worked out
 
-**Status: not tested.** These are estimates, not financial advice. The check that hides whole neighborhoods has not been run, so nothing here says the model is right.
+**Status: failed its first check against real shops (docs/ACCURACY.md).** These are estimates, not financial advice. The check that hides whole neighborhoods has not been run, so nothing here says the model is right.
 
 Two parts:
 1. `scripts/score_sites.py` estimates customers and sales for eleven business types at every empty storefront and every Downtown and Midtown lot. It writes `data/site/site_scores.json`.
@@ -52,6 +52,7 @@ County averages are the 2022 Economic Census: places with staff, all sizes, chai
 **Matching these figures is not proof.** The correction forces the match. A factor far below 1 (tutoring 0.14, spa 0.28, laundromat 0.39, salon 0.43, car wash 0.48) most likely means rivals are missing from the map.
 
 ## Risk
+- **The page no longer has a budget limit.** Each place starts with the middle "money needed" below. The results with $150,000 further down are from before that change.
 - 36 months from signing. **A try fails if the money runs out, or if the third year loses money.** Low is under 20%, medium 20 to 40%, high over 40%.
 - **Luck** moves sales (1 chance in 10 of the low figure or worse, 1 in 10 of the high figure or better), each year's trade (6%), wages, repairs, opening costs, opening date, the build-up of sales, unknown rent and unknown condition.
 - **Opening** counts equipment, repairs, permits, insurance, stock, deposit and all rent until opening day.

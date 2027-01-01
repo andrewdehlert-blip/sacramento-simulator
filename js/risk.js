@@ -1,5 +1,6 @@
 // Failure risk: opens one business at one place 1,000 times, 36 months from signing the lease, with good, normal and bad luck.
-// Pure module: no imports, no page, no clock, no Math.random. The same seed gives the same answer. Rules in docs/SCORING.md. Not tested against real shops yet.
+// Pure module: no imports, no page, no clock, no Math.random. The same seed gives the same answer. Rules in docs/SCORING.md. Checked against 22 real shops: docs/ACCURACY.md.
+// settings.money null: no budget. The owner starts with what this place usually needs (opening costs and a 6 month reserve).
 const N = 1000, MONTHS = 36, WEEKS = 52 / 12, Z90 = 1.2815515655;
 const usd = (n) => "$" + Math.round(Math.abs(n) >= 10000 ? Math.round(n / 1000) * 1000 : Math.round(n / 50) * 50).toLocaleString("en-US");
 const clip = (x, a, b) => Math.min(b, Math.max(a, x));
@@ -114,7 +115,7 @@ function staffing(cost, hoursMine) {
 
 // ---------------------------------------------------------------- the 1,000 tries
 export function assess({ type, site, sales, cost, building = null, settings = {}, seed = 1 }) {
-  const money = settings.money ?? 150000, hours = settings.hours ?? 20, pay = settings.pay ?? 0, R = cost.risk;
+  const free = settings.money === null, hours = settings.hours ?? 20, pay = settings.pay ?? 0, R = cost.risk;
   if (site.kind === "land" && !(building ||= cost.building)) return unknown("No building cost is known yet, so this can't be tested");
   if (!sales) return unknown("Not enough facts to test this one");
   const P = planFor(site, cost, building), U = luck(seed), staff = staffing(cost, hours), [sLo, sMid, sHi] = sales.sales, top = sales.most_sales ?? sHi * 1.2;
@@ -122,6 +123,7 @@ export function assess({ type, site, sales, cost, building = null, settings = {}
   const ramp = [0, 1, 2].map((i) => clip(cost.months_to_mature[i], ...R.ramp_limits_months)), equip = (cost.startup.equipment?.[1] ?? 0) * P.gear;
   const G = { need: new Float64Array(N), left: new Float64Array(N), rs: new Float64Array(N), start: new Float64Array(N), rent: new Float64Array(N), wage: new Float64Array(N), owed: new Float64Array(N) };
   const bust = new Uint8Array(N), even = new Float64Array(N); // did this try fail; the month after opening in which it first covered its costs
+  const lowest = new Float64Array(N), third3 = new Float64Array(N); // the deepest the cash gets, before counting the owner's money; the third year's result
   let failed = 0, outOfMoney = 0, stillLosing = 0;
   const zs = U.normal[0], Y1 = U.normal[1], Y2 = U.normal[2], Y3 = U.normal[3], swing = R.yearly_luck;
   const { A0, A1, A2, L0, L1, L2, SA, SB } = staff;
@@ -131,7 +133,7 @@ export function assess({ type, site, sales, cost, building = null, settings = {}
     const start = P.price[1] + tri(U[6][i], P.lines) + tri(U[7][i], P.fit) + rent * (tri(U[11][i], R.deposit_months) + open);
     const mature = Math.min(top, sMid * Math.exp(zs[i] * (zs[i] < 0 ? dn : up))), s0 = tri(U[10][i], R.start_share), grow = tri(U[9][i], ramp);
     const bad = equip * tri(U[17][i], R.surprise_repairs_share_of_equipment), badAt = open + 1 + Math.floor(U[18][i] * Math.max(1, MONTHS - open));
-    let cash = money - start, low = cash, y3 = 0, s3 = 0, w3 = 0;
+    let cash = -start, low = cash, y3 = 0, s3 = 0, w3 = 0;
     for (let mth = open + 1; mth <= MONTHS;) {
       const y = mth <= 12 ? 0 : mth <= 24 ? 1 : 2, k = mth - open - 1, full = Math.min(top, mature * (1 + swing * (y === 0 ? Y1 : y === 1 ? Y2 : Y3)[i])), building_up = k < grow;
       const last = building_up ? mth : badAt > mth && badAt <= (y + 1) * 12 ? badAt - 1 : badAt === mth ? mth : Math.min(MONTHS, (y + 1) * 12), n = last - mth + 1; // months that are all alike are added in one step
@@ -142,19 +144,20 @@ export function assess({ type, site, sales, cost, building = null, settings = {}
       mth = last + 1;
     }
     if (open >= 24) y3 -= rent * Math.min(12, open - 24); // still waiting to open in the third year
-    const run = low < 0, lose = y3 < 0;
-    if (run || lose) { failed++; bust[i] = 1; } if (!even[i]) even[i] = Infinity; if (run) outOfMoney++; if (lose) stillLosing++;
+    lowest[i] = low; third3[i] = y3; if (!even[i]) even[i] = Infinity;
     const n3 = Math.max(1, Math.min(12, MONTHS - open));
     G.need[i] = start + R.reserve_months * (rent + other + staff.least * load);
     G.left[i] = y3 / 12 + pay; G.rs[i] = s3 > 0 ? rent / (s3 / n3) : 9.99; G.start[i] = start; G.rent[i] = rent; G.wage[i] = w3 / n3;
     G.owed[i] = rent * tri(U[19][i], R.owed_after_closing_months);
   }
+  const money = free ? share(sort(G.need), 0.5) : settings.money ?? 150000;
+  for (let i = 0; i < N; i++) { const run = money + lowest[i] < 0, lose = third3[i] < 0; if (run || lose) { failed++; bust[i] = 1; } if (run) outOfMoney++; if (lose) stillLosing++; }
   const Q = Object.fromEntries(Object.entries(G).map(([k, v]) => [k, sort(v)])), q = (k, p) => (k === "open" ? Math.round(tri(p, P.months)) : k === "mature" ? Math.min(top, sMid * Math.exp(normal(p) * (p < 0.5 ? dn : up))) : share(Q[k], p));
   const need = { low: q("need", 0.1), mid: q("need", 0.5), high: q("need", 0.9) }, part = failed / N;
   const mean = (r) => (r[0] + r[1] + r[2]) / 3, mRent = q("rent", 0.5), mOther = mean(cost.other_fixed), mV = mean(cost.variable_share), mLoad = mean(cost.wage_growth) * (1 + mean(cost.payroll_load));
   let a = 0, b = 1e6; // sales that cover every cost and the pay I take
   for (let i = 0; i < 40; i++) { const s = (a + b) / 2; s * (1 - mV) - mRent - mOther - staff.pay(s) * mLoad - pay < 0 ? (a = s) : (b = s); }
-  const fit = need.mid > money ? "over budget" : need.mid > R.tight_over * money ? "tight" : "fits";
+  const fit = free ? "fits" : need.mid > money ? "over budget" : need.mid > R.tight_over * money ? "tight" : "fits";
   // Luck on sales sorts the tries: the best third, the middle third and the worst third, each as failures in 100.
   const order = Array.from({ length: N }, (_, i) => i).sort((x, y) => zs[y] - zs[x]), third = (a, b) => { let n = 0; for (let i = a; i < b; i++) n += bust[order[i]]; return Math.round((100 * n) / (b - a)); };
   const luckily = { good: third(0, 333), normal: third(333, 667), bad: third(667, N) }, evens = sort(even), month = (p) => { const v = share(evens, p); return Number.isFinite(v) ? v : null; };
@@ -164,7 +167,7 @@ export function assess({ type, site, sales, cost, building = null, settings = {}
   const openFor = Math.max(1, MONTHS - q("open", 0.5)), sNow = q("mature", 0.5), sBad = q("mature", 0.1), wage = q("wage", 0.5), start = q("start", 0.5), wait = q("open", 0.5) * mRent, rivals = (sales.compete5?.length || 0) + (sales.compete10?.length || 0) + (sales.more10 || 0);
   const near = rivals > 2 ? `, with ${rivals} similar businesses within 10 minutes ${cost.by_car ? "by car" : "on foot"}` : "";
   const why = [
-    [start * 0.25 + 2 * Math.max(0, need.mid - money), start > money ? `Opening costs about ${usd(start)}, more than the ${usd(money)} you have` : `Opening takes about ${usd(start)} of your ${usd(money)} before it pays its way`],
+    [start * 0.25 + 2 * Math.max(0, need.mid - money), free ? `Opening costs about ${usd(start)} before it pays its way` : start > money ? `Opening costs about ${usd(start)}, more than the ${usd(money)} you have` : `Opening takes about ${usd(start)} of your ${usd(money)} before it pays its way`],
     [openFor * (0.25 * mRent + Math.max(0, mRent - 0.1 * sNow)), `Rent is about ${usd(mRent)} a month, ${Math.round((100 * mRent) / sNow)}% of likely sales`],
     [openFor * (0.25 * wage + Math.max(0, wage - 0.35 * sNow)), `Wages are about ${usd(wage)} a month${staff.replaced >= 1 ? `, even with you covering ${Math.round(staff.replaced)} hours a week` : ""}`],
     [openFor * (1 - mV) * (sNow - sBad + 1.5 * Math.max(0, b - sNow)), Math.abs(sNow / b - 1) < 0.06 ? `Likely sales of about ${usd(sNow)} a month only just match what is needed to break even${near}` : sNow < b ? `Likely sales of ${usd(sNow)} a month are under the ${usd(b)} needed to break even${near}` : `Sales could come in low: 1 chance in 10 of under ${usd(sBad)} a month, and it needs ${usd(b)}${near}`],

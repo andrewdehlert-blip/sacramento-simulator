@@ -16,12 +16,10 @@
    16,
    53
   ],
-  "matched_example": 5,
-  "order": 31,
-  "order_example": 16,
+  "order": 33,
   "too_gloomy": 13,
   "too_hopeful": 2,
-  "average_fails": 63
+  "average_fails": 64
  },
  "levels": [
   {
@@ -48,12 +46,10 @@
    12,
    55
   ],
-  "matched_example": 4,
-  "order": 15,
-  "order_example": 3,
+  "order": 18,
   "too_gloomy": 8,
   "too_hopeful": 2,
-  "average_fails": 64
+  "average_fails": 65
  },
  "chains": {
   "shops": 8,
@@ -63,9 +59,7 @@
    14,
    69
   ],
-  "matched_example": 1,
   "order": 64,
-  "order_example": 57,
   "too_gloomy": 5,
   "too_hopeful": 0,
   "average_fails": 62
@@ -78,12 +72,10 @@
    24,
    76
   ],
-  "matched_example": 2,
   "order": 50,
-  "order_example": 6,
   "too_gloomy": 5,
   "too_hopeful": 0,
-  "average_fails": 62
+  "average_fails": 63
  },
  "from_news": {
   "shops": 12,
@@ -93,9 +85,7 @@
    5,
    45
   ],
-  "matched_example": 3,
   "order": 20,
-  "order_example": 24,
   "too_gloomy": 8,
   "too_hopeful": 2,
   "average_fails": 65
@@ -112,9 +102,7 @@
     4,
     62
    ],
-   "matched_example": 1,
    "order": 13,
-   "order_example": 50,
    "too_gloomy": 4,
    "too_hopeful": 0,
    "average_fails": 92,
@@ -132,9 +120,7 @@
     5,
     70
    ],
-   "matched_example": 2,
    "order": 25,
-   "order_example": 25,
    "too_gloomy": 1,
    "too_hopeful": 2,
    "average_fails": 31,
@@ -152,9 +138,7 @@
     0,
     56
    ],
-   "matched_example": 0,
    "order": null,
-   "order_example": null,
    "too_gloomy": 3,
    "too_hopeful": 0,
    "average_fails": 66,
@@ -172,9 +156,7 @@
     6,
     79
    ],
-   "matched_example": 0,
    "order": null,
-   "order_example": null,
    "too_gloomy": 2,
    "too_hopeful": 0,
    "average_fails": 74,
@@ -192,9 +174,7 @@
     0,
     79
    ],
-   "matched_example": 0,
    "order": null,
-   "order_example": null,
    "too_gloomy": 1,
    "too_hopeful": 0,
    "average_fails": 69,
@@ -212,9 +192,7 @@
     21,
     100
    ],
-   "matched_example": 0,
    "order": null,
-   "order_example": null,
    "too_gloomy": 0,
    "too_hopeful": 0,
    "average_fails": 37,
@@ -229,9 +207,7 @@
    "lasted": 0,
    "matched": 0,
    "matched_range": null,
-   "matched_example": 0,
    "order": null,
-   "order_example": null,
    "too_gloomy": 0,
    "too_hopeful": 0,
    "average_fails": null,
@@ -249,14 +225,12 @@
     6,
     79
    ],
-   "matched_example": 1,
    "order": 50,
-   "order_example": 50,
    "too_gloomy": 2,
    "too_hopeful": 0,
-   "average_fails": 74,
+   "average_fails": 79,
    "closed_share": 33,
-   "gap": 41,
+   "gap": 46,
    "verdict": "looks off: too gloomy"
   },
   {
@@ -266,9 +240,7 @@
    "lasted": 0,
    "matched": 0,
    "matched_range": null,
-   "matched_example": 0,
    "order": null,
-   "order_example": null,
    "too_gloomy": 0,
    "too_hopeful": 0,
    "average_fails": null,
@@ -286,9 +258,7 @@
     21,
     100
    ],
-   "matched_example": 0,
    "order": null,
-   "order_example": null,
    "too_gloomy": 0,
    "too_hopeful": 0,
    "average_fails": 12,
@@ -306,14 +276,12 @@
     21,
     100
    ],
-   "matched_example": 1,
    "order": null,
-   "order_example": null,
    "too_gloomy": 0,
    "too_hopeful": 0,
-   "average_fails": 55,
+   "average_fails": 56,
    "closed_share": 100,
-   "gap": -45,
+   "gap": -44,
    "verdict": "too few to judge"
   }
  ],
@@ -344,11 +312,8 @@
    },
    "fails": 88,
    "level": "high",
-   "fails_example": 100,
-   "level_example": "high",
    "money": 502000,
-   "match": false,
-   "match_example": false
+   "match": false
   },
   {
    "id": "R02",
@@ -376,11 +341,8 @@
    },
    "fails": 96,
    "level": "high",
-   "fails_example": 100,
-   "level_example": "high",
    "money": 502000,
-   "match": false,
-   "match_example": false
+   "match": false
   },
   {
    "id": "R03",
@@ -408,11 +370,8 @@
    },
    "fails": 37,
    "level": "medium",
-   "fails_example": 100,
-   "level_example": "high",
    "money": 450000,
-   "match": true,
-   "match_example": false
+   "match": true
   },
   {
    "id": "R04",
@@ -440,11 +399,8 @@
    },
    "fails": 69,
    "level": "high",
-   "fails_example": 100,
-   "level_example": "high",
    "money": 314000,
-   "match": false,
-   "match_example": false
+   "match": false
   },
   {
    "id": "R05",
@@ -472,11 +428,8 @@
    },
    "fails": 37,
    "level": "medium",
-   "fails_example": 100,
-   "level_example": "high",
    "money": 662000,
-   "match": true,
-   "match_example": false
+   "match": true
   },
   {
    "id": "R06",
@@ -502,13 +455,10 @@
     "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/account_data_with_header_NEW/FeatureServer/0",
     "seen": "2026-12-31"
    },
-   "fails": 73,
+   "fails": 78,
    "level": "high",
-   "fails_example": 73,
-   "level_example": "high",
    "money": 132000,
-   "match": true,
-   "match_example": true
+   "match": true
   },
   {
    "id": "R07",
@@ -534,13 +484,10 @@
     "url": "https://local.yahoo.com/info-233065129-beauty-by-touch-salon-sacramento/",
     "seen": "2026-12-31"
    },
-   "fails": 78,
+   "fails": 83,
    "level": "high",
-   "fails_example": 78,
-   "level_example": "high",
    "money": 132000,
-   "match": false,
-   "match_example": false
+   "match": false
   },
   {
    "id": "R08",
@@ -566,13 +513,10 @@
     "url": "https://exa.ai/library/place/4d3j0l1sglr",
     "seen": "2026-12-31"
    },
-   "fails": 70,
+   "fails": 76,
    "level": "high",
-   "fails_example": 70,
-   "level_example": "high",
    "money": 132000,
-   "match": false,
-   "match_example": false
+   "match": false
   },
   {
    "id": "R09",
@@ -600,11 +544,8 @@
    },
    "fails": 12,
    "level": "low",
-   "fails_example": 100,
-   "level_example": "high",
    "money": 563000,
-   "match": true,
-   "match_example": false
+   "match": true
   },
   {
    "id": "R10",
@@ -630,13 +571,10 @@
     "url": "https://www.bizarchive.com/business/academy-tutoring_80",
     "seen": "2026-12-31"
    },
-   "fails": 55,
+   "fails": 56,
    "level": "high",
-   "fails_example": 55,
-   "level_example": "high",
    "money": 117000,
-   "match": true,
-   "match_example": true
+   "match": true
   },
   {
    "id": "N01",
@@ -664,11 +602,8 @@
    },
    "fails": 95,
    "level": "high",
-   "fails_example": 100,
-   "level_example": "high",
    "money": 338000,
-   "match": false,
-   "match_example": false
+   "match": false
   },
   {
    "id": "N02",
@@ -696,11 +631,8 @@
    },
    "fails": 89,
    "level": "high",
-   "fails_example": 100,
-   "level_example": "high",
    "money": 321000,
-   "match": true,
-   "match_example": true
+   "match": true
   },
   {
    "id": "N03",
@@ -728,11 +660,8 @@
    },
    "fails": 93,
    "level": "high",
-   "fails_example": 100,
-   "level_example": "high",
    "money": 338000,
-   "match": false,
-   "match_example": false
+   "match": false
   },
   {
    "id": "N04",
@@ -760,11 +689,8 @@
    },
    "fails": 93,
    "level": "high",
-   "fails_example": 100,
-   "level_example": "high",
    "money": 338000,
-   "match": false,
-   "match_example": false
+   "match": false
   },
   {
    "id": "N05",
@@ -792,11 +718,8 @@
    },
    "fails": 89,
    "level": "high",
-   "fails_example": 100,
-   "level_example": "high",
    "money": 321000,
-   "match": false,
-   "match_example": false
+   "match": false
   },
   {
    "id": "N06",
@@ -824,11 +747,8 @@
    },
    "fails": 9,
    "level": "low",
-   "fails_example": 49,
-   "level_example": "high",
    "money": 218000,
-   "match": false,
-   "match_example": true
+   "match": false
   },
   {
    "id": "N07",
@@ -856,11 +776,8 @@
    },
    "fails": 75,
    "level": "high",
-   "fails_example": 92,
-   "level_example": "high",
    "money": 230000,
-   "match": false,
-   "match_example": false
+   "match": false
   },
   {
    "id": "N08",
@@ -888,11 +805,8 @@
    },
    "fails": 22,
    "level": "medium",
-   "fails_example": 61,
-   "level_example": "high",
    "money": 218000,
-   "match": false,
-   "match_example": true
+   "match": false
   },
   {
    "id": "N09",
@@ -920,11 +834,8 @@
    },
    "fails": 17,
    "level": "low",
-   "fails_example": 57,
-   "level_example": "high",
    "money": 218000,
-   "match": true,
-   "match_example": false
+   "match": true
   },
   {
    "id": "N10",
@@ -952,11 +863,8 @@
    },
    "fails": 45,
    "level": "high",
-   "fails_example": 100,
-   "level_example": "high",
    "money": 851000,
-   "match": false,
-   "match_example": false
+   "match": false
   },
   {
    "id": "N11",
@@ -984,11 +892,8 @@
    },
    "fails": 56,
    "level": "high",
-   "fails_example": 100,
-   "level_example": "high",
    "money": 851000,
-   "match": false,
-   "match_example": false
+   "match": false
   },
   {
    "id": "N12",
@@ -1016,11 +921,8 @@
    },
    "fails": 96,
    "level": "high",
-   "fails_example": 100,
-   "level_example": "high",
    "money": 851000,
-   "match": false,
-   "match_example": false
+   "match": false
   }
  ]
 }

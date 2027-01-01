@@ -29,13 +29,13 @@ for (const l of d.levels) row("#levels", [NAME[l.level], l.shops, l.shops ? `${l
 const off = d.by_type.filter((t) => /off/.test(t.verdict)), few = d.by_type.filter((t) => t.shops < 3);
 $("#off").textContent = (off.length ? `Scores look off for: ${off.map((t) => `${t.label.toLowerCase()} (${t.verdict.replace("looks off: ", "")})`).join(", ")}. ` : "No type stands out as clearly off. ") + (few.length ? `Too few shops to judge: ${few.map((t) => t.label.toLowerCase()).join(", ")}. ` : "") + "“Looks off” means our average failure number and the real share of closings are more than 30 points apart. With so few shops of each type, it is a hint, not proof.";
 for (const t of d.by_type) row("#types", [t.label, t.shops, t.shops ? `${t.average_fails} in 100` : "", t.shops ? `${t.shops - t.lasted} of ${t.shops}` : "", t.verdict[0].toUpperCase() + t.verdict.slice(1)]);
-const way = (name, s, m = s.matched) => s.shops && row("#ways", [name, s.shops, s.lasted, `${m} of ${s.shops} (${pct(m, s.shops)}%)`]);
-way("All shops, with the money they need", A); way("All shops, with the page’s example of $150,000", A, A.matched_example); way("Independent shops only", d.independent); way("Chains only", d.chains); way("Drawn at random from the city register", d.random_draw); way("Found in opening news", d.from_news);
+const way = (name, s) => s.shops && row("#ways", [name, s.shops, s.lasted, `${s.matched} of ${s.shops} (${pct(s.matched, s.shops)}%)`]);
+way("All shops", A); way("Independent shops only", d.independent); way("Chains only", d.chains); way("Drawn at random from the city register", d.random_draw); way("Found in opening news", d.from_news);
 for (const s of [...d.shops].sort((a, b) => a.fails - b.fails)) {
   const src = (q, name) => (q ? [q.url ? link(name, q.url) : el("span", "", name), q.text ? el("small", "", q.text) : ""] : []);
   row("#shops", [[el("strong", "", s.name), el("small", "", `${label[s.type]}, ${s.address}${s.chain ? ", chain" : ""}`)], [month(s.opened), el("br"), ...src(s.opened_source, "Source")],
     [`${s.lasted == null ? "Can’t tell" : s.lasted ? "Lasted" : "Closed within three years"}${s.now === "closed" && s.lasted ? `, closed ${month(s.closed)}` : s.now === "open" ? ", still open" : s.closed ? `, ${month(s.closed)}` : ""}`, el("br"), ...src(s.outcome_source, "Source"), s.confidence === "low" ? el("small", "", "Weak evidence") : ""],
-    [`${s.fails}`, el("small", "", `${s.fails_example} with $150,000`)], s.match == null ? "Not counted" : s.match ? "Yes" : "No"]).className = s.match === false ? "miss" : "";
+    `${s.fails}`, s.match == null ? "Not counted" : s.match ? "Yes" : "No"]).className = s.match === false ? "miss" : "";
 }
 for (const t of d.how || []) $("#how").append(el("li", "", t));
 $("#made").textContent = `Checked ${d.made}. Scores: estimated. Openings and closings: from the sources linked above.`;
