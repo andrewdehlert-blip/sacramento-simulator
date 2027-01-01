@@ -19,20 +19,26 @@ A new session should read this file, `CLAUDE.md`, then the owner's prompt.
 
 - How strongly a place draws people now follows Census jobs, not only the shops mapped in OpenStreetMap (`job_pull` in `scripts/simulate.py`).
 
+- **Version 2 (Downtown and Midtown first):** map layers for 61 empty storefronts (`scripts/make_storefronts.py`) and 133 bare lots in the core (`scripts/get_land.py`), city rules per place (`scripts/site_rules.py`), eleven businesses tested at every place (`scripts/score_sites.py`, `js/risk.js`, `docs/SCORING.md`), new-building costs (`data/research/building_costs.json`), the Spaces and lots panel (`js/sites.js`, `js/site-layers.js`), middle-button turn and tilt (`js/camera.js`). `.github/workflows/sites.yml` renews it all after the Monday refresh.
+- Car totals corrected and tested on neighborhoods set aside (`docs/CARS.md`).
+
 ## Waiting for the owner
-- FIRST STOP: the owner has seen the first draft and asked for the other streets (done). Scoring has not been approved yet.
+- SECOND STOP: the owner looks at the storefronts, lots and scores.
 
 ## Next, after the OK
-1. Scoring for all eleven types, the gap map, empty spaces and the shortlist, Downtown and Midtown first.
+1. Shortlist, gap map by color, the hide-neighborhoods test and the survival check, Downtown and Midtown first.
 2. Second stop. Then scoring for the whole city, all the model tests, and `docs/REFRESH.md`.
 
 ## Known problems
 - Downloaded inputs (`inputs-cache`) and full model results (`model-cache`) keep only the latest copy. Git history covers the page data and the spaces list. A dated weekly copy of the two caches needs the owner's OK (it changes how the refresh works).
 - The register has no car wash category, and a "FITNESS/PERSONAL TRAINER" licence may be a trainer, not a gym.
 - Foot traffic can't be tuned or tested: 35 of 25,164 city counts recorded anyone on foot, all 2013 to 2015. The page says "untested".
-- On the same 51 Downtown and Midtown streets, the citywide run has about 24% fewer cars than the first draft (rank correlation 0.86 against 0.89). Correct car totals against counts matched by location, using part of them and testing on the rest, before scoring car-based types.
 - Two Claude sessions work on this project (this one builds, another practices the Monday refresh). Pull before saving.
-- Simulated cars rank streets well against the city's counts (0.74 over 257 streets citywide; 0.89 in Downtown and Midtown) but total about a third of them. Many counts are old. Needs work before drive-up coffee and car washes are scored.
+- Cars: about right on average citywide (0.96 of counts at 441 set-aside places), too high in Downtown and Midtown (1.42), and far too high on a few small streets (G Street, 23rd to 29th). Next: let small streets slow more when full.
+- Scores are NOT tested. The hide-neighborhoods test, the survival check and the full shortlist are still to do. Tutoring, laundromat, car wash and spa have fewer than 30 mapped shops, so they can't be tested.
+- Tutoring is the only affordable type at medium risk, and has the weakest evidence (2 mapped shops, budget cut to 0.14).
+- No type fits $150,000 on bare land. Nobody's asking price for a lot is known.
+- `data/caltrans_counts.json` is renewed by hand (`scripts/caltrans_counts.py`).
 - Many of the city's jobs (see `checks` in `data/site/meta.json`) belong to people recorded as living outside the five-county region. The simulation leaves them out (assumed). Revisit with the car totals.
 - Visitors to the city rest on assumed outing rates.
 - `www.bls.gov` refuses GitHub Actions (HTTP 403), so the hour-by-hour time-use file and the business survival file can't be downloaded. Published tables read by a helper are used instead.

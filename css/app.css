@@ -122,6 +122,6 @@ label.pick select { display: block; margin-top: 6px; }
   #clock-row { gap: 6px; } #time { font-size: 20px; min-width: 4.7em; } #play { width: 42px; height: 42px; } #speed { min-width: 38px; padding: 0 4px; } #sky { height: 60px; } #clock { padding: 8px 10px 10px; }
   .seg button { padding: 5px 9px; font-size: 14px; } #day button { padding: 5px 6px; }
   .maplibregl-ctrl-bottom-right, .maplibregl-ctrl-bottom-left { bottom: 198px; }
-  .maplibregl-ctrl-top-left, .maplibregl-ctrl-group { display: none; }
+  .maplibregl-ctrl-top-left, .maplibregl-ctrl-group:not(.tilt-ctrl) { display: none; }
   #note { bottom: 236px; width: 88vw; }
 }

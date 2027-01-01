@@ -116,7 +116,7 @@ function renderWho() {
 function updateWho() { [...$("who").querySelectorAll("b")].forEach((b, i) => { const v = `about ${(Math.round(present(KINDS[i], S.t) / 100) * 100).toLocaleString("en-US")}`; if (b.textContent !== v) b.textContent = v; }); }
 const NOTES = {
   foot: "Estimated and untested. 0 to 100: a street at 80 is busier on foot than 80% of all street-hours in the city between 6 am and 10 pm.",
-  car: "Estimated and untested. Totals run low, so use this only to compare streets.",
+  car: "Estimated. Across the city, totals are close to the city’s own counts. Downtown and Midtown run too high, and a few small streets, such as G Street in Midtown, are far too busy.",
   none: "",
 };
 function chooser(id, key, after) {
@@ -139,7 +139,7 @@ function renderStreet() {
     <svg id="bars" viewBox="0 0 272 74" role="img" aria-label="${car ? "Cars" : "Foot traffic"} by hour${Math.max(...v) < 1 ? ", almost none" : `, busiest at ${hourText(peak)}`}">${order.map((q, i) => `<rect class="bar${q === h ? " now" : ""}" x="${(i * 11.33 + 1).toFixed(1)}" width="9.3" y="${(56 - v[q] / max * 54).toFixed(1)}" height="${Math.max(1, v[q] / max * 54).toFixed(1)}"/>`).join("")}
     ${[[2, "6 am"], [8, "noon"], [14, "6 pm"], [20, "midnight"]].map(([i, s]) => `<text x="${i * 11.33 + 5.6}" y="70" text-anchor="middle">${s}</text>`).join("")}</svg>
     <p class="fine">${Math.max(...v) < 1 ? `The simulation puts almost no ${car ? "cars" : "one on foot"} here on this day.` : car ? `Cars at ${hourText(h)}: ${v[h] >= max * .75 ? "near its busiest" : v[h] >= max * .4 ? "moderate" : "light"} for this street. Busiest at ${hourText(peak)}.`
-      : `Foot traffic at ${hourText(h)}: <strong>${v[h]} of 100</strong>, ${busy(v[h])}. Busiest at ${hourText(peak)}.`}${!car && inc && Math.max(...v) >= 1 ? ` Walkers by household income: ${inc[0]}% under $50,000, ${inc[1]}% $50,000 to $124,999, ${inc[2]}% above.` : ""} Estimated, untested.</p>`;
+      : `Foot traffic at ${hourText(h)}: <strong>${v[h]} of 100</strong>, ${busy(v[h])}. Busiest at ${hourText(peak)}.`}${!car && inc && Math.max(...v) >= 1 ? ` Walkers by household income: ${inc[0]}% under $50,000, ${inc[1]}% $50,000 to $124,999, ${inc[2]}% above.` : ""} ${car ? "Estimated." : "Estimated, untested."}</p>`;
   e.querySelector("h2 span").textContent = name || (cls >= 9 ? "Path" : "Unnamed street");
   e.querySelector(".close").onclick = () => { S.street = null; M.pick(null); renderStreet(); };
   box.replaceChildren(e);
@@ -185,7 +185,7 @@ async function start() {
   });
   $("view").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; [...$("view").children].forEach((q) => q.setAttribute("aria-checked", q === b)); M.fit(b.dataset.v); };
   const c = meta.checks, k = c.cars_against_city_counts;
-  if (k) $("car-check").textContent = `Across ${k.streets} streets, busy ones mostly rank as busy in the city’s own counts (rank match ${k.rank_match}, where 1 is perfect), but the totals come out at about ${Math.round(k.share_of_counted_cars * 100)}% of them.`;
+  if (k) $("car-check").textContent = `Checked at ${k.places_tested} places kept out of the tuning, simulated cars come to about ${Math.round(k.share_of_counted_cars * 100)}% of the city’s counts at the middle place, and ${Math.round(k.within_factor_2 * 100)}% of places are within half to double the real number.`;
   $("left-out").textContent = `about ${(Math.round(c.jobs_in_area_held_by_people_beyond_the_region / 100) * 100).toLocaleString("en-US")}`;
   $("matched").textContent = `${c.simulated_people.toLocaleString("en-US")} simulated people against ${c.census_people.toLocaleString("en-US")} in the Census, for the same ${c.block_groups_simulated} block groups.`;
   $("play").onclick = () => setPlaying(!S.playing);
