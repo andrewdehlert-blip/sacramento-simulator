@@ -63,5 +63,6 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/site/storefronts.json data/site/land.json data/site/site_scores.json data/source_tests data/competitors_core.json
           git diff --cached --quiet || git commit -m "Update storefronts, lots and scores"
+          git checkout -q -- .
           git pull --rebase origin main
           git push origin HEAD:main

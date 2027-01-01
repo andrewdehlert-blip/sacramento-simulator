@@ -34,7 +34,7 @@ A new session should read this file, `CLAUDE.md`, then the owner's prompt.
 - The register has no car wash category, and a "FITNESS/PERSONAL TRAINER" licence may be a trainer, not a gym.
 - Foot traffic can't be tuned or tested: 35 of 25,164 city counts recorded anyone on foot, all 2013 to 2015. The page says "untested".
 - Two Claude sessions work on this project (this one builds, another practices the Monday refresh). Pull before saving.
-- Cars: about right on average citywide (0.96 of counts at 441 set-aside places), too high in Downtown and Midtown (1.42), and far too high on a few small streets (G Street, 23rd to 29th). Next: let small streets slow more when full.
+- Cars: about right on average citywide (0.96 of counts at 441 set-aside places), unsteady in Downtown and Midtown (1.42 in one run, 0.95 in the next with fresher inputs), and far too high on a few small streets (G Street, 23rd to 29th). Next: let small streets slow more when full.
 - Scores are NOT tested. The hide-neighborhoods test, the survival check and the full shortlist are still to do. Tutoring, laundromat, car wash and spa have fewer than 30 mapped shops, so they can't be tested.
 - Tutoring is the only affordable type at medium risk, and has the weakest evidence (2 mapped shops, budget cut to 0.14).
 - No type fits $150,000 on bare land. Nobody's asking price for a lot is known.

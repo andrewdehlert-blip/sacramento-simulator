@@ -116,7 +116,7 @@ function renderWho() {
 function updateWho() { [...$("who").querySelectorAll("b")].forEach((b, i) => { const v = `about ${(Math.round(present(KINDS[i], S.t) / 100) * 100).toLocaleString("en-US")}`; if (b.textContent !== v) b.textContent = v; }); }
 const NOTES = {
   foot: "Estimated and untested. 0 to 100: a street at 80 is busier on foot than 80% of all street-hours in the city between 6 am and 10 pm.",
-  car: "Estimated. Across the city, totals are close to the city’s own counts. Downtown and Midtown run too high, and a few small streets, such as G Street in Midtown, are far too busy.",
+  car: "Estimated. Totals are roughly in line with the city’s own counts on average, but not street by street. A few small streets, such as G Street in Midtown, come out far too busy.",
   none: "",
 };
 function chooser(id, key, after) {
@@ -185,7 +185,10 @@ async function start() {
   });
   $("view").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; [...$("view").children].forEach((q) => q.setAttribute("aria-checked", q === b)); M.fit(b.dataset.v); };
   const c = meta.checks, k = c.cars_against_city_counts;
-  if (k) $("car-check").textContent = `Checked at ${k.places_tested} places kept out of the tuning, simulated cars come to about ${Math.round(k.share_of_counted_cars * 100)}% of the city’s counts at the middle place, and ${Math.round(k.within_factor_2 * 100)}% of places are within half to double the real number.`;
+  if (k) {
+    const pc = (v) => `${Math.round(v * 100)}%`;
+    $("car-check").textContent = `Checked at ${k.places_tested} places kept out of the tuning, simulated cars come to about ${pc(k.share_of_counted_cars)} of the city’s counts at the middle place, and ${pc(k.within_factor_2)} of places are within half to double the real number.${k.core_share_of_counted_cars ? ` In Downtown and Midtown it is about ${pc(k.core_share_of_counted_cars)} at ${k.core_places_tested} places, and that figure has moved a lot between runs.` : ""}`;
+  }
   $("left-out").textContent = `about ${(Math.round(c.jobs_in_area_held_by_people_beyond_the_region / 100) * 100).toLocaleString("en-US")}`;
   $("matched").textContent = `${c.simulated_people.toLocaleString("en-US")} simulated people against ${c.census_people.toLocaleString("en-US")} in the Census, for the same ${c.block_groups_simulated} block groups.`;
   $("play").onclick = () => setPlaying(!S.playing);

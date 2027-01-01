@@ -1273,7 +1273,8 @@ if PLACES:
     log("each neighborhood left out in turn", in_turn)
     log("factors", {k_: (v["factor"], v["places"]) for k_, v in FACT.items()}, "busiest hour", hours_)
     a_ = rep_["all"]["after"]
-    checks["cars_against_city_counts"] = dict(streets=len({p["street"] for p in test}), rank_match=a_["rank_match"], share_of_counted_cars=a_["median_ratio"], places_tested=a_["places"], within_factor_2=a_["within_factor_2"])
+    checks["cars_against_city_counts"] = dict(streets=len({p["street"] for p in test}), rank_match=a_["rank_match"], share_of_counted_cars=a_["median_ratio"], places_tested=a_["places"], within_factor_2=a_["within_factor_2"],
+                                              core_share_of_counted_cars=rep_["core"]["after"]["median_ratio"], core_places_tested=rep_["core"]["after"]["places"])
 
 np.savez_compressed(MODEL / f"streets_{AREA}.npz", piece=SHOW, **{f"{d}_{w}": np.round(FLOW[d][w], 1).astype(np.float16) for d in DAYS for w in ("foot", "car")})
 

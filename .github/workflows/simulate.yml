@@ -50,7 +50,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/site
+          git add data/site data/car_check.json
           git diff --cached --quiet || git commit -m "Update the simulated people and streets"
+          git checkout -q -- .
           git pull --rebase origin main
           git push origin HEAD:main
