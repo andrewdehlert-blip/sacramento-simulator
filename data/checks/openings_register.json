@@ -1,0 +1,867 @@
+{
+ "seed": 20261231,
+ "window": [
+  "2022-01-01",
+  "2023-12-31"
+ ],
+ "made": "2027-01-01",
+ "register_last_edit": "2026-12-31",
+ "register_url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/account_data_with_header_NEW/FeatureServer/0",
+ "address_points_edited": "2026-12-31",
+ "zoning_edited": "2026-11-11",
+ "zoning_url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Zoning/FeatureServer/0",
+ "pools": {
+  "gym": {
+   "in_category": 61,
+   "in_category_closed_within_3y_share": 0.148,
+   "pool": 15,
+   "drawn": 6,
+   "closed_within_3y_share": 0.0,
+   "closed_or_lapsed_within_3y_share": 0.267,
+   "dropped": {
+    "no real street address": 28,
+    "no trade word in the name": 11,
+    "name contains the owner's last name": 1,
+    "looks like a person's name": 1,
+    "not in Sacramento": 2,
+    "same name registered there earlier": 1,
+    "address not among the City's address points": 2
+   }
+  },
+  "convenience_store": {
+   "in_category": 22,
+   "in_category_closed_within_3y_share": 0.136,
+   "pool": 16,
+   "drawn": 6,
+   "closed_within_3y_share": 0.125,
+   "closed_or_lapsed_within_3y_share": 0.25,
+   "dropped": {
+    "same name registered there earlier": 4,
+    "no trade word in the name": 1,
+    "no real street address": 1
+   }
+  },
+  "laundromat": {
+   "in_category": 12,
+   "in_category_closed_within_3y_share": 0.333,
+   "pool": 7,
+   "drawn": 6,
+   "closed_within_3y_share": 0.429,
+   "closed_or_lapsed_within_3y_share": 0.714,
+   "dropped": {
+    "not in Sacramento": 2,
+    "no real street address": 1,
+    "same name registered there earlier": 2
+   }
+  },
+  "salon_barber": {
+   "in_category": 139,
+   "in_category_closed_within_3y_share": 0.151,
+   "pool": 28,
+   "drawn": 6,
+   "closed_within_3y_share": 0.107,
+   "closed_or_lapsed_within_3y_share": 0.464,
+   "dropped": {
+    "salon suite or several salons at one number": 36,
+    "same name registered there earlier": 4,
+    "no trade word in the name": 48,
+    "no real street address": 9,
+    "name contains the owner's last name": 5,
+    "not in Sacramento": 3,
+    "looks like a person's name": 2,
+    "housing zone": 2,
+    "address not among the City's address points": 2
+   }
+  },
+  "spa": {
+   "in_category": 109,
+   "in_category_closed_within_3y_share": 0.257,
+   "pool": 23,
+   "drawn": 6,
+   "closed_within_3y_share": 0.217,
+   "closed_or_lapsed_within_3y_share": 0.478,
+   "dropped": {
+    "same name registered there earlier": 7,
+    "salon suite or several salons at one number": 28,
+    "no trade word in the name": 42,
+    "no real street address": 5,
+    "address not among the City's address points": 4
+   }
+  },
+  "childcare": {
+   "in_category": 12,
+   "in_category_closed_within_3y_share": 0.25,
+   "pool": 3,
+   "drawn": 3,
+   "closed_within_3y_share": 0.0,
+   "closed_or_lapsed_within_3y_share": 0.333,
+   "dropped": {
+    "no trade word in the name": 3,
+    "no real street address": 3,
+    "same name registered there earlier": 1,
+    "address not among the City's address points": 1,
+    "housing zone": 1
+   }
+  },
+  "tutoring": {
+   "in_category": 58,
+   "in_category_closed_within_3y_share": 0.172,
+   "pool": 6,
+   "drawn": 5,
+   "closed_within_3y_share": 0.167,
+   "closed_or_lapsed_within_3y_share": 0.333,
+   "dropped": {
+    "no trade word in the name": 16,
+    "no real street address": 22,
+    "not in Sacramento": 10,
+    "teaches something else": 1,
+    "address not among the City's address points": 1,
+    "housing zone": 2
+   }
+  }
+ },
+ "places": [
+  {
+   "id": "b782a1b7dcdb",
+   "type": "gym",
+   "draw": 1,
+   "name": "G6 PERFORMANCE TRAINING INC.",
+   "address": "911 20TH ST",
+   "unit": null,
+   "zip": "95811",
+   "lat": 38.57735,
+   "lon": -121.479331,
+   "zone": "C-2-SPD",
+   "start": "2023-05-01",
+   "earlier_same_trade_at_address": [],
+   "register_outcome": {
+    "status": "Active",
+    "close": null,
+    "expires": "2025-06-30"
+   }
+  },
+  {
+   "id": "ab78fc84287d",
+   "type": "gym",
+   "draw": 2,
+   "name": "INNOVATIVE STRENGTH & CONDITIONING, INC.",
+   "address": "315 12TH ST",
+   "unit": null,
+   "zip": "95814",
+   "lat": 38.58674,
+   "lon": -121.487267,
+   "zone": "M-1-SPD",
+   "start": "2023-01-07",
+   "earlier_same_trade_at_address": [],
+   "register_outcome": {
+    "status": "Active",
+    "close": null,
+    "expires": "2027-03-31"
+   }
+  },
+  {
+   "id": "283e4e6fae6b",
+   "type": "gym",
+   "draw": 3,
+   "name": "QUEERS AND ALLIES FITNESS",
+   "address": "1770 36TH ST",
+   "unit": null,
+   "zip": "95816",
+   "lat": 38.562281,
+   "lon": -121.46208,
+   "zone": "C-4",
+   "start": "2022-12-01",
+   "earlier_same_trade_at_address": [
+    "2020-03-30"
+   ],
+   "register_outcome": {
+    "status": "Active",
+    "close": null,
+    "expires": "2027-09-30"
+   }
+  },
+  {
+   "id": "247cd1da97e9",
+   "type": "gym",
+   "draw": 4,
+   "name": "ADVANCED BASICS FITNESS AND NUTRITION",
+   "address": "5290 ELVAS AVE",
+   "unit": "STE C",
+   "zip": "95819",
+   "lat": 38.575966,
+   "lon": -121.435315,
+   "zone": "C-2",
+   "start": "2022-02-17",
+   "earlier_same_trade_at_address": [],
+   "register_outcome": {
+    "status": "Expired",
+    "close": null,
+    "expires": "2022-12-31"
+   }
+  },
+  {
+   "id": "903b404e8be8",
+   "type": "gym",
+   "draw": 5,
+   "name": "SWAYFITNESS",
+   "address": "7485 RUSH RIVER DR",
+   "unit": "# 610",
+   "zip": "95831",
+   "lat": 38.486018,
+   "lon": -121.534655,
+   "zone": "SC-R",
+   "start": "2023-04-10",
+   "earlier_same_trade_at_address": [],
+   "register_outcome": {
+    "status": "Expired",
+    "close": null,
+    "expires": "2026-03-31"
+   }
+  },
+  {
+   "id": "9a4155681d96",
+   "type": "gym",
+   "draw": 6,
+   "name": "G6 PERFORMANCE TRAINING",
+   "address": "911 20TH ST",
+   "unit": null,
+   "zip": "95811",
+   "lat": 38.57735,
+   "lon": -121.479331,
+   "zone": "C-2-SPD",
+   "start": "2023-05-01",
+   "earlier_same_trade_at_address": [],
+   "register_outcome": {
+    "status": "Pending",
+    "close": null,
+    "expires": "2027-06-30"
+   }
+  },
+  {
+   "id": "fd6ce074809c",
+   "type": "convenience_store",
+   "draw": 1,
+   "name": "7 ELEVEN 41288A",
+   "address": "4140 NORTHGATE BLVD",
+   "unit": null,
+   "zip": "95834",
+   "lat": 38.644561,
+   "lon": -121.475522,
+   "zone": "M-1S-PUD",
+   "start": "2023-12-06",
+   "earlier_same_trade_at_address": [
+    "2021-04-20"
+   ],
+   "register_outcome": {
+    "status": "Active",
+    "close": null,
+    "expires": "2027-09-30"
+   }
+  },
+  {
+   "id": "c50bc798dff0",
+   "type": "convenience_store",
+   "draw": 2,
+   "name": "METRO FOOD AND LIQUOR",
+   "address": "5380 H ST",
+   "unit": null,
+   "zip": "95819",
+   "lat": 38.567734,
+   "lon": -121.436229,
+   "zone": "C-2",
+   "start": "2022-11-01",
+   "earlier_same_trade_at_address": [
+    "2005-09-15"
+   ],
+   "register_outcome": {
+    "status": "Active",
+    "close": null,
+    "expires": "2027-09-30"
+   }
+  },
+  {
+   "id": "e19074221465",
+   "type": "convenience_store",
+   "draw": 3,
+   "name": "J ST MARKET",
+   "address": "2531 J ST",
+   "unit": null,
+   "zip": "95816",
+   "lat": 38.574819,
+   "lon": -121.472012,
+   "zone": "C-2-SPD",
+   "start": "2022-05-09",
+   "earlier_same_trade_at_address": [],
+   "register_outcome": {
+    "status": "Active",
+    "close": null,
+    "expires": "2027-03-31"
+   }
+  },
+  {
+   "id": "b0ab602220d9",
+   "type": "convenience_store",
+   "draw": 4,
+   "name": "SPIRIT KINGS LIQUOR - EL CAMINO",
+   "address": "1508 W EL CAMINO AVE",
+   "unit": null,
+   "zip": "95833",
+   "lat": 38.611971,
+   "lon": -121.496421,
+   "zone": "SC-R",
+   "start": "2022-01-17",
+   "earlier_same_trade_at_address": [
+    "2002-06-19"
+   ],
+   "register_outcome": {
+    "status": "Active",
+    "close": null,
+    "expires": "2026-12-31"
+   }
+  },
+  {
+   "id": "e9127e8c9555",
+   "type": "convenience_store",
+   "draw": 5,
+   "name": "GOLD STAR MART",
+   "address": "930 S ST",
+   "unit": null,
+   "zip": "95811",
+   "lat": 38.57025,
+   "lon": -121.498149,
+   "zone": "C-2-SPD",
+   "start": "2022-05-01",
+   "earlier_same_trade_at_address": [],
+   "register_outcome": {
+    "status": "Active",
+    "close": null,
+    "expires": "2027-03-31"
+   }
+  },
+  {
+   "id": "eaf944e84d61",
+   "type": "convenience_store",
+   "draw": 6,
+   "name": "QUIK STOP MARKET #551096",
+   "address": "3296 MARYSVILLE BLVD",
+   "unit": null,
+   "zip": "95815",
+   "lat": 38.628501,
+   "lon": -121.431567,
+   "zone": "C-2",
+   "start": "2022-05-17",
+   "earlier_same_trade_at_address": [],
+   "register_outcome": {
+    "status": "Active",
+    "close": null,
+    "expires": "2027-03-31"
+   }
+  },
+  {
+   "id": "cd3929c19f96",
+   "type": "laundromat",
+   "draw": 1,
+   "name": "GREENHAVEN-POCKET LAUNDERLAND",
+   "address": "263 FLORIN RD",
+   "unit": null,
+   "zip": "95831",
+   "lat": 38.509737,
+   "lon": -121.54156,
+   "zone": "SC",
+   "start": "2023-04-01",
+   "earlier_same_trade_at_address": [
+    "2016-05-26"
+   ],
+   "register_outcome": {
+    "status": "Closed",
+    "close": "2024-04-03",
+    "expires": "2024-03-31"
+   }
+  },
+  {
+   "id": "568c278cfefc",
+   "type": "laundromat",
+   "draw": 2,
+   "name": "LOLA'S LAUNDRY",
+   "address": "2369 NORTHGATE BLVD",
+   "unit": null,
+   "zip": "95833",
+   "lat": 38.60992,
+   "lon": -121.476982,
+   "zone": "C-2-SPD",
+   "start": "2023-01-03",
+   "earlier_same_trade_at_address": [],
+   "register_outcome": {
+    "status": "Active",
+    "close": null,
+    "expires": "2027-09-30"
+   }
+  },
+  {
+   "id": "e76df8dab6fb",
+   "type": "laundromat",
+   "draw": 3,
+   "name": "RAINBOW EXPRESS WASH AND DRY",
+   "address": "5021 STOCKTON BLVD",
+   "unit": null,
+   "zip": "95820",
+   "lat": 38.529267,
+   "lon": -121.443944,
+   "zone": "C-2-SPD",
+   "start": "2023-03-02",
+   "earlier_same_trade_at_address": [],
+   "register_outcome": {
+    "status": "Expired",
+    "close": null,
+    "expires": "2023-12-31"
+   }
+  },
+  {
+   "id": "24e459ffa794",
+   "type": "laundromat",
+   "draw": 4,
+   "name": "THE WASH LAUNDROMAT",
+   "address": "3309 JULLIARD DR",
+   "unit": "# B",
+   "zip": "95826",
+   "lat": 38.548959,
+   "lon": -121.391241,
+   "zone": "C-2-SPD",
+   "start": "2022-03-08",
+   "earlier_same_trade_at_address": [],
+   "register_outcome": {
+    "status": "Closed",
+    "close": null,
+    "expires": "2022-12-31"
+   }
+  },
+  {
+   "id": "5b41fdc3f077",
+   "type": "laundromat",
+   "draw": 5,
+   "name": "WALLACE'S WASH HOUSE",
+   "address": "4211 NORWOOD AVE",
+   "unit": "3",
+   "zip": "95838",
+   "lat": 38.644823,
+   "lon": -121.458374,
+   "zone": "SC",
+   "start": "2022-08-26",
+   "earlier_same_trade_at_address": [],
+   "register_outcome": {
+    "status": "Active",
+    "close": null,
+    "expires": "2027-06-30"
+   }
+  },
+  {
+   "id": "954f97a381d5",
+   "type": "laundromat",
+   "draw": 6,
+   "name": "CS WASHTIME",
+   "address": "4720 MACK RD",
+   "unit": "# 3",
+   "zip": "95823",
+   "lat": 38.473629,
+   "lon": -121.445875,
+   "zone": "C-2",
+   "start": "2022-12-19",
+   "earlier_same_trade_at_address": [],
+   "register_outcome": {
+    "status": "Closed",
+    "close": "2022-10-20",
+    "expires": "2023-09-30"
+   }
+  },
+  {
+   "id": "bdd2ff3dbfd6",
+   "type": "salon_barber",
+   "draw": 1,
+   "name": "LILY BEAUTY SALON",
+   "address": "5200 STOCKTON BLVD",
+   "unit": "STE 125",
+   "zip": "95820",
+   "lat": 38.528296,
+   "lon": -121.445443,
+   "zone": "C-2-SPD",
+   "start": "2022-01-15",
+   "earlier_same_trade_at_address": [],
+   "register_outcome": {
+    "status": "Pending",
+    "close": null,
+    "expires": "2027-12-31"
+   }
+  },
+  {
+   "id": "55fd4331801d",
+   "type": "salon_barber",
+   "draw": 2,
+   "name": "BELOVED BEAUTY SOLON",
+   "address": "5613 FREEPORT BLVD",
+   "unit": null,
+   "zip": "95822",
+   "lat": 38.52431,
+   "lon": -121.497075,
+   "zone": "C-2-EA-4",
+   "start": "2023-12-13",
+   "earlier_same_trade_at_address": [],
+   "register_outcome": {
+    "status": "Closed",
+    "close": "2026-09-21",
+    "expires": "2026-09-30"
+   }
+  },
+  {
+   "id": "849f3f8fc0d1",
+   "type": "salon_barber",
+   "draw": 3,
+   "name": "CAMOGLAM BEAUTY",
+   "address": "2523 J ST",
+   "unit": "STE 205",
+   "zip": "95816",
+   "lat": 38.575091,
+   "lon": -121.472208,
+   "zone": "C-2-SPD",
+   "start": "2023-09-15",
+   "earlier_same_trade_at_address": [],
+   "register_outcome": {
+    "status": "Active",
+    "close": null,
+    "expires": "2027-06-30"
+   }
+  },
+  {
+   "id": "8bbe1d2ad0e9",
+   "type": "salon_barber",
+   "draw": 4,
+   "name": "BEAUTYBYTOUCH",
+   "address": "5625 STOCKTON BLVD",
+   "unit": null,
+   "zip": "95824",
+   "lat": 38.523837,
+   "lon": -121.441313,
+   "zone": "C-2-SPD",
+   "start": "2023-01-05",
+   "earlier_same_trade_at_address": [],
+   "register_outcome": {
+    "status": "Active",
+    "close": null,
+    "expires": "2027-09-30"
+   }
+  },
+  {
+   "id": "85e2aee4bb2c",
+   "type": "salon_barber",
+   "draw": 5,
+   "name": "FRANCISCOS BARBERSHOP",
+   "address": "2782 21ST ST",
+   "unit": null,
+   "zip": "95818",
+   "lat": 38.55359,
+   "lon": -121.488269,
+   "zone": "C-2",
+   "start": "2022-12-30",
+   "earlier_same_trade_at_address": [],
+   "register_outcome": {
+    "status": "Expired",
+    "close": null,
+    "expires": "2025-09-30"
+   }
+  },
+  {
+   "id": "dc34b4191db8",
+   "type": "salon_barber",
+   "draw": 6,
+   "name": "TAKE CARE BARBERSHOP",
+   "address": "2329 J ST",
+   "unit": null,
+   "zip": "95816",
+   "lat": 38.575531,
+   "lon": -121.474683,
+   "zone": "C-2-SPD",
+   "start": "2022-11-01",
+   "earlier_same_trade_at_address": [
+    "1972-01-01",
+    "2022-03-01"
+   ],
+   "register_outcome": {
+    "status": "Active",
+    "close": null,
+    "expires": "2027-09-30"
+   }
+  },
+  {
+   "id": "cab974f82ab7",
+   "type": "spa",
+   "draw": 1,
+   "name": "HEALING MASSAGE",
+   "address": "2235 HAWTHORNE ST",
+   "unit": null,
+   "zip": "95815",
+   "lat": 38.60758,
+   "lon": -121.45818,
+   "zone": "OB-SPD",
+   "start": "2022-05-12",
+   "earlier_same_trade_at_address": [
+    "2018-08-01"
+   ],
+   "register_outcome": {
+    "status": "Expired",
+    "close": null,
+    "expires": "2025-03-31"
+   }
+  },
+  {
+   "id": "3646d289f314",
+   "type": "spa",
+   "draw": 2,
+   "name": "FREEPORT MASSAGE, LLC",
+   "address": "2005 OREGON DR",
+   "unit": null,
+   "zip": "95822",
+   "lat": 38.527374,
+   "lon": -121.495937,
+   "zone": "C-2-EA-4",
+   "start": "2022-10-13",
+   "earlier_same_trade_at_address": [
+    "2015-07-10",
+    "2019-03-28"
+   ],
+   "register_outcome": {
+    "status": "Active",
+    "close": null,
+    "expires": "2027-09-30"
+   }
+  },
+  {
+   "id": "e8cfa842da97",
+   "type": "spa",
+   "draw": 3,
+   "name": "NEW ZEN DAY SPA INC",
+   "address": "5000 FREEPORT BLVD",
+   "unit": "B",
+   "zip": "95822",
+   "lat": 38.528345,
+   "lon": -121.496408,
+   "zone": "C-2-EA-4",
+   "start": "2022-04-15",
+   "earlier_same_trade_at_address": [],
+   "register_outcome": {
+    "status": "Expired",
+    "close": null,
+    "expires": "2024-12-31"
+   }
+  },
+  {
+   "id": "69d941160a93",
+   "type": "spa",
+   "draw": 4,
+   "name": "THE HEALING TOUCH MASSAGE THERAPY",
+   "address": "6130 FREEPORT BLVD",
+   "unit": "STE 212",
+   "zip": "95822",
+   "lat": 38.515151,
+   "lon": -121.500862,
+   "zone": "C-2-EA-4",
+   "start": "2023-10-05",
+   "earlier_same_trade_at_address": [],
+   "register_outcome": {
+    "status": "Active",
+    "close": null,
+    "expires": "2027-09-30"
+   }
+  },
+  {
+   "id": "bb39a95a00fd",
+   "type": "spa",
+   "draw": 5,
+   "name": "BODYWORK BY CHANDRA",
+   "address": "1518 21ST ST",
+   "unit": "B",
+   "zip": "95811",
+   "lat": 38.570177,
+   "lon": -121.481469,
+   "zone": "C-2-SPD",
+   "start": "2023-02-16",
+   "earlier_same_trade_at_address": [
+    "2016-12-08"
+   ],
+   "register_outcome": {
+    "status": "Active",
+    "close": null,
+    "expires": "2027-12-31"
+   }
+  },
+  {
+   "id": "866557f5c5ed",
+   "type": "spa",
+   "draw": 6,
+   "name": "MASSAGE HEIGHTS NORTH NATOMAS",
+   "address": "2761 DEL PASO RD",
+   "unit": "# 100",
+   "zip": "95835",
+   "lat": 38.65635,
+   "lon": -121.523364,
+   "zone": "C-2-PUD",
+   "start": "2022-02-07",
+   "earlier_same_trade_at_address": [],
+   "register_outcome": {
+    "status": "Active",
+    "close": null,
+    "expires": "2026-12-31"
+   }
+  },
+  {
+   "id": "bf7a3b3ad84a",
+   "type": "childcare",
+   "draw": 1,
+   "name": "BRIGHT HORIZONS CHILDREN'S CENTERS LLC",
+   "address": "6011 FOLSOM BLVD",
+   "unit": null,
+   "zip": "95819",
+   "lat": 38.556406,
+   "lon": -121.43177,
+   "zone": "C-2",
+   "start": "2022-10-03",
+   "earlier_same_trade_at_address": [],
+   "register_outcome": {
+    "status": "Active",
+    "close": null,
+    "expires": "2027-09-30"
+   }
+  },
+  {
+   "id": "7bb5269a5141",
+   "type": "childcare",
+   "draw": 2,
+   "name": "ANGEL'S NEST PRESCHOOL",
+   "address": "475 FLORIN RD",
+   "unit": null,
+   "zip": "95831",
+   "lat": 38.505145,
+   "lon": -121.537696,
+   "zone": "A",
+   "start": "2023-05-30",
+   "earlier_same_trade_at_address": [],
+   "register_outcome": {
+    "status": "Active",
+    "close": null,
+    "expires": "2027-05-29"
+   }
+  },
+  {
+   "id": "780087d0b9fa",
+   "type": "childcare",
+   "draw": 3,
+   "name": "BERGAMO MONTESSORI SCHOOL",
+   "address": "8144 POCKET RD",
+   "unit": null,
+   "zip": "95831",
+   "lat": 38.479737,
+   "lon": -121.517203,
+   "zone": "OB-PUD",
+   "start": "2022-07-01",
+   "earlier_same_trade_at_address": [],
+   "register_outcome": {
+    "status": "Closed",
+    "close": null,
+    "expires": "2023-06-30"
+   }
+  },
+  {
+   "id": "176b01fc5c85",
+   "type": "tutoring",
+   "draw": 1,
+   "name": "CAPITAL KIDS EDUCATION SERVICES",
+   "address": "5340 ELVAS AVE",
+   "unit": "300",
+   "zip": "95819",
+   "lat": 38.574816,
+   "lon": -121.434866,
+   "zone": "C-2",
+   "start": "2022-02-28",
+   "earlier_same_trade_at_address": [],
+   "register_outcome": {
+    "status": "Active",
+    "close": null,
+    "expires": "2026-02-27"
+   }
+  },
+  {
+   "id": "7477c590bfb6",
+   "type": "tutoring",
+   "draw": 2,
+   "name": "ADVANCED MINDS TUTORING",
+   "address": "2108 N ST",
+   "unit": "8079",
+   "zip": "95816",
+   "lat": 38.571506,
+   "lon": -121.48021,
+   "zone": "C-2-SPD",
+   "start": "2023-07-21",
+   "earlier_same_trade_at_address": [],
+   "register_outcome": {
+    "status": "Closed",
+    "close": "2023-12-11",
+    "expires": "2024-06-30"
+   }
+  },
+  {
+   "id": "aa8195e20d14",
+   "type": "tutoring",
+   "draw": 3,
+   "name": "SACRAMENTO CITY SCHOOL DISTRICT",
+   "address": "5735 47TH AVE",
+   "unit": null,
+   "zip": "95824",
+   "lat": 38.511448,
+   "lon": -121.438617,
+   "zone": "C-2-SPD",
+   "start": "2023-08-08",
+   "earlier_same_trade_at_address": [],
+   "register_outcome": {
+    "status": "Active",
+    "close": null,
+    "expires": "2027-08-07"
+   }
+  },
+  {
+   "id": "664cdb2730bc",
+   "type": "tutoring",
+   "draw": 4,
+   "name": "ACADEMY LEARNING / HOMELEARNERS ACADEMY",
+   "address": "2110 K ST",
+   "unit": null,
+   "zip": "95816",
+   "lat": 38.574963,
+   "lon": -121.478802,
+   "zone": "C-2-SPD",
+   "start": "2023-01-01",
+   "earlier_same_trade_at_address": [],
+   "register_outcome": {
+    "status": "Expired",
+    "close": null,
+    "expires": "2023-12-31"
+   }
+  },
+  {
+   "id": "751bbd904173",
+   "type": "tutoring",
+   "draw": 5,
+   "name": "PORT OF SACRAMENTO JAPANESE SCHOOL",
+   "address": "7551 FREEPORT BLVD",
+   "unit": "# 1014",
+   "zip": "95832",
+   "lat": 38.482597,
+   "lon": -121.504685,
+   "zone": "C-2-R",
+   "start": "2023-11-08",
+   "earlier_same_trade_at_address": [],
+   "register_outcome": {
+    "status": "Active",
+    "close": null,
+    "expires": "2027-09-30"
+   }
+  }
+ ]
+}
