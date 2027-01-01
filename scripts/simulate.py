@@ -973,7 +973,7 @@ def all_cars(job):
 
 EVERY = work_all + out_all + rest_all + van_all
 LANES = np.where(ATT[:, 3] > 0, ATT[:, 3], np.where(ONE != 0, np.array([3, 2, 2, 2, 1, 1, 1, 1, 1] + [1] * 4)[CLS], np.array([4, 4, 4, 2, 2, 2, 2, 2, 2] + [2] * 4)[CLS]))
-ROOM = LANES * np.array([CT_["cars_per_lane_day"][k_] for k_ in ("freeway", "freeway", "main", "main", "small", "small", "small", "small", "ramp")] + [1] * 4)[CLS]
+ROOM = LANES * np.array([CT_["cars_per_lane_day"][k_] for k_ in ("freeway", "freeway", "main", "main", "connector", "connector", "local", "local", "ramp")] + [1] * 4)[CLS]
 road_km = lambda v, k: round(float((v * ELEN)[k].sum() / 1e9), 1)
 slow = np.ones(len(ENDS))
 for turn in range(CT_["rounds"]):
@@ -1258,7 +1258,7 @@ if PLACES:
     rep_ = {k_: dict(before=score([p for p in test if f(p)]), after=score([p for p in test if f(p)], fac)) for k_, f in cut_of.items()}
     hours_ = {}
     for i, k_ in ((0, "morning"), (2, "afternoon")):  # share of the day in the busiest hour: counted, and simulated for the same hour
-        x_ = [(v[i] / sum(p["count"] for _ in [0]), p["sim"][int(v[i + 1]) % 24 + (12 if i and v[i + 1] < 12 else 0)] / max(p["sim"].sum(), 1)) for p in PLACES if p["sim"].sum() > 300
+        x_ = [(v[i] / p["count"], p["sim"][int(v[i + 1]) % 24 + (12 if i and v[i + 1] < 12 else 0)] / max(p["sim"].sum(), 1)) for p in PLACES if p["sim"].sum() > 300 and p["count"] > 3000
               for w_, v in p["peaks"] if len(w_) == 2 and v[i] and v[i + 1] is not None and 50 < v[i] < p["count"] * .3 and v[i + 1] < 24]
         hours_[k_] = dict(places=len(x_), counted=round(float(np.median([a for a, _ in x_])), 3), simulated=round(float(np.median([b for _, b in x_])), 3))
     ll = lonlat(np.array([p["xy"] for p in PLACES]))
