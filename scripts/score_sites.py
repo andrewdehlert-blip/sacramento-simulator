@@ -566,8 +566,8 @@ def run(S):
         pull = PULL[idx, i] * SIZE[idx]
         pl = pools(p, S)
         L = S["leaks"][p]
-        K = (pull_of(idx, p, S) * pull[:, None]).astype(np.float64)
-        D = K.sum(0)
+        K = (pull_of(idx, p, S) * pull[:, None]).astype(np.float32)
+        D = K.sum(0, dtype=np.float64)
         chan, leak = [], 0
         for name in ("home", "work"):
             M = pl[name]
@@ -630,7 +630,7 @@ def run(S):
                 x = 1.0 if p == t else S["other_coffee_kind"]
                 idx, K, D, chan, ways = keep[p]
                 if (p,) not in kernel:
-                    kernel[p,] = pull_of(qrows, p, S).astype(np.float64)
+                    kernel[p,] = pull_of(qrows, p, S).astype(np.float32)
                 if t in S["car_only"] or p not in S["car_only"]:
                     a = kernel[p,] * (sz * x)[:, None]
                 for name, M, k0 in chan:
@@ -791,6 +791,7 @@ def register(t):
 
 
 def write(S):
+    """Score every site and save data/site/site_scores.json."""
     out, res, sold = run(S)
     used, table = {}, []
 
