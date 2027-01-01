@@ -27,6 +27,9 @@ A new session should read this file, `CLAUDE.md`, then the owner's prompt.
 
 - **Version 3, step 2, accuracy check:** 22 real shops that opened in 2022 or 2023 (`data/checks/openings.json`), rules fixed first in `docs/ACCURACY.md`, scored by `scripts/score_openings.py` and `scripts/check_openings.mjs`, shown on `accuracy.html`. Result: the level matched 7 of 22, worse than guessing that every shop lasts (17). 13 of 15 misses were too gloomy. Ranking 31 in 100 (coin flip 50). Luxury coffee, drive-up coffee, gym and salon look off. Nothing was retuned.
 
+- **No budget limit, everything listed (owner's request):** `settings.money: null` in `js/risk.js` starts each place with its usual opening cost plus a 6 month reserve. "Best spaces" lists all 194 places for each type, with unconfirmed, unscorable and barred ones marked. This replaces the earlier rules that hid leads and full build-outs. The accuracy check uses the same setting: still 7 of 22, ranking 33 in 100.
+- **Billboards:** 12 mapped in the city (`scripts/get_billboards.py`, OpenStreetMap), shown on the People tab with cars passing by hour (`js/billboards.js`). No City or Caltrans list was found on their map servers, so many are missing.
+
 ## Waiting for the owner
 - **STOPPED after step 2.** The owner looks at the accuracy result before any retuning or step 3.
 - Version 3 order: 1 Best spaces (done), 2 check scores against 15 to 30 real openings, then STOP and show results without retuning, 3 events and hotel guests.

@@ -62,7 +62,7 @@ export async function createMap({ meta, streets, onStreet, onNote }) {
   await new Promise((ok) => map.once("style.load", ok)); // don't wait for every tile
 
   map.on("click", (e) => {
-    if (e.originalEvent.siteHit) return; // a lot was clicked, not a street
+    if (e.originalEvent.siteHit || e.originalEvent.boardHit) return; // a lot was clicked, not a street
     const r = 10, f = map.queryRenderedFeatures([[e.point.x - r, e.point.y - r], [e.point.x + r, e.point.y + r]], { layers: ["own"] });
     if (!f.length) return onStreet(null);
     const d = (q) => Math.min(...q.geometry.coordinates.flatMap((c, i, a) => i ? [seg(map.project(a[i - 1]), map.project(c), e.point)] : []));

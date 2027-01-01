@@ -106,6 +106,9 @@ dialog form button { background: var(--river); color: var(--mist); border-radius
 label.pick select { display: block; margin-top: 6px; }
 #best-type { width: 100%; min-height: 42px; border-radius: 8px; border: 0; padding: 0 10px; margin-bottom: 6px; background: var(--mist); color: var(--river); font: 600 16px Atkinson, sans-serif; }
 #best .switch.sub { padding-left: 0; } #best .draft { margin: 0 0 10px; }
+#boards { list-style: none; margin: 4px 0 8px; padding: 0; } #boards li { border-top: 1px solid var(--river-2); } #boards button { display: grid; grid-template-columns: 1fr; width: 100%; text-align: left; padding: 7px 0; min-height: 44px; } #boards button:hover .name { text-decoration: underline; }
+#boards .name { font-weight: 600; } #boards b { font-weight: 400; font-variant-numeric: tabular-nums; } #boards small { font-size: 14px; color: var(--mist-2); } #boards button[aria-pressed="true"] { background: var(--river-2); box-shadow: -16px 0 0 var(--river-2), 16px 0 0 var(--river-2); }
+.best { content-visibility: auto; contain-intrinsic-size: auto 480px; } .best.short { contain-intrinsic-size: auto 110px; } .best.short .rank { background: #41636b; color: #fff; }
 .cards { list-style: none; margin: 0; padding: 0; } .best { border-top: 1px solid var(--river-2); padding: 12px 0 14px; scroll-margin-top: 4px; }
 .best.on { box-shadow: -16px 0 0 var(--river-2), 16px 0 0 var(--river-2); background: var(--river-2); } .best.on .rank { background: var(--gold); }
 .best-head { display: grid; grid-template-columns: 28px 1fr; gap: 0 10px; align-items: center; width: 100%; min-height: 44px; text-align: left; } .best-head:hover .name { text-decoration: underline; }

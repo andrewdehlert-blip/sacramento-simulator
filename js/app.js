@@ -3,6 +3,7 @@ import { projector } from "./projector.js";
 import { middleDrag, tiltButton } from "./camera.js";
 import { createSites } from "./sites.js";
 import { createBest } from "./best.js";
+import { createBillboards } from "./billboards.js";
 import { decode, whereIs } from "./people.js";
 import { lightAt, SUNRISE, SUNSET } from "./light.js";
 
@@ -160,7 +161,7 @@ function frame(now) {
     dirty = false;
     const light = M.light(S.t), hour = Math.floor(S.t / 60) % 24, night = light.night > .5, key = [S.day, hour, S.shade].join();
     if (key !== lastHour || night !== lastNight) { M.shade(S.shade, S.day, hour, night); if (key !== lastHour) renderStreet(); lastHour = key; lastNight = night; sites?.night(night); }
-    drawPeople(light); drawHand(); updateWho();
+    drawPeople(light); drawHand(); updateWho(); boards?.tick(S.day, hour);
     const s = clockText(S.t); if ($("time").textContent !== s) { $("time").textContent = s; $("scrub").value = S.t; $("scrub").setAttribute("aria-valuetext", s); }
   }
   requestAnimationFrame(frame);
@@ -178,6 +179,7 @@ async function start() {
   M = await createMap({ meta, streets, onNote: note, onStreet: (id) => { if (S.tab === "sites") return sites?.pick(null); if (S.tab === "best") return; S.street = id; M.pick(id); renderStreet(); if (id != null) { openPanel(true); $("street").scrollIntoView({ block: "nearest" }); } } });
   $("built").textContent = `Data gathered ${meta.built}. Bus and light rail times are for ${meta.transit_dates.weekday} and ${meta.transit_dates.saturday}.`;
   renderWho(); $("shade-note").textContent = NOTES.foot;
+  load("billboards.json").then((d) => { boards = createBillboards({ map: M.map, data: d, streets, onPick: () => openPanel(true) }); boards.tab(S.tab === "watch"); dirty = true; }).catch((e) => { console.error(e); $("boards-note").textContent = "The billboards didn’t load. Reload the page to try again."; });
   chooser("shade", "shade", () => { $("shade-note").textContent = NOTES[S.shade]; $("key").hidden = S.shade === "none"; });
   $("day").addEventListener("click", async (e) => {
     const b = e.target.closest("button"); if (!b) return;
@@ -205,18 +207,18 @@ async function start() {
   document.fonts?.ready.then(drawSky);
   requestAnimationFrame((t) => { lastFrame = t; frame(t); });
 }
-let sites = null, best = null, loading = null;
+let sites = null, best = null, loading = null, boards = null;
 async function openTab(tab) {
   S.tab = tab; openPanel(true);
   [...$("tabs").children].forEach((q) => q.setAttribute("aria-selected", q.dataset.v === tab));
   $("watch").hidden = tab !== "watch"; $("sites").hidden = tab !== "sites"; $("best").hidden = tab !== "best"; $("panel-toggle").textContent = { watch: "People", best: "Best spaces", sites: "Spaces and lots" }[tab];
-  canvas.classList.toggle("dim", tab !== "watch"); $("panel-body").scrollTo({ top: 0 });
+  canvas.classList.toggle("dim", tab !== "watch"); boards?.tab(tab === "watch"); $("panel-body").scrollTo({ top: 0 });
   if (tab !== "watch" && !best) {
     try {
       loading ??= Promise.all(["storefronts.json", "land.json", "site_scores.json", "accuracy.json"].map(load));
       const [storefronts, land, scores, accuracy] = await loading;
       sites ??= createSites({ map: M.map, data: { storefronts, land, scores }, note });
-      best ??= createBest({ sites, data: { storefronts, scores, accuracy }, limitsText: sites.limitsText, toSites: () => { openTab("sites"); document.querySelector(".limits").open = true; } });
+      best ??= createBest({ sites, data: { scores, accuracy }, limitsText: sites.limitsText, toSites: () => { openTab("sites"); document.querySelector(".limits").open = true; } });
       M.fit("core"); [...$("view").children].forEach((q) => q.setAttribute("aria-checked", q.dataset.v === "core"));
     } catch (e) { console.error(e); loading = null; return note("The lots didn’t load. Check your connection and try again."); }
   }

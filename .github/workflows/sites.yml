@@ -38,6 +38,10 @@ jobs:
         with:
           node-version: 22
       - run: pip install -r requirements.txt
+      - name: List the billboards on OpenStreetMap
+        timeout-minutes: 8
+        continue-on-error: true
+        run: python -u scripts/get_billboards.py
       - name: Get the reduced inputs (latest copy)
         run: |
           git fetch -q --depth 1 origin inputs-cache

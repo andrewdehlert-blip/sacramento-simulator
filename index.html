@@ -30,11 +30,9 @@
         <div id="best" role="tabpanel" hidden>
           <p class="draft"><strong>Scores failed their first check.</strong> Our risk level matched only 7 of 22 real shops. <a href="accuracy.html">How accurate is this?</a> Estimates, not financial advice.</p>
           <section>
-            <label class="pick" for="best-type">Ten empty storefronts least likely to fail</label>
+            <label class="pick" for="best-type">Every place for this business, safest first</label>
             <select id="best-type"></select>
-            <label class="switch sub"><input type="checkbox" id="best-rest"><i></i><span>Include the rest of the city</span></label>
-            <label class="switch sub"><input type="checkbox" id="best-build"><i></i><span>Include full build-outs</span></label>
-            <p class="fine">Tested with <span id="best-limits"></span>. <button class="link" id="best-change">Change</button></p>
+            <p class="fine">No budget limit. Each place starts with the money it needs to open, plus six months of bills. You work <span id="best-limits"></span>. <button class="link" id="best-change">Change</button></p>
           </section>
           <section id="best-results" aria-live="polite"></section>
         </div>
@@ -42,13 +40,12 @@
           <p class="draft"><strong>Scores failed their first check.</strong> Our risk level matched only 7 of 22 real shops. <a href="accuracy.html">How accurate is this?</a> Foot traffic is simulated and untested.</p>
           <section aria-label="Show on the map">
             <label class="switch"><input type="checkbox" id="sw-storefronts" checked><i></i><span>Empty storefronts</span><b id="n-storefronts"></b></label>
-            <label class="switch sub"><input type="checkbox" id="sw-buildout"><i></i><span>Include full build-outs</span></label>
-            <label class="switch sub"><input type="checkbox" id="sw-rest"><i></i><span>Include the rest of the city</span></label>
+            <label class="switch sub"><input type="checkbox" id="sw-buildout" checked><i></i><span>Include full build-outs</span></label>
+            <label class="switch sub"><input type="checkbox" id="sw-rest" checked><i></i><span>Include the rest of the city</span></label>
             <label class="switch"><input type="checkbox" id="sw-land" checked><i></i><span>Bare land</span><b id="n-land"></b></label>
-            <label class="switch sub"><input type="checkbox" id="sw-other"><i></i><span>Include other zoning</span><b id="n-other"></b></label>
+            <label class="switch sub"><input type="checkbox" id="sw-other" checked><i></i><span>Include other zoning</span><b id="n-other"></b></label>
           </section>
-          <details class="limits"><summary><span>Limits</span><b id="limits"></b></summary>
-            <label class="slide" for="set-money"><span>Money I have</span><output id="out-money"></output></label><input id="set-money" type="range" min="25000" max="1000000" step="5000" value="150000">
+          <details class="limits"><summary><span>Your time and pay</span><b id="limits"></b></summary>
             <label class="slide" for="set-hours"><span>Hours I work</span><output id="out-hours"></output></label><input id="set-hours" type="range" min="0" max="60" step="5" value="20">
             <label class="slide" for="set-pay"><span>Pay I need</span><output id="out-pay"></output></label><input id="set-pay" type="range" min="0" max="8000" step="250" value="0">
           </details>
@@ -76,6 +73,13 @@
           <p class="fine" id="shade-note"></p>
         </section>
         <section id="street" aria-live="polite"><p class="hint">Tap a street to see its day.</p></section>
+        <section aria-labelledby="boards-h">
+          <h2 id="boards-h">Billboards</h2>
+          <label class="switch"><input type="checkbox" id="sw-boards" checked><i></i><span>Show on the map</span><b id="n-boards"></b></label>
+          <ul id="boards"></ul>
+          <p class="fine" id="boards-note"></p>
+          <p class="fine">The city has barred new billboards since November 2007, with a few exceptions. <a href="https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-32199" target="_blank" rel="noopener">City code</a></p>
+        </section>
         </div>
         <p class="fine foot"><button id="about-open" class="link">How this works</button> <a href="accuracy.html">How accurate is this?</a> <a href="sources.html">Sources</a></p>
       </div>
@@ -104,8 +108,8 @@
     <p>The match so far: <span id="matched"></span></p>
     <p>The dots are a sample of 2,000 of them. Bright dots are moving. Faint dots are at home, at work or inside a shop.</p>
     <h3>Spaces and lots</h3>
-    <p>Each storefront and lot is tested against eleven businesses. The model estimates customers from the simulated people, then opens the business 1,000 times over three years with good, normal and bad luck. It fails if the money runs out or the third year loses money. Low risk is under 20 failures in 100, medium is 20 to 40, high is over 40. On bare land, a small new building is added to the cost.</p>
-    <p><strong>Best spaces</strong> ranks confirmed empty storefronts by failures. Good, normal and bad luck are the best, middle and worst third of the 1,000 runs, sorted by sales. Break-even is the first month when a typical run covers its bills. Saturday trade is mostly assumed: our people say how busy the street is, and we assume how much more or less people buy.</p>
+    <p>Each storefront and lot is tested against eleven businesses. The model estimates customers from the simulated people, then opens the business 1,000 times over three years with good, normal and bad luck. There is no budget limit: each business starts with the money that place usually needs, which is opening costs plus six months of bills. It fails if that runs out or the third year loses money. Low risk is under 20 failures in 100, medium is 20 to 40, high is over 40. On bare land, a small new building is added to the cost.</p>
+    <p><strong>Best spaces</strong> lists every empty storefront in the city and every bare lot Downtown and in Midtown, by failures. Places we couldn’t confirm or score, or where zoning bars the business, are marked. Good, normal and bad luck are the best, middle and worst third of the 1,000 runs, sorted by sales. Break-even is the first month when a typical run covers its bills. Saturday trade is mostly assumed: our people say how busy the street is, and we assume how much more or less people buy.</p>
     <p>No city list says whether a lot is for sale. Hold the middle mouse button and drag to turn and tilt the map, or use the Tilt button.</p>
     <h3>What is not reliable yet</h3>
     <ul>
