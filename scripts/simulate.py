@@ -975,11 +975,12 @@ EVERY = work_all + out_all + rest_all + van_all
 LANES = np.where(ATT[:, 3] > 0, ATT[:, 3], np.where(ONE != 0, np.array([3, 2, 2, 2, 1, 1, 1, 1, 1] + [1] * 4)[CLS], np.array([4, 4, 4, 2, 2, 2, 2, 2, 2] + [2] * 4)[CLS]))
 ROOM = LANES * np.array([CT_["cars_per_lane_day"][k_] for k_ in ("freeway", "freeway", "main", "main", "small", "small", "small", "small", "ramp")] + [1] * 4)[CLS]
 road_km = lambda v, k: round(float((v * ELEN)[k].sum() / 1e9), 1)
+slow = np.ones(len(ENDS))
 for turn in range(CT_["rounds"]):
     with ProcessPoolExecutor(CPU, mp_context=multiprocessing.get_context("fork")) as ex:
         v = sum(ex.map(all_cars, [(i, turn) for i in range(CPU)]))
-    USED = v if turn == 0 else USED + (v - USED) * max(1 / (turn + 1), CT_["newest_round_weight"])
-    slow = np.minimum(1 + CT_["slowing"]["at_full"] * (USED / ROOM) ** CT_["slowing"]["power"], CT_["slowing"]["at_most"])
+    new = np.minimum(1 + CT_["slowing"]["at_full"] * (v / ROOM) ** CT_["slowing"]["power"], CT_["slowing"]["at_most"])
+    slow = slow ** (1 - CT_["newest_round_weight"]) * new ** CT_["newest_round_weight"]  # change part of the way each round, or cars swing back and forth
     DRIVE.busy = (DRIVE.busy + [DRIVE.t * slow[DRIVE.e]])[-2:]
     log("round", turn + 1, "of finding quicker ways round traffic: million km a day on freeways", road_km(v, CLS <= 1), "ramps", road_km(v, CLS == 8), "streets", road_km(v, (CLS > 1) & (CLS < 8)))
 
