@@ -1,0 +1,1323 @@
+{
+ "osm": [
+  {
+   "id": "n5194989766",
+   "lat": 38.5954335,
+   "lon": -121.4394389,
+   "tags": {
+    "advertising": "billboard",
+    "lit": "yes"
+   }
+  },
+  {
+   "id": "n5194989767",
+   "lat": 38.5957782,
+   "lon": -121.440837,
+   "tags": {
+    "advertising": "billboard",
+    "lit": "yes"
+   }
+  },
+  {
+   "id": "n5194989768",
+   "lat": 38.5950855,
+   "lon": -121.4434043,
+   "tags": {
+    "advertising": "billboard",
+    "lit": "yes"
+   }
+  },
+  {
+   "id": "n5194989769",
+   "lat": 38.5936676,
+   "lon": -121.4439993,
+   "tags": {
+    "advertising": "billboard",
+    "lit": "yes"
+   }
+  },
+  {
+   "id": "n10809335693",
+   "lat": 38.5385099,
+   "lon": -121.489718,
+   "tags": {
+    "advertising": "billboard"
+   }
+  },
+  {
+   "id": "n10809871087",
+   "lat": 38.5243111,
+   "lon": -121.4971841,
+   "tags": {
+    "advertising": "billboard"
+   }
+  },
+  {
+   "id": "n10809871088",
+   "lat": 38.5239874,
+   "lon": -121.4972908,
+   "tags": {
+    "advertising": "billboard"
+   }
+  },
+  {
+   "id": "n10830644481",
+   "lat": 38.6394162,
+   "lon": -121.4994279,
+   "tags": {
+    "advertising": "sign"
+   }
+  },
+  {
+   "id": "n10830644482",
+   "lat": 38.6395857,
+   "lon": -121.4992692,
+   "tags": {
+    "advertising": "sign"
+   }
+  },
+  {
+   "id": "n12001661097",
+   "lat": 38.6392042,
+   "lon": -121.5230086,
+   "tags": {
+    "advertising": "totem"
+   }
+  },
+  {
+   "id": "n12161065991",
+   "lat": 38.5320147,
+   "lon": -121.4094506,
+   "tags": {
+    "advertising": "billboard"
+   }
+  },
+  {
+   "id": "n12161065994",
+   "lat": 38.5307577,
+   "lon": -121.4094442,
+   "tags": {
+    "advertising": "billboard"
+   }
+  },
+  {
+   "id": "n12169126360",
+   "lat": 38.4957742,
+   "lon": -121.3966269,
+   "tags": {
+    "advertising": "billboard"
+   }
+  },
+  {
+   "id": "n12289354809",
+   "lat": 38.571971,
+   "lon": -121.5237532,
+   "tags": {
+    "advertising": "yes"
+   }
+  },
+  {
+   "id": "n12289374480",
+   "lat": 38.5706057,
+   "lon": -121.5239938,
+   "tags": {
+    "advertising": "yes"
+   }
+  },
+  {
+   "id": "n12496247530",
+   "lat": 38.5820927,
+   "lon": -121.5580603,
+   "tags": {
+    "advertising": "billboard"
+   }
+  },
+  {
+   "id": "n12496247537",
+   "lat": 38.5835469,
+   "lon": -121.5570396,
+   "tags": {
+    "advertising": "billboard"
+   }
+  },
+  {
+   "id": "n12496247538",
+   "lat": 38.583499,
+   "lon": -121.5588211,
+   "tags": {
+    "advertising": "billboard"
+   }
+  },
+  {
+   "id": "n12544131928",
+   "lat": 38.4788137,
+   "lon": -121.4271781,
+   "tags": {
+    "advertising": "billboard"
+   }
+  },
+  {
+   "id": "n12823703836",
+   "lat": 38.6416613,
+   "lon": -121.520529,
+   "tags": {
+    "advertising": "yes"
+   }
+  },
+  {
+   "id": "n12993648526",
+   "lat": 38.5972575,
+   "lon": -121.4758001,
+   "tags": {
+    "advertising": "billboard"
+   }
+  },
+  {
+   "id": "n14463707538",
+   "lat": 38.4719098,
+   "lon": -121.4208362,
+   "tags": {
+    "advertising": "billboard",
+    "support": "pole"
+   }
+  },
+  {
+   "id": "w1156838158",
+   "lat": 38.629297,
+   "lon": -121.4758293,
+   "tags": {
+    "advertising": "sign"
+   }
+  },
+  {
+   "id": "w1156838159",
+   "lat": 38.6294494,
+   "lon": -121.4753456,
+   "tags": {
+    "advertising": "sign"
+   }
+  },
+  {
+   "id": "w1162289245",
+   "lat": 38.5389084,
+   "lon": -121.4875201,
+   "tags": {
+    "advertising": "billboard"
+   }
+  },
+  {
+   "id": "w1164335491",
+   "lat": 38.6374673,
+   "lon": -121.5043743,
+   "tags": {
+    "advertising": "sign"
+   }
+  },
+  {
+   "id": "w1164335492",
+   "lat": 38.6380744,
+   "lon": -121.5057363,
+   "tags": {
+    "advertising": "sign"
+   }
+  },
+  {
+   "id": "w1164537334",
+   "lat": 38.6395249,
+   "lon": -121.4994657,
+   "tags": {
+    "advertising": "sign"
+   }
+  },
+  {
+   "id": "w1164537335",
+   "lat": 38.6390888,
+   "lon": -121.4971941,
+   "tags": {
+    "advertising": "sign"
+   }
+  },
+  {
+   "id": "w1180362958",
+   "lat": 38.6556243,
+   "lon": -121.5257891,
+   "tags": {
+    "advertising": "sign"
+   }
+  },
+  {
+   "id": "w1189693864",
+   "lat": 38.6367831,
+   "lon": -121.4968593,
+   "tags": {
+    "advertising": "yes"
+   }
+  },
+  {
+   "id": "w1189694797",
+   "lat": 38.6391579,
+   "lon": -121.4973783,
+   "tags": {
+    "advertising": "sign"
+   }
+  },
+  {
+   "id": "w1189772758",
+   "lat": 38.6557774,
+   "lon": -121.511674,
+   "tags": {
+    "advertising": "yes"
+   }
+  },
+  {
+   "id": "w1189772759",
+   "lat": 38.6563359,
+   "lon": -121.5117273,
+   "tags": {
+    "advertising": "yes"
+   }
+  },
+  {
+   "id": "w1196684573",
+   "lat": 38.6563106,
+   "lon": -121.5088454,
+   "tags": {
+    "advertising": "yes"
+   }
+  },
+  {
+   "id": "w1196684574",
+   "lat": 38.6563206,
+   "lon": -121.5084294,
+   "tags": {
+    "advertising": "yes"
+   }
+  },
+  {
+   "id": "w1199643959",
+   "lat": 38.6561949,
+   "lon": -121.523826,
+   "tags": {
+    "advertising": "yes"
+   }
+  },
+  {
+   "id": "w1313852400",
+   "lat": 38.5372617,
+   "lon": -121.5035819,
+   "tags": {
+    "advertising": "yes"
+   }
+  },
+  {
+   "id": "w1314082419",
+   "lat": 38.6397398,
+   "lon": -121.4978981,
+   "tags": {
+    "advertising": "yes"
+   }
+  },
+  {
+   "id": "w1316560849",
+   "lat": 38.6329856,
+   "lon": -121.475344,
+   "tags": {
+    "advertising": "yes"
+   }
+  },
+  {
+   "id": "w1385101446",
+   "lat": 38.6421581,
+   "lon": -121.5197299,
+   "tags": {
+    "advertising": "yes"
+   }
+  },
+  {
+   "id": "w1572095484",
+   "lat": 38.547695,
+   "lon": -121.3988165,
+   "tags": {
+    "advertising": "sign"
+   }
+  }
+ ],
+ "caltrans_services": 216,
+ "caltrans": [
+  {
+   "service": "HQohsip/NF_Signs",
+   "layer": "Memorial Plaques - Begin Signs",
+   "url": "https://caltrans-gis.dot.ca.gov/arcgis/rest/services/HQohsip/NF_Signs/FeatureServer/0",
+   "rows": 21,
+   "fields": [
+    "OBJECTID",
+    "DBID",
+    "Section",
+    "Name",
+    "Route_No",
+    "District",
+    "Location",
+    "From_",
+    "To_",
+    "How_Named",
+    "Legislative_Info",
+    "County_Start",
+    "Route_Start",
+    "Prefix_Start",
+    "Postmile_Start",
+    "Suffix_Start",
+    "County_End",
+    "Route_End",
+    "Prefix_End",
+    "Postmile_End",
+    "Suffix_End",
+    "Photo",
+    "Status",
+    "Sign_Begin_County",
+    "Sign_Begin_Route",
+    "Sign_Begin_PM",
+    "BegLat",
+    "BegLong",
+    "Street_View_Start",
+    "Image_Start",
+    "DistrictNum",
+    "RouteNum"
+   ],
+   "terms": "",
+   "about": ""
+  },
+  {
+   "service": "HQohsip/NF_Signs",
+   "layer": "Memorial Plaques - End Signs",
+   "url": "https://caltrans-gis.dot.ca.gov/arcgis/rest/services/HQohsip/NF_Signs/FeatureServer/1",
+   "rows": 2,
+   "fields": [
+    "OBJECTID",
+    "DBID",
+    "Section",
+    "Name",
+    "Route_No",
+    "District",
+    "Location",
+    "From_",
+    "To_",
+    "How_Named",
+    "Legislative_Info",
+    "County_Start",
+    "Route_Start",
+    "Prefix_Start",
+    "Postmile_Start",
+    "Suffix_Start",
+    "County_End",
+    "Route_End",
+    "Prefix_End",
+    "Postmile_End",
+    "Suffix_End",
+    "Photo",
+    "Status",
+    "Sign_End_County",
+    "Sign_End_Route",
+    "Sign_End_PM",
+    "EndLat",
+    "EndLong",
+    "Street_View_End",
+    "Image_End",
+    "DistrictNum",
+    "RouteNum"
+   ],
+   "terms": "",
+   "about": ""
+  },
+  {
+   "service": "HQohsip/NF_Signs",
+   "layer": "Safety Roadside Rest Areas - Begin Signs",
+   "url": "https://caltrans-gis.dot.ca.gov/arcgis/rest/services/HQohsip/NF_Signs/FeatureServer/2",
+   "rows": 59,
+   "fields": [
+    "OBJECTID",
+    "DBID",
+    "Section",
+    "Name",
+    "Route_No",
+    "District",
+    "Location",
+    "From_",
+    "To_",
+    "How_Named",
+    "Legislative_Info",
+    "County_Start",
+    "Route_Start",
+    "Prefix_Start",
+    "Postmile_Start",
+    "Suffix_Start",
+    "County_End",
+    "Route_End",
+    "Prefix_End",
+    "Postmile_End",
+    "Suffix_End",
+    "Photo",
+    "Status",
+    "Sign_Begin_County",
+    "Sign_Begin_Route",
+    "Sign_Begin_PM",
+    "BegLat",
+    "BegLong",
+    "Street_View_Start",
+    "Image_Start",
+    "RouteNum",
+    "DistrictNum"
+   ],
+   "terms": "",
+   "about": ""
+  },
+  {
+   "service": "HQohsip/NF_Signs",
+   "layer": "Safety Roadside Rest Areas - End Signs",
+   "url": "https://caltrans-gis.dot.ca.gov/arcgis/rest/services/HQohsip/NF_Signs/FeatureServer/3",
+   "rows": 21,
+   "fields": [
+    "OBJECTID",
+    "DBID",
+    "Section",
+    "Name",
+    "Route_No",
+    "District",
+    "Location",
+    "From_",
+    "To_",
+    "How_Named",
+    "Legislative_Info",
+    "County_Start",
+    "Route_Start",
+    "Prefix_Start",
+    "Postmile_Start",
+    "Suffix_Start",
+    "County_End",
+    "Route_End",
+    "Prefix_End",
+    "Postmile_End",
+    "Suffix_End",
+    "Photo",
+    "Status",
+    "Sign_End_County",
+    "Sign_End_Route",
+    "Sign_End_PM",
+    "EndLat",
+    "EndLong",
+    "Street_View_End",
+    "Image_End",
+    "DistrictNum",
+    "RouteNum"
+   ],
+   "terms": "",
+   "about": ""
+  },
+  {
+   "service": "HQohsip/NF_Signs",
+   "layer": "Bridges, Tunnels & other Structures - Begin Signs",
+   "url": "https://caltrans-gis.dot.ca.gov/arcgis/rest/services/HQohsip/NF_Signs/FeatureServer/4",
+   "rows": 213,
+   "fields": [
+    "OBJECTID",
+    "DBID",
+    "Section",
+    "Name",
+    "Bridge_No",
+    "Year_Built",
+    "Location",
+    "From_",
+    "To_",
+    "How_Named",
+    "Legislative_Info",
+    "Route_No",
+    "District",
+    "County_Start",
+    "Route_Start",
+    "Prefix_Start",
+    "Postmile_Start",
+    "Suffix_Start",
+    "County_End",
+    "Route_End",
+    "Prefix_End",
+    "Postmile_End",
+    "Suffix_End",
+    "Photo",
+    "Status",
+    "Sign_Begin_County",
+    "Sign_Begin_Route",
+    "Sign_Begin_PM",
+    "BegLat",
+    "BegLong",
+    "Street_View_Start",
+    "Image_Start",
+    "DistrictNum",
+    "RouteNum"
+   ],
+   "terms": "",
+   "about": ""
+  },
+  {
+   "service": "HQohsip/NF_Signs",
+   "layer": "Bridges, Tunnels & other Structures - End  Signs",
+   "url": "https://caltrans-gis.dot.ca.gov/arcgis/rest/services/HQohsip/NF_Signs/FeatureServer/5",
+   "rows": 197,
+   "fields": [
+    "OBJECTID",
+    "DBID",
+    "Section",
+    "Name",
+    "Bridge_No",
+    "Year_Built",
+    "Location",
+    "From_",
+    "To_",
+    "How_Named",
+    "Legislative_Info",
+    "Route_No",
+    "District",
+    "County_Start",
+    "Route_Start",
+    "Prefix_Start",
+    "Postmile_Start",
+    "Suffix_Start",
+    "County_End",
+    "Route_End",
+    "Prefix_End",
+    "Postmile_End",
+    "Suffix_End",
+    "Photo",
+    "Status",
+    "Sign_End_County",
+    "Sign_End_Route",
+    "Sign_End_PM",
+    "EndLat",
+    "EndLong",
+    "Street_View_End",
+    "Image_End",
+    "DistrictNum",
+    "RouteNum"
+   ],
+   "terms": "",
+   "about": ""
+  },
+  {
+   "service": "HQohsip/NF_Signs",
+   "layer": "Historical Usage - Signs",
+   "url": "https://caltrans-gis.dot.ca.gov/arcgis/rest/services/HQohsip/NF_Signs/FeatureServer/6",
+   "rows": 2,
+   "fields": [
+    "OBJECTID",
+    "DBID",
+    "Section",
+    "Name",
+    "Route_No",
+    "District",
+    "Location",
+    "From_",
+    "To_",
+    "How_Named",
+    "Legislative_Info",
+    "County_Start",
+    "Route_Start",
+    "Prefix_Start",
+    "Postmile_Start",
+    "Suffix_Start",
+    "County_End",
+    "Route_End",
+    "Prefix_End",
+    "Postmile_End",
+    "Suffix_End",
+    "Photo",
+    "Status",
+    "Sign_Begin_County",
+    "Sign_Begin_Route",
+    "Sign_Begin_PM",
+    "BegLat",
+    "BegLong",
+    "Street_View_Start",
+    "Image_Start",
+    "DistrictNum",
+    "RouteNum"
+   ],
+   "terms": "",
+   "about": ""
+  },
+  {
+   "service": "HQohsip/NF_Signs",
+   "layer": "Blue Star Memorial Highways - Begin Signs",
+   "url": "https://caltrans-gis.dot.ca.gov/arcgis/rest/services/HQohsip/NF_Signs/FeatureServer/7",
+   "rows": 29,
+   "fields": [
+    "OBJECTID",
+    "DBID",
+    "Section",
+    "Name",
+    "Route_No",
+    "District",
+    "Location",
+    "From_",
+    "To_",
+    "How_Named",
+    "Legislative_Info",
+    "County_Start",
+    "Route_Start",
+    "Prefix_Start",
+    "Postmile_Start",
+    "Suffix_Start",
+    "County_End",
+    "Route_End",
+    "Prefix_End",
+    "Postmile_End",
+    "Suffix_End",
+    "Photo",
+    "Status",
+    "Sign_Begin_County",
+    "Sign_Begin_Route",
+    "Sign_Begin_PM",
+    "BegLat",
+    "BegLong",
+    "Street_View_Start",
+    "Image_Start",
+    "DistrictNum",
+    "RouteNum"
+   ],
+   "terms": "",
+   "about": ""
+  },
+  {
+   "service": "HQohsip/NF_Signs",
+   "layer": "Blue Star Memorial Highways - End Signs",
+   "url": "https://caltrans-gis.dot.ca.gov/arcgis/rest/services/HQohsip/NF_Signs/FeatureServer/8",
+   "rows": 23,
+   "fields": [
+    "OBJECTID",
+    "DBID",
+    "Section",
+    "Name",
+    "Route_No",
+    "District",
+    "Location",
+    "From_",
+    "To_",
+    "How_Named",
+    "Legislative_Info",
+    "County_Start",
+    "Route_Start",
+    "Prefix_Start",
+    "Postmile_Start",
+    "Suffix_Start",
+    "County_End",
+    "Route_End",
+    "Prefix_End",
+    "Postmile_End",
+    "Suffix_End",
+    "Photo",
+    "Status",
+    "Sign_End_County",
+    "Sign_End_Route",
+    "Sign_End_PM",
+    "EndLat",
+    "EndLong",
+    "Street_View_End",
+    "Image_End",
+    "DistrictNum",
+    "RouteNum"
+   ],
+   "terms": "",
+   "about": ""
+  },
+  {
+   "service": "HQohsip/NF_Signs",
+   "layer": "Freeway - Begin Signs",
+   "url": "https://caltrans-gis.dot.ca.gov/arcgis/rest/services/HQohsip/NF_Signs/FeatureServer/9",
+   "rows": 338,
+   "fields": [
+    "OBJECTID",
+    "DBID",
+    "Section",
+    "Name",
+    "Route_No",
+    "District",
+    "Location",
+    "From_",
+    "To_",
+    "How_Named",
+    "Legislative_Info",
+    "County_Start",
+    "Route_Start",
+    "Prefix_Start",
+    "Postmile_Start",
+    "Suffix_Start",
+    "County_End",
+    "Route_End",
+    "Prefix_End",
+    "Postmile_End",
+    "Suffix_End",
+    "Photo",
+    "Status",
+    "Sign_Begin_County",
+    "Sign_Begin_Route",
+    "Sign_Begin_PM",
+    "BegLat",
+    "BegLong",
+    "Street_View_Start",
+    "Image_Start",
+    "DistrictNum",
+    "RouteNum"
+   ],
+   "terms": "",
+   "about": ""
+  },
+  {
+   "service": "HQohsip/NF_Signs",
+   "layer": "Freeway - End Signs",
+   "url": "https://caltrans-gis.dot.ca.gov/arcgis/rest/services/HQohsip/NF_Signs/FeatureServer/10",
+   "rows": 304,
+   "fields": [
+    "OBJECTID",
+    "DBID",
+    "Section",
+    "Name",
+    "Route_No",
+    "District",
+    "Location",
+    "From_",
+    "To_",
+    "How_Named",
+    "Legislative_Info",
+    "County_Start",
+    "Route_Start",
+    "Prefix_Start",
+    "Postmile_Start",
+    "Suffix_Start",
+    "County_End",
+    "Route_End",
+    "Prefix_End",
+    "Postmile_End",
+    "Suffix_End",
+    "Photo",
+    "Status",
+    "Sign_End_County",
+    "Sign_End_Route",
+    "Sign_End_PM",
+    "EndLat",
+    "EndLong",
+    "Street_View_End",
+    "Image_End",
+    "DistrictNum",
+    "RouteNum"
+   ],
+   "terms": "",
+   "about": ""
+  },
+  {
+   "service": "HQohsip/NF_Signs",
+   "layer": "Memorial Plaques - Begin Signs",
+   "url": "https://caltrans-gis.dot.ca.gov/arcgis/rest/services/HQohsip/NF_Signs/MapServer/0",
+   "rows": 21,
+   "fields": [
+    "OBJECTID",
+    "DBID",
+    "Section",
+    "Name",
+    "Route_No",
+    "District",
+    "Location",
+    "From_",
+    "To_",
+    "How_Named",
+    "Legislative_Info",
+    "County_Start",
+    "Route_Start",
+    "Prefix_Start",
+    "Postmile_Start",
+    "Suffix_Start",
+    "County_End",
+    "Route_End",
+    "Prefix_End",
+    "Postmile_End",
+    "Suffix_End",
+    "Photo",
+    "Status",
+    "Sign_Begin_County",
+    "Sign_Begin_Route",
+    "Sign_Begin_PM",
+    "BegLat",
+    "BegLong",
+    "Street_View_Start",
+    "Image_Start",
+    "DistrictNum",
+    "RouteNum",
+    "Shape"
+   ],
+   "terms": "",
+   "about": ""
+  },
+  {
+   "service": "HQohsip/NF_Signs",
+   "layer": "Memorial Plaques - End Signs",
+   "url": "https://caltrans-gis.dot.ca.gov/arcgis/rest/services/HQohsip/NF_Signs/MapServer/1",
+   "rows": 2,
+   "fields": [
+    "OBJECTID",
+    "DBID",
+    "Section",
+    "Name",
+    "Route_No",
+    "District",
+    "Location",
+    "From_",
+    "To_",
+    "How_Named",
+    "Legislative_Info",
+    "County_Start",
+    "Route_Start",
+    "Prefix_Start",
+    "Postmile_Start",
+    "Suffix_Start",
+    "County_End",
+    "Route_End",
+    "Prefix_End",
+    "Postmile_End",
+    "Suffix_End",
+    "Photo",
+    "Status",
+    "Sign_End_County",
+    "Sign_End_Route",
+    "Sign_End_PM",
+    "EndLat",
+    "EndLong",
+    "Street_View_End",
+    "Image_End",
+    "DistrictNum",
+    "RouteNum",
+    "Shape"
+   ],
+   "terms": "",
+   "about": ""
+  },
+  {
+   "service": "HQohsip/NF_Signs",
+   "layer": "Safety Roadside Rest Areas - Begin Signs",
+   "url": "https://caltrans-gis.dot.ca.gov/arcgis/rest/services/HQohsip/NF_Signs/MapServer/2",
+   "rows": 59,
+   "fields": [
+    "OBJECTID",
+    "DBID",
+    "Section",
+    "Name",
+    "Route_No",
+    "District",
+    "Location",
+    "From_",
+    "To_",
+    "How_Named",
+    "Legislative_Info",
+    "County_Start",
+    "Route_Start",
+    "Prefix_Start",
+    "Postmile_Start",
+    "Suffix_Start",
+    "County_End",
+    "Route_End",
+    "Prefix_End",
+    "Postmile_End",
+    "Suffix_End",
+    "Photo",
+    "Status",
+    "Sign_Begin_County",
+    "Sign_Begin_Route",
+    "Sign_Begin_PM",
+    "BegLat",
+    "BegLong",
+    "Street_View_Start",
+    "Image_Start",
+    "RouteNum",
+    "DistrictNum",
+    "Shape"
+   ],
+   "terms": "",
+   "about": ""
+  },
+  {
+   "service": "HQohsip/NF_Signs",
+   "layer": "Safety Roadside Rest Areas - End Signs",
+   "url": "https://caltrans-gis.dot.ca.gov/arcgis/rest/services/HQohsip/NF_Signs/MapServer/3",
+   "rows": 21,
+   "fields": [
+    "OBJECTID",
+    "DBID",
+    "Section",
+    "Name",
+    "Route_No",
+    "District",
+    "Location",
+    "From_",
+    "To_",
+    "How_Named",
+    "Legislative_Info",
+    "County_Start",
+    "Route_Start",
+    "Prefix_Start",
+    "Postmile_Start",
+    "Suffix_Start",
+    "County_End",
+    "Route_End",
+    "Prefix_End",
+    "Postmile_End",
+    "Suffix_End",
+    "Photo",
+    "Status",
+    "Sign_End_County",
+    "Sign_End_Route",
+    "Sign_End_PM",
+    "EndLat",
+    "EndLong",
+    "Street_View_End",
+    "Image_End",
+    "DistrictNum",
+    "RouteNum",
+    "Shape"
+   ],
+   "terms": "",
+   "about": ""
+  },
+  {
+   "service": "HQohsip/NF_Signs",
+   "layer": "Bridges, Tunnels & other Structures - Begin Signs",
+   "url": "https://caltrans-gis.dot.ca.gov/arcgis/rest/services/HQohsip/NF_Signs/MapServer/4",
+   "rows": 213,
+   "fields": [
+    "OBJECTID",
+    "DBID",
+    "Section",
+    "Name",
+    "Bridge_No",
+    "Year_Built",
+    "Location",
+    "From_",
+    "To_",
+    "How_Named",
+    "Legislative_Info",
+    "Route_No",
+    "District",
+    "County_Start",
+    "Route_Start",
+    "Prefix_Start",
+    "Postmile_Start",
+    "Suffix_Start",
+    "County_End",
+    "Route_End",
+    "Prefix_End",
+    "Postmile_End",
+    "Suffix_End",
+    "Photo",
+    "Status",
+    "Sign_Begin_County",
+    "Sign_Begin_Route",
+    "Sign_Begin_PM",
+    "BegLat",
+    "BegLong",
+    "Street_View_Start",
+    "Image_Start",
+    "DistrictNum",
+    "RouteNum",
+    "Shape"
+   ],
+   "terms": "",
+   "about": ""
+  },
+  {
+   "service": "HQohsip/NF_Signs",
+   "layer": "Bridges, Tunnels & other Structures - End  Signs",
+   "url": "https://caltrans-gis.dot.ca.gov/arcgis/rest/services/HQohsip/NF_Signs/MapServer/5",
+   "rows": 197,
+   "fields": [
+    "OBJECTID",
+    "DBID",
+    "Section",
+    "Name",
+    "Bridge_No",
+    "Year_Built",
+    "Location",
+    "From_",
+    "To_",
+    "How_Named",
+    "Legislative_Info",
+    "Route_No",
+    "District",
+    "County_Start",
+    "Route_Start",
+    "Prefix_Start",
+    "Postmile_Start",
+    "Suffix_Start",
+    "County_End",
+    "Route_End",
+    "Prefix_End",
+    "Postmile_End",
+    "Suffix_End",
+    "Photo",
+    "Status",
+    "Sign_End_County",
+    "Sign_End_Route",
+    "Sign_End_PM",
+    "EndLat",
+    "EndLong",
+    "Street_View_End",
+    "Image_End",
+    "DistrictNum",
+    "RouteNum",
+    "Shape"
+   ],
+   "terms": "",
+   "about": ""
+  },
+  {
+   "service": "HQohsip/NF_Signs",
+   "layer": "Historical Usage - Signs",
+   "url": "https://caltrans-gis.dot.ca.gov/arcgis/rest/services/HQohsip/NF_Signs/MapServer/6",
+   "rows": 2,
+   "fields": [
+    "OBJECTID",
+    "DBID",
+    "Section",
+    "Name",
+    "Route_No",
+    "District",
+    "Location",
+    "From_",
+    "To_",
+    "How_Named",
+    "Legislative_Info",
+    "County_Start",
+    "Route_Start",
+    "Prefix_Start",
+    "Postmile_Start",
+    "Suffix_Start",
+    "County_End",
+    "Route_End",
+    "Prefix_End",
+    "Postmile_End",
+    "Suffix_End",
+    "Photo",
+    "Status",
+    "Sign_Begin_County",
+    "Sign_Begin_Route",
+    "Sign_Begin_PM",
+    "BegLat",
+    "BegLong",
+    "Street_View_Start",
+    "Image_Start",
+    "DistrictNum",
+    "RouteNum",
+    "Shape"
+   ],
+   "terms": "",
+   "about": ""
+  },
+  {
+   "service": "HQohsip/NF_Signs",
+   "layer": "Blue Star Memorial Highways - Begin Signs",
+   "url": "https://caltrans-gis.dot.ca.gov/arcgis/rest/services/HQohsip/NF_Signs/MapServer/7",
+   "rows": 29,
+   "fields": [
+    "OBJECTID",
+    "DBID",
+    "Section",
+    "Name",
+    "Route_No",
+    "District",
+    "Location",
+    "From_",
+    "To_",
+    "How_Named",
+    "Legislative_Info",
+    "County_Start",
+    "Route_Start",
+    "Prefix_Start",
+    "Postmile_Start",
+    "Suffix_Start",
+    "County_End",
+    "Route_End",
+    "Prefix_End",
+    "Postmile_End",
+    "Suffix_End",
+    "Photo",
+    "Status",
+    "Sign_Begin_County",
+    "Sign_Begin_Route",
+    "Sign_Begin_PM",
+    "BegLat",
+    "BegLong",
+    "Street_View_Start",
+    "Image_Start",
+    "DistrictNum",
+    "RouteNum",
+    "Shape"
+   ],
+   "terms": "",
+   "about": ""
+  },
+  {
+   "service": "HQohsip/NF_Signs",
+   "layer": "Blue Star Memorial Highways - End Signs",
+   "url": "https://caltrans-gis.dot.ca.gov/arcgis/rest/services/HQohsip/NF_Signs/MapServer/8",
+   "rows": 23,
+   "fields": [
+    "OBJECTID",
+    "DBID",
+    "Section",
+    "Name",
+    "Route_No",
+    "District",
+    "Location",
+    "From_",
+    "To_",
+    "How_Named",
+    "Legislative_Info",
+    "County_Start",
+    "Route_Start",
+    "Prefix_Start",
+    "Postmile_Start",
+    "Suffix_Start",
+    "County_End",
+    "Route_End",
+    "Prefix_End",
+    "Postmile_End",
+    "Suffix_End",
+    "Photo",
+    "Status",
+    "Sign_End_County",
+    "Sign_End_Route",
+    "Sign_End_PM",
+    "EndLat",
+    "EndLong",
+    "Street_View_End",
+    "Image_End",
+    "DistrictNum",
+    "RouteNum",
+    "Shape"
+   ],
+   "terms": "",
+   "about": ""
+  },
+  {
+   "service": "HQohsip/NF_Signs",
+   "layer": "Freeway - Begin Signs",
+   "url": "https://caltrans-gis.dot.ca.gov/arcgis/rest/services/HQohsip/NF_Signs/MapServer/9",
+   "rows": 338,
+   "fields": [
+    "OBJECTID",
+    "DBID",
+    "Section",
+    "Name",
+    "Route_No",
+    "District",
+    "Location",
+    "From_",
+    "To_",
+    "How_Named",
+    "Legislative_Info",
+    "County_Start",
+    "Route_Start",
+    "Prefix_Start",
+    "Postmile_Start",
+    "Suffix_Start",
+    "County_End",
+    "Route_End",
+    "Prefix_End",
+    "Postmile_End",
+    "Suffix_End",
+    "Photo",
+    "Status",
+    "Sign_Begin_County",
+    "Sign_Begin_Route",
+    "Sign_Begin_PM",
+    "BegLat",
+    "BegLong",
+    "Street_View_Start",
+    "Image_Start",
+    "DistrictNum",
+    "RouteNum",
+    "Shape"
+   ],
+   "terms": "",
+   "about": ""
+  },
+  {
+   "service": "HQohsip/NF_Signs",
+   "layer": "Freeway - End Signs",
+   "url": "https://caltrans-gis.dot.ca.gov/arcgis/rest/services/HQohsip/NF_Signs/MapServer/10",
+   "rows": 304,
+   "fields": [
+    "OBJECTID",
+    "DBID",
+    "Section",
+    "Name",
+    "Route_No",
+    "District",
+    "Location",
+    "From_",
+    "To_",
+    "How_Named",
+    "Legislative_Info",
+    "County_Start",
+    "Route_Start",
+    "Prefix_Start",
+    "Postmile_Start",
+    "Suffix_Start",
+    "County_End",
+    "Route_End",
+    "Prefix_End",
+    "Postmile_End",
+    "Suffix_End",
+    "Photo",
+    "Status",
+    "Sign_End_County",
+    "Sign_End_Route",
+    "Sign_End_PM",
+    "EndLat",
+    "EndLong",
+    "Street_View_End",
+    "Image_End",
+    "DistrictNum",
+    "RouteNum",
+    "Shape"
+   ],
+   "terms": "",
+   "about": ""
+  }
+ ],
+ "city_services": 361,
+ "city": [
+  {
+   "service": "Signs",
+   "layer": "Signs",
+   "url": "https://services5.arcgis.com/54falWtcpty3V47Z/ArcGIS/rest/services/Signs/FeatureServer/0",
+   "rows": 60947,
+   "fields": [
+    "GISOBJID",
+    "OBJ_CODE",
+    "OBJ_STATUS",
+    "POLE_NO",
+    "POLE_TYPE",
+    "INSTL_TYPE",
+    "SIGN_FACE1",
+    "SIGN_DIR1",
+    "SIGN_FACE2",
+    "SIGN_DIR2",
+    "SIGN_FACE3",
+    "SIGN_DIR3",
+    "SIGN_FACE4",
+    "SIGN_DIR4",
+    "SIGN_FACE5",
+    "SIGN_DIR5",
+    "FIELD_COMMENT",
+    "OBJECTID",
+    "ASSET_ID"
+   ],
+   "terms": "",
+   "about": ""
+  }
+ ]
+}
