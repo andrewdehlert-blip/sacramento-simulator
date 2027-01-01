@@ -18,6 +18,7 @@
  "walk_variants": 3,
  "path_min_walkers": 20,
  "drive_to_outing_minutes": 5,
+ "_drive_to_outing_minutes": "How fast outings thin out with driving time. At 5 the average outing in the region is 6.2 miles; the 2018 regional survey gives about 5.3 to 6 for trips other than commutes (worked out from SACSIM19 guide, tables 12-10 and 12-11). It was 8, which gave 9.9 miles",
  "on_site_share_weekday": {"_note": "share of jobs filled in person that day, by kind of work (Census CNS codes)", "office": 0.60, "public_admin": 0.62, "goods": 0.85, "retail_food_fun": 0.62, "health_education": 0.75, "other": 0.70},
  "on_site_share_saturday": {"office": 0.05, "public_admin": 0.08, "goods": 0.15, "retail_food_fun": 0.62, "health_education": 0.25, "other": 0.30},
  "transit_boost_to_core": 2.2,

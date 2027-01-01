@@ -1255,6 +1255,8 @@ if PLACES:
     fac = lambda p: FACT.get(p["group"] + (" core" if p["core"] else " rest"), dict(factor=1.0))["factor"]
     test, train = [p for p in PLACES if p["test"]], [p for p in PLACES if not p["test"]]
     cut_of = dict(all=lambda p: True, core=lambda p: p["core"], rest_of_city=lambda p: not p["core"], **{g: (lambda p, g=g: p["group"] == g) for g in ("main", "secondary", "connector", "local")})
+    turns_ = [dict(p, factor=fit_factors([o_ for o_ in PLACES if o_["hood"] != h])[p["group"] + (" core" if p["core"] else " rest")]["factor"]) for h in sorted({p["hood"] for p in PLACES}) for p in PLACES if p["hood"] == h]
+    in_turn = {k_: score([p for p in turns_ if f(p)], lambda p: p["factor"]) for k_, f in list(cut_of.items())[:3]}
     rep_ = {k_: dict(before=score([p for p in test if f(p)]), after=score([p for p in test if f(p)], fac)) for k_, f in cut_of.items()}
     hours_ = {}
     for i, k_ in ((0, "morning"), (2, "afternoon")):  # share of the day in the busiest hour: counted, and simulated for the same hour
@@ -1263,11 +1265,12 @@ if PLACES:
         hours_[k_] = dict(places=len(x_), counted=round(float(np.median([a for a, _ in x_])), 3), simulated=round(float(np.median([b for _, b in x_])), 3))
     ll = lonlat(np.array([p["xy"] for p in PLACES]))
     write_json(CARFILE, dict(about="Simulated weekday cars against the City of Sacramento's own counts, spot by spot. Factors come from the 70% of places not marked as test; whole neighborhoods are set aside for the test.",
-                             made=json.loads((IN / "sources.json").read_text())["read"], counts_from=CT_["counts_from"], rows=tally, factors=FACT, test=rep_, training=dict(before=score(train), after=score(train, fac)), busiest_hour_share=hours_,
+                             made=json.loads((IN / "sources.json").read_text())["read"], counts_from=CT_["counts_from"], rows=tally, factors=FACT, test=rep_, training=dict(before=score(train), after=score(train, fac)), each_neighborhood_left_out_in_turn=in_turn, busiest_hour_share=hours_,
                              test_neighborhoods=sorted({p["hood"] for p in test}), columns=["longitude", "latitude", "street", "cross streets", "road", "core", "test", "counted a day", "days counted", "middle year", "simulated before the correction", "after"],
                              places=[[round(float(a_[0]), 5), round(float(a_[1]), 5), p["street"], p["cross"], p["group"], int(p["core"]), int(p["test"]), round(p["count"]), p["days"], round(p["year"]), round(float(p["sim"].sum())), round(float(p["sim"].sum() * fac(p)))] for a_, p in zip(ll, PLACES)]))
     for k_, v in rep_.items():
         log("cars at places kept for the test,", k_, "| before", v["before"], "| after", v["after"])
+    log("each neighborhood left out in turn", in_turn)
     log("factors", {k_: (v["factor"], v["places"]) for k_, v in FACT.items()}, "busiest hour", hours_)
     a_ = rep_["all"]["after"]
     checks["cars_against_city_counts"] = dict(streets=len({p["street"] for p in test}), rank_match=a_["rank_match"], share_of_counted_cars=a_["median_ratio"], places_tested=a_["places"], within_factor_2=a_["within_factor_2"])
