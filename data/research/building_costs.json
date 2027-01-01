@@ -1,0 +1,1202 @@
+{
+ "luxury_coffee": {
+  "small_build": {
+   "what": "Single-story modular or simple wood-frame coffee shop with seating and an accessible restroom",
+   "building_sqft": {
+    "low": 1000,
+    "mid": 1000,
+    "high": 1000,
+    "unit": "sq ft",
+    "status": "assumed",
+    "source_name": null,
+    "source_url": null,
+    "source_date": null,
+    "note": "Smallest size we think works for this type; one fixed size, so costs compare."
+   },
+   "building": {
+    "low": 200000,
+    "mid": 375000,
+    "high": 545000,
+    "unit": "USD",
+    "status": "estimated",
+    "source_name": "Terrapin, cost per sq ft by building type",
+    "source_url": "https://terrapincg.com/news/commercial-construction-cost-per-square-foot-by-building-type-2026",
+    "source_date": "2026-12-15",
+    "note": "$200, $375 and $545 per sq ft: low is a modular support building, mid and high the fast casual restaurant range. Finished and set in place; business equipment, signs and furniture are not included."
+   },
+   "site_work_and_utilities": {
+    "low": 34900,
+    "mid": 82900,
+    "high": 220300,
+    "unit": "USD",
+    "status": "assumed",
+    "source_name": "LatestCost, site work cost per sq ft",
+    "source_url": "https://latestcost.com/?p=28953",
+    "source_date": "2025-12-17",
+    "note": "Open ground at $6.60, $15.85 and $25.60 per sq ft, plus city water and sewer taps, SMUD at $70 per kW ($300 on the Downtown network, high case) and an assumed $10,000, $25,000 or $60,000 for trenching, accessible path and driveway."
+   },
+   "design_permits_fees": {
+    "low": 67600,
+    "mid": 109200,
+    "high": 207500,
+    "unit": "USD",
+    "status": "assumed",
+    "source_name": "City of Sacramento Utilities, commercial fee schedule CDD-0403",
+    "source_url": "https://cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0403_DOU-Commercial-Fee-Info.pdf",
+    "source_date": "2026-07-01 to 2027-01-21",
+    "note": "Our sum from city fee schedules. Mid: design $45,790, planning $2,696, building permit and taxes $12,767, water fee $10,954, sewer fees $27,660 for an assumed 3 ESD, and smaller impact, school, fire and health fees. The ESD count (low 2, high 6) and design cost are assumed."
+   },
+   "min_lot_sqft": {
+    "low": 3200,
+    "mid": 4000,
+    "high": 6400,
+    "unit": "sq ft of land",
+    "status": "assumed",
+    "source_name": null,
+    "source_url": null,
+    "source_date": null,
+    "note": "No legal minimum found. The city requires no car parking, so this is the building plus access, bins, setbacks and, where needed, bays or a yard. A full Midtown lot is usually about 6,400 sq ft."
+   },
+   "months_signing_to_open": {
+    "low": 8,
+    "mid": 12,
+    "high": 20,
+    "unit": "months",
+    "status": "assumed",
+    "source_name": null,
+    "source_url": null,
+    "source_date": null,
+    "note": "Planning review 2 to 4 months, then plans, building permit, factory or site build and utility hookup. A state environmental review can add 4 to 8 months."
+   }
+  }
+ },
+ "budget_coffee": {
+  "small_build": {
+   "what": "Small grab-and-go modular coffee shop, a few seats, one accessible restroom",
+   "building_sqft": {
+    "low": 500,
+    "mid": 500,
+    "high": 500,
+    "unit": "sq ft",
+    "status": "assumed",
+    "source_name": null,
+    "source_url": null,
+    "source_date": null,
+    "note": "Smallest size we think works for this type; one fixed size, so costs compare."
+   },
+   "building": {
+    "low": 100000,
+    "mid": 187500,
+    "high": 272500,
+    "unit": "USD",
+    "status": "estimated",
+    "source_name": "Terrapin, cost per sq ft by building type",
+    "source_url": "https://terrapincg.com/news/commercial-construction-cost-per-square-foot-by-building-type-2026",
+    "source_date": "2026-12-15",
+    "note": "$200, $375 and $545 per sq ft: low is a modular support building, mid and high the fast casual restaurant range. Finished and set in place; business equipment, signs and furniture are not included."
+   },
+   "site_work_and_utilities": {
+    "low": 30300,
+    "mid": 78200,
+    "high": 233100,
+    "unit": "USD",
+    "status": "assumed",
+    "source_name": "LatestCost, site work cost per sq ft",
+    "source_url": "https://latestcost.com/?p=28953",
+    "source_date": "2025-12-17",
+    "note": "Open ground at $6.60, $15.85 and $25.60 per sq ft, plus city water and sewer taps, SMUD at $70 per kW ($300 on the Downtown network, high case) and an assumed $10,000, $25,000 or $60,000 for trenching, accessible path and driveway."
+   },
+   "design_permits_fees": {
+    "low": 45100,
+    "mid": 83000,
+    "high": 158400,
+    "unit": "USD",
+    "status": "assumed",
+    "source_name": "City of Sacramento Utilities, commercial fee schedule CDD-0403",
+    "source_url": "https://cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0403_DOU-Commercial-Fee-Info.pdf",
+    "source_date": "2026-07-01 to 2027-01-21",
+    "note": "Our sum from city fee schedules. Mid: design $26,570, planning $2,696, building permit and taxes $8,067, water fee $10,954, sewer fees $27,660 for an assumed 3 ESD, and smaller impact, school, fire and health fees. The ESD count (low 1, high 5) and design cost are assumed."
+   },
+   "min_lot_sqft": {
+    "low": 2000,
+    "mid": 3200,
+    "high": 6400,
+    "unit": "sq ft of land",
+    "status": "assumed",
+    "source_name": null,
+    "source_url": null,
+    "source_date": null,
+    "note": "No legal minimum found. The city requires no car parking, so this is the building plus access, bins, setbacks and, where needed, bays or a yard. A full Midtown lot is usually about 6,400 sq ft."
+   },
+   "months_signing_to_open": {
+    "low": 8,
+    "mid": 12,
+    "high": 20,
+    "unit": "months",
+    "status": "assumed",
+    "source_name": null,
+    "source_url": null,
+    "source_date": null,
+    "note": "Planning review 2 to 4 months, then plans, building permit, factory or site build and utility hookup. A state environmental review can add 4 to 8 months."
+   }
+  }
+ },
+ "drive_up_coffee": {
+  "small_build": {
+   "what": "200 sq ft factory-built or converted-container hut with one drive-up window and one car lane",
+   "building_sqft": {
+    "low": 200,
+    "mid": 200,
+    "high": 200,
+    "unit": "sq ft",
+    "status": "assumed",
+    "source_name": null,
+    "source_url": null,
+    "source_date": null,
+    "note": "Smallest size we think works for this type; one fixed size, so costs compare."
+   },
+   "building": {
+    "low": 45000,
+    "mid": 100000,
+    "high": 138000,
+    "unit": "USD",
+    "status": "assumed",
+    "source_name": "MMCG, drive-through coffee kiosk loan study, Olathe, Kansas",
+    "source_url": "https://www.mmcginvest.com/engagements/restaurant/sba-7a-drive-thru-coffee-kiosk-olathe-ks",
+    "source_date": "2026-10-09",
+    "note": "$225, $500 and $690 per sq ft: low assumes a used unit or a plain container conversion, mid is within a published $400-$555, high is a 2026 modular kiosk project at $585-$692. Finished and set in place; business equipment, signs and furniture are not included."
+   },
+   "site_work_and_utilities": {
+    "low": 60000,
+    "mid": 140000,
+    "high": 225000,
+    "unit": "USD",
+    "status": "assumed",
+    "source_name": "Terrapin, cost to build a drive-through coffee shop",
+    "source_url": "https://terrapincg.com/news/average-cost-to-build-qsr-coffee-shop-usa",
+    "source_date": "2026",
+    "note": "Lane, paving, lighting, drains and connections. Low is our sum for a single lane on 6,000 sq ft; mid is the middle of a published $80,000-$200,000; high is a 0.6 acre project after savings."
+   },
+   "design_permits_fees": {
+    "low": 59700,
+    "mid": 90800,
+    "high": 138600,
+    "unit": "USD",
+    "status": "assumed",
+    "source_name": "City of Sacramento Utilities, commercial fee schedule CDD-0403",
+    "source_url": "https://cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0403_DOU-Commercial-Fee-Info.pdf",
+    "source_date": "2026-07-01 to 2027-01-21",
+    "note": "Our sum from city fee schedules. Mid: design $24,000, planning $24,371, building permit and taxes $7,439, water fee $10,954, sewer fees $18,440 for an assumed 2 ESD, and smaller impact, school, fire and health fees. The ESD count (low 1, high 4) and design cost are assumed."
+   },
+   "min_lot_sqft": {
+    "low": 9000,
+    "mid": 12800,
+    "high": 26000,
+    "unit": "sq ft of land",
+    "status": "assumed",
+    "source_name": "City code Title 17, from data/research/zoning_rules.json",
+    "source_url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-39254",
+    "source_date": "supplement 2026 S-4",
+    "note": "No legal minimum found. Must hold a 180 ft car queue plus a way in and out; a 12,800 sq ft corner is a practical middle."
+   },
+   "months_signing_to_open": {
+    "low": 10,
+    "mid": 15,
+    "high": 24,
+    "unit": "months",
+    "status": "assumed",
+    "source_name": "Terrapin, cost to build a drive-through coffee shop",
+    "source_url": "https://terrapincg.com/news/average-cost-to-build-qsr-coffee-shop-usa",
+    "source_date": "2026",
+    "note": "Use permit hearing 4 to 6 months, then plans, building permit, factory or site build and utility hookup. A state environmental review can add 4 to 8 months."
+   },
+   "where_allowed": "No drive-through within a quarter mile of a light rail platform, extra findings up to half a mile, and a use permit nearly everywhere else. Not allowed at all in the C-1, C-3, RMX and office zones. Much of Downtown is also close to light rail; check each lot."
+  }
+ },
+ "gym": {
+  "small_build": {
+   "what": "One-room metal or modular training gym with a restroom, no showers",
+   "building_sqft": {
+    "low": 1500,
+    "mid": 1500,
+    "high": 1500,
+    "unit": "sq ft",
+    "status": "assumed",
+    "source_name": null,
+    "source_url": null,
+    "source_date": null,
+    "note": "Smallest size we think works for this type; one fixed size, so costs compare."
+   },
+   "building": {
+    "low": 190500,
+    "mid": 345000,
+    "high": 546000,
+    "unit": "USD",
+    "status": "estimated",
+    "source_name": "Terrapin, cost per sq ft by building type",
+    "source_url": "https://terrapincg.com/news/commercial-construction-cost-per-square-foot-by-building-type-2026",
+    "source_date": "2026-12-15",
+    "note": "$127, $230 and $364 per sq ft: US retail shell range raised by the West Coast factor. Finished and set in place; business equipment, signs and furniture are not included."
+   },
+   "site_work_and_utilities": {
+    "low": 33300,
+    "mid": 89400,
+    "high": 255700,
+    "unit": "USD",
+    "status": "assumed",
+    "source_name": "LatestCost, site work cost per sq ft",
+    "source_url": "https://latestcost.com/?p=28953",
+    "source_date": "2025-12-17",
+    "note": "Open ground at $6.60, $15.85 and $25.60 per sq ft, plus city water and sewer taps, SMUD at $70 per kW ($300 on the Downtown network, high case) and an assumed $10,000, $25,000 or $60,000 for trenching, accessible path and driveway."
+   },
+   "design_permits_fees": {
+    "low": 64700,
+    "mid": 104600,
+    "high": 211000,
+    "unit": "USD",
+    "status": "assumed",
+    "source_name": "City of Sacramento Utilities, commercial fee schedule CDD-0403",
+    "source_url": "https://cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0403_DOU-Commercial-Fee-Info.pdf",
+    "source_date": "2026-07-01 to 2027-01-21",
+    "note": "Our sum from city fee schedules. Mid: design $43,440, planning $2,696, building permit and taxes $12,193, water fee $10,954, sewer fees $27,660 for an assumed 3 ESD, and smaller impact, school, fire and health fees. The ESD count (low 2, high 6) and design cost are assumed."
+   },
+   "min_lot_sqft": {
+    "low": 3200,
+    "mid": 4800,
+    "high": 8000,
+    "unit": "sq ft of land",
+    "status": "assumed",
+    "source_name": null,
+    "source_url": null,
+    "source_date": null,
+    "note": "No legal minimum found. The city requires no car parking, so this is the building plus access, bins, setbacks and, where needed, bays or a yard. A full Midtown lot is usually about 6,400 sq ft."
+   },
+   "months_signing_to_open": {
+    "low": 8,
+    "mid": 13,
+    "high": 22,
+    "unit": "months",
+    "status": "assumed",
+    "source_name": null,
+    "source_url": null,
+    "source_date": null,
+    "note": "Planning review 2 to 4 months, then plans, building permit, factory or site build and utility hookup. A state environmental review can add 4 to 8 months."
+   }
+  }
+ },
+ "convenience_store": {
+  "small_build": {
+   "what": "Small modular or metal-frame store, packaged food only, no fuel",
+   "building_sqft": {
+    "low": 1000,
+    "mid": 1000,
+    "high": 1000,
+    "unit": "sq ft",
+    "status": "assumed",
+    "source_name": null,
+    "source_url": null,
+    "source_date": null,
+    "note": "Smallest size we think works for this type; one fixed size, so costs compare."
+   },
+   "building": {
+    "low": 127000,
+    "mid": 230000,
+    "high": 364000,
+    "unit": "USD",
+    "status": "estimated",
+    "source_name": "Terrapin, cost per sq ft by building type",
+    "source_url": "https://terrapincg.com/news/commercial-construction-cost-per-square-foot-by-building-type-2026",
+    "source_date": "2026-12-15",
+    "note": "$127, $230 and $364 per sq ft: US retail shell range raised by the West Coast factor. Finished and set in place; business equipment, signs and furniture are not included."
+   },
+   "site_work_and_utilities": {
+    "low": 36600,
+    "mid": 97300,
+    "high": 227500,
+    "unit": "USD",
+    "status": "assumed",
+    "source_name": "LatestCost, site work cost per sq ft",
+    "source_url": "https://latestcost.com/?p=28953",
+    "source_date": "2025-12-17",
+    "note": "Open ground at $6.60, $15.85 and $25.60 per sq ft, plus city water and sewer taps, SMUD at $70 per kW ($300 on the Downtown network, high case) and an assumed $10,000, $25,000 or $60,000 for trenching, accessible path and driveway."
+   },
+   "design_permits_fees": {
+    "low": 48600,
+    "mid": 72300,
+    "high": 143300,
+    "unit": "USD",
+    "status": "assumed",
+    "source_name": "City of Sacramento Utilities, commercial fee schedule CDD-0403",
+    "source_url": "https://cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0403_DOU-Commercial-Fee-Info.pdf",
+    "source_date": "2026-07-01 to 2027-01-21",
+    "note": "Our sum from city fee schedules. Mid: design $32,730, planning $2,696, building permit and taxes $9,574, water fee $10,954, sewer fees $9,220 for an assumed 1 ESD, and smaller impact, school, fire and health fees. The ESD count (low 1, high 2) and design cost are assumed."
+   },
+   "min_lot_sqft": {
+    "low": 3200,
+    "mid": 4800,
+    "high": 6400,
+    "unit": "sq ft of land",
+    "status": "assumed",
+    "source_name": null,
+    "source_url": null,
+    "source_date": null,
+    "note": "No legal minimum found. The city requires no car parking, so this is the building plus access, bins, setbacks and, where needed, bays or a yard. A full Midtown lot is usually about 6,400 sq ft."
+   },
+   "months_signing_to_open": {
+    "low": 8,
+    "mid": 12,
+    "high": 20,
+    "unit": "months",
+    "status": "assumed",
+    "source_name": null,
+    "source_url": null,
+    "source_date": null,
+    "note": "Planning review 2 to 4 months, then plans, building permit, factory or site build and utility hookup. A state environmental review can add 4 to 8 months."
+   }
+  }
+ },
+ "laundromat": {
+  "small_build": {
+   "what": "Small self-service laundry, about 15 washers, with floor drains, gas and vents",
+   "building_sqft": {
+    "low": 1000,
+    "mid": 1000,
+    "high": 1000,
+    "unit": "sq ft",
+    "status": "assumed",
+    "source_name": null,
+    "source_url": null,
+    "source_date": null,
+    "note": "Smallest size we think works for this type; one fixed size, so costs compare."
+   },
+   "building": {
+    "low": 200000,
+    "mid": 330000,
+    "high": 500000,
+    "unit": "USD",
+    "status": "assumed",
+    "source_name": "Terrapin, cost per sq ft by building type",
+    "source_url": "https://terrapincg.com/news/commercial-construction-cost-per-square-foot-by-building-type-2026",
+    "source_date": "2026-12-15",
+    "note": "$200, $330 and $500 per sq ft: retail shell range plus an assumed $75 to $140 per sq ft for drains, gas, vents and slab. Finished and set in place; business equipment, signs and furniture are not included."
+   },
+   "site_work_and_utilities": {
+    "low": 38900,
+    "mid": 100400,
+    "high": 235500,
+    "unit": "USD",
+    "status": "assumed",
+    "source_name": "LatestCost, site work cost per sq ft",
+    "source_url": "https://latestcost.com/?p=28953",
+    "source_date": "2025-12-17",
+    "note": "Open ground at $6.60, $15.85 and $25.60 per sq ft, plus city water and sewer taps, SMUD at $70 per kW ($300 on the Downtown network, high case) and an assumed $10,000, $25,000 or $60,000 for trenching, accessible path and driveway."
+   },
+   "design_permits_fees": {
+    "low": 102400,
+    "mid": 209600,
+    "high": 388300,
+    "unit": "USD",
+    "status": "assumed",
+    "source_name": "City of Sacramento Utilities, commercial fee schedule CDD-0403",
+    "source_url": "https://cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0403_DOU-Commercial-Fee-Info.pdf",
+    "source_date": "2026-07-01 to 2027-01-21",
+    "note": "Our sum from city fee schedules. Mid: design $43,040, planning $2,696, building permit and taxes $12,095, water fee $35,852, sewer fees $110,638 for an assumed 12 ESD, and smaller impact, school, fire and health fees. The ESD count (low 5, high 25) and design cost are assumed."
+   },
+   "min_lot_sqft": {
+    "low": 3200,
+    "mid": 4800,
+    "high": 6400,
+    "unit": "sq ft of land",
+    "status": "assumed",
+    "source_name": null,
+    "source_url": null,
+    "source_date": null,
+    "note": "No legal minimum found. The city requires no car parking, so this is the building plus access, bins, setbacks and, where needed, bays or a yard. A full Midtown lot is usually about 6,400 sq ft."
+   },
+   "months_signing_to_open": {
+    "low": 9,
+    "mid": 14,
+    "high": 22,
+    "unit": "months",
+    "status": "assumed",
+    "source_name": null,
+    "source_url": null,
+    "source_date": null,
+    "note": "Planning review 2 to 4 months, then plans, building permit, factory or site build and utility hookup. A state environmental review can add 4 to 8 months."
+   }
+  }
+ },
+ "car_wash": {
+  "small_build": {
+   "what": "Three open self-serve bays in steel or block with a small equipment room",
+   "building_sqft": {
+    "low": 900,
+    "mid": 900,
+    "high": 900,
+    "unit": "sq ft",
+    "status": "assumed",
+    "source_name": null,
+    "source_url": null,
+    "source_date": null,
+    "note": "Smallest size we think works for this type; one fixed size, so costs compare."
+   },
+   "building": {
+    "low": 45000,
+    "mid": 135000,
+    "high": 378000,
+    "unit": "USD",
+    "status": "assumed",
+    "source_name": "Buildermuse, car wash construction cost",
+    "source_url": "https://buildermuse.com/commercial/car-wash-construction-cost-2026/",
+    "source_date": "2026-12-18",
+    "note": "$50, $150 and $420 per sq ft: low is above the published $25,000 floor for a bare building, mid assumed, high is a block building at 2026 prices. Finished and set in place; business equipment, signs and furniture are not included."
+   },
+   "site_work_and_utilities": {
+    "low": 67000,
+    "mid": 247100,
+    "high": 674600,
+    "unit": "USD",
+    "status": "assumed",
+    "source_name": "LatestCost, site work cost per sq ft",
+    "source_url": "https://latestcost.com/?p=28953",
+    "source_date": "2025-12-17",
+    "note": "Open ground at $6.60, $15.85 and $25.60 per sq ft, plus city water and sewer taps, SMUD at $70 per kW ($300 on the Downtown network, high case) and an assumed $10,000, $25,000 or $60,000 for trenching, accessible path and driveway. Includes an assumed $8,000 to $50,000 for wash water drains and an oil and sand trap."
+   },
+   "design_permits_fees": {
+    "low": 86000,
+    "mid": 166400,
+    "high": 335900,
+    "unit": "USD",
+    "status": "assumed",
+    "source_name": "City of Sacramento Utilities, commercial fee schedule CDD-0403",
+    "source_url": "https://cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0403_DOU-Commercial-Fee-Info.pdf",
+    "source_date": "2026-07-01 to 2027-01-21",
+    "note": "Our sum from city fee schedules. Mid: design $38,210, planning $20,965, building permit and taxes $10,914, water fee $35,852, sewer fees $55,319 for an assumed 6 ESD, and smaller impact, school, fire and health fees. The ESD count (low 3, high 12) and design cost are assumed."
+   },
+   "min_lot_sqft": {
+    "low": 6400,
+    "mid": 12800,
+    "high": 21780,
+    "unit": "sq ft of land",
+    "status": "assumed",
+    "source_name": null,
+    "source_url": null,
+    "source_date": null,
+    "note": "No legal minimum found. The city requires no car parking, so this is the building plus access, bins, setbacks and, where needed, bays or a yard. A full Midtown lot is usually about 6,400 sq ft."
+   },
+   "months_signing_to_open": {
+    "low": 10,
+    "mid": 16,
+    "high": 26,
+    "unit": "months",
+    "status": "assumed",
+    "source_name": "Terrapin, cost to build a drive-through coffee shop",
+    "source_url": "https://terrapincg.com/news/average-cost-to-build-qsr-coffee-shop-usa",
+    "source_date": "2026",
+    "note": "Use permit hearing 4 to 6 months, then plans, building permit, factory or site build and utility hookup. A state environmental review can add 4 to 8 months."
+   }
+  }
+ },
+ "salon_barber": {
+  "small_build": {
+   "what": "One 12 by 40 ft modular unit with two or three chairs and an accessible restroom",
+   "building_sqft": {
+    "low": 480,
+    "mid": 480,
+    "high": 480,
+    "unit": "sq ft",
+    "status": "assumed",
+    "source_name": null,
+    "source_url": null,
+    "source_date": null,
+    "note": "Smallest size we think works for this type; one fixed size, so costs compare."
+   },
+   "building": {
+    "low": 67200,
+    "mid": 108000,
+    "high": 172800,
+    "unit": "USD",
+    "status": "estimated",
+    "source_name": "Terrapin, modular construction cost per sq ft",
+    "source_url": "https://terrapincg.com/news/modular-commercial-construction-cost-per-square-foot-2026",
+    "source_date": "2026-05",
+    "note": "$140, $225 and $360 per sq ft: modular office with freight and installation, modular classroom, West Coast modular work. Finished and set in place; business equipment, signs and furniture are not included."
+   },
+   "site_work_and_utilities": {
+    "low": 30400,
+    "mid": 78500,
+    "high": 233600,
+    "unit": "USD",
+    "status": "assumed",
+    "source_name": "LatestCost, site work cost per sq ft",
+    "source_url": "https://latestcost.com/?p=28953",
+    "source_date": "2025-12-17",
+    "note": "Open ground at $6.60, $15.85 and $25.60 per sq ft, plus city water and sewer taps, SMUD at $70 per kW ($300 on the Downtown network, high case) and an assumed $10,000, $25,000 or $60,000 for trenching, accessible path and driveway."
+   },
+   "design_permits_fees": {
+    "low": 37700,
+    "mid": 59700,
+    "high": 130700,
+    "unit": "USD",
+    "status": "assumed",
+    "source_name": "City of Sacramento Utilities, commercial fee schedule CDD-0403",
+    "source_url": "https://cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0403_DOU-Commercial-Fee-Info.pdf",
+    "source_date": "2026-07-01 to 2027-01-21",
+    "note": "Our sum from city fee schedules. Mid: design $18,650, planning $2,696, building permit and taxes $6,131, water fee $10,954, sewer fees $18,440 for an assumed 2 ESD, and smaller impact, school, fire and health fees. The ESD count (low 1, high 4) and design cost are assumed."
+   },
+   "min_lot_sqft": {
+    "low": 2000,
+    "mid": 3200,
+    "high": 6400,
+    "unit": "sq ft of land",
+    "status": "assumed",
+    "source_name": null,
+    "source_url": null,
+    "source_date": null,
+    "note": "No legal minimum found. The city requires no car parking, so this is the building plus access, bins, setbacks and, where needed, bays or a yard. A full Midtown lot is usually about 6,400 sq ft."
+   },
+   "months_signing_to_open": {
+    "low": 8,
+    "mid": 12,
+    "high": 20,
+    "unit": "months",
+    "status": "assumed",
+    "source_name": null,
+    "source_url": null,
+    "source_date": null,
+    "note": "Planning review 2 to 4 months, then plans, building permit, factory or site build and utility hookup. A state environmental review can add 4 to 8 months."
+   }
+  }
+ },
+ "spa": {
+  "small_build": {
+   "what": "Modular spa with two treatment rooms and an accessible restroom, no pool",
+   "building_sqft": {
+    "low": 720,
+    "mid": 720,
+    "high": 720,
+    "unit": "sq ft",
+    "status": "assumed",
+    "source_name": null,
+    "source_url": null,
+    "source_date": null,
+    "note": "Smallest size we think works for this type; one fixed size, so costs compare."
+   },
+   "building": {
+    "low": 100800,
+    "mid": 162000,
+    "high": 259200,
+    "unit": "USD",
+    "status": "estimated",
+    "source_name": "Terrapin, modular construction cost per sq ft",
+    "source_url": "https://terrapincg.com/news/modular-commercial-construction-cost-per-square-foot-2026",
+    "source_date": "2026-05",
+    "note": "$140, $225 and $360 per sq ft: modular office with freight and installation, modular classroom, West Coast modular work. Finished and set in place; business equipment, signs and furniture are not included."
+   },
+   "site_work_and_utilities": {
+    "low": 28800,
+    "mid": 74700,
+    "high": 227500,
+    "unit": "USD",
+    "status": "assumed",
+    "source_name": "LatestCost, site work cost per sq ft",
+    "source_url": "https://latestcost.com/?p=28953",
+    "source_date": "2025-12-17",
+    "note": "Open ground at $6.60, $15.85 and $25.60 per sq ft, plus city water and sewer taps, SMUD at $70 per kW ($300 on the Downtown network, high case) and an assumed $10,000, $25,000 or $60,000 for trenching, accessible path and driveway."
+   },
+   "design_permits_fees": {
+    "low": 42500,
+    "mid": 67700,
+    "high": 144000,
+    "unit": "USD",
+    "status": "assumed",
+    "source_name": "City of Sacramento Utilities, commercial fee schedule CDD-0403",
+    "source_url": "https://cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0403_DOU-Commercial-Fee-Info.pdf",
+    "source_date": "2026-07-01 to 2027-01-21",
+    "note": "Our sum from city fee schedules. Mid: design $23,670, planning $2,696, building permit and taxes $7,358, water fee $10,954, sewer fees $18,440 for an assumed 2 ESD, and smaller impact, school, fire and health fees. The ESD count (low 1, high 4) and design cost are assumed."
+   },
+   "min_lot_sqft": {
+    "low": 2000,
+    "mid": 3200,
+    "high": 6400,
+    "unit": "sq ft of land",
+    "status": "assumed",
+    "source_name": null,
+    "source_url": null,
+    "source_date": null,
+    "note": "No legal minimum found. The city requires no car parking, so this is the building plus access, bins, setbacks and, where needed, bays or a yard. A full Midtown lot is usually about 6,400 sq ft."
+   },
+   "months_signing_to_open": {
+    "low": 8,
+    "mid": 12,
+    "high": 20,
+    "unit": "months",
+    "status": "assumed",
+    "source_name": null,
+    "source_url": null,
+    "source_date": null,
+    "note": "Planning review 2 to 4 months, then plans, building permit, factory or site build and utility hookup. A state environmental review can add 4 to 8 months."
+   }
+  }
+ },
+ "childcare": {
+  "small_build": {
+   "what": "Modular classrooms of about 1,440 sq ft for some 20 to 28 children, with a fenced play yard",
+   "building_sqft": {
+    "low": 1440,
+    "mid": 1440,
+    "high": 1440,
+    "unit": "sq ft",
+    "status": "assumed",
+    "source_name": null,
+    "source_url": null,
+    "source_date": null,
+    "note": "Smallest size we think works for this type; one fixed size, so costs compare."
+   },
+   "building": {
+    "low": 266400,
+    "mid": 381600,
+    "high": 684000,
+    "unit": "USD",
+    "status": "estimated",
+    "source_name": "Terrapin, modular construction cost per sq ft",
+    "source_url": "https://terrapincg.com/news/modular-commercial-construction-cost-per-square-foot-2026",
+    "source_date": "2026-05",
+    "note": "$185, $265 and $475 per sq ft: modular classroom low and high end, then the top of the childcare center range. Finished and set in place; business equipment, signs and furniture are not included."
+   },
+   "site_work_and_utilities": {
+    "low": 52200,
+    "mid": 136300,
+    "high": 425900,
+    "unit": "USD",
+    "status": "assumed",
+    "source_name": "LatestCost, site work cost per sq ft",
+    "source_url": "https://latestcost.com/?p=28953",
+    "source_date": "2025-12-17",
+    "note": "Open ground at $6.60, $15.85 and $25.60 per sq ft, plus city water and sewer taps, SMUD at $70 per kW ($300 on the Downtown network, high case) and an assumed $10,000, $25,000 or $60,000 for trenching, accessible path and driveway. Includes an assumed $8,000 to $45,000 for the fenced yard."
+   },
+   "design_permits_fees": {
+    "low": 75100,
+    "mid": 126400,
+    "high": 260900,
+    "unit": "USD",
+    "status": "assumed",
+    "source_name": "City of Sacramento Utilities, commercial fee schedule CDD-0403",
+    "source_url": "https://cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0403_DOU-Commercial-Fee-Info.pdf",
+    "source_date": "2026-07-01 to 2027-01-21",
+    "note": "Our sum from city fee schedules. Mid: design $51,790, planning $2,696, building permit and taxes $14,235, water fee $21,844, sewer fees $27,660 for an assumed 3 ESD, and smaller impact, school, fire and health fees. The ESD count (low 2, high 5) and design cost are assumed."
+   },
+   "min_lot_sqft": {
+    "low": 4800,
+    "mid": 6400,
+    "high": 12800,
+    "unit": "sq ft of land",
+    "status": "assumed",
+    "source_name": null,
+    "source_url": null,
+    "source_date": null,
+    "note": "No legal minimum found. The city requires no car parking, so this is the building plus access, bins, setbacks and, where needed, bays or a yard. A full Midtown lot is usually about 6,400 sq ft."
+   },
+   "months_signing_to_open": {
+    "low": 10,
+    "mid": 15,
+    "high": 24,
+    "unit": "months",
+    "status": "assumed",
+    "source_name": null,
+    "source_url": null,
+    "source_date": null,
+    "note": "Planning review 2 to 4 months, then plans, building permit, factory or site build and utility hookup. A state environmental review can add 4 to 8 months."
+   }
+  }
+ },
+ "tutoring": {
+  "small_build": {
+   "what": "One 12 by 40 ft modular office with an accessible restroom, about eight pupils at a time",
+   "building_sqft": {
+    "low": 480,
+    "mid": 480,
+    "high": 480,
+    "unit": "sq ft",
+    "status": "assumed",
+    "source_name": null,
+    "source_url": null,
+    "source_date": null,
+    "note": "Smallest size we think works for this type; one fixed size, so costs compare."
+   },
+   "building": {
+    "low": 67200,
+    "mid": 108000,
+    "high": 172800,
+    "unit": "USD",
+    "status": "estimated",
+    "source_name": "Terrapin, modular construction cost per sq ft",
+    "source_url": "https://terrapincg.com/news/modular-commercial-construction-cost-per-square-foot-2026",
+    "source_date": "2026-05",
+    "note": "$140, $225 and $360 per sq ft: modular office with freight and installation, modular classroom, West Coast modular work. Finished and set in place; business equipment, signs and furniture are not included."
+   },
+   "site_work_and_utilities": {
+    "low": 30400,
+    "mid": 78500,
+    "high": 233000,
+    "unit": "USD",
+    "status": "assumed",
+    "source_name": "LatestCost, site work cost per sq ft",
+    "source_url": "https://latestcost.com/?p=28953",
+    "source_date": "2025-12-17",
+    "note": "Open ground at $6.60, $15.85 and $25.60 per sq ft, plus city water and sewer taps, SMUD at $70 per kW ($300 on the Downtown network, high case) and an assumed $10,000, $25,000 or $60,000 for trenching, accessible path and driveway."
+   },
+   "design_permits_fees": {
+    "low": 38300,
+    "mid": 51100,
+    "high": 101900,
+    "unit": "USD",
+    "status": "assumed",
+    "source_name": "City of Sacramento Utilities, commercial fee schedule CDD-0403",
+    "source_url": "https://cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0403_DOU-Commercial-Fee-Info.pdf",
+    "source_date": "2026-07-01 to 2027-01-21",
+    "note": "Our sum from city fee schedules. Mid: design $18,650, planning $2,696, building permit and taxes $6,131, water fee $10,954, sewer fees $9,220 for an assumed 1 ESD, and smaller impact, school, fire and health fees. The ESD count (low 1, high 2) and design cost are assumed."
+   },
+   "min_lot_sqft": {
+    "low": 2000,
+    "mid": 3200,
+    "high": 6400,
+    "unit": "sq ft of land",
+    "status": "assumed",
+    "source_name": null,
+    "source_url": null,
+    "source_date": null,
+    "note": "No legal minimum found. The city requires no car parking, so this is the building plus access, bins, setbacks and, where needed, bays or a yard. A full Midtown lot is usually about 6,400 sq ft."
+   },
+   "months_signing_to_open": {
+    "low": 8,
+    "mid": 12,
+    "high": 20,
+    "unit": "months",
+    "status": "assumed",
+    "source_name": null,
+    "source_url": null,
+    "source_date": null,
+    "note": "Planning review 2 to 4 months, then plans, building permit, factory or site build and utility hookup. A state environmental review can add 4 to 8 months."
+   }
+  }
+ },
+ "_land": {
+  "price_per_sqft": {
+   "low": 50,
+   "mid": 87.5,
+   "high": 150,
+   "unit": "USD per sq ft of land",
+   "status": "estimated",
+   "source_name": "City of Sacramento Housing Element, constraints appendix",
+   "source_url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Planning/Long-Range/Housing-Element/H5_Sac-HE_Amended_Final_Constraints_Dec142021.pdf",
+   "source_date": "2020-12-07",
+   "note": "Central city. A local broker's figures quoted by the city, now six years old: $75-$100, up to $150 for the best sites, $50-$75 along Broadway. Middle is ours. No list of current asking prices whose terms allow use was found."
+  },
+  "ground_rent_per_sqft_year": {
+   "low": 3.0,
+   "mid": 6.56,
+   "high": 12.0,
+   "unit": "USD per sq ft of land per year",
+   "status": "estimated",
+   "source_name": "OfficeConsumer, commercial ground lease rates",
+   "source_url": "https://officeconsumer.com/what-are-the-commercial-ground-lease-rates-w-examples-faqs/",
+   "source_date": "2026-10-20",
+   "note": "Land price above times 6%, 7.5% and 8%. The published range runs to 11%. The tenant normally also pays property tax and upkeep."
+  },
+  "ground_rent_share_of_value": {
+   "low": 6,
+   "mid": 7.5,
+   "high": 11,
+   "unit": "% of land value per year",
+   "status": "estimated",
+   "source_name": "OfficeConsumer, commercial ground lease rates",
+   "source_url": "https://officeconsumer.com/what-are-the-commercial-ground-lease-rates-w-examples-faqs/",
+   "source_date": "2026-10-20",
+   "note": "City deals mostly 7% to 8%."
+  },
+  "price_per_sqft_outside_central_city": {
+   "low": 10,
+   "mid": 15,
+   "high": 25,
+   "unit": "USD per sq ft of land",
+   "status": "estimated",
+   "source_name": "City of Sacramento Housing Element, constraints appendix",
+   "source_url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Planning/Long-Range/Housing-Element/H5_Sac-HE_Amended_Final_Constraints_Dec142021.pdf",
+   "source_date": "2020-12-07",
+   "note": "Natomas, North and South Sacramento, same 2020 figures."
+  },
+  "note": "The city's layers do not say whether any lot is for sale or for lease. Ask the owner or a broker about each one."
+ },
+ "_answer": {
+  "fits_example_budget": "no",
+  "example_budget_usd": 150000,
+  "in_plain_words": "No type fits the example budget of $150,000 on bare land once the business equipment, ground rent until opening and six months of fixed costs are counted. The coffee hut comes to about $291,400 with every cost at its lowest and about $662,200 in the middle. The hut is the cheap part: the lane, the connections, the use permit and the city fees cost more than the hut. The closest are tutoring (about $169,500) and a two-chair salon (about $170,000) at the lowest costs. They drop to about $142,300 only if the lot also keeps old water and sewer connections the city credits in full, every other cost comes in at its lowest, nothing goes wrong and no wages are paid. Treat that as over budget too.",
+  "depends_on": [
+   "Water and sewer connections left from an earlier building: worth about $27,000 to $76,000. The city credits an old water connection; full credit for sewer is assumed.",
+   "Pavement, curb cuts and an accessible path already in place.",
+   "Whether a use permit is needed: about $21,000 to $31,000 and 4 to 6 months for a drive-through.",
+   "The owner agreeing to a ground lease. Buying is out: a 6,400 sq ft lot at $87.50 a sq ft is $560,000.",
+   "How many sewer units (ESD) the city and SacSewer count. Not published by shop type; ours are assumed.",
+   "Taking over a site that already has a drive-through building avoids most of this."
+  ],
+  "totals_usd": {
+   "luxury_coffee": {
+    "low": {
+     "build": 302500,
+     "equipment_stock_and_other_startup": 48800,
+     "ground_rent_until_open": 6400,
+     "six_months_fixed_costs": 16800,
+     "total": 374400
+    },
+    "mid": {
+     "build": 567100,
+     "equipment_stock_and_other_startup": 96300,
+     "ground_rent_until_open": 26200,
+     "six_months_fixed_costs": 31100,
+     "total": 720800
+    },
+    "low_with_old_connections": 338000
+   },
+   "budget_coffee": {
+    "low": {
+     "build": 175400,
+     "equipment_stock_and_other_startup": 34200,
+     "ground_rent_until_open": 4000,
+     "six_months_fixed_costs": 9000,
+     "total": 222600
+    },
+    "mid": {
+     "build": 348700,
+     "equipment_stock_and_other_startup": 63300,
+     "ground_rent_until_open": 21000,
+     "six_months_fixed_costs": 22500,
+     "total": 455500
+    },
+    "low_with_old_connections": 195400
+   },
+   "drive_up_coffee": {
+    "low": {
+     "build": 164700,
+     "equipment_stock_and_other_startup": 75800,
+     "ground_rent_until_open": 22500,
+     "six_months_fixed_costs": 28500,
+     "total": 291400
+    },
+    "mid": {
+     "build": 330800,
+     "equipment_stock_and_other_startup": 160500,
+     "ground_rent_until_open": 105000,
+     "six_months_fixed_costs": 66000,
+     "total": 662200
+    },
+    "low_with_old_connections": 264200
+   },
+   "gym": {
+    "low": {
+     "build": 288500,
+     "equipment_stock_and_other_startup": 80200,
+     "ground_rent_until_open": 6400,
+     "six_months_fixed_costs": 19800,
+     "total": 394900
+    },
+    "mid": {
+     "build": 539000,
+     "equipment_stock_and_other_startup": 171900,
+     "ground_rent_until_open": 34100,
+     "six_months_fixed_costs": 42700,
+     "total": 787800
+    },
+    "low_with_old_connections": 358500
+   },
+   "convenience_store": {
+    "low": {
+     "build": 212200,
+     "equipment_stock_and_other_startup": 56800,
+     "ground_rent_until_open": 6400,
+     "six_months_fixed_costs": 16800,
+     "total": 292200
+    },
+    "mid": {
+     "build": 399600,
+     "equipment_stock_and_other_startup": 100500,
+     "ground_rent_until_open": 31500,
+     "six_months_fixed_costs": 36700,
+     "total": 568300
+    },
+    "low_with_old_connections": 265000
+   },
+   "laundromat": {
+    "low": {
+     "build": 341300,
+     "equipment_stock_and_other_startup": 185000,
+     "ground_rent_until_open": 7200,
+     "six_months_fixed_costs": 12600,
+     "total": 546100
+    },
+    "mid": {
+     "build": 640000,
+     "equipment_stock_and_other_startup": 365000,
+     "ground_rent_until_open": 36700,
+     "six_months_fixed_costs": 28900,
+     "total": 1070700
+    },
+    "low_with_old_connections": 470500
+   },
+   "car_wash": {
+    "low": {
+     "build": 198000,
+     "equipment_stock_and_other_startup": 85000,
+     "ground_rent_until_open": 16000,
+     "six_months_fixed_costs": 23400,
+     "total": 322400
+    },
+    "mid": {
+     "build": 548500,
+     "equipment_stock_and_other_startup": 163500,
+     "ground_rent_until_open": 112000,
+     "six_months_fixed_costs": 64500,
+     "total": 888400
+    },
+    "low_with_old_connections": 265200
+   },
+   "salon_barber": {
+    "low": {
+     "build": 135300,
+     "equipment_stock_and_other_startup": 24100,
+     "ground_rent_until_open": 4000,
+     "six_months_fixed_costs": 6600,
+     "total": 170000
+    },
+    "mid": {
+     "build": 246200,
+     "equipment_stock_and_other_startup": 50500,
+     "ground_rent_until_open": 21000,
+     "six_months_fixed_costs": 16800,
+     "total": 334500
+    },
+    "low_with_old_connections": 142800
+   },
+   "spa": {
+    "low": {
+     "build": 172100,
+     "equipment_stock_and_other_startup": 40000,
+     "ground_rent_until_open": 4000,
+     "six_months_fixed_costs": 13800,
+     "total": 230000
+    },
+    "mid": {
+     "build": 304400,
+     "equipment_stock_and_other_startup": 88500,
+     "ground_rent_until_open": 21000,
+     "six_months_fixed_costs": 28500,
+     "total": 442400
+    },
+    "low_with_old_connections": 202800
+   },
+   "childcare": {
+    "low": {
+     "build": 393700,
+     "equipment_stock_and_other_startup": 123500,
+     "ground_rent_until_open": 12000,
+     "six_months_fixed_costs": 25200,
+     "total": 554400
+    },
+    "mid": {
+     "build": 644300,
+     "equipment_stock_and_other_startup": 203800,
+     "ground_rent_until_open": 52500,
+     "six_months_fixed_costs": 49200,
+     "total": 949700
+    },
+    "low_with_old_connections": 518000
+   },
+   "tutoring": {
+    "low": {
+     "build": 135900,
+     "equipment_stock_and_other_startup": 20000,
+     "ground_rent_until_open": 4000,
+     "six_months_fixed_costs": 9600,
+     "total": 169500
+    },
+    "mid": {
+     "build": 237600,
+     "equipment_stock_and_other_startup": 36100,
+     "ground_rent_until_open": 21000,
+     "six_months_fixed_costs": 22200,
+     "total": 316900
+    },
+    "low_with_old_connections": 142300
+   }
+  },
+  "how_counted": "Building + site work + design, permits and fees + startup lines from data/research/costs_<type>.json (leaving out its tenant improvements and permits lines, to avoid counting twice) + ground rent for the months until opening + six months of other fixed costs and ground rent. The low column uses every low figure, the mid column every middle figure. Wages, deposits, property tax and contingency are left out, so real totals would be higher.",
+  "status": "assumed"
+ },
+ "_how_to_use": "For bare land, use these three costs instead of tenant_improvements_* and permits_and_professional_fees in costs_<type>.json. Keep its equipment, signs, stock, insurance and opening wages. Building sizes here are smaller than some sizes there, so scale capacity.",
+ "_sources": [
+  {
+   "name": "City of Sacramento Utilities, commercial fee schedule CDD-0403",
+   "url": "https://cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0403_DOU-Commercial-Fee-Info.pdf",
+   "date": "2026-07-01 to 2027-01-21",
+   "opened": true,
+   "says": "Water development fee $10,513.13 (3/4 inch), $10,953.50 (1 inch), $21,843.85 (1.5 inch), $35,851.67 (2 inch). City sewer development fee $5,936.84 per ESD in the combined sewer area, $2,670.74 elsewhere. Service installation: water 1 inch $4,507 + $723, sewer 4 inch $1,781 (column labels were unclear; confirm). An existing water connection is credited."
+  },
+  {
+   "name": "SacSewer, rates and fees",
+   "url": "https://sacsewer.com/?p=10157",
+   "date": "undated page, read 2026-12-31",
+   "opened": true,
+   "says": "Sewer treatment impact fee $3,283 per ESD in infill areas, $6,479 in new communities. Stated for homes; how many ESDs a shop counts as was not found."
+  },
+  {
+   "name": "City of Sacramento, Central City Impact Fee",
+   "url": "https://www.cityofsacramento.gov/content/dam/portal/finance/PIF/Fee-Districts/Central%20City%20Impact%20Fee%20As%20of%202026_07_01.pdf",
+   "date": "2026-07-01",
+   "opened": true,
+   "says": "Retail $3.87 and office $5.23 per sq ft of building."
+  },
+  {
+   "name": "City of Sacramento, commercial building permit fees CDD-0216",
+   "url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0216_Fees-and-Charges-on-Commercial-Bldg-Permits.pdf",
+   "date": "2026-07-12",
+   "opened": true,
+   "says": "Permit and plan review formulas, 10% technology surcharge, 0.8% construction excise tax, 0.26% general plan fee."
+  },
+  {
+   "name": "School impact fees, CDD-0226",
+   "url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Building/Forms/CDD-0226_School-District-Impact-Fees%207-2026.pdf",
+   "date": "2026-07-28",
+   "opened": true,
+   "says": "$0.84 per sq ft for most commercial buildings."
+  },
+  {
+   "name": "SMUD fee schedule, extension of facilities",
+   "url": "https://www.smud.org/fees",
+   "date": "2026-06-01",
+   "opened": true,
+   "says": "New commercial service $70 per kW of panel capacity; $300 per kW on the Downtown network."
+  },
+  {
+   "name": "City of Sacramento Housing Element, constraints appendix",
+   "url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Planning/Long-Range/Housing-Element/H5_Sac-HE_Amended_Final_Constraints_Dec142021.pdf",
+   "date": "2020-12-07",
+   "opened": true,
+   "says": "A local broker's figures: central city $75-$100 per sq ft, up to $150; Broadway corridor $50-$75; suburbs $10-$25."
+  },
+  {
+   "name": "SacRT Midtown surplus property",
+   "url": "https://www.sacrt.com/surplus/",
+   "date": "2026-11",
+   "opened": true,
+   "says": "Nine parcels, about 1.89 acres with buildings, agreed at $15 million: about $182 per sq ft. An upper check on land, not a land price."
+  },
+  {
+   "name": "OfficeConsumer, commercial ground lease rates",
+   "url": "https://officeconsumer.com/what-are-the-commercial-ground-lease-rates-w-examples-faqs/",
+   "date": "2026-10-20",
+   "opened": true,
+   "says": "Ground rent 6% to 11% of land value a year; city deals mostly 7% to 8%."
+  },
+  {
+   "name": "MMCG, drive-through coffee kiosk loan study, Olathe, Kansas",
+   "url": "https://www.mmcginvest.com/engagements/restaurant/sba-7a-drive-thru-coffee-kiosk-olathe-ks",
+   "date": "2026-10-09",
+   "opened": true,
+   "says": "650 sq ft modular kiosk $380,000-$450,000 delivered and set; site work $225,000-$375,000 on 0.6 acre; ground rent $75,000 a year."
+  },
+  {
+   "name": "Terrapin, cost to build a drive-through coffee shop",
+   "url": "https://terrapincg.com/news/average-cost-to-build-qsr-coffee-shop-usa",
+   "date": "2026",
+   "opened": true,
+   "says": "Drive-through-only kiosk $400-$555 per sq ft; site work $80,000-$200,000; design and permits 8-12% of building cost. A contractor's guide."
+  },
+  {
+   "name": "Terrapin, modular construction cost per sq ft",
+   "url": "https://terrapincg.com/news/modular-commercial-construction-cost-per-square-foot-2026",
+   "date": "2026-05",
+   "opened": true,
+   "says": "Modular classroom $185-$265 per sq ft installed; support buildings $195-$280; West Coast mid-range work $245-$360."
+  },
+  {
+   "name": "Terrapin, cost per sq ft by building type",
+   "url": "https://terrapincg.com/news/commercial-construction-cost-per-square-foot-by-building-type-2026",
+   "date": "2026-12-15",
+   "opened": true,
+   "says": "Retail shell $110-$260, childcare $160-$475, fast casual $375-$715 per sq ft, US average. West Coast 1.15 to 1.40 times that. Design and permits add 15-30%."
+  },
+  {
+   "name": "Allied Modular, cost per sq ft",
+   "url": "https://alliedmodular.com/modular-building-cost-per-square-foot/",
+   "date": "2026-08-13",
+   "opened": true,
+   "says": "Modular offices with heating and cooling often $100-$200 per sq ft, plus about 10% freight and 30-50% installation."
+  },
+  {
+   "name": "LatestCost, site work cost per sq ft",
+   "url": "https://latestcost.com/?p=28953",
+   "date": "2025-12-17",
+   "opened": true,
+   "says": "Site work $6.60 to $25.60 per sq ft; the average lines add to $15.85. A general US guide."
+  },
+  {
+   "name": "Conexwest, cafe containers",
+   "url": "https://www.conexwest.com/blog/cafe-shipping-container-features-dimensions-addons-costs",
+   "date": "2026-12-21",
+   "opened": true,
+   "says": "Bare 20 ft container from $1,325 in California; the cafe fit-out is quoted per project, so no finished price."
+  },
+  {
+   "name": "Accio, imported container cafes",
+   "url": "https://www.accio.com/business/container-cafe-for-sale",
+   "date": "undated, read 2026-12-31",
+   "opened": true,
+   "says": "Imported 20 ft units $2,500-$7,000 and 40 ft $8,000-$30,000, probably before shipping. Nothing shows they meet California approval, so not used as a building cost."
+  },
+  {
+   "name": "UsedVending, 7 by 10 ft drive-up espresso stand, Oregon",
+   "url": "https://usedvending.com/i/Full-Business-For-Sale-w-Current-Licensing-7-x-10-Espresso-Concession-Stand-Drive-Up-Cafe-for-Sale-in-Oregon-/OR-P-254H3",
+   "date": "2023-08-11",
+   "opened": true,
+   "says": "Asked $128,400 with equipment and stock, no land."
+  },
+  {
+   "name": "StartCosts, car wash startup costs",
+   "url": "https://startcosts.com/guides/car-wash-startup-costs",
+   "date": "2026-11-02",
+   "opened": true,
+   "says": "Self-serve building at least $25,000 for the simplest; equipment $15,000-$25,000 a bay (2022 figures). Land and site work extra."
+  },
+  {
+   "name": "Buildermuse, car wash construction cost",
+   "url": "https://buildermuse.com/commercial/car-wash-construction-cost-2026/",
+   "date": "2026-12-18",
+   "opened": true,
+   "says": "800 sq ft block building $286-$314 per sq ft in 2019; building prices up about 47% since."
+  },
+  {
+   "name": "This project, data/research/permits.json",
+   "url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Planning/planning-forms/CDD-0088-COMMISSION-FEE-WORKSHEET.pdf",
+   "date": "2026-07-12",
+   "opened": false,
+   "says": "Use permit sums for drive-throughs and car washes; health plan check and permit.",
+   "note": "Opened by an earlier helper, not again for this file."
+  },
+  {
+   "name": "City code Title 17, from data/research/zoning_rules.json",
+   "url": "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-39254",
+   "date": "supplement 2026 S-4",
+   "opened": false,
+   "says": "Drive-through queue of at least 180 ft to each window; none within a quarter mile of light rail; no minimum car parking.",
+   "note": "Opened by an earlier helper, not again for this file."
+  }
+ ],
+ "_not_found": [
+  "A finished price from a US maker for a 100-400 sq ft coffee hut: makers quote per project. The hut cost is scaled from a 650 sq ft unit and published rates.",
+  "Sewer units per shop type.",
+  "The non-residential housing impact fee: the city page lists homes only, so it is NOT included and could add to the fees.",
+  "Site work prices for small Sacramento lots; US guides were used.",
+  "Prices for modular childcare classrooms in California: a school district bid form was opened, but its prices were blank.",
+  "Current asking prices for small central lots: the big listing sites bar or do not clearly allow reuse, so they were not opened."
+ ]
+}

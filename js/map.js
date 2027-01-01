@@ -1,10 +1,13 @@
 import * as maplibregl from "../lib/maplibre-gl.mjs";
-import { lightAt } from "./light.js";
+import { lightAt, SUNRISE, SUNSET } from "./light.js";
 
 maplibregl.setWorkerUrl?.(new URL("../lib/maplibre-gl-worker.mjs", import.meta.url).href);
 const TILES = "https://tiles.openfreemap.org";
 const OSM = '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>';
+const SOLID = .82, SEE_THROUGH = .55; // how solid buildings look from straight above, and at the steepest tilt
 const w = (...s) => ["interpolate", ["exponential", 1.5], ["zoom"], ...s];
+const walls = (c) => { const [a, b] = [c.building, c.label].map((q) => q.match(/\d+/g).map(Number)); return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * .13)).join(",")})`; }; // a step away from the ground, so roofs stand out
+const HEIGHT = (key, none) => ["interpolate", ["linear"], ["zoom"], 13, 0, 14.4, ["coalesce", ["get", key], none]]; // buildings rise as you come closer
 const isRoad = (...c) => ["match", ["get", "class"], c, true, false];
 
 /** Streets saved with the page. They carry the shading, and stand in for the background map if it can't load. */
@@ -36,7 +39,8 @@ export async function createMap({ meta, streets, onStreet, onNote }) {
     V("rail", "line", "transportation", { minzoom: 13, filter: isRoad("rail", "transit"), paint: { "line-color": L.building, "line-width": 1.5, "line-dasharray": [3, 2] } }),
   ];
   const top = !tiles ? [] : [
-    V("building", "fill-extrusion", "building", { minzoom: 13.5, paint: { "fill-extrusion-color": L.building, "fill-extrusion-height": ["interpolate", ["linear"], ["zoom"], 13.5, 0, 14.6, ["coalesce", ["get", "render_height"], 5]], "fill-extrusion-opacity": .78 } }),
+    V("building", "fill-extrusion", "building", { minzoom: 13, paint: { "fill-extrusion-color": walls(L), "fill-extrusion-height": HEIGHT("render_height", 5), "fill-extrusion-base": HEIGHT("render_min_height", 0), "fill-extrusion-opacity": SOLID, "fill-extrusion-opacity-transition": { duration: 0 } } }),
+    { id: "picked-through", type: "line", source: "streets", filter: ["==", ["id"], -1], layout: { "line-cap": "round" }, paint: { "line-color": "#f4b92f", "line-width": w(12, 2, 15, 4, 18, 8), "line-opacity": .75 } }, // shows a picked street behind buildings
     V("street-name", "symbol", "transportation_name", { minzoom: 14, layout: { "symbol-placement": "line", "text-field": ["get", "name"], "text-font": font, "text-size": w(14, 11, 18, 15) }, paint: { "text-color": L.label, "text-halo-color": L.halo, "text-halo-width": 1.6 } }),
     V("water-name", "symbol", "water_name", { layout: { "text-field": ["get", "name"], "text-font": ["Noto Sans Italic"], "text-size": 13 }, paint: { "text-color": L.label, "text-halo-color": L.halo, "text-halo-width": 1.2 } }),
     { id: "hood-name", type: "symbol", source: "hoods", maxzoom: 15.2, layout: { "symbol-sort-key": ["-", ["get", "size"]], "text-field": ["get", "name"], "text-font": bold, "text-size": w(10, 11.5, 12, 12.5, 15, 17), "text-max-width": 8, "text-padding": 10 }, paint: { "text-color": L.label, "text-halo-color": L.halo, "text-halo-width": 2 } },
@@ -58,6 +62,7 @@ export async function createMap({ meta, streets, onStreet, onNote }) {
   await new Promise((ok) => map.once("style.load", ok)); // don't wait for every tile
 
   map.on("click", (e) => {
+    if (e.originalEvent.siteHit) return; // a lot was clicked, not a street
     const r = 10, f = map.queryRenderedFeatures([[e.point.x - r, e.point.y - r], [e.point.x + r, e.point.y + r]], { layers: ["own"] });
     if (!f.length) return onStreet(null);
     const d = (q) => Math.min(...q.geometry.coordinates.flatMap((c, i, a) => i ? [seg(map.project(a[i - 1]), map.project(c), e.point)] : []));
@@ -66,11 +71,15 @@ export async function createMap({ meta, streets, onStreet, onNote }) {
   });
   map.on("mousemove", (e) => { map.getCanvas().style.cursor = map.queryRenderedFeatures(e.point, { layers: ["own"] }).length ? "pointer" : ""; });
 
+  // Tilted buildings hide what is behind them, so they thin out as the map tilts.
+  let solid = SOLID;
+  map.on("pitch", () => { const v = Math.round((SOLID - (SOLID - SEE_THROUGH) * Math.min(1, map.getPitch() / 50)) * 50) / 50; if (v !== solid) set("building", "fill-extrusion-opacity", solid = v); });
+
   let last = "";
   const set = (id, k, v) => { if (map.getLayer(id)) map.setPaintProperty(id, k, v); };
   return {
     map,
-    pick(id) { map.setFilter("picked", ["==", ["id"], id ?? -1]); },
+    pick(id) { for (const k of ["picked", "picked-through"]) if (map.getLayer(k)) map.setFilter(k, ["==", ["id"], id ?? -1]); },
     fit(view) { const b = view === "core" ? core : [x0, y0, x1, y1]; map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: pad(), bearing: 0, pitch: 0 }); },
     light(t) {
       const c = lightAt(t), k = c.land + c.major;
@@ -78,8 +87,10 @@ export async function createMap({ meta, streets, onStreet, onNote }) {
       last = k;
       set("land", "background-color", c.land); set("park", "fill-color", c.park); set("green", "fill-color", c.park); set("water", "fill-color", c.water);
       set("road-minor", "line-color", c.minor); set("own", "line-color", c.minor); set("road-major", "line-color", c.major); set("road-freeway", "line-color", c.major); set("rail", "line-color", c.building);
-      set("building", "fill-extrusion-color", c.building); set("outline", "line-color", c.label);
+      set("building", "fill-extrusion-color", walls(c)); set("outline", "line-color", c.label);
       for (const id of ["street-name", "water-name", "hood-name"]) { set(id, "text-color", c.label); set(id, "text-halo-color", c.halo); }
+      map.setSky({ "sky-color": c.skyHigh, "horizon-color": c.skyLow, "fog-color": c.land, "fog-ground-blend": .6, "horizon-fog-blend": .6, "sky-horizon-blend": .7, "atmosphere-blend": 0 });
+      map.setLight(sunAt(t, c.night));
       return c;
     },
     /** Shade streets for one hour. `night` picks colors that show on a dark map. */
@@ -95,6 +106,11 @@ export async function createMap({ meta, streets, onStreet, onNote }) {
       set("flow", "line-width", ["interpolate", ["exponential", 1.5], ["zoom"], 10, wide(2.2), 12, wide(3.4), 15, wide(9), 18, wide(26)]);
     },
   };
+}
+/** Light on the walls: from the east in the morning, the south at noon, the west in the evening. At night a faint, even light. */
+function sunAt(t, night) {
+  const f = Math.min(1, Math.max(0, (t - SUNRISE) / (SUNSET - SUNRISE)));
+  return { anchor: "map", color: "#ffffff", position: [1.5, 90 + 180 * f, 70 - 35 * Math.sin(Math.PI * f)], intensity: .32 - .1 * night };
 }
 /** Walkers an hour that a 0 to 100 score stands for, and the other way round. */
 export function walkersAt(scale, q) { const i = Math.max(1, scale.findIndex((r) => r[1] >= q)), a = scale[i - 1], b = scale[i]; return a[0] + (b[0] - a[0]) * (q - a[1]) / (b[1] - a[1]); }
