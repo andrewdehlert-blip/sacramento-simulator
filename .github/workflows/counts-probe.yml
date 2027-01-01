@@ -2,18 +2,17 @@ name: Look for real counts
 on:
   push:
     branches: [claude/counts]
-    paths: [scripts/probe_studies.py]
+    paths: [scripts/other_cities.py]
 permissions:
-  contents: read
+  contents: write
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get install -qy poppler-utils > /dev/null; pip install -q requests && python -u scripts/probe_studies.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: text
-          path: /tmp/text
-          retention-days: 1
+      - run: pip install -q requests numpy scipy && python -u scripts/other_cities.py data/counts_sac.json
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/source_tests/other_cities.json && git commit -qm "California's counted intersections described" && git push -q
