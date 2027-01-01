@@ -5,5 +5,7 @@ const row = (body, cells) => { const tr = body.insertRow(); for (const c of cell
 const [s, t] = await Promise.all([get("data/site/sources.json"), get("data/source_terms.json")]);
 $("#read").textContent = `Downloaded ${s.read}. The data refreshes early every Monday.`;
 for (const x of s.sources) row($("#used tbody"), [link(x.name, x.url), x.used_for, x.date, x.rows.toLocaleString("en-US")]);
+const [f, l] = await Promise.all([get("data/site/storefronts.json"), get("data/site/land.json")]);
+for (const [list, use] of [[f.source, "Empty storefronts"], [l.sources, "Bare land"]]) for (const x of list) row($("#lots tbody"), [link(x.name, x.url), use, x.date || "See source", x.rows.toLocaleString("en-US")]);
 const say = { yes: "Yes", no: "No", unclear: "Unclear", "yes with conditions": "Yes, with conditions" };
 for (const x of t) row($("#terms tbody"), [link(x.source, x.terms_url), say[x.may_sell_work_based_on_it] || x.may_sell_work_based_on_it, x.conditions]);

@@ -45,3 +45,9 @@ jobs:
     uses: ./.github/workflows/simulate.yml
     permissions:
       contents: write
+
+  sites:
+    needs: simulate
+    uses: ./.github/workflows/sites.yml
+    permissions:
+      contents: write

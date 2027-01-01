@@ -1,0 +1,67 @@
+name: Update storefronts, lots and scores
+
+on:
+  workflow_dispatch:
+  workflow_call:
+  push:
+    branches: [main]
+    paths:
+      - scripts/make_storefronts.py
+      - scripts/get_land.py
+      - scripts/site_rules.py
+      - scripts/score_sites.py
+      - data/research/spaces.csv
+      - data/research/building_costs.json
+      - data/spaces-manual.csv
+      - data/score_settings.json
+      - .github/workflows/sites.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sites
+
+jobs:
+  sites:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: pip install -r requirements.txt
+      - name: Get the reduced inputs (latest copy)
+        run: |
+          git fetch -q --depth 1 origin inputs-cache
+          mkdir -p data/inputs
+          git archive FETCH_HEAD | tar -x -C data/inputs
+      - name: Place the storefronts
+        run: python -u scripts/make_storefronts.py
+      - name: Read the bare land lists
+        run: python -u scripts/get_land.py
+      - name: Fill in what each place allows
+        run: python -u scripts/site_rules.py && python tests/land_rules_test.py
+      - name: Renew the childcare and sales lists (keeps the last copy if a source is down)
+        run: python -u scripts/score_sites.py --fetch || echo "Kept the last copy"
+      - name: Score every place
+        run: |
+          python -u scripts/score_sites.py
+          python tests/score_test.py
+          node --test tests/risk.test.mjs
+          node scripts/check_risk.mjs --brief
+      - name: Save the results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/site/storefronts.json data/site/land.json data/site/site_scores.json data/source_tests data/competitors_core.json
+          git diff --cached --quiet || git commit -m "Update storefronts, lots and scores"
+          git pull --rebase origin main
+          git push origin HEAD:main
