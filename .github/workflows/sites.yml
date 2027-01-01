@@ -43,13 +43,19 @@ jobs:
           git fetch -q --depth 1 origin inputs-cache
           mkdir -p data/inputs
           git archive FETCH_HEAD | tar -x -C data/inputs
-      - name: Place the storefronts
+      - name: Place the storefronts (keeps the last copy if a source is down or slow)
+        timeout-minutes: 12
+        continue-on-error: true
         run: python -u scripts/make_storefronts.py
-      - name: Read the bare land lists
+      - name: Read the bare land lists (keeps the last copy if a source is down or slow)
+        timeout-minutes: 12
+        continue-on-error: true
         run: python -u scripts/get_land.py
       - name: Fill in what each place allows
         run: python -u scripts/site_rules.py && python tests/land_rules_test.py
       - name: Renew the childcare and sales lists (keeps the last copy if a source is down)
+        timeout-minutes: 8
+        continue-on-error: true
         run: python -u scripts/score_sites.py --fetch || echo "Kept the last copy"
       - name: Score every place
         run: |
