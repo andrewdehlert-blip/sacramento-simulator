@@ -1,0 +1,18 @@
+name: Look for real counts
+on:
+  push:
+    branches: [claude/counts]
+    paths: [scripts/probe_counts.py]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests && python -u scripts/probe_counts.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/source_tests && git commit -qm "Count sources tested" && git push -q
