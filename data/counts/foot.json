@@ -1,0 +1,13 @@
+{
+ "_about": "Measured. People crossing at intersections in the busiest morning and evening hour. Every crosswalk of the intersection added up. Used only to check the simulation, never to tune single places.",
+ "sources": {
+  "scc": {"name": "City of Sacramento, Convention Center draft environmental report, table 4.9-4", "url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Planning/Environmental-Impact-Reports/Convention-Center/SCC-DEIR-Nov-2017.pdf", "counted": "2017-05-03", "note": "A convention day: three events with about 2,839 people."},
+  "city": {"name": "City of Sacramento Traffic Counts, turning counts with people on foot", "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/TrafficCount/FeatureServer/0", "counted": "2013 to 2015", "note": "The day is not stated for each row."}
+ },
+ "columns": ["street", "cross street", "morning", "evening", "morning hour starts", "evening hour starts", "source"],
+ "places": [
+  ["J Street", "13th Street", 1390, 850, 8, 17, "scc"], ["J Street", "14th Street", 190, 221, 8, 17, "scc"], ["K Street", "15th Street", 329, 417, 8, 17, "scc"],
+  ["12th Street", "C Street", 129, 44, 7.75, 16.75, "city"], ["12th Street", "D Street", 162, 125, 7.75, 17, "city"], ["12th Street", "E Street", 68, 47, 7.75, 17, "city"], ["12th Street", "F Street", 66, 46, 7.75, 16.75, "city"],
+  ["12th Street", "G Street", 86, 81, 7.75, 17, "city"], ["12th Street", "H Street", 173, 199, 7.75, 16.75, "city"], ["16th Street", "D Street", 39, 40, 7.5, 16.5, "city"]
+ ]
+}

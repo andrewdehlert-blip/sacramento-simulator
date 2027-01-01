@@ -63,5 +63,10 @@
    "vans": [0.4, 0.4, 0.5, 0.8, 1.6, 3.2, 5.5, 7.5, 8.2, 8.5, 8.6, 8.4, 8.2, 8.2, 8, 7, 5.4, 3.6, 2.2, 1.4, 0.9, 0.6, 0.5, 0.4],
    "other_regions": [1, 0.8, 0.8, 1.1, 2, 3.4, 4.8, 5.6, 5.4, 5.3, 5.5, 5.8, 6, 6.1, 6.5, 6.9, 6.9, 6.6, 5.2, 4, 3.4, 2.9, 2.1, 1.5]}
  },
- "sample_people": 2000
+ "sample_people": 2000,
+ "walks_for_exercise": {"_note": "Share and minutes: American Time Use Survey 2022 (US, ages 15 and up): 7.8% walk for exercise, 55 minutes; 8.6% walk, exercise or play with animals, 52 minutes. Assumed: how many of them walk the streets from home, and for how long with a dog.",
+  "exercise_share": 0.078, "exercise_minutes": 55, "exercise_from_home": 0.7, "animal_share": 0.086, "animal_walks_outside": 0.5, "dog_minutes": 30,
+  "hours": [0, 0, 0, 0, 0.5, 3, 8, 10, 9, 7, 5, 4, 3, 2, 3, 4, 6, 9, 10, 8, 5, 2, 0.5, 0]},
+ "transit_riders": {"_note": "Boardings by stop: SacRT, average weekday 2022 (measured). since_2022: the system carried about 57,900 a weekday in the second quarter of 2026 against 33,537 at these stops in 2022 (estimated, definitions may differ). transfers: riders who only change lines and walk nowhere (assumed). walk_m: how fast walks to a stop thin out (assumed).",
+  "since_2022": 1.6, "transfers": 0.25, "walk_m": 330, "saturday": 0.55}
 }

@@ -1,157 +1,189 @@
 {
- "read":"2027-01-01 01:02 UTC",
- "sources":[
+ "read": "2027-01-01 01:02 UTC",
+ "sources": [
   {
-   "name":"City of Sacramento boundary",
-   "used_for":"City line",
-   "url":"https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/City_Boundary/FeatureServer/0",
-   "date":"2022-02-26",
-   "rows":1,
-   "licence":"City of Sacramento open data"
+   "name": "City of Sacramento boundary",
+   "used_for": "City line",
+   "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/City_Boundary/FeatureServer/0",
+   "date": "2022-02-26",
+   "rows": 1,
+   "licence": "City of Sacramento open data"
   },
   {
-   "name":"City of Sacramento neighborhoods",
-   "used_for":"Neighborhood names",
-   "url":"https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Neighborhoods/FeatureServer/0",
-   "date":"2018-10-03",
-   "rows":129,
-   "licence":"City of Sacramento open data"
+   "name": "City of Sacramento neighborhoods",
+   "used_for": "Neighborhood names",
+   "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Neighborhoods/FeatureServer/0",
+   "date": "2018-10-03",
+   "rows": 129,
+   "licence": "City of Sacramento open data"
   },
   {
-   "name":"City of Sacramento Traffic Counts",
-   "used_for":"Checking foot and car traffic",
-   "url":"https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/TrafficCount/FeatureServer/0",
-   "date":"2026-08-07",
-   "rows":25164,
-   "licence":"City of Sacramento open data"
+   "name": "City of Sacramento Traffic Counts",
+   "used_for": "Checking foot and car traffic",
+   "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/TrafficCount/FeatureServer/0",
+   "date": "2026-08-07",
+   "rows": 25164,
+   "licence": "City of Sacramento open data"
   },
   {
-   "name":"SacRT timetable",
-   "used_for":"Bus and light rail stops; an ordinary Wednesday (2027-02-17) and Saturday (2027-02-20)",
-   "url":"https://apps.sacrt.com/gtfs/srtd/google_transit.zip",
-   "date":"runs 2027-01-03 to 2027-04-03",
-   "rows":193852,
-   "licence":"SacRT open data terms"
+   "name": "SacRT timetable",
+   "used_for": "Bus and light rail stops; an ordinary Wednesday (2027-02-17) and Saturday (2027-02-20)",
+   "url": "https://apps.sacrt.com/gtfs/srtd/google_transit.zip",
+   "date": "runs 2027-01-03 to 2027-04-03",
+   "rows": 193852,
+   "licence": "SacRT open data terms"
   },
   {
-   "name":"OpenStreetMap",
-   "used_for":"Streets, shops, services, parking and schools",
-   "url":"https://download.geofabrik.de/north-america/us/california/norcal-latest.osm.pbf",
-   "date":"01 Jan 2027",
-   "rows":211116,
-   "licence":"Open Database License (ODbL), (c) OpenStreetMap contributors"
+   "name": "OpenStreetMap",
+   "used_for": "Streets, shops, services, parking and schools",
+   "url": "https://download.geofabrik.de/north-america/us/california/norcal-latest.osm.pbf",
+   "date": "01 Jan 2027",
+   "rows": 211116,
+   "licence": "Open Database License (ODbL), (c) OpenStreetMap contributors"
   },
   {
-   "name":"Census American Community Survey B01001",
-   "used_for":"Age and sex",
-   "url":"https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01001.dat",
-   "date":"2020-2024",
-   "rows":1637,
-   "licence":"Public domain (US government)"
+   "name": "Census American Community Survey B01001",
+   "used_for": "Age and sex",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01001.dat",
+   "date": "2020-2024",
+   "rows": 1637,
+   "licence": "Public domain (US government)"
   },
   {
-   "name":"Census American Community Survey B19001",
-   "used_for":"Household income",
-   "url":"https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b19001.dat",
-   "date":"2020-2024",
-   "rows":1637,
-   "licence":"Public domain (US government)"
+   "name": "Census American Community Survey B19001",
+   "used_for": "Household income",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b19001.dat",
+   "date": "2020-2024",
+   "rows": 1637,
+   "licence": "Public domain (US government)"
   },
   {
-   "name":"Census American Community Survey B11016",
-   "used_for":"Household size",
-   "url":"https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b11016.dat",
-   "date":"2020-2024",
-   "rows":1637,
-   "licence":"Public domain (US government)"
+   "name": "Census American Community Survey B11016",
+   "used_for": "Household size",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b11016.dat",
+   "date": "2020-2024",
+   "rows": 1637,
+   "licence": "Public domain (US government)"
   },
   {
-   "name":"Census American Community Survey B25044",
-   "used_for":"Cars and renting",
-   "url":"https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25044.dat",
-   "date":"2020-2024",
-   "rows":1637,
-   "licence":"Public domain (US government)"
+   "name": "Census American Community Survey B25044",
+   "used_for": "Cars and renting",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25044.dat",
+   "date": "2020-2024",
+   "rows": 1637,
+   "licence": "Public domain (US government)"
   },
   {
-   "name":"Census American Community Survey B23025",
-   "used_for":"Who works",
-   "url":"https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b23025.dat",
-   "date":"2020-2024",
-   "rows":1637,
-   "licence":"Public domain (US government)"
+   "name": "Census American Community Survey B23025",
+   "used_for": "Who works",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b23025.dat",
+   "date": "2020-2024",
+   "rows": 1637,
+   "licence": "Public domain (US government)"
   },
   {
-   "name":"Census American Community Survey B08301",
-   "used_for":"How people get to work",
-   "url":"https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b08301.dat",
-   "date":"2020-2024",
-   "rows":1637,
-   "licence":"Public domain (US government)"
+   "name": "Census American Community Survey B08301",
+   "used_for": "How people get to work",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b08301.dat",
+   "date": "2020-2024",
+   "rows": 1637,
+   "licence": "Public domain (US government)"
   },
   {
-   "name":"Census American Community Survey B08302",
-   "used_for":"When people leave for work",
-   "url":"https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b08302.dat",
-   "date":"2020-2024",
-   "rows":1637,
-   "licence":"Public domain (US government)"
+   "name": "Census American Community Survey B08302",
+   "used_for": "When people leave for work",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b08302.dat",
+   "date": "2020-2024",
+   "rows": 1637,
+   "licence": "Public domain (US government)"
   },
   {
-   "name":"Census American Community Survey B14007",
-   "used_for":"Who is in school",
-   "url":"https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b14007.dat",
-   "date":"2020-2024",
-   "rows":1637,
-   "licence":"Public domain (US government)"
+   "name": "Census American Community Survey B14007",
+   "used_for": "Who is in school",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b14007.dat",
+   "date": "2020-2024",
+   "rows": 1637,
+   "licence": "Public domain (US government)"
   },
   {
-   "name":"Census American Community Survey B26001",
-   "used_for":"People in group housing (tract figures: not published by block group)",
-   "url":"https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b26001.dat",
-   "date":"2020-2024",
-   "rows":584,
-   "licence":"Public domain (US government)"
+   "name": "Census American Community Survey B26001",
+   "used_for": "People in group housing (tract figures: not published by block group)",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b26001.dat",
+   "date": "2020-2024",
+   "rows": 584,
+   "licence": "Public domain (US government)"
   },
   {
-   "name":"Census American Community Survey B19013",
-   "used_for":"Middle household income",
-   "url":"https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b19013.dat",
-   "date":"2020-2024",
-   "rows":1637,
-   "licence":"Public domain (US government)"
+   "name": "Census American Community Survey B19013",
+   "used_for": "Middle household income",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b19013.dat",
+   "date": "2020-2024",
+   "rows": 1637,
+   "licence": "Public domain (US government)"
   },
   {
-   "name":"Census 2020 blocks",
-   "used_for":"Where in each block group people live",
-   "url":"https://www2.census.gov/geo/tiger/TIGER2026/TABBLOCK20/tl_2026_06_tabblock20.zip",
-   "date":"2020 (file 06 Oct 2026)",
-   "rows":34830,
-   "licence":"Public domain (US government)"
+   "name": "Census 2020 blocks",
+   "used_for": "Where in each block group people live",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2026/TABBLOCK20/tl_2026_06_tabblock20.zip",
+   "date": "2020 (file 06 Oct 2026)",
+   "rows": 34830,
+   "licence": "Public domain (US government)"
   },
   {
-   "name":"Census LODES workplaces",
-   "used_for":"Jobs by block and kind of work",
-   "url":"https://lehd.ces.census.gov/data/lodes/LODES8/ca/wac/ca_wac_S000_JT00_2024.csv.gz",
-   "date":"2024",
-   "rows":18541,
-   "licence":"Public domain (US government)"
+   "name": "Census LODES workplaces",
+   "used_for": "Jobs by block and kind of work",
+   "url": "https://lehd.ces.census.gov/data/lodes/LODES8/ca/wac/ca_wac_S000_JT00_2024.csv.gz",
+   "date": "2024",
+   "rows": 18541,
+   "licence": "Public domain (US government)"
   },
   {
-   "name":"Census LODES commutes (main)",
-   "used_for":"Where people live and work",
-   "url":"https://lehd.ces.census.gov/data/lodes/LODES8/ca/od/ca_od_main_JT00_2024.csv.gz",
-   "date":"2024",
-   "rows":1334930,
-   "licence":"Public domain (US government)"
+   "name": "Census LODES commutes (main)",
+   "used_for": "Where people live and work",
+   "url": "https://lehd.ces.census.gov/data/lodes/LODES8/ca/od/ca_od_main_JT00_2024.csv.gz",
+   "date": "2024",
+   "rows": 1334930,
+   "licence": "Public domain (US government)"
   },
   {
-   "name":"Census LODES commutes (aux)",
-   "used_for":"Workers who live in other states",
-   "url":"https://lehd.ces.census.gov/data/lodes/LODES8/ca/od/ca_od_aux_JT00_2024.csv.gz",
-   "date":"2024",
-   "rows":15079,
-   "licence":"Public domain (US government)"
+   "name": "Census LODES commutes (aux)",
+   "used_for": "Workers who live in other states",
+   "url": "https://lehd.ces.census.gov/data/lodes/LODES8/ca/od/ca_od_aux_JT00_2024.csv.gz",
+   "date": "2024",
+   "rows": 15079,
+   "licence": "Public domain (US government)"
+  },
+  {
+   "name": "Federal Highway Administration, highway performance records (HPMS) 2025",
+   "used_for": "Correcting cars on main streets and freeways",
+   "url": "https://geo.dot.gov/server/rest/services/Hosted/HPMS_FULL_CA_2025/FeatureServer/0",
+   "date": "2025",
+   "rows": 6594,
+   "licence": "US government data. Some records are estimates"
+  },
+  {
+   "name": "SacRT average weekday boardings by stop",
+   "used_for": "People walking to and from buses and light rail",
+   "url": "https://services5.arcgis.com/XEP9VsTqaoaBCLbL/arcgis/rest/services/SacRT_Average_Weekday_Boardings_2022_WFL1/FeatureServer/0",
+   "date": "2022",
+   "rows": 2181,
+   "licence": "Published by SacRT, no licence stated"
+  },
+  {
+   "name": "City of Sacramento, Convention Center draft environmental report, table 4.9-4",
+   "used_for": "Checking foot traffic at three intersections",
+   "url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Planning/Environmental-Impact-Reports/Convention-Center/SCC-DEIR-Nov-2017.pdf",
+   "date": "2017-05-03",
+   "rows": 12,
+   "licence": "Public city document, facts only"
+  },
+  {
+   "name": "Bureau of Labor Statistics, time use 2022",
+   "used_for": "Share of people who walk for exercise or with animals",
+   "url": "https://www.bls.gov/opub/ted/2024/exploring-time-spent-on-cooking-reading-and-other-activities-for-national-hobby-month.htm",
+   "date": "2022",
+   "rows": 2,
+   "licence": "US government data"
   }
  ]
 }

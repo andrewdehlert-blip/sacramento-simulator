@@ -68,7 +68,7 @@ export function createBillboards({ map, data, streets, onPick }) {
       for (const li of $("boards").children) {
         const b = list.find((q) => q.id === li.dataset.id), f = walk(b, day, hour);
         li.querySelector("b").textContent = `${nice(now(b, day, hour))} cars this hour`;
-        li.querySelector("small").textContent = `About ${nice(b[day])} on a ${day === "saturday" ? "Saturday" : "weekday"}${f == null ? "" : `. Foot traffic ${f} of 100, untested`}`;
+        li.querySelector("small").textContent = `About ${nice(b[day])} on a ${day === "saturday" ? "Saturday" : "weekday"}${f == null ? "" : `. Foot traffic ${f} of 100, barely tested`}`;
       }
     },
     list,

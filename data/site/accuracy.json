@@ -11,45 +11,45 @@
  "all": {
   "shops": 22,
   "lasted": 17,
-  "matched": 7,
+  "matched": 8,
   "matched_range": [
-   16,
-   53
+   20,
+   57
   ],
-  "order": 33,
+  "order": 37,
   "too_gloomy": 13,
-  "too_hopeful": 2,
-  "average_fails": 64
+  "too_hopeful": 1,
+  "average_fails": 66
  },
  "levels": [
   {
    "level": "low",
-   "shops": 3,
-   "lasted": 2
+   "shops": 2,
+   "lasted": 1
   },
   {
    "level": "medium",
    "shops": 3,
-   "lasted": 2
+   "lasted": 3
   },
   {
    "level": "high",
-   "shops": 16,
+   "shops": 17,
    "lasted": 13
   }
  ],
  "independent": {
   "shops": 14,
   "lasted": 10,
-  "matched": 4,
+  "matched": 5,
   "matched_range": [
-   12,
-   55
+   16,
+   61
   ],
-  "order": 18,
+  "order": 23,
   "too_gloomy": 8,
-  "too_hopeful": 2,
-  "average_fails": 65
+  "too_hopeful": 1,
+  "average_fails": 68
  },
  "chains": {
   "shops": 8,
@@ -59,7 +59,7 @@
    14,
    69
   ],
-  "order": 64,
+  "order": 86,
   "too_gloomy": 5,
   "too_hopeful": 0,
   "average_fails": 62
@@ -80,15 +80,15 @@
  "from_news": {
   "shops": 12,
   "lasted": 9,
-  "matched": 2,
+  "matched": 3,
   "matched_range": [
-   5,
-   45
+   9,
+   53
   ],
-  "order": 20,
+  "order": 26,
   "too_gloomy": 8,
-  "too_hopeful": 2,
-  "average_fails": 65
+  "too_hopeful": 1,
+  "average_fails": 68
  },
  "unknown": 0,
  "by_type": [
@@ -102,12 +102,12 @@
     4,
     62
    ],
-   "order": 13,
+   "order": 25,
    "too_gloomy": 4,
    "too_hopeful": 0,
-   "average_fails": 92,
+   "average_fails": 90,
    "closed_share": 20,
-   "gap": 72,
+   "gap": 70,
    "verdict": "looks off: too gloomy"
   },
   {
@@ -115,17 +115,17 @@
    "label": "Budget coffee shop",
    "shops": 4,
    "lasted": 2,
-   "matched": 1,
+   "matched": 2,
    "matched_range": [
-    5,
-    70
+    15,
+    85
    ],
    "order": 25,
    "too_gloomy": 1,
-   "too_hopeful": 2,
-   "average_fails": 31,
+   "too_hopeful": 1,
+   "average_fails": 41,
    "closed_share": 50,
-   "gap": -19,
+   "gap": -9,
    "verdict": "no clear sign of a problem"
   },
   {
@@ -141,9 +141,9 @@
    "order": null,
    "too_gloomy": 3,
    "too_hopeful": 0,
-   "average_fails": 66,
+   "average_fails": 65,
    "closed_share": 0,
-   "gap": 66,
+   "gap": 65,
    "verdict": "looks off: too gloomy"
   },
   {
@@ -177,9 +177,9 @@
    "order": null,
    "too_gloomy": 1,
    "too_hopeful": 0,
-   "average_fails": 69,
+   "average_fails": 70,
    "closed_share": 0,
-   "gap": 69,
+   "gap": 70,
    "verdict": "too few to judge"
   },
   {
@@ -397,7 +397,7 @@
     "url": "https://exa.ai/library/place/bhmtzzc718q",
     "seen": "2026-12-31"
    },
-   "fails": 69,
+   "fails": 70,
    "level": "high",
    "money": 314000,
    "match": false
@@ -600,7 +600,7 @@
     "url": "https://pachamamacoffee.com/pages/pachamamacoffeelocations",
     "seen": "2026-12-31"
    },
-   "fails": 95,
+   "fails": 92,
    "level": "high",
    "money": 338000,
    "match": false
@@ -629,7 +629,7 @@
     "url": "https://turtoncre.com/news_item/cafe-immortal-expanding-to-curtis-park-with-wine-brunch-and-evening-events/",
     "seen": "2026-12-31"
    },
-   "fails": 89,
+   "fails": 88,
    "level": "high",
    "money": 321000,
    "match": true
@@ -658,7 +658,7 @@
     "url": "https://dailycoffeenews.com/2026/07/22/a-second-camellia-coffee-roasters-cafe-blooms-in-northern-california/",
     "seen": "2026-12-31"
    },
-   "fails": 93,
+   "fails": 95,
    "level": "high",
    "money": 338000,
    "match": false
@@ -687,7 +687,7 @@
     "url": "https://www.restaurantji.com/ca/sacramento/tupi-coffee-midtown-/",
     "seen": "2026-12-31"
    },
-   "fails": 93,
+   "fails": 94,
    "level": "high",
    "money": 338000,
    "match": false
@@ -716,7 +716,7 @@
     "url": "https://philzcoffee.com/locations/the-park",
     "seen": "2026-12-31"
    },
-   "fails": 89,
+   "fails": 82,
    "level": "high",
    "money": 321000,
    "match": false
@@ -745,7 +745,7 @@
     "url": "https://whatnow.com/sacramento/restaurants/a-new-dessert-shop-is-coming-to-arden-fair-mall/",
     "seen": "2026-12-31"
    },
-   "fails": 9,
+   "fails": 12,
    "level": "low",
    "money": 218000,
    "match": false
@@ -774,7 +774,7 @@
     "url": "https://localhealthinspections.com/map/facility/bueno-cafe-400-t-st-apt-100-sacramento-ca-95811-food-prep-establishment-sacramento-county-ca",
     "seen": "2026-12-31"
    },
-   "fails": 75,
+   "fails": 74,
    "level": "high",
    "money": 230000,
    "match": false
@@ -803,10 +803,10 @@
     "url": "https://www.sacbee.com/news/local/article279374159.html",
     "seen": "2026-12-31"
    },
-   "fails": 22,
-   "level": "medium",
+   "fails": 49,
+   "level": "high",
    "money": 218000,
-   "match": false
+   "match": true
   },
   {
    "id": "N09",
@@ -832,8 +832,8 @@
     "url": "https://www.starbucks.com/stores/67106/ca/sacramento/2610-arena-blvd-a-sacramento",
     "seen": "2026-12-31"
    },
-   "fails": 17,
-   "level": "low",
+   "fails": 30,
+   "level": "medium",
    "money": 218000,
    "match": true
   },
@@ -861,7 +861,7 @@
     "url": "https://www.sacbee.com/food-drink/article318105000.html",
     "seen": "2026-12-31"
    },
-   "fails": 45,
+   "fails": 55,
    "level": "high",
    "money": 851000,
    "match": false
@@ -919,7 +919,7 @@
     "url": "https://www.sacbee.com/food-drink/article318105000.html",
     "seen": "2026-12-31"
    },
-   "fails": 96,
+   "fails": 84,
    "level": "high",
    "money": 851000,
    "match": false

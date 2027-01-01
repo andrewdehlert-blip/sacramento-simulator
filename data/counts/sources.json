@@ -1,0 +1,34 @@
+[
+ {
+  "name": "Federal Highway Administration, highway performance records (HPMS) 2025",
+  "used_for": "Correcting cars on main streets and freeways",
+  "url": "https://geo.dot.gov/server/rest/services/Hosted/HPMS_FULL_CA_2025/FeatureServer/0",
+  "date": "2025",
+  "rows": 6594,
+  "licence": "US government data. Some records are estimates"
+ },
+ {
+  "name": "SacRT average weekday boardings by stop",
+  "used_for": "People walking to and from buses and light rail",
+  "url": "https://services5.arcgis.com/XEP9VsTqaoaBCLbL/arcgis/rest/services/SacRT_Average_Weekday_Boardings_2022_WFL1/FeatureServer/0",
+  "date": "2022",
+  "rows": 2181,
+  "licence": "Published by SacRT, no licence stated"
+ },
+ {
+  "name": "City of Sacramento, Convention Center draft environmental report, table 4.9-4",
+  "used_for": "Checking foot traffic at three intersections",
+  "url": "https://www.cityofsacramento.gov/content/dam/portal/cdd/Planning/Environmental-Impact-Reports/Convention-Center/SCC-DEIR-Nov-2017.pdf",
+  "date": "2017-05-03",
+  "rows": 12,
+  "licence": "Public city document, facts only"
+ },
+ {
+  "name": "Bureau of Labor Statistics, time use 2022",
+  "used_for": "Share of people who walk for exercise or with animals",
+  "url": "https://www.bls.gov/opub/ted/2024/exploring-time-spent-on-cooking-reading-and-other-activities-for-national-hobby-month.htm",
+  "date": "2022",
+  "rows": 2,
+  "licence": "US government data"
+ }
+]

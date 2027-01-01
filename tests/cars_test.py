@@ -31,7 +31,7 @@ def test_car_check():
     x = np.maximum(x, 1)
     r = np.corrcoef(np.argsort(np.argsort(x)), np.argsort(np.argsort(y)))[0, 1]
     m = J("data/site/meta.json")["checks"]["cars_against_city_counts"]
-    assert set(m) == {"streets", "rank_match", "share_of_counted_cars", "places_tested", "within_factor_2"}
+    assert set(m) >= {"streets", "rank_match", "share_of_counted_cars", "places_tested", "within_factor_2", "typical_error_times"}
     assert m["places_tested"] == len(test) and abs(m["rank_match"] - r) < .02 and abs(m["share_of_counted_cars"] - np.median(x / y)) < .02
     assert abs(m["within_factor_2"] - np.mean((x / y >= .5) & (x / y <= 2))) < .02
     for k in ("rows", "factors"):
@@ -51,13 +51,29 @@ def test_page_files():
     except subprocess.CalledProcessError:
         return
     assert set(old) == set(s) and len(old["columns"]) == len(s["columns"])
-    assert sum(r[1] <= 8 for r in old["streets"]) == sum(r[1] <= 8 for r in s["streets"])
+    assert .95 < sum(r[1] <= 8 for r in s["streets"]) / sum(r[1] <= 8 for r in old["streets"]) < 1.05  # the map itself changes a little every week
+
+
+def test_known_streets():
+    """Streets the City counted must not be wildly off: a bad highway record once put 872 cars on 16th Street, and G Street had far too many."""
+    s = J("data/site/streets.json")
+    def middle(name, x0, x1, y0, y1):
+        v = [r[7] for r in s["streets"] if s["names"][r[0]] == name and r[1] <= 7 and x0 < r[2][0] / 1e5 < x1 and y0 < r[2][1] / 1e5 < y1]
+        return float(np.median(v))
+    assert 8000 < middle("16th Street", -121.493, -121.480, 38.562, 38.588) < 27000
+    assert 1000 < middle("G Street", -121.478, -121.465, 38.572, 38.582) < 9000
+    assert sum(r[1] in (5, 6, 7) and r[7] > 12000 for r in s["streets"]) < 20
+
+
+def test_foot_check():
+    f = J("data/site/meta.json")["checks"]["foot_against_counts"]
+    assert len(f["places"]) == len(J("data/counts/foot.json")["places"]) and 0 < f["share_of_counted"] < 3
 
 
 def test_correction_leaves_walkers_alone():
     """The factors touch the car table only."""
     src = pathlib.Path("scripts/simulate.py").read_text()
-    cut = src[src.index("by_piece = "):src.index("np.savez_compressed(MODEL / f\"streets_")]
+    cut = src[src.index("by_piece = "):src.index("def foot_check")]
     assert 'FLOW[d]["car"] *= by_piece' in cut and '["foot"]' not in cut
 
 

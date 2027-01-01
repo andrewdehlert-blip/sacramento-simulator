@@ -30,6 +30,8 @@ A new session should read this file, `CLAUDE.md`, then the owner's prompt.
 - **No budget limit, everything listed (owner's request):** `settings.money: null` in `js/risk.js` starts each place with its usual opening cost plus a 6 month reserve. "Best spaces" lists all 194 places for each type, with unconfirmed, unscorable and barred ones marked. This replaces the earlier rules that hid leads and full build-outs. The accuracy check uses the same setting: still 7 of 22, ranking 33 in 100.
 - **Billboards:** 12 mapped in the city (`scripts/get_billboards.py`, OpenStreetMap), shown on the People tab with cars passing by hour (`js/billboards.js`). No City or Caltrans list was found on their map servers, so many are missing.
 
+- **Better car and foot data (owner's request):** cars are blended with City counts and 2025 highway records (`scripts/fit_cars.py`, `data/counts/`): 72% of 441 unseen places within a factor of 2, was 56%. Foot traffic now has real SacRT boardings and walks for exercise and dogs, and is checked against 10 counted intersections: 61% of counted walkers at the middle place. Details in `docs/CARS.md`. The real-shop check moved from 7 to 8 of 22 as a result, without tuning. `sites.yml` now redoes that check, so the page can't drift from it.
+
 ## Waiting for the owner
 - **STOPPED after step 2.** The owner looks at the accuracy result before any retuning or step 3.
 - Version 3 order: 1 Best spaces (done), 2 check scores against 15 to 30 real openings, then STOP and show results without retuning, 3 events and hotel guests.
@@ -42,7 +44,7 @@ A new session should read this file, `CLAUDE.md`, then the owner's prompt.
 ## Known problems
 - Downloaded inputs (`inputs-cache`) and full model results (`model-cache`) keep only the latest copy. Git history covers the page data and the spaces list. A dated weekly copy of the two caches needs the owner's OK (it changes how the refresh works).
 - The register has no car wash category, and a "FITNESS/PERSONAL TRAINER" licence may be a trainer, not a gym.
-- Foot traffic can't be tuned or tested: 35 of 25,164 city counts recorded anyone on foot, all 2013 to 2015. The page says "untested".
+- Foot traffic is barely tested: 10 intersections counted from 2013 to 2017. Simulated walkers are probably too few.
 - Two Claude sessions work on this project (this one builds, another practices the Monday refresh). Pull before saving.
 - Cars: a little low citywide (0.87 of counts at 441 set-aside places in the latest run), unsteady in Downtown and Midtown (1.42 in one run, 0.95 in the next with fresher inputs), and far too high on a few small streets (G Street, 23rd to 29th). Next: let small streets slow more when full.
 - Scores FAILED their first check against real shops (see accuracy.html). The hide-neighborhoods test, the survival check and the full shortlist are still to do. Tutoring, laundromat, car wash and spa have fewer than 30 mapped shops, so they can't be tested.

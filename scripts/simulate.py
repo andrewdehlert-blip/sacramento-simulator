@@ -19,6 +19,7 @@ from scipy.sparse.csgraph import connected_components, dijkstra
 from scipy.spatial import cKDTree
 
 import car_counts
+import fit_cars
 from common import log, write_json
 
 IN, MODEL, SITE = (pathlib.Path("data") / x for x in ("inputs", "model", "site"))
@@ -393,8 +394,15 @@ T = json.loads((IN / "transit.json").read_text())
 stops = [s for s in T["stops"]]
 SXY = m([s["lon"] for s in stops], [s["lat"] for s in stops])
 SW = {d: np.array([sum(s[d] or [0]) * (3 if s["rail"] else 1) for s in stops], float) for d in DAYS}
-k = shapely.contains_xy(ZONE.buffer(250), *SXY.T)
+k = IN_ZONE = shapely.contains_xy(ZONE.buffer(250), *SXY.T)
 SXY, SW = SXY[k], {d: v[k] for d, v in SW.items()}
+# how many people really get on and off at each stop (SacRT, 2022). Stops the list doesn't have count as the quietest tenth.
+RIDE = np.zeros((len(SXY), 2))
+_r = json.loads(pathlib.Path("data/counts/sacrt_stops.json").read_text())["rows"]
+_d, _i = cKDTree(SXY).query(m([q[1] for q in _r], [q[2] for q in _r]))
+np.add.at(RIDE, _i[_d < 120], np.array([q[3:5] for q in _r], float)[_d < 120])
+RIDERS = {"weekday": RIDE * SET["transit_riders"]["since_2022"], "saturday": RIDE * SET["transit_riders"]["since_2022"] * SET["transit_riders"]["saturday"]}
+SW = {d: np.where(v > 0, RIDE.sum(1) + 1, 0) for d, v in SW.items()}
 LXY = np.concatenate([BXY[blocks], PXY, PARK, SXY])
 o_pt, o_pk, o_st = len(blocks), len(blocks) + len(PXY), len(blocks) + len(PXY) + len(PARK)
 LW, LD = WALK.near(LXY), DRIVE.near(LXY)
@@ -1102,7 +1110,58 @@ qrun = Q[:, 9] > 0
 del Q, tabs
 FLOW = {d: {} for d in DAYS}
 k = np.flatnonzero((qm == 0) & (qa >= 0) & (qb >= 0))
-foot, lost, n = route(WALK, LW[qa[k]], LW[qb[k]], qt[k], qi[k], np.ones(len(k)), qd[k], qr[k], qs[k], False, SET["walk_variants"], 45., True)
+
+
+def more_walks(i, day):
+    """Walks the day plans above leave out: real transit riders beyond the simulated ones, and walks for exercise or with a dog.
+    They add people to the streets, not to the dots or the number of people in the area. Returns from, to, minute, income group."""
+    r3, got = np.random.default_rng(SET["seed"] + 10 + i), []
+    # transit: counted riders at each stop, less the simulated ones
+    L = LEGS[day]
+    w_ = L[:, 3] == 0
+    have = np.column_stack([np.bincount(L[w_ & (L[:, c] >= o_st), c].astype(int) - o_st, minlength=len(SXY)) for c in (5, 4)])
+    short = np.maximum(RIDERS[day] * (1 - SET["transit_riders"]["transfers"]) - have, 0)
+    checks[f"transit_walks_{day}"] = dict(simulated=int(have.sum()), added=int(short.sum()), counted_riders=int(RIDERS[day].sum()))
+    draw = BPOP[blocks] + SEC[blocks] @ ONSITE[day]
+    near = cKDTree(LXY[:o_pt]).query_ball_point(SXY, 1000)
+    served = np.array([q_[day] or [0] * 24 for q_, yes in zip(T["stops"], IN_ZONE) if yes], float)
+    hours = np.array(CT_["hours"]["other_trips"]) * (served > 0)
+    for s_ in np.flatnonzero(short.sum(1) > 0):
+        b_ = np.array(near[s_], int)
+        if not len(b_) or not hours[s_].sum():
+            continue
+        p_ = (draw[b_] + 1) * np.exp(-np.hypot(*(LXY[b_] - SXY[s_]).T) / SET["transit_riders"]["walk_m"])
+        for c in (0, 1):  # getting on: walk to the stop; getting off: walk from it
+            n_ = r3.poisson(short[s_, c])
+            to_ = r3.choice(b_, n_, p=p_ / p_.sum())
+            t_ = (r3.choice(24, n_, p=hours[s_] / hours[s_].sum()) + r3.random(n_)) * 60
+            st_ = np.full(n_, o_st + s_)
+            inc_ = (r3.random(n_)[:, None] > np.cumsum(INC3[np.maximum(BBG[blocks[to_]], 0)] * [.5, .35, .15], 1) / (INC3[np.maximum(BBG[blocks[to_]], 0)] * [.5, .35, .15]).sum(1, keepdims=True)).sum(1).clip(0, 2)
+            got.append(np.column_stack([to_, st_, t_, inc_] if c == 0 else [st_, to_, t_, inc_]))
+    # walks for their own sake, out and back from home
+    X = SET["walks_for_exercise"]
+    grown = np.flatnonzero(R[:, 2] >= 15)
+    h_ = np.array(X["hours"]) / sum(X["hours"])
+    tree = cKDTree(LXY[:o_pt])
+    for share_, mins_ in ((X["exercise_share"] * X["exercise_from_home"], X["exercise_minutes"]), (X["animal_share"] * X["animal_walks_outside"], X["dog_minutes"])):
+        who_ = grown[r3.random(len(grown)) < share_]
+        at_ = bl[R[who_, 1]]
+        out_ = mins_ * r3.lognormal(-.08, .4, len(who_)).clip(.3, 1.35) / 2
+        far_, turn_ = out_ * WALK_M_MIN / 1.27, r3.random(len(who_)) * 2 * np.pi
+        to_ = tree.query(LXY[at_] + np.column_stack([np.cos(turn_), np.sin(turn_)]) * far_[:, None])[1]
+        t_ = (r3.choice(24, len(who_), p=h_) + r3.random(len(who_))) * 60
+        for a_, b_, t2 in ((at_, to_, t_), (to_, at_, t_ + out_)):
+            got.append(np.column_stack([a_, b_, t2, R[who_, 3]]))
+    got = np.concatenate(got)
+    return got[got[:, 0] != got[:, 1]]
+
+
+MORE = [more_walks(i, d) for i, d in enumerate(DAYS)]
+add_ = np.concatenate([np.column_stack([q_, np.full(len(q_), i)]) for i, q_ in enumerate(MORE)])
+n_ = len(add_)
+foot, lost, n = route(WALK, LW[np.r_[qa[k], add_[:, 0].astype(int)]], LW[np.r_[qb[k], add_[:, 1].astype(int)]], np.r_[qt[k], add_[:, 2]], np.r_[qi[k], add_[:, 3].astype(np.int64)], np.ones(len(k) + n_),
+                      np.r_[qd[k], add_[:, 4].astype(int)], np.r_[qr[k], np.full(n_, -1)], np.r_[qs[k], np.zeros(n_, bool)], False, SET["walk_variants"], 45., True)
+log("walks added for transit riders, exercise and dogs", n_, {k_: v for k_, v in checks.items() if "transit" in k_})
 log("walks", len(k), "from", n, "starting points; no way through", lost)
 checks.update(walks=int(len(k)), walks_without_a_route=int(lost))
 car = np.zeros((2, len(SHOW), 24, 3), np.float32)
@@ -1251,30 +1310,135 @@ in_core = shapely.contains_xy(shapely.union_all([HOODS[n_] for n_ in SET["area_c
 by_piece = np.array([FACT.get(ROAD_GROUP[c] + (" core" if k_ else " rest"), dict(factor=1.0))["factor"] for c, k_ in zip(CLS[SHOW], in_core)], np.float32)
 for d in DAYS:  # cars only: walkers and the people shown as dots are finished before this point
     FLOW[d]["car"] *= by_piece[:, None, None]
+
+
+# ---- then street by street: the error found at each counted spot is carried along the same street and to streets nearby (scripts/fit_cars.py)
+def blend_cars():
+    e, tot = SHOW, FLOW["weekday"]["car"].sum((1, 2)).astype(float)
+    mid, h_ = NXY[ENDS[e]].mean(1), NXY[ENDS[e, 1]] - NXY[ENDS[e, 0]]
+    head = h_ / np.maximum(np.hypot(*h_.T), 1e-9)[:, None]
+    grp = fit_cars.GROUP[CLS[e]]
+    keys = [str(car_counts.key(str(x))) if x else "" for x in NAMES]
+    first = {}
+    for i, k_ in enumerate(keys):
+        if k_:
+            first.setdefault(k_, i)
+    same = np.array([first.get(k_, 0) for k_ in keys])
+    name = same[ATT[e, 5]]
+    both = fit_cars.both_ways(mid, head, name, ONE[e], tot)
+    j, v = fit_cars.hpms_points(mid, head, ATT[e, 5], [str(x) for x in NAMES], grp, both, CT_["weekday_over_average_day"], lambda x, y: m(x, y))
+    record = np.full(len(e), np.nan)
+    record[j] = v
+    log("street pieces with a highway record", len(j), "| records over simulated cars on freeways, middle", round(float(np.median(v[grp[j] == 0] / np.maximum(both[j[grp[j] == 0]], 1))), 2))
+    factor = lambda p: FACT[p["group"] + (" core" if p["core"] else " rest")]["factor"]
+    cx, cn = np.array([p["xy"] for p in PLACES]), np.array([first.get(str(car_counts.key(p["street"])), 0) for p in PLACES])
+    cg = np.array([["freeway", "main", "secondary", "connector", "local", "ramp"].index(p["group"]) for p in PLACES])
+    cc_, cs, y = np.array([p["core"] for p in PLACES], float), np.array([p["sim"].sum() * factor(p) for p in PLACES]), np.array([p["count"] for p in PLACES], float)
+    noise = fit_cars.PAR["noise_city"] * np.where(cg < 4, 1, 1.3)
+    by = collections.defaultdict(list)
+    for q_ in j:
+        by[name[q_]].append(q_)
+    crec = np.full(len(y), np.nan)
+    for i in range(len(y)):
+        near = by.get(cn[i], [])
+        if near:
+            far = np.hypot(*(mid[near] - cx[i]).T)
+            if far.min() < 120:
+                crec[i] = record[near[int(far.argmin())]]
+
+    def guess(learn, ask):
+        return fit_cars.blend(*fit_cars.Fit(cx[learn], cn[learn], cg[learn], cc_[learn], cs[learn], y[learn], noise[learn])(cx[ask], cn[ask], cg[ask], cc_[ask], cs[ask]), crec[ask])
+
+    kept = np.array([p["test"] for p in PLACES])
+    hood = np.array([p["hood"] for p in PLACES])
+    res = np.empty(len(y))
+    res[kept] = guess(np.flatnonzero(~kept), np.flatnonzero(kept))  # the real test: these neighborhoods were never used for tuning
+    names_ = np.unique(hood[~kept])
+    for f_ in range(8):
+        q_ = np.flatnonzero(~kept & np.isin(hood, names_[f_::8]))
+        res[q_] = guess(np.flatnonzero(~kept & ~np.isin(hood, names_[f_::8])), q_)
+    # the page uses every count, including the test ones
+    out, sd = np.log(both + fit_cars.FLOOR), np.full(len(e), .4)
+    city = (grp >= 1) & (grp <= 4)
+    fit_ = fit_cars.Fit(cx, cn, cg, cc_, cs, y, noise)
+    out[city], sd[city] = fit_(mid[city], name[city], grp[city], in_core[city].astype(float), both[city])
+    want = fit_cars.blend(out, sd, record)
+    want[grp >= 5] = both[grp >= 5]
+    ratio = want / np.maximum(both, 1e-9)
+    empty = both < 20
+    for d_ in DAYS:
+        F_ = FLOW[d_]["car"]
+        for g_ in range(1, 5):  # streets the simulation left almost empty get the usual day of their kind of road
+            q_ = empty & (grp == g_)
+            usual = F_[(grp == g_) & ~empty].sum(0)
+            part = .9 if d_ == "saturday" else 1
+            F_[q_] = (want[q_] * np.where((ONE[e[q_]] != 0) & (both[q_] > tot[q_] + 1), .5, 1))[:, None, None] * usual[None] / usual.sum() * part
+        F_[~empty] *= np.clip(ratio[~empty], .05, 20)[:, None, None]
+    return res
+
+
+def sharpen(P_):
+    """One number that makes busy hours busier, so the busiest hour carries the share of the day the City counted."""
+    x_ = [(v[i] / p["count"], p["sim"], int(v[i + 1]) % 24 + (12 if i and v[i + 1] < 12 else 0)) for p in P_ if p["sim"].sum() > 300 and p["count"] > 3000 for i in (0, 2)
+          for w_, v in p["peaks"] if len(w_) == 2 and v[i] and v[i + 1] is not None and 50 < v[i] < p["count"] * .3 and v[i + 1] < 24]
+    want = np.median([a for a, _, _ in x_])
+    tries = np.arange(.8, 1.6, .02)
+    got = [np.median([(s_ ** g_)[h_] / (s_ ** g_).sum() for _, s_, h_ in x_]) for g_ in tries]
+    return float(tries[int(np.argmin(np.abs(np.array(got) - want)))])
+
+
 if PLACES:
     fac = lambda p: FACT.get(p["group"] + (" core" if p["core"] else " rest"), dict(factor=1.0))["factor"]
+    by_place = {id(p): v for p, v in zip(PLACES, blend_cars())}
+    power = sharpen([p for p in PLACES if not p["test"]])
+    F_ = FLOW["weekday"]["car"]
+    was = F_.sum((1, 2), keepdims=True)
+    hour_ = F_.sum(2, keepdims=True)
+    F_ *= np.where(hour_ > 0, np.maximum(hour_, 1e-9) ** (power - 1), 0)
+    F_ *= was / np.maximum(F_.sum((1, 2), keepdims=True), 1e-9)
     test, train = [p for p in PLACES if p["test"]], [p for p in PLACES if not p["test"]]
+    new_ = lambda p: by_place[id(p)] / max(p["sim"].sum(), 1e-9)
+    done = lambda P_: score([dict(p, sim=np.array([by_place[id(p)]])) for p in P_])
     cut_of = dict(all=lambda p: True, core=lambda p: p["core"], rest_of_city=lambda p: not p["core"], **{g: (lambda p, g=g: p["group"] == g) for g in ("main", "secondary", "connector", "local")})
-    turns_ = [dict(p, factor=fit_factors([o_ for o_ in PLACES if o_["hood"] != h])[p["group"] + (" core" if p["core"] else " rest")]["factor"]) for h in sorted({p["hood"] for p in PLACES}) for p in PLACES if p["hood"] == h]
-    in_turn = {k_: score([p for p in turns_ if f(p)], lambda p: p["factor"]) for k_, f in list(cut_of.items())[:3]}
-    rep_ = {k_: dict(before=score([p for p in test if f(p)]), after=score([p for p in test if f(p)], fac)) for k_, f in cut_of.items()}
+    rep_ = {k_: dict(before=score([p for p in test if f(p)]), by_kind_of_road=score([p for p in test if f(p)], fac), after=done([p for p in test if f(p)])) for k_, f in cut_of.items()}
     hours_ = {}
-    for i, k_ in ((0, "morning"), (2, "afternoon")):  # share of the day in the busiest hour: counted, and simulated for the same hour
-        x_ = [(v[i] / p["count"], p["sim"][int(v[i + 1]) % 24 + (12 if i and v[i + 1] < 12 else 0)] / max(p["sim"].sum(), 1)) for p in PLACES if p["sim"].sum() > 300 and p["count"] > 3000
+    for i, k_ in ((0, "morning"), (2, "afternoon")):  # share of the day in the busiest hour at the test places: counted, and simulated for the same hour
+        x_ = [(v[i] / p["count"], (p["sim"] ** power)[int(v[i + 1]) % 24 + (12 if i and v[i + 1] < 12 else 0)] / max((p["sim"] ** power).sum(), 1e-9)) for p in test if p["sim"].sum() > 300 and p["count"] > 3000
               for w_, v in p["peaks"] if len(w_) == 2 and v[i] and v[i + 1] is not None and 50 < v[i] < p["count"] * .3 and v[i + 1] < 24]
         hours_[k_] = dict(places=len(x_), counted=round(float(np.median([a for a, _ in x_])), 3), simulated=round(float(np.median([b for _, b in x_])), 3))
     ll = lonlat(np.array([p["xy"] for p in PLACES]))
-    write_json(CARFILE, dict(about="Simulated weekday cars against the City of Sacramento's own counts, spot by spot. Factors come from the 70% of places not marked as test; whole neighborhoods are set aside for the test.",
-                             made=json.loads((IN / "sources.json").read_text())["read"], counts_from=CT_["counts_from"], rows=tally, factors=FACT, test=rep_, training=dict(before=score(train), after=score(train, fac)), each_neighborhood_left_out_in_turn=in_turn, busiest_hour_share=hours_,
+    write_json(CARFILE, dict(about="Estimated weekday cars against the City of Sacramento's own counts, spot by spot. 'After' is worked out without any count from the same neighborhood. Whole neighborhoods (test = 1) were never used for tuning. Highway records (HPMS 2025) are used too, and may rest on some of the same counts.",
+                             made=json.loads((IN / "sources.json").read_text())["read"], counts_from=CT_["counts_from"], rows=tally, factors=FACT, hour_power=round(power, 2), test=rep_, training=dict(before=score(train), after=done(train)), busiest_hour_share=hours_,
                              test_neighborhoods=sorted({p["hood"] for p in test}), columns=["longitude", "latitude", "street", "cross streets", "road", "core", "test", "counted a day", "days counted", "middle year", "simulated before the correction", "after"],
-                             places=[[round(float(a_[0]), 5), round(float(a_[1]), 5), p["street"], p["cross"], p["group"], int(p["core"]), int(p["test"]), round(p["count"]), p["days"], round(p["year"]), round(float(p["sim"].sum())), round(float(p["sim"].sum() * fac(p)))] for a_, p in zip(ll, PLACES)]))
+                             places=[[round(float(a_[0]), 5), round(float(a_[1]), 5), p["street"], p["cross"], p["group"], int(p["core"]), int(p["test"]), round(p["count"]), p["days"], round(p["year"]), round(float(p["sim"].sum())), round(float(by_place[id(p)]))] for a_, p in zip(ll, PLACES)]))
     for k_, v in rep_.items():
-        log("cars at places kept for the test,", k_, "| before", v["before"], "| after", v["after"])
-    log("each neighborhood left out in turn", in_turn)
-    log("factors", {k_: (v["factor"], v["places"]) for k_, v in FACT.items()}, "busiest hour", hours_)
+        log("cars at places kept for the test,", k_, "| before", v["before"], "| by kind of road", v["by_kind_of_road"], "| after", v["after"])
+    log("busiest hour", hours_, "power", power)
     a_ = rep_["all"]["after"]
-    checks["cars_against_city_counts"] = dict(streets=len({p["street"] for p in test}), rank_match=a_["rank_match"], share_of_counted_cars=a_["median_ratio"], places_tested=a_["places"], within_factor_2=a_["within_factor_2"],
+    checks["cars_against_city_counts"] = dict(streets=len({p["street"] for p in test}), rank_match=a_["rank_match"], share_of_counted_cars=a_["median_ratio"], places_tested=a_["places"], within_factor_2=a_["within_factor_2"], typical_error_times=a_["typical_error_times"],
                                               core_share_of_counted_cars=rep_["core"]["after"]["median_ratio"], core_places_tested=rep_["core"]["after"]["places"])
+
+
+# ---------------------------------------------------------------- simulated walkers against the few real counts there are
+def foot_check():
+    doc = json.loads(pathlib.Path("data/counts/foot.json").read_text())
+    F_, out = FLOW["weekday"]["foot"].sum(2), []
+    nm_ = np.array([str(x) for x in NAMES])
+    ends_of = lambda s_: set(ENDS[np.isin(ATT[:, 5], np.flatnonzero(nm_ == s_))].ravel().tolist())
+    for a_, b_, am_, pm_, h1, h2, src in doc["places"]:
+        n_ = list(ends_of(a_) & ends_of(b_))
+        e = np.flatnonzero(np.isin(ENDS[:, 0], n_) ^ np.isin(ENDS[:, 1], n_))
+        v = F_[SLOT[e[SLOT[e] >= 0]]].sum(0) / 2  # someone walking through uses two pieces and crosses about one crosswalk
+        at = lambda h: float(v[int(h)] * (1 - h % 1) + v[int(h) + 1] * (h % 1))
+        out.append(dict(place=f"{a_} and {b_}", counted=[am_, pm_], simulated=[round(at(h1)), round(at(h2))], source=src))
+    x, y = (np.array([v for o in out for v in o[k_]], float) for k_ in ("simulated", "counted"))
+    rk = lambda v: np.argsort(np.argsort(v))
+    sx, sy = x.reshape(-1, 2).sum(1), y.reshape(-1, 2).sum(1)
+    return dict(places=out, share_of_counted=round(float(np.median(x / y)), 2), typical_error_times=round(float(np.median(np.maximum(x / y, y / x))), 2), within_factor_2=round(float(np.mean((x / y >= .5) & (x / y <= 2))), 2), rank_match=round(float(np.corrcoef(rk(sx), rk(sy))[0, 1]), 2))
+
+
+checks["foot_against_counts"] = foot_check()
+log("walkers against counts", checks["foot_against_counts"])
 
 np.savez_compressed(MODEL / f"streets_{AREA}.npz", piece=SHOW, **{f"{d}_{w}": np.round(FLOW[d][w], 1).astype(np.float16) for d in DAYS for w in ("foot", "car")})
 
@@ -1334,8 +1498,8 @@ for i in keep:
                     sig(f[0]), int(wh["foot"]["weekday"][j]), sig(f[1]), int(wh["foot"]["saturday"][j]),
                     sig(c[0]) if cars_ok else 0, int(wh["car"]["weekday"][j]), sig(c[1]) if cars_ok else 0, int(wh["car"]["saturday"][j]),
                     *(np.round(inc_[:2] / inc_.sum() * 100).astype(int).tolist() if inc_.sum() > 30 else (-1, -1))])
-write_json(SITE / "streets.json", dict(columns=["name (place in names)", "class", "shape (first point, then steps, 1e-5 degrees)", "walkers weekday (estimated, untested)", "their hours (place in foot_shapes)", "walkers Saturday", "their hours",
-                                                "cars weekday (estimated, matched to city counts by kind of road)", "their hours (place in car_shapes)", "cars Saturday", "their hours", "% of walkers with low household income", "% middle (-1: too few to say)"],
+write_json(SITE / "streets.json", dict(columns=["name (place in names)", "class", "shape (first point, then steps, 1e-5 degrees)", "walkers weekday (estimated, barely tested)", "their hours (place in foot_shapes)", "walkers Saturday", "their hours",
+                                                "cars weekday (estimated, blended with real counts)", "their hours (place in car_shapes)", "cars Saturday", "their hours", "% of walkers with low household income", "% middle (-1: too few to say)"],
                                        names=list(nm), foot_index=scale, foot_shapes=np.round(sh["foot"], 4).tolist(), car_shapes=np.round(sh["car"], 4).tolist(), streets=streets))
 
 # ---- people
@@ -1449,6 +1613,7 @@ for i in np.argsort(-f_)[:400:25]:
     x_, y_ = g_xy(e).mean(0)
     log("busy piece", int(f_[i]), str(NAMES[ATT[e, 5]]), "class", int(CLS[e]), next((n_ for n_, h_ in HOODS.items() if shapely.contains_xy(h_, x_, y_)), "?"), np.round(lonlat(np.array([[x_, y_]]))[0], 5).tolist())
 SRC = json.loads((IN / "sources.json").read_text())
+SRC["sources"] += [q_ for q_ in json.loads(pathlib.Path("data/counts/sources.json").read_text()) if q_["name"] not in {r_["name"] for r_ in SRC["sources"]}]
 write_json(SITE / "meta.json", dict(area=AREA, area_name="Downtown and Midtown" if AREA == "core" else "City of Sacramento", built=SRC["read"], status="First draft, not tested", bounds=[round(float(v), 5) for v in lonlat(np.array([[x0, y0], [x1, y1]])).ravel()],
                                     core=[round(float(v), 5) for v in lonlat(np.array([core[:2], core[2:]])).ravel()], outline=rings(ZONE), hoods=[dict(name=n_.replace(" / Winn Park / Capital Avenue", ""), size=round(HOODS[n_].area / 1e6, 2), at=[round(float(v), 5) for v in lonlat(np.array([[HOODS[n_].representative_point().x, HOODS[n_].representative_point().y]]))[0]]) for n_ in names],
                                     present=pres, counts=count, checks=checks, busiest=top, transit_dates=T["dates"], income_groups=SET["income_groups"]))

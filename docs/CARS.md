@@ -1,3 +1,25 @@
+# Cars and walkers against real counts
+
+## Latest, December 31, 2026 (evening): blended with real counts
+**Cars.** The simulation is now corrected street by street (`scripts/fit_cars.py`) with 1,410 places the City counted and federal highway records for 2025 (`data/counts/hpms.json`). An error found at one place is carried along the same street and, more weakly, to streets nearby. Records that clash badly with the other evidence are ignored: one said 872 cars on 16th Street, where the City counted over 16,000.
+
+At 441 places in neighborhoods never used for tuning:
+
+| | Middle share | Total share | Rank match | Within a factor of 2 | Typical error |
+|---|---|---|---|---|---|
+| Before | 0.89 | 1.02 | 0.83 | 56% | 1.83 times |
+| **Now** | **1.02** | **0.96** | **0.88** | **72%** | **1.46 times** |
+| Downtown and Midtown before, 75 places | 0.97 | 1.69 | 0.69 | 53% | 1.94 times |
+| **Downtown and Midtown now** | **1.09** | **1.20** | **0.69** | **76%** | **1.43 times** |
+
+Three cautions. The highway records may rest on some of the same City counts, so the test is not fully independent. The fault on 16th Street was found by looking at counted places, test places included, though the cutoff was tuned on the others. The page itself uses every count, so it should do better than this next to a counted spot.
+
+The busiest afternoon hour now carries 8.5% of the day (8.9% counted, 7.4% before).
+
+**Walkers.** Added: real SacRT riders at each stop (2022 boardings times 1.6 for growth, estimated), walks for exercise and walks with dogs (national time-use survey, with assumed shares). Checked against the only usable counts, 10 intersections from 2013 to 2017 (`data/counts/foot.json`): the middle place shows 61% of the people counted (55% before), 65% of hours are within a factor of 2 (60% before), typical error 1.63 times (1.82 before). The order of the ten places did not improve (0.65 against 0.71), which is within chance for ten places. Foot traffic is still barely tested, and probably too low.
+
+Everything below is the earlier write-up.
+
 # Cars on streets: what was wrong, what changed, how good it is now
 
 Made December 31, 2026. Every car total is an **estimate**. Settings are in `data/settings.json`, the full test in `data/car_check.json`.

@@ -7,6 +7,8 @@ on:
     branches: [main]
     paths:
       - scripts/simulate.py
+      - scripts/fit_cars.py
+      - data/counts/**
       - data/settings.json
       - .github/workflows/simulate.yml
 
