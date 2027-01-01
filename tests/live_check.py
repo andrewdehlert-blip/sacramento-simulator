@@ -16,6 +16,7 @@ with sync_playwright() as p:
         log.append([name, pg.eval_on_selector_all("#best-type option", "q=>q.map(x=>x.textContent)"), pg.inner_text(".best >> nth=0")])
         pg.click(".best-head >> nth=0"); pg.wait_for_timeout(12000); pg.screenshot(path=out / f"{name}_2.png")
         pg.click(".best >> nth=0 >> .why summary"); pg.wait_for_timeout(1500); pg.screenshot(path=out / f"{name}_3.png"); log.append([name, pg.inner_text(".best >> nth=0 >> .why")])
+        pg.goto(U + "accuracy.html"); pg.wait_for_selector("#made:not(:empty)", timeout=60000); pg.screenshot(path=out / f"{name}_acc.png"); log.append([name, pg.inner_text("#answer"), pg.locator("#shops tbody tr").count(), pg.evaluate("document.documentElement.scrollWidth")])
         log.append([name, "errors", err]); pg.close()
     b.close()
 (out / "log.json").write_text(json.dumps(log, indent=1))
