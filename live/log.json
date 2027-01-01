@@ -1,0 +1,20 @@
+[
+ [
+  "desk",
+  "Best places: tutoring\n\nOnly 2 of these are mapped in the city, too few to test the model on. Treat these results as guesses.\n\n630 K Street, 140\nMedium risk, fails 38 in 100\n727 K Street\nMedium risk, fails 40 in 100\n1019-1021 9th Street, A and B (listing not confirmed)\nMedium risk, fails 40 in 100\n82"
+ ],
+ [
+  "desk",
+  "errors",
+  []
+ ],
+ [
+  "phone",
+  "Best places: tutoring\n\nOnly 2 of these are mapped in the city, too few to test the model on. Treat these results as guesses.\n\n630 K Street, 140\nMedium risk, fails 38 in 100\n727 K Street\nMedium risk, fails 40 in 100\n1019-1021 9th Street, A and B (listing not confirmed)\nMedium risk, fails 40 in 100\n82"
+ ],
+ [
+  "phone",
+  "errors",
+  []
+ ]
+]
