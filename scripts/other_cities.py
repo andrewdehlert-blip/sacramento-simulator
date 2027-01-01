@@ -41,17 +41,9 @@ for n, i in enumerate(ids):
     f = {}
     for m in (250, 500, 1000):
         k = d < m; f[f"homes_{m}"] = float(H[k].sum()); f.update({f"{c}_{m}": float(J[k, j].sum()) for j, c in enumerate(cols)})
-    la, lo = xy[n]; f["osm"] = {}
-    for m in (200, 400):
-        q = f"""[out:json][timeout:60];nwr(around:{m},{la},{lo})[shop];out count;nwr(around:{m},{la},{lo})[amenity~"^(restaurant|cafe|fast_food|bar|pub|bank|pharmacy|cinema|theatre|library|ice_cream)$"];out count;(node(around:{m},{la},{lo})[highway=bus_stop];node(around:{m},{la},{lo})[railway~"station|tram_stop|halt"];);out count;nwr(around:{m},{la},{lo})[amenity~"^(school|university|college)$"];out count;"""
-        for t in range(6):
-            try:
-                r = S.post(f"https://{('overpass-api.de', 'overpass.private.coffee')[t % 2]}/api/interpreter", data={"data": q}, timeout=(15, 90)); r.raise_for_status(); f["osm"][str(m)] = [int(e["tags"]["total"]) for e in r.json()["elements"]]; break
-            except Exception as e: time.sleep(6 * (t + 1))
-        time.sleep(1.2)
     row = dict(id=i, at=[round(float(v), 5) for v in xy[n]], sacramento=i in SAC, features=f)
     for w in ("weekday", "saturday"):
         if days[i, w]: row[w] = dict(days=len(days[i, w]), per_hour=(hours[i, w] / len(days[i, w])).round(2).tolist())
     out.append(row)
-log("places described", len(out), "without shops data", sum(len(o["features"]["osm"]) < 2 for o in out))
+log("places described", len(out))
 write_json("data/source_tests/other_cities.json", out)
