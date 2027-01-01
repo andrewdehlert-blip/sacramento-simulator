@@ -6,9 +6,6 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "23 11 5 1,7 *"
-  push:
-    branches: [claude/pmtiles]
-    paths: [.github/workflows/basemap.yml]
 
 permissions:
   contents: write

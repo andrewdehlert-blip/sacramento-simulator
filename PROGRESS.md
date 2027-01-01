@@ -32,6 +32,8 @@ A new session should read this file, `CLAUDE.md`, then the owner's prompt.
 
 - **Better car and foot data (owner's request):** cars are blended with City counts and 2025 highway records (`scripts/fit_cars.py`, `data/counts/`): 72% of 441 unseen places within a factor of 2, was 56%. Foot traffic now has real SacRT boardings and walks for exercise and dogs, and is checked against 10 counted intersections: 61% of counted walkers at the middle place. Details in `docs/CARS.md`. The real-shop check moved from 7 to 8 of 22 as a result, without tuning. `sites.yml` now redoes that check, so the page can't drift from it.
 
+- **Own background map (owner's request):** `tiles/sacramento.pmtiles` (26 MB, OpenStreetMap, built by `.github/workflows/basemap.yml` by hand or twice a year) and label fonts in `lib/glyphs/` replace OpenFreeMap. The page loads nothing from other servers. To test locally, use a server that can send parts of a file, or the page falls back to plain streets.
+
 ## Waiting for the owner
 - **STOPPED after step 2.** The owner looks at the accuracy result before any retuning or step 3.
 - Version 3 order: 1 Best spaces (done), 2 check scores against 15 to 30 real openings, then STOP and show results without retuning, 3 events and hotel guests.
