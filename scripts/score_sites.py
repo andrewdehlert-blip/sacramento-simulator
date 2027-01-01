@@ -68,6 +68,8 @@ def fetch():
                 lost += 1
             person = re.match(r"^[A-Z'\- ]+, ", r["facility_name"])
             cc.append([None if person else r["facility_name"].title(), x and round(x, 5), y and round(y, 5), int(float(r["facility_capacity"] or 0)), r["facility_zip"][:5], r["facility_type"]])
+        if lost > len(cc) / 2:  # a list without places is no use: keep the last good copy
+            raise RuntimeError(f"{lost} of {len(cc)} centers have no position, so the last good list is kept")
         out["licensed_childcare"] = dict(source="California Community Care Licensing, Child Care Centers", url=CHHS, date=rows[0]["file_date"], columns=["name", "lon", "lat", "licensed places", "zip", "kind"], without_position=lost, rows=cc)
         log("licensed centers kept", len(cc), "without position", lost, "places", sum(c[3] for c in cc))
     except Exception as e:
@@ -610,6 +612,7 @@ def run(S):
     for group in [COFFEE] + [[t] for t in TYPES[3:]]:
         a = np.array([[_usual(t, p, OWN[t] & SCITY) for p in group] for t in group])
         g = np.array([goal[t] for t in group])
+        assert np.isfinite(a).all(), (group, "no shops of this kind have a position, check data/competitors_core.json")
         f = lsq_linear(a / g[:, None], np.ones(len(g)), bounds=S["budget_correction_limits"] if len(g) > 1 else (0, np.inf)).x  # the closest match that keeps every budget sensible
         times_.update(zip(group, f))
         after.update(zip(group, a @ f))
