@@ -8,7 +8,7 @@ const PEOPLE = { drive_up_coffee: "cars", car_wash: "cars", gym: "visits", child
 const SHOW = 10;
 
 export function createBest({ sites, data, limitsText, toSites }) {
-  const { scores, storefronts } = data, T = scores.types, KEYS = Object.keys(T);
+  const { scores, storefronts, accuracy } = data, T = scores.types, KEYS = Object.keys(T);
   const S = { type: "", picked: null }; let on = false, top = [];
 
   function rank(type = S.type) {
@@ -82,6 +82,8 @@ export function createBest({ sites, data, limitsText, toSites }) {
     $("best-rest").checked = sites.state.rest; $("best-build").checked = sites.state.buildOut;
     box.replaceChildren();
     if (n < 30) box.append(el("p", "warn", `Too few to test: only ${n} of these are mapped in the city. Treat every score below as a guess.`));
+    const real = accuracy.by_type.find((x) => x.type === S.type);
+    box.append(el("p", "warn", !real.shops ? "Not checked against real shops: we found none of this type that opened in 2022 or 2023." : `Against real shops: ${real.lasted} of ${real.shops} lasted three years, and our average was ${real.average_fails} failures in 100.${/off/.test(real.verdict) ? ` This type ${real.verdict.replace(":", ",")}.` : real.shops < 3 ? " That is too few to judge." : ""}`));
     const ok = list.filter(([, r]) => r.verdict !== "over" && r.verdict !== "high").length;
     if (list.length && !ok) box.append(el("p", "warn", "None of these is low or medium risk with this money. These are the nearest misses."));
     const ol = el("ol", "cards"); top.forEach((x, i) => ol.append(card(x, i))); box.append(ol);

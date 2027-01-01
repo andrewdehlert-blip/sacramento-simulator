@@ -15,6 +15,7 @@ import hashlib
 import io
 import json
 import math
+import os
 import pathlib
 import re
 import sys
@@ -131,6 +132,8 @@ BOX = (-121.65, 38.36, -121.13, 38.75)  # the area with mapped shops: the city p
 
 def sites():
     """Storefronts and lots with a position. Until the other helpers' files exist, rough stand-ins marked fixture."""
+    if os.environ.get("SCORE_PLACES"):  # real shops to check the scores against, see scripts/score_openings.py
+        return J(pathlib.Path(os.environ["SCORE_PLACES"]))["places"]
     out = []
     f = SITE / "storefronts.json"
     if f.exists():

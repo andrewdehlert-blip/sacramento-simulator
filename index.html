@@ -28,7 +28,7 @@
       <div id="tabs" class="seg" role="tablist"><button role="tab" aria-selected="true" aria-controls="watch" data-v="watch">People</button><button role="tab" aria-selected="false" aria-controls="best" data-v="best">Best spaces</button><button role="tab" aria-selected="false" aria-controls="sites" data-v="sites">Spaces and lots</button></div>
       <div id="panel-body">
         <div id="best" role="tabpanel" hidden>
-          <p class="draft"><strong>Scores are not tested yet.</strong> Estimates, not financial advice.</p>
+          <p class="draft"><strong>Scores failed their first check.</strong> Our risk level matched only 7 of 22 real shops. <a href="accuracy.html">How accurate is this?</a> Estimates, not financial advice.</p>
           <section>
             <label class="pick" for="best-type">Ten empty storefronts least likely to fail</label>
             <select id="best-type"></select>
@@ -39,7 +39,7 @@
           <section id="best-results" aria-live="polite"></section>
         </div>
         <div id="sites" role="tabpanel" hidden>
-          <p class="draft"><strong>Scores are not tested yet.</strong> Foot traffic is simulated and untested.</p>
+          <p class="draft"><strong>Scores failed their first check.</strong> Our risk level matched only 7 of 22 real shops. <a href="accuracy.html">How accurate is this?</a> Foot traffic is simulated and untested.</p>
           <section aria-label="Show on the map">
             <label class="switch"><input type="checkbox" id="sw-storefronts" checked><i></i><span>Empty storefronts</span><b id="n-storefronts"></b></label>
             <label class="switch sub"><input type="checkbox" id="sw-buildout"><i></i><span>Include full build-outs</span></label>
@@ -77,7 +77,7 @@
         </section>
         <section id="street" aria-live="polite"><p class="hint">Tap a street to see its day.</p></section>
         </div>
-        <p class="fine foot"><button id="about-open" class="link">How this works</button> <a href="sources.html">Sources and licenses</a></p>
+        <p class="fine foot"><button id="about-open" class="link">How this works</button> <a href="accuracy.html">How accurate is this?</a> <a href="sources.html">Sources</a></p>
       </div>
     </aside>
 
@@ -113,7 +113,7 @@
       <li><strong>Cars are right on average, not street by street.</strong> <span id="car-check"></span> A few small streets are far too busy.</li>
       <li><strong>Habits are assumed.</strong> How often people go out, where they stop and how many work from home are our assumptions. Streets near malls and big shops are the least certain. Hotel guests, big events and people passing through from other regions are missing.</li>
       <li><strong>Some workers are left out.</strong> Census records place <span id="left-out">some</span> of the city’s jobs with people who live outside the five-county region. We assume they don’t come in on an ordinary day.</li>
-      <li><strong>The scores are not tested.</strong> They haven’t been checked against real shops that lasted or closed. Many costs and customer habits are assumed.</li>
+      <li><strong>The scores failed their first check.</strong> The risk level matched 7 of 22 real shops that opened in 2022 or 2023. Most misses were too gloomy. See <a href="accuracy.html">How accurate is this?</a> Many costs and customer habits are assumed.</li>
       <li>Race and ethnicity are not used anywhere.</li>
     </ul>
     <p>All figures are estimates, not financial advice.</p>

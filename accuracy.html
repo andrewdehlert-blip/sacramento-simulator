@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How accurate is this? Sacramento Simulator</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="css/page.css"><script src="js/accuracy.js" type="module"></script>
+</head>
+<body>
+  <main>
+    <p><a href="./">Back to the map</a></p>
+    <h1>How accurate is this?</h1>
+    <p class="answer" id="answer">Loading the check.</p>
+    <p id="meaning"></p>
+    <h2>Each shop, by its failure number</h2>
+    <p>Every mark is a real shop that opened in Sacramento in 2022 or 2023. If the scores worked well, shops that lasted would sit on the left and shops that closed on the right. The line at 40 is where we start to expect a shop to close.</p>
+    <div id="strip"></div>
+    <h2>By risk level</h2>
+    <div class="scroll"><table id="levels"><thead><tr><th>Our level</th><th>Shops</th><th>Really lasted three years</th></tr></thead><tbody></tbody></table></div>
+    <h2>By type of business</h2>
+    <p id="off"></p>
+    <div class="scroll"><table id="types"><thead><tr><th>Type</th><th>Shops</th><th>We said would fail</th><th>Really closed</th><th>Verdict</th></tr></thead><tbody></tbody></table></div>
+    <h2>Other ways to count</h2>
+    <div class="scroll"><table id="ways"><thead><tr><th>Which shops</th><th>Shops</th><th>Lasted</th><th>Level matched</th></tr></thead><tbody></tbody></table></div>
+    <h2>Every shop we checked</h2>
+    <p>“Fails” is failures in 100 runs, when the owner has the money our model says it needs. The second number is with the page’s example of $150,000, 20 hours a week and no pay.</p>
+    <div class="scroll"><table id="shops"><thead><tr><th>Shop</th><th>Opened</th><th>What happened</th><th>Fails</th><th>Match?</th></tr></thead><tbody></tbody></table></div>
+    <h2>How we checked</h2>
+    <p>The rules were <a href="https://github.com/andrewdehlert-blip/sacramento-simulator/blob/main/docs/ACCURACY.md">written down first</a>, before any score was compared with what happened. “Lasted” means still trading three years after opening. Low and medium risk count as “should last”, high risk as “should close”.</p>
+    <ul id="how"></ul>
+    <h2>Why to be careful with this result</h2>
+    <ul id="limits">
+      <li>This is a small sample. A few shops either way would change the result a lot.</li>
+      <li>We don’t know these shops’ size, rent or money, so the usual size and local rents were assumed.</li>
+      <li>Today’s people, rivals and costs stand in for those of 2022 to 2025.</li>
+      <li>Shops that closed quickly leave fewer traces, so some are surely missing.</li>
+      <li>Nothing in the model has been changed because of this check.</li>
+    </ul>
+    <p>All scores are estimates, not financial advice. Race and ethnicity are not used anywhere.</p>
+    <p id="made"></p>
+  </main>
+</body>
+</html>

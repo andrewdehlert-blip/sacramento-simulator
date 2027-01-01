@@ -7,3 +7,9 @@ p { max-width: 70ch; } a { color: #0c5f73; overflow-wrap: anywhere; }
 .scroll { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-size: 15px; min-width: 620px; }
 th { text-align: left; font-weight: 650; } th, td { padding: 9px 14px 9px 0; border-bottom: 1px solid #c4d6d3; vertical-align: top; }
 td:nth-child(4) { text-align: right; font-variant-numeric: tabular-nums; } #terms td:nth-child(2) { font-weight: 600; min-width: 9em; }
+.answer { font: 650 26px/1.25 Bricolage, sans-serif; max-width: 26em; margin: 8px 0 12px; } td small { display: block; font-size: 14px; color: #48656b; }
+#strip { overflow-x: auto; } #strip svg { width: 100%; min-width: 560px; max-width: 860px; display: block; } #strip text { font: 15px Atkinson, sans-serif; fill: #12343b; } #strip .lane { font-weight: 650; } #strip .small { font-size: 13px; fill: #48656b; } #strip .mid { text-anchor: middle; } #strip .end { text-anchor: end; }
+#strip .axis { stroke: #9db8b5; } #strip .cut { stroke: #12343b; stroke-width: 1.5; stroke-dasharray: 5 4; } #strip .good circle { fill: #17946b; stroke: #eef4f2; stroke-width: 1.5; } #strip .bad path { stroke: #b72c45; stroke-width: 3; stroke-linecap: round; fill: none; }
+#levels, #types, #ways { max-width: 760px; } #shops td:nth-child(5) { font-weight: 600; } .miss td:nth-child(5) { color: #b72c45; }
+#levels td, #types td, #ways td, #shops td { text-align: left !important; }
+@media (max-width: 720px) { #levels, #types, #ways { min-width: 0; } #levels th, #levels td, #types th, #types td, #ways th, #ways td { padding-right: 9px; } }

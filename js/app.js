@@ -213,10 +213,10 @@ async function openTab(tab) {
   canvas.classList.toggle("dim", tab !== "watch"); $("panel-body").scrollTo({ top: 0 });
   if (tab !== "watch" && !best) {
     try {
-      loading ??= Promise.all(["storefronts.json", "land.json", "site_scores.json"].map(load));
-      const [storefronts, land, scores] = await loading;
+      loading ??= Promise.all(["storefronts.json", "land.json", "site_scores.json", "accuracy.json"].map(load));
+      const [storefronts, land, scores, accuracy] = await loading;
       sites ??= createSites({ map: M.map, data: { storefronts, land, scores }, note });
-      best ??= createBest({ sites, data: { storefronts, scores }, limitsText: sites.limitsText, toSites: () => { openTab("sites"); document.querySelector(".limits").open = true; } });
+      best ??= createBest({ sites, data: { storefronts, scores, accuracy }, limitsText: sites.limitsText, toSites: () => { openTab("sites"); document.querySelector(".limits").open = true; } });
       M.fit("core"); [...$("view").children].forEach((q) => q.setAttribute("aria-checked", q.dataset.v === "core"));
     } catch (e) { console.error(e); loading = null; return note("The lots didn’t load. Check your connection and try again."); }
   }

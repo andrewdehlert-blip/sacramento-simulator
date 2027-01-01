@@ -25,7 +25,10 @@ A new session should read this file, `CLAUDE.md`, then the owner's prompt.
 - **Version 3, step 1, Best spaces:** a tab that ranks the ten confirmed storefronts least likely to fail for each business, with cards (`js/best.js`). Weekday and Saturday customers come from `a_day` in `scripts/score_sites.py` and the "daily" numbers in `data/score_settings.json` (assumed). Luck, break-even month and "Why this score" come from `js/risk.js`.
 - The full refresh now works from downloads to scores (run 53069598746). Slow city servers have time limits and keep the last good copy.
 
+- **Version 3, step 2, accuracy check:** 22 real shops that opened in 2022 or 2023 (`data/checks/openings.json`), rules fixed first in `docs/ACCURACY.md`, scored by `scripts/score_openings.py` and `scripts/check_openings.mjs`, shown on `accuracy.html`. Result: the level matched 7 of 22, worse than guessing that every shop lasts (17). 13 of 15 misses were too gloomy. Ranking 31 in 100 (coin flip 50). Luxury coffee, drive-up coffee, gym and salon look off. Nothing was retuned.
+
 ## Waiting for the owner
+- **STOPPED after step 2.** The owner looks at the accuracy result before any retuning or step 3.
 - Version 3 order: 1 Best spaces (done), 2 check scores against 15 to 30 real openings, then STOP and show results without retuning, 3 events and hotel guests.
 - Should `data/checks/businesses-2026-12-31.json` (single business records, from the other session) stay public?
 
@@ -39,7 +42,7 @@ A new session should read this file, `CLAUDE.md`, then the owner's prompt.
 - Foot traffic can't be tuned or tested: 35 of 25,164 city counts recorded anyone on foot, all 2013 to 2015. The page says "untested".
 - Two Claude sessions work on this project (this one builds, another practices the Monday refresh). Pull before saving.
 - Cars: a little low citywide (0.87 of counts at 441 set-aside places in the latest run), unsteady in Downtown and Midtown (1.42 in one run, 0.95 in the next with fresher inputs), and far too high on a few small streets (G Street, 23rd to 29th). Next: let small streets slow more when full.
-- Scores are NOT tested. The hide-neighborhoods test, the survival check and the full shortlist are still to do. Tutoring, laundromat, car wash and spa have fewer than 30 mapped shops, so they can't be tested.
+- Scores FAILED their first check against real shops (see accuracy.html). The hide-neighborhoods test, the survival check and the full shortlist are still to do. Tutoring, laundromat, car wash and spa have fewer than 30 mapped shops, so they can't be tested.
 - Tutoring is the only affordable type at medium risk, and has the weakest evidence (2 mapped shops, budget cut to 0.14).
 - No type fits $150,000 on bare land. Nobody's asking price for a lot is known.
 - `data/caltrans_counts.json` is renewed by hand (`scripts/caltrans_counts.py`).

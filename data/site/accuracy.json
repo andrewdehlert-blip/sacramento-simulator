@@ -1,0 +1,1026 @@
+{
+ "made": "2026-12-31",
+ "rules": "docs/ACCURACY.md",
+ "how": [
+  "Ten shops come from a random draw of 38 places in the city’s business register. The other 28 draws were thrown out because they weren’t new shops open to the public, mostly changes of owner, people working alone or mailing addresses.",
+  "Twelve coffee shops come from opening news. The register can’t tell kinds of coffee apart. Luxury cafes were every third one on the list. The other two kinds were every one that qualified.",
+  "No car wash and no spa passed the checks, so neither type is tested.",
+  "Some outcomes were seen by accident while the coffee list was being made, because searches return pages of every date. No shop was added or dropped for its outcome.",
+  "Several are not true first-time shops: some cafes, a gym and a tutoring center moved from nearby, and all three drive-ups are Dutch Bros."
+ ],
+ "all": {
+  "shops": 22,
+  "lasted": 17,
+  "matched": 7,
+  "matched_range": [
+   16,
+   53
+  ],
+  "matched_example": 5,
+  "order": 31,
+  "order_example": 16,
+  "too_gloomy": 13,
+  "too_hopeful": 2,
+  "average_fails": 63
+ },
+ "levels": [
+  {
+   "level": "low",
+   "shops": 3,
+   "lasted": 2
+  },
+  {
+   "level": "medium",
+   "shops": 3,
+   "lasted": 2
+  },
+  {
+   "level": "high",
+   "shops": 16,
+   "lasted": 13
+  }
+ ],
+ "independent": {
+  "shops": 14,
+  "lasted": 10,
+  "matched": 4,
+  "matched_range": [
+   12,
+   55
+  ],
+  "matched_example": 4,
+  "order": 15,
+  "order_example": 3,
+  "too_gloomy": 8,
+  "too_hopeful": 2,
+  "average_fails": 64
+ },
+ "chains": {
+  "shops": 8,
+  "lasted": 7,
+  "matched": 3,
+  "matched_range": [
+   14,
+   69
+  ],
+  "matched_example": 1,
+  "order": 64,
+  "order_example": 57,
+  "too_gloomy": 5,
+  "too_hopeful": 0,
+  "average_fails": 62
+ },
+ "random_draw": {
+  "shops": 10,
+  "lasted": 8,
+  "matched": 5,
+  "matched_range": [
+   24,
+   76
+  ],
+  "matched_example": 2,
+  "order": 50,
+  "order_example": 6,
+  "too_gloomy": 5,
+  "too_hopeful": 0,
+  "average_fails": 62
+ },
+ "from_news": {
+  "shops": 12,
+  "lasted": 9,
+  "matched": 2,
+  "matched_range": [
+   5,
+   45
+  ],
+  "matched_example": 3,
+  "order": 20,
+  "order_example": 24,
+  "too_gloomy": 8,
+  "too_hopeful": 2,
+  "average_fails": 65
+ },
+ "unknown": 0,
+ "by_type": [
+  {
+   "type": "luxury_coffee",
+   "label": "Luxury coffee shop",
+   "shops": 5,
+   "lasted": 4,
+   "matched": 1,
+   "matched_range": [
+    4,
+    62
+   ],
+   "matched_example": 1,
+   "order": 13,
+   "order_example": 50,
+   "too_gloomy": 4,
+   "too_hopeful": 0,
+   "average_fails": 92,
+   "closed_share": 20,
+   "gap": 72,
+   "verdict": "looks off: too gloomy"
+  },
+  {
+   "type": "budget_coffee",
+   "label": "Budget coffee shop",
+   "shops": 4,
+   "lasted": 2,
+   "matched": 1,
+   "matched_range": [
+    5,
+    70
+   ],
+   "matched_example": 2,
+   "order": 25,
+   "order_example": 25,
+   "too_gloomy": 1,
+   "too_hopeful": 2,
+   "average_fails": 31,
+   "closed_share": 50,
+   "gap": -19,
+   "verdict": "no clear sign of a problem"
+  },
+  {
+   "type": "drive_up_coffee",
+   "label": "Drive-up coffee",
+   "shops": 3,
+   "lasted": 3,
+   "matched": 0,
+   "matched_range": [
+    0,
+    56
+   ],
+   "matched_example": 0,
+   "order": null,
+   "order_example": null,
+   "too_gloomy": 3,
+   "too_hopeful": 0,
+   "average_fails": 66,
+   "closed_share": 0,
+   "gap": 66,
+   "verdict": "looks off: too gloomy"
+  },
+  {
+   "type": "gym",
+   "label": "Gym",
+   "shops": 3,
+   "lasted": 3,
+   "matched": 1,
+   "matched_range": [
+    6,
+    79
+   ],
+   "matched_example": 0,
+   "order": null,
+   "order_example": null,
+   "too_gloomy": 2,
+   "too_hopeful": 0,
+   "average_fails": 74,
+   "closed_share": 0,
+   "gap": 74,
+   "verdict": "looks off: too gloomy"
+  },
+  {
+   "type": "convenience_store",
+   "label": "Convenience store",
+   "shops": 1,
+   "lasted": 1,
+   "matched": 0,
+   "matched_range": [
+    0,
+    79
+   ],
+   "matched_example": 0,
+   "order": null,
+   "order_example": null,
+   "too_gloomy": 1,
+   "too_hopeful": 0,
+   "average_fails": 69,
+   "closed_share": 0,
+   "gap": 69,
+   "verdict": "too few to judge"
+  },
+  {
+   "type": "laundromat",
+   "label": "Laundromat",
+   "shops": 1,
+   "lasted": 1,
+   "matched": 1,
+   "matched_range": [
+    21,
+    100
+   ],
+   "matched_example": 0,
+   "order": null,
+   "order_example": null,
+   "too_gloomy": 0,
+   "too_hopeful": 0,
+   "average_fails": 37,
+   "closed_share": 0,
+   "gap": 37,
+   "verdict": "too few to judge"
+  },
+  {
+   "type": "car_wash",
+   "label": "Car wash",
+   "shops": 0,
+   "lasted": 0,
+   "matched": 0,
+   "matched_range": null,
+   "matched_example": 0,
+   "order": null,
+   "order_example": null,
+   "too_gloomy": 0,
+   "too_hopeful": 0,
+   "average_fails": null,
+   "closed_share": null,
+   "gap": null,
+   "verdict": "too few to judge"
+  },
+  {
+   "type": "salon_barber",
+   "label": "Salon or barber",
+   "shops": 3,
+   "lasted": 2,
+   "matched": 1,
+   "matched_range": [
+    6,
+    79
+   ],
+   "matched_example": 1,
+   "order": 50,
+   "order_example": 50,
+   "too_gloomy": 2,
+   "too_hopeful": 0,
+   "average_fails": 74,
+   "closed_share": 33,
+   "gap": 41,
+   "verdict": "looks off: too gloomy"
+  },
+  {
+   "type": "spa",
+   "label": "Spa",
+   "shops": 0,
+   "lasted": 0,
+   "matched": 0,
+   "matched_range": null,
+   "matched_example": 0,
+   "order": null,
+   "order_example": null,
+   "too_gloomy": 0,
+   "too_hopeful": 0,
+   "average_fails": null,
+   "closed_share": null,
+   "gap": null,
+   "verdict": "too few to judge"
+  },
+  {
+   "type": "childcare",
+   "label": "Childcare",
+   "shops": 1,
+   "lasted": 1,
+   "matched": 1,
+   "matched_range": [
+    21,
+    100
+   ],
+   "matched_example": 0,
+   "order": null,
+   "order_example": null,
+   "too_gloomy": 0,
+   "too_hopeful": 0,
+   "average_fails": 12,
+   "closed_share": 0,
+   "gap": 12,
+   "verdict": "too few to judge"
+  },
+  {
+   "type": "tutoring",
+   "label": "Tutoring",
+   "shops": 1,
+   "lasted": 0,
+   "matched": 1,
+   "matched_range": [
+    21,
+    100
+   ],
+   "matched_example": 1,
+   "order": null,
+   "order_example": null,
+   "too_gloomy": 0,
+   "too_hopeful": 0,
+   "average_fails": 55,
+   "closed_share": 100,
+   "gap": -45,
+   "verdict": "too few to judge"
+  }
+ ],
+ "shops": [
+  {
+   "id": "R01",
+   "type": "gym",
+   "name": "G6 Performance Training",
+   "address": "911 20TH ST",
+   "lon": -121.479331,
+   "lat": 38.57735,
+   "opened": "2023-05",
+   "now": "open",
+   "closed": null,
+   "lasted": true,
+   "chain": false,
+   "confidence": "high",
+   "found_by": "city register, random draw",
+   "opened_source": {
+    "text": "Planned for the vacant space in Jan 2023 (Business Journal); club news of 2023-08-17 says the gym had recently opened its first premises; the month is the city register's start date",
+    "url": "https://www.sacrepublicfc.com/news/2023/08/17/republic-fc-and-locally-owned-gym-g6-performance-training-partner-to-host-free-community-fitness-event/",
+    "seen": "2026-12-31"
+   },
+   "outcome_source": {
+    "text": "Own site lists 911 20th Street as its main gym, page marked 2026",
+    "url": "https://g6-performance.com/",
+    "seen": "2026-12-31"
+   },
+   "fails": 88,
+   "level": "high",
+   "fails_example": 100,
+   "level_example": "high",
+   "money": 502000,
+   "match": false,
+   "match_example": false
+  },
+  {
+   "id": "R02",
+   "type": "gym",
+   "name": "Innovative Strength & Conditioning",
+   "address": "315 12TH ST",
+   "lon": -121.487267,
+   "lat": 38.58674,
+   "opened": "2022",
+   "now": "open",
+   "closed": null,
+   "lasted": true,
+   "chain": false,
+   "confidence": "medium",
+   "found_by": "city register, random draw",
+   "opened_source": {
+    "text": "Own site: on 12th Street since 2022. Month unknown; the register starts later, 2023-01-07",
+    "url": "https://yourneighborhoodgym.com/",
+    "seen": "2026-12-31"
+   },
+   "outcome_source": {
+    "text": "Own site lists classes at 315 12th St, page marked 2026",
+    "url": "https://team-isc.com/",
+    "seen": "2026-12-31"
+   },
+   "fails": 96,
+   "level": "high",
+   "fails_example": 100,
+   "level_example": "high",
+   "money": 502000,
+   "match": false,
+   "match_example": false
+  },
+  {
+   "id": "R03",
+   "type": "gym",
+   "name": "Queers and Allies Fitness",
+   "address": "1770 36TH ST",
+   "lon": -121.46208,
+   "lat": 38.562281,
+   "opened": "2023-01",
+   "now": "open",
+   "closed": null,
+   "lasted": true,
+   "chain": false,
+   "confidence": "high",
+   "found_by": "city register, random draw",
+   "opened_source": {
+    "text": "Opened softly in late January 2023, grand opening in March 2023 (Sacramento Bee, 2023-08-04)",
+    "url": "https://www.sacbee.com/news/equity-lab/representation/article277078028.html",
+    "seen": "2026-12-31"
+   },
+   "outcome_source": {
+    "text": "Own site lists December 2026 events and January 2027 classes at 1770 36th Street",
+    "url": "https://www.queersandalliesfitness.com/",
+    "seen": "2026-12-31"
+   },
+   "fails": 37,
+   "level": "medium",
+   "fails_example": 100,
+   "level_example": "high",
+   "money": 450000,
+   "match": true,
+   "match_example": false
+  },
+  {
+   "id": "R04",
+   "type": "convenience_store",
+   "name": "J St Market (J Street Market)",
+   "address": "2531 J ST",
+   "lon": -121.472012,
+   "lat": 38.574819,
+   "opened": "2022-08",
+   "now": "open",
+   "closed": null,
+   "lasted": true,
+   "chain": false,
+   "confidence": "medium",
+   "found_by": "city register, random draw",
+   "opened_source": {
+    "text": "A customer note dated 2022-08-05 says it had just opened; on 2022-06-14 the Business Journal still described it as planned. Could be late July",
+    "url": "https://sagemenu.com/sacramento/j-street-market-and-liquor-sacramento-3/",
+    "seen": "2026-12-31"
+   },
+   "outcome_source": {
+    "text": "Current place listing with hours, dated 2026-12-01; city licence active to 2027-03-31",
+    "url": "https://exa.ai/library/place/bhmtzzc718q",
+    "seen": "2026-12-31"
+   },
+   "fails": 69,
+   "level": "high",
+   "fails_example": 100,
+   "level_example": "high",
+   "money": 314000,
+   "match": false,
+   "match_example": false
+  },
+  {
+   "id": "R05",
+   "type": "laundromat",
+   "name": "Wallace's Wash House",
+   "address": "4211 NORWOOD AVE 3",
+   "lon": -121.458374,
+   "lat": 38.644823,
+   "opened": "2022-08",
+   "now": "open",
+   "closed": null,
+   "lasted": true,
+   "chain": false,
+   "confidence": "low",
+   "found_by": "city register, random draw",
+   "opened_source": {
+    "text": "City register start date 2022-08-26; no news found",
+    "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/account_data_with_header_NEW/FeatureServer/0",
+    "seen": "2026-12-31"
+   },
+   "outcome_source": {
+    "text": "Laundromat directory last saw it trading on 2026-09-06",
+    "url": "https://matyard.com/laundromat/wallace-s-wash-house-sacramento-ca-e3392b3c",
+    "seen": "2026-12-31"
+   },
+   "fails": 37,
+   "level": "medium",
+   "fails_example": 100,
+   "level_example": "high",
+   "money": 662000,
+   "match": true,
+   "match_example": false
+  },
+  {
+   "id": "R06",
+   "type": "salon_barber",
+   "name": "Beloved Beauty",
+   "address": "5613 FREEPORT BLVD",
+   "lon": -121.497075,
+   "lat": 38.52431,
+   "opened": "2023-12",
+   "now": "closed",
+   "closed": "2026-09",
+   "lasted": false,
+   "chain": false,
+   "confidence": "low",
+   "found_by": "city register, random draw",
+   "opened_source": {
+    "text": "City register start date 2023-12-13",
+    "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/account_data_with_header_NEW/FeatureServer/0",
+    "seen": "2026-12-31"
+   },
+   "outcome_source": {
+    "text": "City register only: closed 2026-09-21, about 33 months after the start date. No other sign of closing found",
+    "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/account_data_with_header_NEW/FeatureServer/0",
+    "seen": "2026-12-31"
+   },
+   "fails": 73,
+   "level": "high",
+   "fails_example": 73,
+   "level_example": "high",
+   "money": 132000,
+   "match": true,
+   "match_example": true
+  },
+  {
+   "id": "R07",
+   "type": "salon_barber",
+   "name": "Beauty By Touch Salon",
+   "address": "5625 STOCKTON BLVD",
+   "lon": -121.441313,
+   "lat": 38.523837,
+   "opened": "2023-01",
+   "now": "open",
+   "closed": null,
+   "lasted": true,
+   "chain": false,
+   "confidence": "medium",
+   "found_by": "city register, random draw",
+   "opened_source": {
+    "text": "City register start date 2023-01-05",
+    "url": "https://mapliv.com/us/address/5625-stockton-boulevard-sacramento-ca-95824",
+    "seen": "2026-12-31"
+   },
+   "outcome_source": {
+    "text": "Listing for this address has customer dates up to 2026-05-16; city licence active to 2027-09-30",
+    "url": "https://local.yahoo.com/info-233065129-beauty-by-touch-salon-sacramento/",
+    "seen": "2026-12-31"
+   },
+   "fails": 78,
+   "level": "high",
+   "fails_example": 78,
+   "level_example": "high",
+   "money": 132000,
+   "match": false,
+   "match_example": false
+  },
+  {
+   "id": "R08",
+   "type": "salon_barber",
+   "name": "Liberty Barbershop",
+   "address": "2782 21ST ST",
+   "lon": -121.488269,
+   "lat": 38.55359,
+   "opened": "2022-12",
+   "now": "open",
+   "closed": null,
+   "lasted": true,
+   "chain": false,
+   "confidence": "medium",
+   "found_by": "city register, random draw",
+   "opened_source": {
+    "text": "City register start date 2022-12-30; customers were writing about the new shop by March 2023",
+    "url": "https://www.bestprosintown.com/ca/sacramento/liberty-barbershop-hablo-espanol-/",
+    "seen": "2026-12-31"
+   },
+   "outcome_source": {
+    "text": "Customer entry May 2026 and current listing with hours dated 2026-12-16",
+    "url": "https://exa.ai/library/place/4d3j0l1sglr",
+    "seen": "2026-12-31"
+   },
+   "fails": 70,
+   "level": "high",
+   "fails_example": 70,
+   "level_example": "high",
+   "money": 132000,
+   "match": false,
+   "match_example": false
+  },
+  {
+   "id": "R09",
+   "type": "childcare",
+   "name": "Bright Path to Learning (Bright Horizons)",
+   "address": "6011 FOLSOM BLVD",
+   "lon": -121.43177,
+   "lat": 38.556406,
+   "opened": "2022-11",
+   "now": "open",
+   "closed": null,
+   "lasted": true,
+   "chain": true,
+   "confidence": "high",
+   "found_by": "city register, random draw",
+   "opened_source": {
+    "text": "Began operating on 2022-11-01 (SMUD news release, 2022-12-12)",
+    "url": "https://www.smud.org/Corporate/About-us/News-and-Media/2022/2022/SMUD-Sacramento-State-and-UC-Davis-Health-celebrate-opening-of-new-child-development-center",
+    "seen": "2026-12-31"
+   },
+   "outcome_source": {
+    "text": "Operator's page lists the center with hours, marked 2026; city licence active to 2027-09-30",
+    "url": "https://www.brighthorizons.com/daycare-centers/ca/sacramento/6011-folsom-blvd-95819",
+    "seen": "2026-12-31"
+   },
+   "fails": 12,
+   "level": "low",
+   "fails_example": 100,
+   "level_example": "high",
+   "money": 563000,
+   "match": true,
+   "match_example": false
+  },
+  {
+   "id": "R10",
+   "type": "tutoring",
+   "name": "Academy Learning / HomeLearners Academy",
+   "address": "2110 K ST",
+   "lon": -121.478802,
+   "lat": 38.574963,
+   "opened": "2023-01",
+   "now": "closed",
+   "closed": null,
+   "lasted": false,
+   "chain": false,
+   "confidence": "low",
+   "found_by": "city register, random draw",
+   "opened_source": {
+    "text": "City register start date 2023-01-01; not confirmed elsewhere",
+    "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/account_data_with_header_NEW/FeatureServer/0",
+    "seen": "2026-12-31"
+   },
+   "outcome_source": {
+    "text": "City licence ran out 2023-12-31 and was not renewed; a directory marks the center at 2110 K St as closed, undated",
+    "url": "https://www.bizarchive.com/business/academy-tutoring_80",
+    "seen": "2026-12-31"
+   },
+   "fails": 55,
+   "level": "high",
+   "fails_example": 55,
+   "level_example": "high",
+   "money": 117000,
+   "match": true,
+   "match_example": true
+  },
+  {
+   "id": "N01",
+   "type": "luxury_coffee",
+   "name": "Pachamama Coffee (The Cooperative Cafe, in Sacramento Natural Foods Co-op)",
+   "address": "2820 R St",
+   "lon": -121.472665,
+   "lat": 38.564559,
+   "opened": "2022-11",
+   "now": "open",
+   "closed": null,
+   "lasted": true,
+   "chain": true,
+   "confidence": "medium",
+   "found_by": "opening news",
+   "opened_source": {
+    "text": "Operator's own post of 2022-11-17 gives 1 November 2022 as the opening day; Eater (2022-10-26) had planned 4 November.",
+    "url": "https://pachamamacoffee.com/blogs/blog/the-cooperative-cafe-sacramento-natural-foods-coop",
+    "seen": "2026-12-31"
+   },
+   "outcome_source": {
+    "text": "Listed with daily hours on the operator's locations page (marked 2026).",
+    "url": "https://pachamamacoffee.com/pages/pachamamacoffeelocations",
+    "seen": "2026-12-31"
+   },
+   "fails": 95,
+   "level": "high",
+   "fails_example": 100,
+   "level_example": "high",
+   "money": 338000,
+   "match": false,
+   "match_example": false
+  },
+  {
+   "id": "N02",
+   "type": "luxury_coffee",
+   "name": "Naked Coffee (Curtis Park)",
+   "address": "2901 30th St",
+   "lon": -121.47552,
+   "lat": 38.55203,
+   "opened": "2023-01",
+   "now": "closed",
+   "closed": null,
+   "lasted": false,
+   "chain": true,
+   "confidence": "medium",
+   "found_by": "opening news",
+   "opened_source": {
+    "text": "Opened 6 January 2023 in a former furniture and appliance store.",
+    "url": "https://www.sacbee.com/food-drink/article270775227.html",
+    "seen": "2026-12-31"
+   },
+   "outcome_source": {
+    "text": "An article of 2025-12-02 says the space became available after Naked Coffee closed and another cafe took the lease.",
+    "url": "https://turtoncre.com/news_item/cafe-immortal-expanding-to-curtis-park-with-wine-brunch-and-evening-events/",
+    "seen": "2026-12-31"
+   },
+   "fails": 89,
+   "level": "high",
+   "fails_example": 100,
+   "level_example": "high",
+   "money": 321000,
+   "match": true,
+   "match_example": true
+  },
+  {
+   "id": "N03",
+   "type": "luxury_coffee",
+   "name": "Camellia Coffee Roasters (R Street)",
+   "address": "1200 R St, Suite 130",
+   "lon": -121.494277,
+   "lat": 38.570396,
+   "opened": "2022-09",
+   "now": "open",
+   "closed": null,
+   "lasted": true,
+   "chain": false,
+   "confidence": "high",
+   "found_by": "opening news",
+   "opened_source": {
+    "text": "In the Sacramento Bee's list of places that opened in September 2022; former Starbucks unit.",
+    "url": "https://www.sacbee.com/food-drink/restaurants/article266173186.html",
+    "seen": "2026-12-31"
+   },
+   "outcome_source": {
+    "text": "Trade article of 2026-07-22 says the Sacramento cafe still operates; own site (2026) lists daily hours.",
+    "url": "https://dailycoffeenews.com/2026/07/22/a-second-camellia-coffee-roasters-cafe-blooms-in-northern-california/",
+    "seen": "2026-12-31"
+   },
+   "fails": 93,
+   "level": "high",
+   "fails_example": 100,
+   "level_example": "high",
+   "money": 338000,
+   "match": false,
+   "match_example": false
+  },
+  {
+   "id": "N04",
+   "type": "luxury_coffee",
+   "name": "Tupi Coffee (8th Street)",
+   "address": "1901 8th St",
+   "lon": -121.500205,
+   "lat": 38.570848,
+   "opened": "2023-12",
+   "now": "open",
+   "closed": null,
+   "lasted": true,
+   "chain": false,
+   "confidence": "medium",
+   "found_by": "opening news",
+   "opened_source": {
+    "text": "Opened 2 December 2023 in a former Insight Coffee unit.",
+    "url": "https://www.sacbee.com/food-drink/restaurants/article283357718.html",
+    "seen": "2026-12-31"
+   },
+   "outcome_source": {
+    "text": "Directory entry updated 2026-12-22 shows normal opening hours; the 36-month mark was 2 December 2026.",
+    "url": "https://www.restaurantji.com/ca/sacramento/tupi-coffee-midtown-/",
+    "seen": "2026-12-31"
+   },
+   "fails": 93,
+   "level": "high",
+   "fails_example": 100,
+   "level_example": "high",
+   "money": 338000,
+   "match": false,
+   "match_example": false
+  },
+  {
+   "id": "N05",
+   "type": "luxury_coffee",
+   "name": "Philz Coffee (The Park)",
+   "address": "4680 Freeport Blvd, Suite 120",
+   "lon": -121.495238,
+   "lat": 38.532735,
+   "opened": "2022-05",
+   "now": "open",
+   "closed": null,
+   "lasted": true,
+   "chain": true,
+   "confidence": "high",
+   "found_by": "opening news",
+   "opened_source": {
+    "text": "In the Sacramento Bee's list of May 2022 openings; the Business Journal reported it open on 10 May 2022.",
+    "url": "https://www.sacbee.com/food-drink/restaurants/article261584102.html",
+    "seen": "2026-12-31"
+   },
+   "outcome_source": {
+    "text": "Company store page shows current hours, including the New Year holiday.",
+    "url": "https://philzcoffee.com/locations/the-park",
+    "seen": "2026-12-31"
+   },
+   "fails": 89,
+   "level": "high",
+   "fails_example": 100,
+   "level_example": "high",
+   "money": 321000,
+   "match": false,
+   "match_example": false
+  },
+  {
+   "id": "N06",
+   "type": "budget_coffee",
+   "name": "Onit Coffee (Arden Fair)",
+   "address": "1689 Arden Way, Suite 1110",
+   "lon": -121.4277,
+   "lat": 38.60163,
+   "opened": "2022-09",
+   "now": "closed",
+   "closed": "2023-12",
+   "lasted": false,
+   "chain": false,
+   "confidence": "medium",
+   "found_by": "opening news",
+   "opened_source": {
+    "text": "Grand opening ceremony listed for 17 September 2022; also in the Bee's September 2022 list.",
+    "url": "http://www.comstocksmag.com/event/onit-coffee-arden-fair-mall-grand-opening-ceremony",
+    "seen": "2026-12-31"
+   },
+   "outcome_source": {
+    "text": "Article of 2024-04-20 says it closed the previous December; another cafe replaced it in June 2024.",
+    "url": "https://whatnow.com/sacramento/restaurants/a-new-dessert-shop-is-coming-to-arden-fair-mall/",
+    "seen": "2026-12-31"
+   },
+   "fails": 9,
+   "level": "low",
+   "fails_example": 49,
+   "level_example": "high",
+   "money": 218000,
+   "match": false,
+   "match_example": true
+  },
+  {
+   "id": "N07",
+   "type": "budget_coffee",
+   "name": "Bueno Cafe",
+   "address": "400 T St, Suite 100",
+   "lon": -121.506142,
+   "lat": 38.571156,
+   "opened": "2023-01",
+   "now": "open",
+   "closed": null,
+   "lasted": true,
+   "chain": false,
+   "confidence": "medium",
+   "found_by": "opening news",
+   "opened_source": {
+    "text": "The cafe's own site says January 2023. The Sacramento Bee reported a grand opening on 13 May 2023.",
+    "url": "https://www.buenocafe.net/",
+    "seen": "2026-12-31"
+   },
+   "outcome_source": {
+    "text": "County health inspection passed 2026-03-30; directory entry updated 2026-11-10 shows normal hours.",
+    "url": "https://localhealthinspections.com/map/facility/bueno-cafe-400-t-st-apt-100-sacramento-ca-95811-food-prep-establishment-sacramento-county-ca",
+    "seen": "2026-12-31"
+   },
+   "fails": 75,
+   "level": "high",
+   "fails_example": 92,
+   "level_example": "high",
+   "money": 230000,
+   "match": false,
+   "match_example": false
+  },
+  {
+   "id": "N08",
+   "type": "budget_coffee",
+   "name": "Doughbot",
+   "address": "2030 10th St",
+   "lon": -121.48725405,
+   "lat": 38.59630454,
+   "opened": "2022-08",
+   "now": "closed",
+   "closed": "2023-09",
+   "lasted": false,
+   "chain": false,
+   "confidence": "high",
+   "found_by": "opening news",
+   "opened_source": {
+    "text": "Opened 2 August 2022 after soft openings; doughnuts with a full espresso bar.",
+    "url": "https://www.sacbee.com/food-drink/restaurants/article263860092.html",
+    "seen": "2026-12-31"
+   },
+   "outcome_source": {
+    "text": "Reported permanently closed on 2023-09-15, with signs on the door.",
+    "url": "https://www.sacbee.com/news/local/article279374159.html",
+    "seen": "2026-12-31"
+   },
+   "fails": 22,
+   "level": "medium",
+   "fails_example": 61,
+   "level_example": "high",
+   "money": 218000,
+   "match": false,
+   "match_example": true
+  },
+  {
+   "id": "N09",
+   "type": "budget_coffee",
+   "name": "Starbucks (I-5 & Arena)",
+   "address": "2610 Arena Blvd, Suite A",
+   "lon": -121.51988,
+   "lat": 38.64244,
+   "opened": "2023-07",
+   "now": "open",
+   "closed": null,
+   "lasted": true,
+   "chain": true,
+   "confidence": "medium",
+   "found_by": "opening news",
+   "opened_source": {
+    "text": "Hobby site that logs store openings gives 2 July 2023.",
+    "url": "https://www.starbuckseverywhere.net/Sacramento.htm",
+    "seen": "2026-12-31"
+   },
+   "outcome_source": {
+    "text": "Company store page shows it open, with cafe and drive-thru.",
+    "url": "https://www.starbucks.com/stores/67106/ca/sacramento/2610-arena-blvd-a-sacramento",
+    "seen": "2026-12-31"
+   },
+   "fails": 17,
+   "level": "low",
+   "fails_example": 57,
+   "level_example": "high",
+   "money": 218000,
+   "match": true,
+   "match_example": false
+  },
+  {
+   "id": "N10",
+   "type": "drive_up_coffee",
+   "name": "Dutch Bros (North Natomas)",
+   "address": "4481 E Commerce Way",
+   "lon": -121.525901,
+   "lat": 38.654072,
+   "opened": "2023-07",
+   "now": "open",
+   "closed": null,
+   "lasted": true,
+   "chain": true,
+   "confidence": "high",
+   "found_by": "opening news",
+   "opened_source": {
+    "text": "Named as the newest location on 2023-07-31.",
+    "url": "https://www.sacbee.com/food-drink/article277656978.html",
+    "seen": "2026-12-31"
+   },
+   "outcome_source": {
+    "text": "Named as an open Sacramento-area shop on 2026-11-16.",
+    "url": "https://www.sacbee.com/food-drink/article318105000.html",
+    "seen": "2026-12-31"
+   },
+   "fails": 45,
+   "level": "high",
+   "fails_example": 100,
+   "level_example": "high",
+   "money": 851000,
+   "match": false,
+   "match_example": false
+  },
+  {
+   "id": "N11",
+   "type": "drive_up_coffee",
+   "name": "Dutch Bros (Meadowview / Freeport Blvd)",
+   "address": "7225 Freeport Blvd",
+   "lon": -121.505604,
+   "lat": 38.493792,
+   "opened": "2023-11",
+   "now": "open",
+   "closed": null,
+   "lasted": true,
+   "chain": true,
+   "confidence": "high",
+   "found_by": "opening news",
+   "opened_source": {
+    "text": "Franchise posts of 2023-11-18 and 2023-11-22 (read as search snippets) put the opening on Monday 20 November 2023. Link is to the Bee article that announced it; the posts are not linked because their addresses contain people's names.",
+    "url": "https://www.sacbee.com/food-drink/article277656978.html",
+    "seen": "2026-12-31"
+   },
+   "outcome_source": {
+    "text": "Directory entry dated 2026-12-16 and the company store page both show normal hours; the 36-month mark was 20 November 2026.",
+    "url": "https://exa.ai/library/place/86frj4tkb1p",
+    "seen": "2026-12-31"
+   },
+   "fails": 56,
+   "level": "high",
+   "fails_example": 100,
+   "level_example": "high",
+   "money": 851000,
+   "match": false,
+   "match_example": false
+  },
+  {
+   "id": "N12",
+   "type": "drive_up_coffee",
+   "name": "Dutch Bros (South Natomas)",
+   "address": "3341 W El Camino Ave",
+   "lon": -121.532106,
+   "lat": 38.614357,
+   "opened": "2023-03",
+   "now": "open",
+   "closed": null,
+   "lasted": true,
+   "chain": true,
+   "confidence": "medium",
+   "found_by": "opening news",
+   "opened_source": {
+    "text": "Opening tracker added it as open on 2023-03-22. Customers were posting about it from 2 March 2023, so late February is possible.",
+    "url": "https://www.hyperlikely.com/locations/openstatus/open/page/43/",
+    "seen": "2026-12-31"
+   },
+   "outcome_source": {
+    "text": "Named as an open Sacramento-area shop on 2026-11-16.",
+    "url": "https://www.sacbee.com/food-drink/article318105000.html",
+    "seen": "2026-12-31"
+   },
+   "fails": 96,
+   "level": "high",
+   "fails_example": 100,
+   "level_example": "high",
+   "money": 851000,
+   "match": false,
+   "match_example": false
+  }
+ ]
+}
