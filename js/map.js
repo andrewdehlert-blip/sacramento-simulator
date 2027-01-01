@@ -119,7 +119,7 @@ export function scoreOf(scale, v) {
   const i = scale.findIndex((r) => r[0] >= v); if (i < 1) return 100;
   const a = scale[i - 1], b = scale[i]; return Math.round(a[1] + (b[1] - a[1]) * (v - a[0]) / (b[0] - a[0]));
 }
-function pad() { return innerWidth <= 720 ? { top: 136, bottom: 206, left: 10, right: 10 } : { top: 24, bottom: 164, left: 40, right: 330 }; }
+function pad() { return innerWidth <= 720 ? { top: 140, bottom: Math.min(innerHeight * .62, innerHeight - document.getElementById("panel").getBoundingClientRect().top + 8), left: 10, right: 10 } : { top: 24, bottom: 164, left: 40, right: 330 }; }
 function seg(a, b, p) {
   const dx = b.x - a.x, dy = b.y - a.y, t = Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / (dx * dx + dy * dy || 1)));
   return Math.hypot(a.x + dx * t - p.x, a.y + dy * t - p.y);

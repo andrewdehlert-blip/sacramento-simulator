@@ -4,21 +4,21 @@ import { assess } from "./risk.js";
 
 const $ = (id) => document.getElementById(id);
 const money = (n) => (n < 0 ? "-" : "") + "$" + Math.abs(Math.round(n)).toLocaleString("en-US");
-const round = (n) => { const k = Math.abs(n) >= 20000 ? 1000 : Math.abs(n) >= 2000 ? 100 : 10; return Math.round(n / k) * k; };
+const round = (n) => { const k = Math.abs(n) >= 20000 ? 1000 : Math.abs(n) >= 2000 ? 100 : Math.abs(n) >= 100 ? 10 : 1; return Math.round(n / k) * k; };
 const range = (a, b) => `${money(round(a))} to ${money(round(b))}`;
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 export const VERDICTS = {
-  low: ["#17946b", "Low risk"], medium: ["#e8a90c", "Medium risk"], high: ["#cf3f56", "High risk"],
+  low: ["#17946b", "Low risk"], paper: ["#8fd0b5", "Looks good, can’t be tested"], medium: ["#e8a90c", "Medium risk"], high: ["#cf3f56", "High risk"],
   over: ["#8b7fa8", "Over budget"], no: ["#5d6d72", "Not allowed here"], unknown: ["#ffffff", "Can’t tell yet"],
 };
-const ORDER = ["low", "medium", "high", "over", "unknown", "no"];
+const ORDER = ["low", "paper", "medium", "high", "over", "unknown", "no"];
 const WHEN = { yes: "", permit: "Needs a city permit", limited: "Limited", no: "Not allowed", unknown: "Zoning unknown, ask the city" };
 
 export function createSites({ map, data, note }) {
   const { storefronts, scores } = data, land = { ...data.land, lots: data.land.lots.filter((q) => q.core) }; // Downtown and Midtown first
   const all = [...storefronts.spaces, ...land.lots], byId = new Map(all.map((s) => [s.id, s]));
   const T = scores.types, KEYS = Object.keys(T);
-  const S = { type: "", picked: null, open: null, same: [], storefronts: true, land: true, other: false, money: 150000, hours: 20, pay: 0, buildOut: false };
+  const S = { type: "", picked: null, open: null, same: [], storefronts: true, land: true, other: false, rest: false, money: 150000, hours: 20, pay: 0, buildOut: false };
   let cache = new Map(), on = false;
 
   // ---------------------------------------------------------------- testing
@@ -29,13 +29,16 @@ export function createSites({ map, data, note }) {
     const sales = scores.sites[site.id]?.[type], rule = site.allowed?.[type] || { s: "unknown", why: "Zoning not checked" };
     r = { type, rule, sales };
     if (sales) Object.assign(r, assess({ type, site, sales, cost: T[type], building: site.kind === "land" ? T[type].building : null, settings: { money: S.money, hours: S.hours, pay: S.pay }, seed: 1 }));
-    r.verdict = rule.s === "no" ? "no" : !sales ? "unknown" : r.fit === "over budget" ? "over" : r.level;
+    r.few = (T[type].shops_mapped_city ?? 99) < 30; // too few real shops to test the model on, so never called low risk
+    r.verdict = r.few && rule.s !== "no" && sales && r.fit !== "over budget" && r.level === "low" ? "paper" : rule.s === "no" ? "no" : !sales ? "unknown" : r.fit === "over budget" ? "over" : r.level;
     cache.set(key, r);
     return r;
   }
   const better = (a, b) => ORDER.indexOf(a.verdict) - ORDER.indexOf(b.verdict)
     || (a.verdict === "over" ? a.short - b.short : (a.failed ?? 9e9) - (b.failed ?? 9e9) || (b.monthly_left?.low ?? 0) - (a.monthly_left?.low ?? 0));
-  const visible = (s) => (s.kind === "land" ? S.land && (S.other || s.group !== "other") : S.storefronts && (S.buildOut || s.condition !== "needs full build-out"));
+  const shown = (s) => (S.rest || s.core) && (S.buildOut || s.condition !== "needs full build-out");
+  const spaces = () => storefronts.spaces.filter((q) => q.lat != null);
+  const visible = (s) => (s.kind === "land" ? S.land && (S.other || s.group !== "other") : S.storefronts && shown(s));
 
   // ---------------------------------------------------------------- map
   const layers = addSiteLayers(map, { storefronts: { ...storefronts, spaces: storefronts.spaces.filter((s) => s.lat != null) }, land, onPick: (id, ids) => { S.same = ids?.length > 1 ? ids : []; pick(id); } });
@@ -45,12 +48,13 @@ export function createSites({ map, data, note }) {
   function showNear() {
     const r = S.picked && S.open ? scores.sites[S.picked]?.[S.open] : null, f = [];
     const put = (list, role) => (list || []).forEach((i) => { const q = scores.shops[i]; if (q) f.push({ type: "Feature", properties: { role, name: q[0] || "" }, geometry: { type: "Point", coordinates: [q[2], q[3]] } }); });
-    if (r && on) { put(r.helpers, "helper"); put(r.compete10, "same"); }
+    if (r && on) { put(r.helpers, "helper"); put([...(r.compete5 || []), ...(r.compete10 || [])], "same"); }
     map.getSource("near").setData({ type: "FeatureCollection", features: f });
   }
   function paint() {
-    layers.show("storefronts", on && S.storefronts); layers.show("land", on && S.land); layers.showOtherZoning(S.other);
-    layers.color(S.type || null, S.type ? (id) => VERDICTS[test(byId.get(id), S.type).verdict][0] : null);
+    layers.only?.(new Set(spaces().filter(shown).map((q) => q.id))); layers.show("storefronts", on && S.storefronts); layers.show("land", on && S.land); layers.showOtherZoning(S.other);
+    const paint = (list) => (S.type ? Object.fromEntries(list.map((q) => [q.id, VERDICTS[test(q, S.type).verdict][0]])) : null);
+    layers.color("storefronts", paint(spaces())); layers.color("land", paint(land.lots));
     layers.pick(on ? S.picked : null); showNear();
   }
 
@@ -91,9 +95,12 @@ export function createSites({ map, data, note }) {
     if (r.sales.gap != null) add("Local gap", r.sales.gap >= 20 ? `A new shop here would sell about ${Math.round(r.sales.gap)}% more than a typical one` : "None: a new shop would sell about what others do, or less");
     d.append(l);
     if (r.reasons?.length) { d.append(el("h4", "", "Biggest reasons it could fail")); const o = el("ol"); r.reasons.forEach((x) => o.append(el("li", "", x))); d.append(o); }
-    const names = (r.sales.takes_from || []).map(([i, q]) => scores.shops[i]?.[0]).filter(Boolean).slice(0, 4);
-    const n10 = (r.sales.compete10 || []).length;
-    d.append(el("p", "", `${n10 ? `${n10} similar ${n10 === 1 ? "business" : "businesses"}` : "No similar business mapped"} ${T[r.type].by_car ? "a 10 minute drive away" : "within a 10 minute walk"}${names.length ? `. It would take most customers from ${names.join(", ")}` : ""}. On the map: red for rivals, blue for helpful neighbors.`));
+    const near = [...(r.sales.compete5 || []), ...(r.sales.compete10 || [])], n10 = near.length, five = (r.sales.compete5 || []).length, by = T[r.type].by_car ? "drive" : "walk";
+    const rivals = [...new Set((r.sales.takes_from || []).filter(([i]) => !n10 || near.includes(i)).map(([i]) => scores.shops[i]?.[0]).filter(Boolean))].slice(0, 4);
+    d.append(el("p", "", n10 ? `${n10} similar ${n10 === 1 ? "business" : "businesses"} within a 10 minute ${by}, ${five} of them within 5.${rivals.length ? ` Most customers would come from ${rivals.join(", ")}.` : ""} On the map: red for rivals, blue for helpful neighbors.`
+      : `No similar business is mapped within a 10 minute ${by}.${rivals.length ? ` Customers would come from farther ones: ${rivals.join(", ")}.` : ""} Blue dots on the map are helpful neighbors.`));
+    if (r.few) d.append(el("p", "warn", `Only ${T[r.type].shops_mapped_city} of these are mapped in the city. That is too few to test the model, so treat this result as a guess.`));
+    [...(typeof r.match === "string" && r.match !== "ok" ? [r.match] : []), ...(r.cautions || []).filter((x) => !/already be taken/.test(x))].filter((x) => typeof x === "string").forEach((x) => d.append(el("p", "warn", x)));
     if (T[r.type].may_miss_shops) d.append(el("p", "warn", "May be missing shops: some rivals of this type couldn’t be mapped."));
     if (r.assumed?.length) d.append(el("p", "fine", `Assumed here: ${r.assumed.join(", ")}.`));
     if (r.rule.url) { const a = el("a", "", "City rule for this use"); a.href = r.rule.url; a.target = "_blank"; a.rel = "noopener"; d.append(a); }
@@ -102,9 +109,9 @@ export function createSites({ map, data, note }) {
   function render() {
     if (!on) return;
     const box = $("site-results"); box.replaceChildren();
-    const count = { storefronts: storefronts.spaces.filter((s) => s.lat != null && (S.buildOut || s.condition !== "needs full build-out")).length, land: land.lots.filter((s) => s.group !== "other").length, other: land.lots.filter((s) => s.group === "other").length };
+    const count = { storefronts: spaces().filter(shown).length, land: land.lots.filter((s) => s.group !== "other").length, other: land.lots.filter((s) => s.group === "other").length };
     $("n-storefronts").textContent = count.storefronts; $("n-land").textContent = count.land; $("n-other").textContent = count.other;
-    $("site-key").hidden = !S.type;
+    $("site-key").hidden = !S.type || !!S.picked;
     const s = S.picked && byId.get(S.picked);
     if (s) {
       const h = el("div", "site-head"), x = el("button", "close", S.type ? "Back to the list" : "Close"); x.onclick = () => pick(null);
@@ -126,9 +133,11 @@ export function createSites({ map, data, note }) {
     } else if (S.type) {
       const list = all.filter(visible).filter((q) => q.lat != null).map((q) => [q, test(q, S.type)]).sort((a, b) => better(a[1], b[1]));
       const n = Object.fromEntries(ORDER.map((v) => [v, list.filter((q) => q[1].verdict === v).length]));
-      box.append(el("h2", "", `Where a ${T[S.type].label.toLowerCase()} fits best`), el("p", "fine", ORDER.filter((v) => n[v]).map((v) => `${n[v]} ${VERDICTS[v][1].toLowerCase()}`).join(", ") + "."));
-      if (!n.low && !n.medium) box.append(el("p", "warn", "No place shown here is low or medium risk with this money. The list starts with the nearest misses."));
-      const ul = el("ul", "results"); list.filter((q) => q[1].verdict !== "no").slice(0, 25).forEach(([q, r]) => ul.append(row(r, `${where(q)}${q.kind === "land" ? " (land)" : ""}`, false, () => { S.same = []; S.open = S.type; pick(q.id, true); })));
+      box.append(el("h2", "", `Best places: ${T[S.type].label.toLowerCase()}`), ...[]);
+      $("site-key").replaceChildren(...ORDER.filter((v) => n[v]).map((v) => { const li = el("li"); li.append(el("i", `v v-${v}`), el("span", "", `${n[v]} ${VERDICTS[v][1].toLowerCase()}`)); return li; }));
+      if ((T[S.type].shops_mapped_city ?? 99) < 30) box.append(el("p", "warn", `Only ${T[S.type].shops_mapped_city} of these are mapped in the city, too few to test the model on. Treat these results as guesses.`));
+      if (!n.low && !n.medium && !n.paper) box.append(el("p", "warn", "No place shown here is low or medium risk with this money. The list starts with the nearest misses."));
+      const ul = el("ul", "results"); list.filter((q) => q[1].verdict !== "no").slice(0, 25).forEach(([q, r]) => ul.append(row(r, `${where(q)}${q.kind === "land" ? " (land)" : q.listing === "lead" ? " (listing not confirmed)" : ""}`, false, () => { S.same = []; S.open = S.type; pick(q.id, true); })));
       box.append(ul);
     } else box.append(el("p", "hint", "Click a storefront or a lot to rank all eleven businesses there. Or choose a business above to color every place by how well it fits."));
   }
@@ -145,10 +154,11 @@ export function createSites({ map, data, note }) {
   // ---------------------------------------------------------------- controls
   $("site-type").append(...KEYS.map((k) => { const o = el("option", "", T[k].label); o.value = k; return o; }));
   $("site-type").onchange = (e) => { S.type = e.target.value; S.open = S.picked ? S.type || null : null; paint(); render(); };
-  for (const [id, key] of [["sw-storefronts", "storefronts"], ["sw-land", "land"], ["sw-other", "other"], ["sw-buildout", "buildOut"]]) $(id).onchange = (e) => { S[key] = e.target.checked; paint(); render(); };
+  for (const [id, key] of [["sw-storefronts", "storefronts"], ["sw-land", "land"], ["sw-other", "other"], ["sw-buildout", "buildOut"], ["sw-rest", "rest"]]) $(id).onchange = (e) => { S[key] = e.target.checked; paint(); render(); };
+  const limits = () => { $("limits").textContent = `${money(S.money)}, ${S.hours} hours a week, ${S.pay ? `${money(S.pay)} pay` : "no pay"}`; };
+  limits();
   const say = { money: (v) => money(v), hours: (v) => `${v} a week`, pay: (v) => `${money(v)} a month` };
-  for (const k of ["money", "hours", "pay"]) { const i = $(`set-${k}`), o = $(`out-${k}`); o.textContent = say[k](S[k]); i.oninput = () => { S[k] = +i.value; o.textContent = say[k](S[k]); retest(); }; }
-  $("site-key").append(...ORDER.map((v) => { const li = el("li"); li.append(el("i", `v v-${v}`), el("span", "", VERDICTS[v][1])); return li; }));
+  for (const k of ["money", "hours", "pay"]) { const i = $(`set-${k}`), o = $(`out-${k}`); o.textContent = say[k](S[k]); i.oninput = () => { S[k] = +i.value; o.textContent = say[k](S[k]); limits(); retest(); }; }
   $("lot-dates").textContent = `Bare land from ${land.sources.filter((q) => /Vacant Lot|inventory/.test(q.name)).map((q) => `${q.name} (${q.date})`).join(", ")}. Neither city list says whether a lot is for sale.`;
   return { open(yes) { on = yes; paint(); render(); }, night: (n) => layers.night?.(n), state: S, test, pick, get picked() { return S.picked; } };
 }

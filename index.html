@@ -31,19 +31,20 @@
           <p class="draft"><strong>Scores are not tested yet.</strong> Foot traffic is simulated and untested.</p>
           <section aria-label="Show on the map">
             <label class="switch"><input type="checkbox" id="sw-storefronts" checked><i></i><span>Empty storefronts</span><b id="n-storefronts"></b></label>
-            <label class="switch sub"><input type="checkbox" id="sw-buildout"><i></i><span>Include spaces that need a full build-out</span></label>
-            <label class="switch"><input type="checkbox" id="sw-land" checked><i></i><span>Bare land for shops or mixed use</span><b id="n-land"></b></label>
-            <label class="switch sub"><input type="checkbox" id="sw-other"><i></i><span>Include land zoned for other uses</span><b id="n-other"></b></label>
+            <label class="switch sub"><input type="checkbox" id="sw-buildout"><i></i><span>Include full build-outs</span></label>
+            <label class="switch sub"><input type="checkbox" id="sw-rest"><i></i><span>Include the rest of the city</span></label>
+            <label class="switch"><input type="checkbox" id="sw-land" checked><i></i><span>Bare land</span><b id="n-land"></b></label>
+            <label class="switch sub"><input type="checkbox" id="sw-other"><i></i><span>Include other zoning</span><b id="n-other"></b></label>
           </section>
+          <details class="limits"><summary><span>Limits</span><b id="limits"></b></summary>
+            <label class="slide" for="set-money"><span>Money I have</span><output id="out-money"></output></label><input id="set-money" type="range" min="25000" max="1000000" step="5000" value="150000">
+            <label class="slide" for="set-hours"><span>Hours I work</span><output id="out-hours"></output></label><input id="set-hours" type="range" min="0" max="60" step="5" value="20">
+            <label class="slide" for="set-pay"><span>Pay I need</span><output id="out-pay"></output></label><input id="set-pay" type="range" min="0" max="8000" step="250" value="0">
+          </details>
           <section>
             <label class="pick" for="site-type">Color every place by business</label>
             <select id="site-type"><option value="">Don’t color</option></select>
             <ul id="site-key" hidden></ul>
-          </section>
-          <section aria-label="Your limits, shown as an example">
-            <label class="slide" for="set-money"><span>Money I have</span><output id="out-money"></output></label><input id="set-money" type="range" min="25000" max="1000000" step="5000" value="150000">
-            <label class="slide" for="set-hours"><span>Hours I work</span><output id="out-hours"></output></label><input id="set-hours" type="range" min="0" max="60" step="5" value="20">
-            <label class="slide" for="set-pay"><span>Pay I need</span><output id="out-pay"></output></label><input id="set-pay" type="range" min="0" max="8000" step="250" value="0">
           </section>
           <section id="site-results" aria-live="polite"></section>
           <p class="fine" id="lot-dates"></p>

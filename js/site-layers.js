@@ -73,7 +73,9 @@ export function addSiteLayers(map, { storefronts, land, onPick }) {
     const same = next.size === offsets.size && [...next].every(([id, v]) => offsets.get(id) === v);
     offsets = next; return !same;
   }
-  const shopData = () => collection(shops.map((s) => {
+  let allow = null; // ids of the storefronts to show; null shows all
+  const shopsNow = () => (allow ? shops.filter((s) => allow.has(s.id)) : shops);
+  const shopData = () => collection(shopsNow().map((s) => {
     const lead = s.listing !== "confirmed";
     return { type: "Feature", id: s.id, geometry: { type: "Point", coordinates: [s.lon, s.lat] }, properties: { id: s.id, lead, at: [offsets.get(s.id) || 0, 0], ring: [offsets.get(s.id) || 0, 6], img: pin(colorOf(s, "storefronts") || (lead ? "#e6eaea" : PAPER), lead) } };
   }));
@@ -114,7 +116,7 @@ export function addSiteLayers(map, { storefronts, land, onPick }) {
       const dx = Math.abs(p.x - cx), dy = Math.abs(p.y - cy);
       if (dx <= Math.max(w / 2, touch ? TOUCH : 0) && dy <= Math.max(h / 2, touch ? TOUCH : 0)) out.push({ id, d: Math.hypot(dx, dy) });
     };
-    if (on.storefronts) for (const s of shops) {
+    if (on.storefronts) for (const s of shopsNow()) {
       const q = map.project([s.lon, s.lat]), k = z * (s.listing === "confirmed" ? 1 : LEAD);
       near(q.x + (offsets.get(s.id) || 0) * k, q.y - PIN_H / 2 * k, PIN_W * k, PIN_H * k, s.id);
     }
@@ -152,6 +154,8 @@ export function addSiteLayers(map, { storefronts, land, onPick }) {
       mark();
     },
     showOtherZoning(yes) { other = !!yes; for (const l of ["site-lot-fill", "site-lot-edge", "site-lot-line", "site-land-mark"]) map.setFilter(l, shown()); mark(); },
+    /** Show only these storefronts (a Set of ids), or all with null. */
+    only(ids) { allow = ids; setShops(); },
     color(kind, idToColor) {
       paint[kind] = idToColor instanceof Map ? Object.fromEntries(idToColor) : idToColor || null;
       if (kind === "storefronts") return setShops();
